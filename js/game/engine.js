@@ -4,6 +4,11 @@ import {
   armyPower, tigerRoar, unitPower, MONTHS, DEV_EN, PARTY_BASE_INCOME,
 } from "./rules.js";
 
+// Messages are stored as { k: English text with {placeholders}, v: values } and put into the player's
+// language when shown (js/i18n.js). Values may be { p: party }, { b: bloc }, { st: state }, { u: unit }, { dev: k }.
+const M = (k, v) => ({ k, v });
+const N = (s) => s;      // marks a label that the interface translates
+
 export function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -98,7 +103,7 @@ export class Game {
     const fedLead = sc.federal.lead;
     s.federal = { lead: fedLead, partners: Object.keys(s.parties).filter((p) => p !== fedLead && this.allied(p, fedLead) && this.seatsOf(p).length) };
     this.beginMonth(true);
-    this.log("info", `${this.dateLabel()}: the results of ${sc.title.split("·")[0].trim()} are in. ${sc.federal.pm} heads the federal government.`);
+    this.log("info", M("The results of the {year} general election are in. {pm} heads the federal government.", { year: sc.year, pm: { pm: sc.id, f: sc.federal.pm } }));
   }
 
   // ------------------------------------------------------------ lookups
@@ -156,7 +161,7 @@ export class Game {
       if (seated || (c === undefined && this.s.turn < ELECTION_CYCLE)) return { i: L[0], title: L[1], seat: seated ? c : null, real: true };
     }
     const i = this.seniorMP(p);
-    return i === null ? null : { i, title: "Most senior MP", seat: this.s.used[i] ?? null, real: false };
+    return i === null ? null : { i, title: N("Most senior MP"), seat: this.s.used[i] ?? null, real: false };
   }
   seniorMP(p) {
     let best = null, bv = -1;
@@ -309,7 +314,7 @@ export class Game {
             const w = mine.slice().sort((a, b) => a.str - b.str)[0], list = s.seats[w.seat].units, k = list.findIndex((x) => x.id === w.id);
             if (k >= 0 && list.length > 1) list.splice(k, 1);
           }
-          if (p === s.player) this.log("warn", "The party is in debt: unpaid volunteers are drifting away.");
+          if (p === s.player) this.log("warn", M("The party is in debt: unpaid volunteers are drifting away."));
         }
         P.funds = Math.max(P.funds, -200);
       }
@@ -327,50 +332,50 @@ export class Game {
   // ------------------------------------------------------------ player / AI actions
   can(p, ap = 1, funds = 0) {
     const P = this.s.parties[p];
-    if (P.ap < ap) return "No action points left this month.";
-    if (P.funds < funds) return `Not enough funds (need RM${Math.round(funds)}k).`;
+    if (P.ap < ap) return M("No action points left this month.");
+    if (P.funds < funds) return M("Not enough funds (need RM{n}k).", { n: Math.round(funds) });
     return null;
   }
   pay(p, ap, funds) { const P = this.s.parties[p]; P.ap -= ap; P.funds -= funds; }
 
   develop(p, c, k) {
     const st = this.st(c);
-    if (st.owner !== p) return { ok: false, msg: "You can only develop seats you hold." };
-    if (st.dev[k] >= DEV_MAX) return { ok: false, msg: "Already fully developed." };
+    if (st.owner !== p) return { ok: false, msg: M("You can only develop seats you hold.") };
+    if (st.dev[k] >= DEV_MAX) return { ok: false, msg: M("Already fully developed.") };
     const cost = Math.round(devCost(st.dev[k]) * (1 - (this.stats(st.mp).pen - 50) / 300) * (this.inGov(p, c) ? 0.85 : 1));
     const err = this.can(p, 1, cost);
     if (err) return { ok: false, msg: err };
     this.pay(p, 1, cost);
     st.dev[k]++;
     if (k === 2) this.shift(c, p, 1.5);
-    return { ok: true, cost, msg: `${DEV_EN[k]} in ${this.seat(c).name} raised to level ${st.dev[k]}.` };
+    return { ok: true, cost, msg: M("{dev} in {seat} raised to level {n}.", { dev: { dev: k }, seat: this.seat(c).name, n: st.dev[k] }) };
   }
   developCost(p, c, k) { const st = this.st(c); return Math.round(devCost(st.dev[k]) * (1 - (this.stats(st.mp).pen - 50) / 300) * (this.inGov(p, c) ? 0.85 : 1)); }
 
   recruit(p, c, type) {
     const st = this.st(c), seat = this.seat(c);
-    if (st.owner !== p) return { ok: false, msg: "You can only recruit in seats you hold." };
-    if (!recruitable(seat, this.year(), p, this.inGov(p, c)).includes(type)) return { ok: false, msg: "That machinery cannot be raised here." };
-    if (st.units.filter((u) => u.p === p).length >= MAX_UNITS_PER_SEAT) return { ok: false, msg: `A seat can hold at most ${MAX_UNITS_PER_SEAT} of your units.` };
-    if (st.rec >= 1 + (st.dev[1] >= 3 ? 1 : 0)) return { ok: false, msg: "This seat has already recruited this month." };
+    if (st.owner !== p) return { ok: false, msg: M("You can only recruit in seats you hold.") };
+    if (!recruitable(seat, this.year(), p, this.inGov(p, c)).includes(type)) return { ok: false, msg: M("That machinery cannot be raised here.") };
+    if (st.units.filter((u) => u.p === p).length >= MAX_UNITS_PER_SEAT) return { ok: false, msg: M("A seat can hold at most {n} of your units.", { n: MAX_UNITS_PER_SEAT }) };
+    if (st.rec >= 1 + (st.dev[1] >= 3 ? 1 : 0)) return { ok: false, msg: M("This seat has already recruited this month.") };
     const err = this.can(p, 1, UNITS[type].cost);
     if (err) return { ok: false, msg: err };
     this.pay(p, 1, UNITS[type].cost);
     st.rec++;
     const u = this.addUnit(c, p, type);
     u.moved = true;
-    return { ok: true, unit: u, msg: `${UNITS[type].name} raised in ${seat.name}.` };
+    return { ok: true, unit: u, msg: M("{unit} raised in {seat}.", { unit: { u: type }, seat: seat.name }) };
   }
 
   move(p, from, to, ids) {
-    if (!this.adj[from].includes(to)) return { ok: false, msg: "Not a neighbouring seat." };
-    if (!this.allied(p, this.st(to).owner)) return { ok: false, msg: "You can only station units in friendly seats. Use Campaign to enter a rival seat." };
+    if (!this.adj[from].includes(to)) return { ok: false, msg: M("Not a neighbouring seat.") };
+    if (!this.allied(p, this.st(to).owner)) return { ok: false, msg: M("You can only station units in friendly seats. Use Campaign to enter a rival seat.") };
     const src = this.st(from), dst = this.st(to);
     const units = src.units.filter((u) => u.p === p && ids.includes(u.id) && !u.moved);
-    if (!units.length) return { ok: false, msg: "No units able to move." };
-    if (dst.units.filter((u) => u.p === p).length + units.length > MAX_UNITS_PER_SEAT) return { ok: false, msg: "The destination is full." };
+    if (!units.length) return { ok: false, msg: M("No units able to move.") };
+    if (dst.units.filter((u) => u.p === p).length + units.length > MAX_UNITS_PER_SEAT) return { ok: false, msg: M("The destination is full.") };
     for (const u of units) { src.units.splice(src.units.indexOf(u), 1); u.moved = true; dst.units.push(u); }
-    return { ok: true, msg: `${units.length} unit(s) moved to ${this.seat(to).name}.` };
+    return { ok: true, msg: M("{n} unit(s) moved to {seat}.", { n: units.length, seat: this.seat(to).name }) };
   }
 
   militia(c) { const st = this.st(c); return (25 + (st.sup[st.owner] || 0) * 1.1) * (1 + 0.08 * st.dev[1]); }
@@ -387,10 +392,10 @@ export class Game {
 
   campaign(p, from, to, ids) {
     const src = this.st(from), dst = this.st(to), seat = this.seat(to);
-    if (!this.adj[from].includes(to)) return { ok: false, msg: "Not a neighbouring seat." };
-    if (this.allied(p, dst.owner)) return { ok: false, msg: "That seat is held by you or an ally." };
+    if (!this.adj[from].includes(to)) return { ok: false, msg: M("Not a neighbouring seat.") };
+    if (this.allied(p, dst.owner)) return { ok: false, msg: M("That seat is held by you or an ally.") };
     const pv = this.previewCampaign(p, from, to, ids);
-    if (!pv.att.length) return { ok: false, msg: "Select at least one unit that has not acted this month." };
+    if (!pv.att.length) return { ok: false, msg: M("Select at least one unit that has not acted this month.") };
     const cost = 15 * pv.att.length;
     const err = this.can(p, 1, cost);
     if (err) return { ok: false, msg: err };
@@ -417,7 +422,10 @@ export class Game {
       rep.how = this.flipSeat(to, p, from);
       rep.newMp = dst.mp;
     }
-    const txt = `${p} campaigned in ${seat.name} (${defender}): ${win ? "won" : "repelled"}, swing ${moved.toFixed(1)} pts` + (rep.flipped ? `. ${seat.name} FALLS to ${p} (${rep.how === "defect" ? "the MP crosses the floor" : "by-election"}).` : ".");
+    const tv = { a: { p }, d: { p: defender }, seat: seat.name, n: moved.toFixed(1) };
+    const txt = rep.flipped
+      ? (rep.how === "defect" ? M("{a} campaigned in {seat} and won a swing of {n} pts. {seat} FALLS to {a}: the MP crosses the floor.", tv) : M("{a} campaigned in {seat} and won a swing of {n} pts. {seat} FALLS to {a} in a by-election.", tv))
+      : win ? M("{a} campaigned in {seat} against {d} and won: swing {n} pts.", tv) : M("{a} campaigned in {seat} but {d} held firm: swing {n} pts.", tv);
     this.log(rep.flipped ? "flip" : "battle", txt, { seats: [to], parties: [p, defender] });
     return rep;
   }
@@ -449,7 +457,7 @@ export class Game {
       const movers = src.units.filter((u) => u.p === p && u.moved).slice(0, Math.max(1, Math.ceil(src.units.filter((u) => u.p === p).length / 2)));
       for (const u of movers) { if (st.units.length >= MAX_UNITS_PER_SEAT) break; src.units.splice(src.units.indexOf(u), 1); st.units.push(u); }
     }
-    if (this.seatsOf(old).length === 0) this.log("fall", `${old} no longer holds a single seat.`, { parties: [old] });
+    if (this.seatsOf(old).length === 0) this.log("fall", M("{party} no longer holds a single seat.", { party: { p: old } }), { parties: [old] });
     return how;
   }
 
@@ -477,7 +485,7 @@ export class Game {
     return out;
   }
   ceramah(p, c) {
-    if (!this.ceramahTargets(p).has(c)) return { ok: false, msg: "Hold a ceramah in your own seats or their neighbours." };
+    if (!this.ceramahTargets(p).has(c)) return { ok: false, msg: M("Hold a ceramah in your own seats or their neighbours.") };
     const err = this.can(p, 1, COST.ceramah);
     if (err) return { ok: false, msg: err };
     this.pay(p, 1, COST.ceramah);
@@ -487,7 +495,7 @@ export class Game {
     const kar = own ? this.stats(st.mp).kar : sp ? this.stats(sp.i).kar * 0.85 : 45;
     const gain = (1.2 + (kar / 100) * 2.6) * (own ? 1 : 0.8) * (0.85 + this.rng() * 0.3) * (this.allied(p, st.owner) && !own ? 0.6 : 1);
     const moved = this.shift(c, p, gain);
-    return { ok: true, gain: moved, msg: `Ceramah in ${this.seat(c).name}: +${moved.toFixed(1)} support.` };
+    return { ok: true, gain: moved, msg: M("Ceramah in {seat}: +{n} support.", { seat: this.seat(c).name, n: moved.toFixed(1) }) };
   }
 
   pujukChance(p, c) {
@@ -498,11 +506,11 @@ export class Game {
   }
   pujuk(p, c) {
     const st = this.st(c);
-    if (this.antiHop()) return { ok: false, msg: "The anti-hopping law (October 2022) means an MP who changes party loses the seat." };
-    if (st.owner === p || this.allied(p, st.owner)) return { ok: false, msg: "Choose a rival MP." };
-    if (!this.adj[c].some((a) => this.st(a).owner === p)) return { ok: false, msg: "You need a neighbouring seat to make the approach." };
+    if (this.antiHop()) return { ok: false, msg: M("The anti-hopping law (October 2022) means an MP who changes party loses the seat.") };
+    if (st.owner === p || this.allied(p, st.owner)) return { ok: false, msg: M("Choose a rival MP.") };
+    if (!this.adj[c].some((a) => this.st(a).owner === p)) return { ok: false, msg: M("You need a neighbouring seat to make the approach.") };
     const P = this.s.parties[p];
-    if (P.inf < COST.pujukInfluence) return { ok: false, msg: `Not enough influence (need ${COST.pujukInfluence}).` };
+    if (P.inf < COST.pujukInfluence) return { ok: false, msg: M("Not enough influence (need {n}).", { n: COST.pujukInfluence }) };
     const err = this.can(p, 1, COST.pujukFunds);
     if (err) return { ok: false, msg: err };
     this.pay(p, 1, COST.pujukFunds);
@@ -518,19 +526,19 @@ export class Game {
       st.units = st.units.filter((u) => this.allied(u.p, p));
       this.addUnit(c, p, "petugas").moved = true;
       this.s.attacks[[p, old].sort().join("|")] = this.s.turn;
-      this.log("flip", `${this.person(mp).ballot} (${this.seat(c).name}) crosses the floor from ${old} to ${p}.`, { seats: [c], parties: [p, old] });
-      return { ok: true, success: true, chance, msg: `${this.person(mp).ballot} has joined ${p}, bringing ${this.seat(c).name}.` };
+      this.log("flip", M("{name} ({seat}) crosses the floor from {old} to {party}.", { name: this.person(mp).ballot, seat: this.seat(c).name, old: { p: old }, party: { p } }), { seats: [c], parties: [p, old] });
+      return { ok: true, success: true, chance, msg: M("{name} has joined {party}, bringing {seat}.", { name: this.person(mp).ballot, party: { p }, seat: this.seat(c).name }) };
     }
     this.s.loy[mp] = Math.min(99, this.loyalty(mp) + 8);
-    return { ok: true, success: false, chance, msg: `${this.person(mp).ballot} turned the offer down.` };
+    return { ok: true, success: false, chance, msg: M("{name} turned the offer down.", { name: this.person(mp).ballot }) };
   }
 
   // Diplomacy: a pact is a promise not to campaign against each other and to govern together.
   proposePact(p, other) {
     const a = this.blocOf(p), b = this.blocOf(other);
-    if (a === b || this.allied(p, other)) return { ok: false, msg: "You are already aligned." };
+    if (a === b || this.allied(p, other)) return { ok: false, msg: M("You are already aligned.") };
     const P = this.s.parties[p];
-    if (P.inf < 40) return { ok: false, msg: "Not enough influence (need 40)." };
+    if (P.inf < 40) return { ok: false, msg: M("Not enough influence (need {n}).", { n: 40 }) };
     P.inf -= 40;
     const last = this.s.attacks[[p, other].sort().join("|")];
     const counts = this.seatCounts();
@@ -539,35 +547,35 @@ export class Game {
     let score = 30 + (bothOpp ? 25 : 0) + (last !== undefined && this.s.turn - last < 18 ? -45 : 0) + Math.min(20, (counts[p] || 0) * 0.5) - Math.min(20, (counts[other] || 0) * 0.2);
     if (this.rng() * 100 < score) {
       this.s.pacts.push([a, b]);
-      this.log("info", `${this.blocName(a)} and ${this.blocName(b)} sign an electoral pact.`, { parties: [p, other] });
-      return { ok: true, success: true, msg: `${this.blocName(b)} accepts the pact.` };
+      this.log("info", M("{a} and {b} sign an electoral pact.", { a: { b: a }, b: { b } }), { parties: [p, other] });
+      return { ok: true, success: true, msg: M("{b} accepts the pact.", { b: { b } }) };
     }
-    return { ok: true, success: false, msg: `${this.blocName(b)} declines.` };
+    return { ok: true, success: false, msg: M("{b} declines.", { b: { b } }) };
   }
   breakPact(p, other) {
     const a = this.blocOf(p), b = this.blocOf(other);
     const n = this.s.pacts.length;
     this.s.pacts = this.s.pacts.filter(([x, y]) => !((x === a && y === b) || (x === b && y === a)));
-    if (this.s.pacts.length === n) return { ok: false, msg: "No pact to break." };
+    if (this.s.pacts.length === n) return { ok: false, msg: M("No pact to break.") };
     this.s.parties[p].inf = Math.max(0, this.s.parties[p].inf - 15);
-    this.log("info", `${this.blocName(a)} tears up its pact with ${this.blocName(b)}.`, { parties: [p, other] });
-    return { ok: true, msg: "The pact is over." };
+    this.log("info", M("{a} tears up its pact with {b}.", { a: { b: a }, b: { b } }), { parties: [p, other] });
+    return { ok: true, msg: M("The pact is over.") };
   }
   // Jelajah: a national roadshow spends influence to lift the mood for your coalition before the rakyat vote.
   jelajah(p) {
     const P = this.s.parties[p], b = this.blocOf(p);
-    if (P.inf < 60) return { ok: false, msg: "Not enough influence (need 60)." };
-    if (P.ap < 2) return { ok: false, msg: "A national roadshow takes 2 actions." };
-    if ((this.s.mood[b] || 0) >= 6) return { ok: false, msg: "The mood is already running your way." };
+    if (P.inf < 60) return { ok: false, msg: M("Not enough influence (need {n}).", { n: 60 }) };
+    if (P.ap < 2) return { ok: false, msg: M("A national roadshow takes 2 actions.") };
+    if ((this.s.mood[b] || 0) >= 6) return { ok: false, msg: M("The mood is already running your way.") };
     P.inf -= 60; P.ap -= 2;
     this.s.mood[b] = clamp((this.s.mood[b] || 0) + 1.5, -8, 8);
     this.centreMood();
-    this.log("info", `${p} takes its leaders on a jelajah across the peninsula; the mood shifts towards ${this.blocName(b)}.`, { parties: [p] });
-    return { ok: true, msg: `The jelajah draws crowds. National mood for ${this.blocName(b)} improves.` };
+    this.log("info", M("{party} takes its leaders on a jelajah across the peninsula; the mood shifts towards {b}.", { party: { p }, b: { b } }), { parties: [p] });
+    return { ok: true, msg: M("The jelajah draws crowds. National mood for {b} improves.", { b: { b } }) };
   }
   leaveBloc(p) {
     const b = this.blocOf(p);
-    if (b === p) return { ok: false, msg: "You are not in a coalition." };
+    if (b === p) return { ok: false, msg: M("You are not in a coalition.") };
     this.s.bloc[p] = p;
     this.s.parties[p].inf = Math.max(0, this.s.parties[p].inf - 20);
     for (const g of [this.s.federal, ...Object.values(this.s.stateGov)]) {
@@ -575,8 +583,8 @@ export class Game {
       if (g.partners.includes(p) && !this.allied(p, g.lead)) g.partners = g.partners.filter((x) => x !== p);
       else if (g.lead !== p) g.partners = g.partners.filter((x) => this.allied(x, g.lead));
     }
-    this.log("info", `${p} leaves ${this.blocName(b)} to stand alone.`, { parties: [p] });
-    return { ok: true, msg: `You have left ${this.blocName(b)}.` };
+    this.log("info", M("{party} leaves {b} to stand alone.", { party: { p }, b: { b } }), { parties: [p] });
+    return { ok: true, msg: M("You have left {b}.", { b: { b } }) };
   }
 
   // ------------------------------------------------------------ elections
@@ -680,10 +688,10 @@ export class Game {
     for (const p of [gov.lead, ...gov.partners]) for (const q of [gov.lead, ...gov.partners]) {
       if (p < q && !this.allied(p, q)) s.pacts.push([this.blocOf(p), this.blocOf(q)]);
     }
-    const rep = { type: "national", date: this.dateLabel(), before, after, changes, results, gov, prevLead: prev.lead, votes, total: this.codes.length, swing: swing.nat };
+    const rep = { type: "national", date: this.dateLabel(), t: this.s.turn, before, after, changes, results, gov, prevLead: prev.lead, votes, total: this.codes.length, swing: swing.nat };
     for (const b of Object.keys(s.mood)) s.mood[b] *= 0.4;
     s.lastNational = { turn: s.turn, after, gov };
-    this.log("election", `GENERAL ELECTION ${this.year()}: ${gov.lead} leads the new federal government with ${gov.seats} of ${this.codes.length} seats${gov.majority ? "" : " (a minority)"}.`, { parties: [gov.lead] });
+    this.log("election", M(gov.majority ? "GENERAL ELECTION {year}: {party} leads the new federal government with {n} of {total} seats." : "GENERAL ELECTION {year}: {party} leads a minority federal government with {n} of {total} seats.", { year: this.year(), party: { p: gov.lead }, n: gov.seats, total: this.codes.length }), { parties: [gov.lead] });
     if (!s.won && gov.lead === s.player) s.won = { turn: s.turn, kind: (after[s.player] || 0) * 3 >= this.codes.length * 2 ? "supermajority" : "pm" };
     if ((after[s.player] || 0) === 0) s.lost = true;
     return rep;
@@ -701,10 +709,10 @@ export class Game {
       const prev = s.stateGov[state];
       if (gov.lead) s.stateGov[state] = { lead: gov.lead, partners: gov.partners };
       results.push({ state, counts, gov, prevLead: prev?.lead, changed: prev?.lead !== gov.lead });
-      if (prev?.lead !== gov.lead) this.log("election", `${state} changes hands: ${gov.lead} forms the state government (was ${prev?.lead}).`, { parties: [gov.lead, prev?.lead] });
+      if (prev?.lead !== gov.lead) this.log("election", M("{state} changes hands: {party} forms the state government (was {old}).", { state: { st: state }, party: { p: gov.lead }, old: { p: prev?.lead } }), { parties: [gov.lead, prev?.lead] });
     }
-    this.log("election", `State elections ${this.year()} concluded.`);
-    return { type: "state", date: this.dateLabel(), results };
+    this.log("election", M("State elections {year} concluded.", { year: this.year() }));
+    return { type: "state", date: this.dateLabel(), t: this.s.turn, results };
   }
 
   // ------------------------------------------------------------ monthly drift, events, AI
@@ -741,32 +749,32 @@ export class Game {
     const s = this.s;
     const state = this.states[Math.floor(this.rng() * this.states.length)];
     const seats = this.stateSeats[state];
-    const roll = this.rng();
+    const roll = this.rng(), sv = { state: { st: state } };
     let ev;
     if (roll < 0.3) {
       const hit = seats.filter((c) => this.seat(c).cls !== "urban");
       for (const c of hit) { const st = this.st(c); if (st.dev[2] < 3) { const o = st.owner; const r = Object.keys(st.sup).filter((p) => p !== o && st.sup[p] > 3); if (r.length) this.shift(c, r[0], 2.2 - st.dev[2] * 0.5, o); } }
-      ev = { title: `Monsoon floods in ${state}`, text: `Rural seats in ${state} are under water. Where welfare is weak, voters blame the sitting MP.`, seats: hit };
+      ev = { title: M("Monsoon floods in {state}", sv), text: M("Rural seats in {state} are under water. Where welfare is weak, voters blame the sitting MP.", sv), seats: hit };
     } else if (roll < 0.5) {
       for (const c of seats) if (this.seat(c).cls !== "urban") s.parties[this.st(c).owner].funds += 12;
-      ev = { title: `Commodity boom in ${state}`, text: `Rubber and palm oil prices jump. Rural seats in ${state} pay their holders a windfall of RM12k each.`, seats: seats.filter((c) => this.seat(c).cls !== "urban") };
+      ev = { title: M("Commodity boom in {state}", sv), text: M("Rubber and palm oil prices jump. Rural seats in {state} pay their holders a windfall of RM12k each.", sv), seats: seats.filter((c) => this.seat(c).cls !== "urban") };
     } else if (roll < 0.7) {
       const big = Object.entries(this.seatCounts()).filter(([p]) => p !== "BEBAS").sort((a, b) => b[1] - a[1]).slice(0, 4);
       const p = big[Math.floor(this.rng() * big.length)][0];
       for (const c of this.seatsOf(p)) { const st = this.st(c); const r = Object.keys(st.sup).filter((q) => q !== p && st.sup[q] > 3); if (r.length) this.shift(c, r[Math.floor(this.rng() * r.length)], 1.3, p); }
       s.parties[p].inf = Math.max(0, s.parties[p].inf - 10);
-      ev = { title: `Scandal rocks ${p}`, text: `A leaked report embarrasses ${p}. It loses support in every seat it holds.`, parties: [p], seats: this.seatsOf(p) };
+      ev = { title: M("Scandal rocks {party}", { party: { p } }), text: M("A leaked report embarrasses {party}. It loses support in every seat it holds.", { party: { p } }), parties: [p], seats: this.seatsOf(p) };
     } else if (roll < 0.85) {
       const gov = this.govOf(state);
       if (gov?.lead) { for (const c of seats) if (this.st(c).owner === gov.lead) this.shift(c, gov.lead, 1.2); }
-      ev = { title: `New highway opens in ${state}`, text: `The ${gov?.lead || ""} state government cuts the ribbon; its MPs in ${state} gain support.`, seats };
+      ev = { title: M("New highway opens in {state}", sv), text: M("The {party} state government cuts the ribbon; its MPs in {state} gain support.", { ...sv, party: { p: gov?.lead } }), seats };
     } else {
       const urban = this.codes.filter((c) => this.seat(c).cls === "urban");
       const fed = s.federal.lead;
       for (const c of urban) if (this.st(c).owner === fed || s.federal.partners.includes(this.st(c).owner)) { const st = this.st(c); const r = Object.keys(st.sup).filter((q) => !this.allied(q, fed) && st.sup[q] > 3); if (r.length) this.shift(c, r[0], 1.4, st.owner); }
-      ev = { title: "Cost of living protests", text: "Prices are rising in the cities. Urban voters turn on the parties of the federal government.", seats: urban };
+      ev = { title: M("Cost of living protests"), text: M("Prices are rising in the cities. Urban voters turn on the parties of the federal government."), seats: urban };
     }
-    this.log("event", `${ev.title}. ${ev.text}`, { seats: ev.seats });
+    this.log("event", M("{title}. {text}", { title: ev.title, text: ev.text }), { seats: ev.seats });
     return ev;
   }
 

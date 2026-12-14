@@ -8,8 +8,8 @@
   --line: rgba(201, 164, 92, 0.55);
   --good: #7fd08a;
   --bad: #f08a72;
-  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: -apple-system, "Segoe UI", system-ui, sans-serif;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Noto Serif Tamil", serif;
+  --sans: -apple-system, "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Noto Sans Tamil", "Nirmala UI", "Tamil Sangam MN", sans-serif;
   --topbar-h: 44px;
 }
 * { box-sizing: border-box; }
@@ -384,4 +384,29 @@ body.busy .info-panel, body.busy .tb-buttons { opacity: .6; transition: opacity 
 body.anim-off *, body.anim-off *::before, body.anim-off *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- languages: BM, English, 中文, தமிழ் */
+.lang-row { display: flex; justify-content: center; margin: 4px 0 14px; }
+.lang-seg button { font-size: 13.5px; padding: 6px 14px; min-width: 54px; }
+.lang-seg button[aria-pressed="true"] { font-weight: 700; }
+.screen-in .lang-row { animation: rise-in .4s ease .55s both; }
+/* Chinese: wide tracking suits Latin capitals, not hanzi */
+html:lang(zh) .kicker, html:lang(zh) .section, html:lang(zh) .yield .lab, html:lang(zh) table.t th, html:lang(zh) .news-head { letter-spacing: .08em; font-size: 12px; }
+html:lang(zh) .title-card .sub { font-style: normal; letter-spacing: .3em; font-size: 22px; }
+html:lang(zh) .help h3, html:lang(zh) .modal-head h2, html:lang(zh) .setup-head h1 { letter-spacing: .06em; }
+/* Tamil: no tracking (it pulls vowel signs apart), a little more room for tall glyphs */
+html:lang(ta) body *:not(.diff):not(.unit-icons) { letter-spacing: normal !important; }
+html:lang(ta) .title-card h1 { letter-spacing: .16em !important; }
+html:lang(ta) .title-card .sub { font-style: normal; }
+html:lang(ta) .kicker, html:lang(ta) .section, html:lang(ta) .yield .lab, html:lang(ta) table.t th, html:lang(ta) .news-head { font-size: 12px; }
+html:lang(ta) .btn, html:lang(ta) .lens-btn, html:lang(ta) .chip, html:lang(ta) .badge { line-height: 1.45; }
+html:lang(ta) .btn.gold { font-size: 12.5px; }
+html:lang(ta) .ip-head h2, html:lang(ta) .modal-head h2 { line-height: 1.3; }
+@media (max-width: 900px) {
+  html:lang(ta) .tb-buttons .btn { padding-left: 8px; padding-right: 8px; font-size: 12px; }
+  html:lang(ta) .turn { font-size: 12px; }
+  html:lang(ta) .lens-btn { font-size: 12.5px; }
+  table.t .btn.small { white-space: normal; padding-left: 7px; padding-right: 7px; }
+  html:lang(ta) table.t td, html:lang(ta) table.t th { padding-left: 3px; padding-right: 3px; }
 }

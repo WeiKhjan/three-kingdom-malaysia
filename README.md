@@ -58,6 +58,16 @@ it defaults to Off when the device asks for reduced motion.
 The game works on phones and tablets: the seat panel becomes a bottom sheet you can drag open,
 dialogs fill the screen and the top bar folds into two rows. Pinch to zoom, drag to pan.
 
+### Languages
+
+The game is in **Bahasa Melayu, English, 中文 and தமிழ்**. Pick one on the title screen or in the menu;
+the choice is remembered, and `?lang=ms|en|zh|ta` in the address forces one. On a first visit the
+browser's language is used if it is one of the four.
+
+Seat names and candidates' names stay as they appeared on the ballot. Party names, states, units,
+news and the almanac are translated. English text is the key: `js/i18n/<lang>.js` maps each English
+string to its translation, and `node scripts/check_i18n.mjs` lists anything missing or stale.
+
 ### Jentera: the armies
 
 Armies are *jentera*, party campaign machinery, and they are tied to the people of each seat.
