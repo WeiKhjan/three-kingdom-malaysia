@@ -235,7 +235,18 @@ table.t tr.clickable:hover td { background: rgba(201,164,92,.12); }
   .lens-dock { max-width: calc(100vw - 20px); bottom: auto; top: calc(var(--topbar-h) + 8px); }
   .legend { display: none; }
   .yield .lab { display: none; }
-  #topbar { gap: 8px; padding: 0 8px; overflow-x: auto; }
+  :root { --topbar-h: 84px; }
+  #topbar { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-rows: auto auto; gap: 4px 8px; padding: 4px 8px; align-content: center; }
+  #topbar .spacer { display: none; }
+  .yields { grid-column: 3 / -1; gap: 10px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .yield .val { font-size: 14px; } .ap-pips i { width: 7px; height: 7px; }
+  .turn { grid-column: 1 / 4; grid-row: 2; text-align: left; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .turn br { display: none; }
+  .turn b { font-size: 13px; margin-right: 6px; }
+  .tb-buttons { grid-column: 4; grid-row: 2; }
+  .tb-buttons .btn { padding: 5px 9px; }
+  .lens-dock { flex-wrap: nowrap; overflow-x: auto; }
+  .lens-dock .lens-btn { flex: none; white-space: nowrap; }
   .brand-text, .tb-party span.nm { display: none; }
   .recruit-grid { grid-template-columns: 1fr; }
 }

@@ -148,7 +148,7 @@ async function showParties(id) {
       const fed = g.s.federal.lead === p ? "Leads the federal government" : g.s.federal.partners.includes(p) ? "In the federal government" : "Opposition";
       return `<button class="pty panel" style="--accent:${partyColor(p)}" data-act="start" data-id="${id}" data-party="${esc(p)}">
         ${logo(p, 56)}<div><div class="nm">${esc(pname(p))}</div><div class="full">${esc(m.en)}${m.bm && m.bm !== m.en ? ` · ${esc(m.bm)}` : ""}</div>
-        <div class="row"><span class="chip"><b>${m.won}</b>&nbsp;seats</span>${bloc !== p ? `<span class="chip">${esc(g.blocName(bloc))}</span>` : `<span class="chip">Stands alone</span>`}<span class="chip">${fed}</span></div>
+        <div class="row"><span class="chip"><b>${m.won}</b>&nbsp;seat${m.won === 1 ? "" : "s"}</span>${bloc !== p ? `<span class="chip">${esc(g.blocName(bloc))}</span>` : `<span class="chip">Stands alone</span>`}<span class="chip">${fed}</span></div>
         ${states.length ? `<div class="row note">Governs ${esc(states.join(", "))}</div>` : ""}
         <div class="leader">${avatar(g, mp, p, 38)}<span><b>${esc(per.ballot)}</b><br><span class="muted">most senior MP · ${esc(g.seat(g.s.used[mp]).name)}</span></span></div>
         <div class="row"><span class="muted">Challenge</span> <span class="diff">${"★".repeat(d)}${"☆".repeat(5 - d)}</span></div></div></button>`;
