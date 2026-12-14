@@ -18,8 +18,8 @@ const SERIF = "Palatino,'Palatino Linotype','Book Antiqua',Georgia,serif";
 // badge = emblem background when it differs from the map fill.
 export const PARTY_STYLE = {
   // ── Alliance / Barisan Nasional family ───────────────────────────────
-  UMNO:     { color: '#c8102e', ink: '#ffffff', name: 'UMNO', full: 'United Malays National Organisation' },
-  MCA:      { color: '#1f4fbf', ink: '#ffffff', name: 'MCA', full: 'Malaysian Chinese Association' },
+  UMNO:     { color: '#1c2f8c', ink: '#ffffff', name: 'UMNO', full: 'United Malays National Organisation' },
+  MCA:      { color: '#5b8cf0', ink: '#ffffff', name: 'MCA', full: 'Malaysian Chinese Association' },
   MIC:      { color: '#1fa187', ink: '#ffffff', name: 'MIC', full: 'Malaysian Indian Congress' },
   GERAKAN:  { color: '#8bc34a', ink: '#14210a', name: 'Gerakan', full: 'Parti Gerakan Rakyat Malaysia' },
   PPP:      { color: '#5b7fd6', ink: '#ffffff', name: 'PPP', full: "People's Progressive Party" },
@@ -35,7 +35,7 @@ export const PARTY_STYLE = {
   PUTRA:    { color: '#a8324a', ink: '#ffffff', name: 'Putra', full: 'Parti Bumiputera Perkasa Malaysia' },
   NEG:      { color: '#b08d2f', ink: '#1f1803', name: 'Parti Negara', full: 'Parti Negara' },
   // ── Multiracial / reformist ──────────────────────────────────────────
-  DAP:      { color: '#e4572e', ink: '#ffffff', name: 'DAP', full: 'Democratic Action Party', badge: '#ffffff' },
+  DAP:      { color: '#d7262e', ink: '#ffffff', name: 'DAP', full: 'Democratic Action Party', badge: '#ffffff' },
   PKR:      { color: '#35b0e6', ink: '#06202e', name: 'PKR', full: 'Parti Keadilan Rakyat' },
   PKN:      { color: '#4a9fdc', ink: '#06202e', name: 'Keadilan', full: 'Parti Keadilan Nasional' },
   MUDA:     { color: '#e6e6e6', ink: '#111111', name: 'MUDA', full: 'Malaysian United Democratic Alliance', badge: '#111111' },
@@ -54,7 +54,7 @@ export const PARTY_STYLE = {
   PR:       { color: '#d94a6a', ink: '#ffffff', name: 'Parti Rakyat', full: 'Partai Ra\'ayat' },
   PRM:      { color: '#d94a6a', ink: '#ffffff', name: 'PRM', full: 'Parti Rakyat Malaysia' },
   PSRM:     { color: '#cf4460', ink: '#ffffff', name: 'PSRM', full: 'Parti Sosialis Rakyat Malaysia' },
-  PSM:      { color: '#e03131', ink: '#ffffff', name: 'PSM', full: 'Parti Sosialis Malaysia' },
+  PSM:      { color: '#a8321e', ink: '#ffffff', name: 'PSM', full: 'Parti Sosialis Malaysia' },
   // ── Independents ─────────────────────────────────────────────────────
   BEBAS:    { color: '#8a8f98', ink: '#101418', name: 'Bebas', full: 'Independent' },
   // ── Coalitions ───────────────────────────────────────────────────────
