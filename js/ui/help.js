@@ -1,5 +1,5 @@
 // How-to-play text and the unit glyphs.
-import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI } from "../game/rules.js";
+import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI, CAMPAIGN } from "../game/rules.js";
 import { t, unitName } from "../i18n.js";
 
 export const UNIT_ICON = {
@@ -29,14 +29,14 @@ export function helpHTML(party, year) {
     <li>${t("Now and then the swing becomes a wave, a <i>tsunami</i>, and safe seats fall that no canvass saw coming.")}</li>
     <li>${t("Between elections the national mood drifts, governing parties tire, and events such as floods, scandals and commodity booms move voters.")}</li></ul>
     <h3>${t("Two sets of rules")}</h3>
-    <ul><li>${t("<b>Realistic</b>: seats change hands only when the rakyat vote, in a general election or a by-election, or when an MP crosses the floor. Your campaigns between elections build the support that is counted on polling day.")}</li>
-    <li>${t("<b>Three Kingdoms</b>: all of that, and a seat also falls at once when a winning campaign leaves you {n} points ahead, as a province falls to an army.", { n: FLIP_MARGIN })}</li></ul>
+    <ul><li>${t("<b>Realistic</b>: seats change hands only when the rakyat vote, in a general election or a by-election, or when an MP crosses the floor. Going turun padang between elections builds the support that is counted on polling day.")}</li>
+    <li>${t("<b>Three Kingdoms</b>: all of that, and a seat also falls at once when turun padang leaves you {n} points ahead, as a province falls to an army.", { n: FLIP_MARGIN })}</li></ul>
     <h3>${t("Your month")}</h3>
     <p>${t("Every month you have <b>action points</b> for your own orders: 4, and one more for every 8 seats you hold, up to 15. Everything else is done by your divisions.")}</p>
     <ul><li>${t("<b>Develop</b> a seat: <i>Ekonomi</i> raises income, <i>Prasarana</i> strengthens its defence, <i>Kebajikan</i> draws voters to the sitting MP.")}</li>
     <li>${t("<b>Raise jentera</b>: units depend on who lives in the seat and how they earn a living.")}</li>
     <li>${t("<b>Ceramah</b>: a rally that lifts your support in your own seat or a neighbour.")}</li>
-    <li>${t("<b>March out</b>: move units to a friendly neighbour, or <b>campaign</b> in a rival's seat. Win, and support swings to you.")}</li>
+    <li>${t("<b>March out</b>: move units to a friendly neighbour, or go <b>turun padang</b> in a rival's seat. Win, and support swings to you.")}</li>
     <li>${t("<b>Win over the MP</b>: tempt a rival MP to defect. From October 2022 the anti-hopping law makes this impossible.")}</li>
     <li>${t("<b>Pacts</b>: at party headquarters you can propose a pact, break one or leave your coalition.")}</li>
     <li>${t("<b>Jelajah nasional</b>: a national roadshow from party headquarters. It costs influence and lifts the national mood for your bloc, at the others' expense.")}</li>
@@ -53,19 +53,26 @@ export function helpHTML(party, year) {
     <h3>${t("Communities and muhibbah")}</h3>
     <p>${t("Every unit has a different pull with Malay, Chinese, Indian, Orang Asli and other voters, and is stronger in town or in the kampung. A unit's strength in a seat is weighted by that seat's real community mix, so the right army for Kepong is the wrong one for Pengkalan Chepa. An army whose units between them speak to every community that makes up 15% or more of the seat earns the <b>muhibbah bonus</b> (+18%). No single-community force can win the whole Peninsula.")}</p>
     <h3>${t("Community jentera")}</h3><ul>${group("community")}</ul>
-    <p>${t("<b>🐯 Tiger effect.</b> Bangsa Johor units fight at +{home}% on Johor soil (Tiger's Heart), and wherever they campaign their roar cuts the opposing army's strength by {roar}% per tiger unit, up to {max}%. They count towards muhibbah for every community.", { home: pc(TIGER.home - 1), roar: pc(TIGER.roar), max: pc(TIGER.roarMax) })}</p>
+    <p>${t("<b>🐯 Tiger effect.</b> Bangsa Johor units fight at +{home}% on Johor soil (Tiger's Heart), and wherever they march their roar cuts the opposing army's strength by {roar}% per tiger unit, up to {max}%. They count towards muhibbah for every community.", { home: pc(TIGER.home - 1), roar: pc(TIGER.roar), max: pc(TIGER.roarMax) })}</p>
     <h3>${t("Livelihood jentera")}</h3><ul>${group("livelihood")}</ul>
     <h3>${t("Party machine")}</h3><ul>${group("core")}</ul>
-    <p>${t("The women's and youth wings appear under each party's own names, from Kaum Ibu and Pemuda UMNO to Dewan Muslimat PAS, DAPSY and Angkatan Muda Keadilan. PACA are the polling and counting agents: they win no campaign, but on polling day they protect the vote of the party that holds the seat.")}</p>
+    <p>${t("The women's and youth wings appear under each party's own names, from Kaum Ibu and Pemuda UMNO to Dewan Muslimat PAS, DAPSY and Angkatan Muda Keadilan. PACA are the polling and counting agents: they do not go turun padang, but on polling day they protect the vote of the party that holds the seat.")}</p>
     <h3>${t("Officers")}</h3>
-    <p>${t("Each seat's MP has four ratings worked out from the record: <b>KAR</b> karisma (vote share and terms served) drives campaigns and ceramah; <b>TAD</b> pentadbiran raises income and cuts development costs; <b>STR</b> strategi reduces losses; <b>SET</b> kesetiaan is loyalty.")}</p>
+    <p>${t("Each seat's MP has four ratings worked out from the record: <b>KAR</b> karisma (vote share and terms served) drives turun padang, campaigns and ceramah; <b>TAD</b> pentadbiran raises income and cuts development costs; <b>STR</b> strategi reduces losses; <b>SET</b> kesetiaan is loyalty.")}</p>
     <p>${t("Each party is led by its real leader of that election, who is its strongest officer while they hold a seat.")}</p>
+    <h3>${t("Nomination day and the campaign")}</h3>
+    <p>${t("The month before every general or state election is the official campaign. It opens on <b>nomination day</b> and runs for {n} weeks, one week per turn, until polling day.", { n: CAMPAIGN.weeks })}</p>
+    <ul><li>${t("On nomination day each bloc names one candidate per seat; partners in a pact stand aside for each other. Each seat becomes a straight fight, three-cornered or multi-cornered, and a lone candidate wins unopposed on the spot.")}</li>
+    <li>${t("In the first week you may drop a sitting MP for a fresh face. The seat gains, but the dropped MP may stand as an independent and split your vote.")}</li>
+    <li>${t("<b>Ceramah perdana</b>: a big rally in a seat you contest, once a week, that also lifts the neighbouring contests.")}</li>
+    <li>${t("<b>Balik mengundi</b>: in the final week, buses bring outstation voters home to the close seats.")}</li>
+    <li>${t("Campaigning is stronger than turun padang, but no seat changes hands until the votes are counted. A poll comes out every week, and events on the trail can move it.")}</li></ul>
     <h3>${t("Election night")}</h3>
     <p>${t("Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.")}</p>
     <h3>${t("Guided tour")}</h3>
     <p>${t("The tour starts by itself the first time you begin a game. Replay it from the menu at any time.")}</p>
     <h3>${t("Animation")}</h3>
-    <p>${t("Marches, campaigns and election night are animated. Click, tap or press Space to skip. Choose Full, Fast or Off in the menu.")}</p>
+    <p>${t("Marches, turun padang and election night are animated. Click, tap or press Space to skip. Choose Full, Fast or Off in the menu.")}</p>
     <h3>${t("Languages")}</h3>
     <p>${t("The game can be played in Bahasa Melayu, English, 中文 and தமிழ்; change the language on the title screen or in the menu. Seat names and candidates' names stay as they appeared on the ballot.")}</p>
     <h3>${t("What is real and what is not")}</h3>

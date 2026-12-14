@@ -42,9 +42,9 @@ Chosen when you pick your party.
 
 * **Realistic** (the default). Seats change hands only when the rakyat vote, in a general
   election or a by-election, or when an MP crosses the floor (impossible from October 2022,
-  when the anti-hopping law applies). Campaigns between elections build the support that is
+  when the anti-hopping law applies). Going *turun padang* between elections builds the support that is
   counted on polling day.
-* **Three Kingdoms.** All of the above, and a seat also falls at once when a winning campaign
+* **Three Kingdoms.** All of the above, and a seat also falls at once when a successful turun padang
   leaves you at least 8 points ahead, as a province falls to an army.
 
 ### The politics
@@ -74,8 +74,19 @@ Every game opens on **election night** of the election you picked: the map goes 
 real results come in seat by seat, gains flashing as they are declared, until the government is
 formed. Your first month starts after that.
 
+Every election after that is preceded by a **campaign month**. It opens on **nomination day**:
+each bloc names one candidate per seat (pact partners stand aside for each other), so every seat
+becomes a straight fight, a three-cornered or a multi-cornered contest, and a lone candidate wins
+unopposed. In the first week you may drop weak sitting MPs for fresh faces, at the risk of the old MP standing as an
+independent. Then come three weeks, one per turn, with a poll each week: hold a *ceramah perdana*
+(a big rally that also lifts nearby contests), react to events on the trail, and in the final week
+lay on *balik mengundi* buses to bring outstation voters home to the close seats. The top bar is
+hung with bunting, a contests lens shows every fight on the map, and "To the polls" ends the
+campaign. Between elections the same field work is called *turun padang*; "campaign" is kept for
+this month.
+
 A first game starts with a **guided tour**: a spotlight walks through the map, a seat, your
-resources and one month of play, and you raise jentera and run a campaign along the way. Short
+resources and one month of play, and you raise jentera and go turun padang along the way. Short
 tips also appear the first time you choose an election and a party. The tour can be replayed
 from the menu.
 
@@ -97,7 +108,7 @@ Divisions never spend funds below RM150k, nor more than half of what is above it
 | --- | --- |
 | Develop | Raise a seat's Economy (income), Infrastructure (defence, faster recruiting) or Welfare (support for the sitting MP). |
 | Raise jentera | Recruit campaign machinery in a seat you hold. Which units are on offer depends on who lives there. |
-| Campaign | March jentera into a neighbouring seat. Their strength against the defenders decides the swing in support. |
+| Turun padang | March jentera into a neighbouring seat. Their strength against the defenders decides the swing in support. |
 | Ceramah | A rally in a seat that is close, for a quick lift before polling day. |
 | Win over the MP | Persuade a rival MP to cross the floor (until the anti-hopping law). |
 | Pacts | Agree with another coalition not to fight each other and to govern together. |
@@ -115,7 +126,7 @@ that state's revenue, and the federal government brings the largest income and t
 
 ### Animation and phones
 
-Jentera march across the map, campaigns play out as a clash, seats change colour from the centre
+Jentera march across the map, turun padang plays out as a clash, seats change colour from the centre
 outwards, and election night counts the seats one by one on a small map with a running tally.
 Click, tap or press Space to skip any animation. The menu has **Animation: Full / Fast / Off**;
 it defaults to Off when the device asks for reduced motion.
@@ -193,7 +204,8 @@ node tests/sim.mjs
 
 Plays every scenario for ten years with all parties under computer control and checks the
 game state stays consistent. `node tests/sim.mjs GE-12 240` plays one scenario for 240 months,
-and `RULES=classic node tests/sim.mjs` uses the Three Kingdoms rules.
+and `RULES=classic node tests/sim.mjs` uses the Three Kingdoms rules. `node tests/campaign.mjs`
+plays four scenarios to their first campaign and checks nomination day, rallies, buses and the vote.
 
 ## Credits and licences
 

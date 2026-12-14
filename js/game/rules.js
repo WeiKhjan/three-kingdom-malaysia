@@ -208,6 +208,17 @@ export const DIVISION_ORDERS = {
 export const GROUND = { perMonth: 0.1, karBonus: 0.001, cap: 2 };   // groundwork: points on polling day, per month and at most
 export const DIVISION_RESERVE = 150;  // divisions never spend party funds below RM150k, nor more than half of what is above it in a month
 export const JELAJAH_NEGERI = { ap: 1, inf: 25, cooldown: 6 };
+// The campaign period: the month before polling day, from nomination day, played as three weeks.
+export const CAMPAIGN = {
+  weeks: 3,
+  stand: 5,          // a coalition fields a candidate where it holds at least this share of support
+  standBebas: 4,     // an independent stands at this share
+  transfer: 0.7,     // share of a stood-down ally's voters who follow the pact
+  swing: 1.35, loss: 0.7, ceramah: 1.5,       // campaigning is worth more, and costs the jentera less
+  rally: { ap: 2, cost: 60 },                 // ceramah perdana: the party leader's mega-rally, once a week
+  buses: { ap: 2, cost: 120, margin: 6, lift: 1.2 },  // balik mengundi: buses home for outstation voters, final week
+  freshFace: 1.0,    // support a new candidate brings
+};
 export const maxActionPoints = (seats) => Math.min(15, 4 + Math.floor(seats / 8));
 export const DEPOSIT = 10;          // RM10,000 lost by a candidate who polls under one-eighth of the vote
 export const DEPOSIT_SHARE = 12.5;

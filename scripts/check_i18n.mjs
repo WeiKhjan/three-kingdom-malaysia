@@ -18,7 +18,7 @@ for (const f of ["js/app.js", "js/ui/help.js", "js/ui/tour.js", "js/game/engine.
   const src = read(f);
   for (const m of src.matchAll(call)) { add(unq(m[1]), undefined, f); if (m[2] && /\b(?:tn|TN)\($/.test(m[0].slice(0, m[0].indexOf("(") + 1))) add(unq(m[2]), undefined, f); }
   // conditional keys: M(cond ? "a" : "b", ...)
-  for (const m of src.matchAll(/\bM\([^"`]*?\?\s*("(?:[^"\\]|\\.)*")\s*:\s*("(?:[^"\\]|\\.)*")/g)) { add(unq(m[1]), undefined, f); add(unq(m[2]), undefined, f); }
+  for (const m of src.matchAll(/\b(?:M|T|t)\([^"`]*?\?\s*("(?:[^"\\]|\\.)*")\s*:\s*("(?:[^"\\]|\\.)*")/g)) { add(unq(m[1]), undefined, f); add(unq(m[2]), undefined, f); }
 }
 
 // 2. rule tables
