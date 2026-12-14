@@ -29,6 +29,7 @@ export function helpHTML() {
     <li><b>March out</b>: move units to a friendly neighbour, or <b>campaign</b> in a rival's seat. Win, and support swings to you. Lead the incumbent by ${FLIP_MARGIN} points and the seat falls at once: a disloyal MP crosses the floor, otherwise a by-election returns your candidate.</li>
     <li><b>Win over the MP</b>: tempt a rival MP to defect. From October 2022 the anti-hopping law makes this impossible.</li>
     <li><b>Pacts</b>: at party headquarters you can propose a pact, break one or leave your coalition.</li>
+    <li><b>Jelajah nasional</b>: a national roadshow from party headquarters. It costs influence and lifts the national mood for your bloc, at the others' expense.</li>
     <li><b>Delegate</b> spends any remaining action points on defence and development for you.</li></ul>
     <h3>Communities and muhibbah</h3>
     <p>Every unit has a different pull with Malay, Chinese, Indian, Orang Asli and other voters, and is stronger in town or in the kampung. A unit's strength in a seat is weighted by that seat's real community mix, so the right army for Kepong is the wrong one for Pengkalan Chepa. An army whose units between them speak to every community that makes up 15% or more of the seat earns the <b>muhibbah bonus</b> (+18%). No single-community force can win the whole Peninsula.</p>
@@ -38,6 +39,9 @@ export function helpHTML() {
     <h3>Party machine</h3><ul>${group("core")}</ul>
     <h3>Officers</h3>
     <p>Each seat's MP has four ratings worked out from the record: <b>KAR</b> karisma (vote share and terms served) drives campaigns and ceramah; <b>TAD</b> pentadbiran raises income and cuts development costs; <b>STR</b> strategi reduces losses; <b>SET</b> kesetiaan is loyalty.</p>
+    <p>Each party is led by its real leader of that election, who is its strongest officer while they hold a seat.</p>
+    <h3>Animation</h3>
+    <p>Marches, campaigns and election night are animated. Click, tap or press Space to skip. Choose Full, Fast or Off in the menu.</p>
     <h3>What is real and what is not</h3>
     <ul><li>Real: seat boundaries, candidates, votes and winners for all sixteen general elections (Malaysian Election Corpus, <a href="https://electiondata.my" target="_blank" rel="noopener">electiondata.my</a>, CC0); the state governments in office at each election; voter community mix from the electoral rolls of 1986, 1993, 2013, 2018 and 2022 (TindakMalaysia); household income and poverty for recent seats (DOSM, <a href="https://data.gov.my" target="_blank" rel="noopener">data.gov.my</a>).</li>
     <li>Estimated: community mix before 1986 is re-mapped from the 1986 roll onto older boundaries, so treat it as indicative. Seat tags such as padi, FELDA or tin are approximations.</li>

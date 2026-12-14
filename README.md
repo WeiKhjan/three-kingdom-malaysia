@@ -42,8 +42,21 @@ You win by leading the federal government after a general election.
 | Pacts | Agree with another coalition not to fight each other and to govern together. |
 | Jelajah nasional | A national roadshow that spends influence to lift the national mood for your coalition. |
 
+Each party is led by its real leader of that election (president, chairman or secretary-general),
+who is its strongest officer for as long as they hold a seat.
+
 Votes decide resources: seats pay dues, the party leading a state government collects most of
 that state's revenue, and the federal government brings the largest income and the most influence.
+
+### Animation and phones
+
+Jentera march across the map, campaigns play out as a clash, seats change colour from the centre
+outwards, and election night counts the seats one by one on a small map with a running tally.
+Click, tap or press Space to skip any animation. The menu has **Animation: Full / Fast / Off**;
+it defaults to Off when the device asks for reduced motion.
+
+The game works on phones and tablets: the seat panel becomes a bottom sheet you can drag open,
+dialogs fill the screen and the top bar folds into two rows. Pinch to zoom, drag to pan.
 
 ### Jentera: the armies
 
