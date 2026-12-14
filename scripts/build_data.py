@@ -36,7 +36,7 @@ DOSM = os.environ.get("DOSM", "/home/user/rawdata/dosm")
 MAPSHAPER = os.environ.get("MAPSHAPER", "mapshaper")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from history import SCENARIO_NOTES, STATE_GOV_OVERRIDES, FEDERAL, PACTS  # noqa: E402
+from history import SCENARIO_NOTES, STATE_GOV_OVERRIDES, FEDERAL, PACTS, LEADERS  # noqa: E402
 
 EXCLUDE_STATES = {"Sabah", "Sarawak", "W.P. Labuan"}
 DELIMS = [1954, 1958, 1974, 1984, 1994, 2003, 2018]
@@ -520,6 +520,12 @@ def main():
             coal = m["coal"].most_common(1)[0][0]
             en, bm = party_name.get(m["uid"], (p, p))
             pm_out[p] = {"en": en, "bm": bm, "coal": coal, "won": m["won"], "ran": m["ran"], "votes": m["votes"]}
+        for p, (pat, title) in LEADERS.get(e, {}).items():
+            hits = [(r[2], r[0]) for s in seats.values() for r in s["res"] if r[1] == p and pat in people[r[0]][2].lower()]
+            if p in pm_out and len({i for _, i in hits}) == 1:
+                pm_out[p]["leader"] = [hits[0][1], title]
+            else:
+                print(f"  leader not matched: {e} {p} '{pat}' ({len(hits)} hits)")
         coal_out = {c: {"en": coal_name.get(c, (c, c))[0], "bm": coal_name.get(c, (c, c))[1]}
                     for c in {m["coal"] for m in pm_out.values()} if c != "ALONE"}
 

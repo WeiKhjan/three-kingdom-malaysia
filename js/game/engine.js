@@ -119,6 +119,9 @@ export class Game {
       str: Math.round(clamp(35 + ((h >>> 10) % 30) + p.runs * 2.5, 20, 99)),
       loy0: Math.round(clamp(55 + ((h >>> 15) % 30) + p.wins * 3, 30, 98)),
     };
+    // a party's leader is its best-known face, and does not cross the floor
+    this._leaders ||= new Set(Object.values(this.sc.parties).filter((m) => m.leader).map((m) => m.leader[0]));
+    if (this._leaders.has(i)) { st.kar = Math.min(99, st.kar + 12); st.str = Math.min(99, st.str + 8); st.loy0 = 99; }
     this._stats.set(i, st);
     return st;
   }
@@ -142,6 +145,18 @@ export class Game {
     let best = null, bv = -1;
     for (const c of this.seatsOf(p)) { const v = (this.s.seats[c].sup[p] || 0) + this.stats(this.s.seats[c].mp).kar * 0.3; if (v > bv) { bv = v; best = c; } }
     return best;
+  }
+  // The party's leader: the real leader on polling day while they sit in Parliament for the party
+  // (or, if they lost their seat, until the next general election); after that, the most senior MP.
+  leaderOf(p) {
+    const L = this.sc.parties[p]?.leader;
+    if (L) {
+      const c = this.s.used[L[0]];
+      const seated = c !== undefined && this.s.seats[c].owner === p && this.s.seats[c].mp === L[0];
+      if (seated || (c === undefined && this.s.turn < ELECTION_CYCLE)) return { i: L[0], title: L[1], seat: seated ? c : null, real: true };
+    }
+    const i = this.seniorMP(p);
+    return i === null ? null : { i, title: "Most senior MP", seat: this.s.used[i] ?? null, real: false };
   }
   seniorMP(p) {
     let best = null, bv = -1;
@@ -463,8 +478,8 @@ export class Game {
     this.pay(p, 1, COST.ceramah);
     const st = this.st(c);
     const own = st.owner === p;
-    const sp = this.seniorMP(p);
-    const kar = own ? this.stats(st.mp).kar : sp !== null ? this.stats(sp).kar * 0.85 : 45;
+    const sp = this.leaderOf(p);
+    const kar = own ? this.stats(st.mp).kar : sp ? this.stats(sp.i).kar * 0.85 : 45;
     const gain = (1.2 + (kar / 100) * 2.6) * (own ? 1 : 0.8) * (0.85 + this.rng() * 0.3) * (this.allied(p, st.owner) && !own ? 0.6 : 1);
     const moved = this.shift(c, p, gain);
     return { ok: true, gain: moved, msg: `Ceramah in ${this.seat(c).name}: +${moved.toFixed(1)} support.` };

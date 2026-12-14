@@ -10,6 +10,25 @@
 // The same person always produces the same portrait; permanent traits (skin, face,
 // eyes …) are seeded from person.id only, so a figure stays recognisable while
 // age- and era-dependent traits (greying, glasses, headwear, attire) evolve.
+//
+// Parameter schema (what avatarParams returns and what a star override / opts.override
+// may set — every key optional):
+//   skin '#hex'            face 'round'|'oval'|'square'|'long'   jaw 0..1   build 0..1
+//   hair  M: 'side'|'swept'|'crew'|'fringe'|'wavy'|'receding'|'balding'|'bald'
+//         F: 'bob'|'perm'|'bun'|'tied'|'shoulder'|'long'|'pixie'
+//   hairColor '#hex' (pins colour)   hairDark '#hex' (base before greying)
+//   hairByAge false (never grey)     grey 0..1 (pin greyness)   greyOnset age
+//   brows 'flat'|'soft'|'thick'|'arched'|'thin'     eyes 'almond'|'round'|'narrow'|'hooded'
+//   nose 'soft'|'line'|'broad'|'pointed'            mouth 'smile'|'neutral'|'firm'|'grin'
+//   glasses 'none'|'round'|'rect'|'halfrim'|'rimless'   glassesColor '#hex'
+//   facialHair 'none'|'moustache'|'goatee'|'beard'|'longbeard'|'stubble'
+//   facialHairColor '#hex'   goateeLinked false (moustache and chin tuft not joined)
+//   headwear 'none'|'songkok'|'kopiah'|'serban'|'turban'|'tudung'|'tudungLabuh'|'selendang'
+//   headwearColor '#hex'     innerCap true (contrast band under a tudung)
+//   attire 'suit'|'bajuMelayu'|'jubah'|'batik'|'bush'|'shirt'|'bajuKurung'|'kebaya'|'saree'|'blazer'|'cheongsam'
+//   attireColor '#hex'   accent '#hex' (tie / trim / motif / blazer top)   tie bool   floral bool
+//   lines 0|1|2 (age lines)   bindi bool   earrings bool   lipstick bool   lipColor '#hex'
+//   eras [{ until: year, ...partial }]  (stars only)
 // See docs/AVATARS.md.
 
 import { STARS } from './avatar-stars.js';
@@ -199,6 +218,7 @@ function proceduralTypes(c) {
     if (eth === 'indian') { w.bun *= 2.2; w.long = w.long * 1.5 + 6; }
     if (eth === 'malay' && year < 1985) w.bun = w.bun * 1.6 + 10;
     t.hair = wpick(U('hair'), Object.entries(w));
+    if (t.hair === 'bun' && U('bun') < 0.5) t.hair = 'tied';
   }
 
   // — glasses: likelier with age, and from the 1970s on —
@@ -243,7 +263,7 @@ function proceduralTypes(c) {
     if (hw < pT) t.headwear = ISLAMIST.has(party) && (year >= 1980 || U('labuh') < 0.5) ? 'tudungLabuh' : 'tudung';
     else if (hw < pT + pS) t.headwear = 'selendang';
     if (t.headwear === 'none' || t.headwear === 'selendang') {
-      if (t.hair === 'long' || t.hair === 'shoulder') t.hair = t.headwear === 'selendang' ? 'bun' : t.hair;
+      if ((t.hair === 'long' || t.hair === 'shoulder') && t.headwear === 'selendang') t.hair = 'tied';
     }
   }
 
@@ -277,7 +297,7 @@ function proceduralTypes(c) {
   let at;
   if (M) {
     if (t.headwear === 'turban') at = 'suit';
-    else if (eth === 'asli') at = wpick(a, [['shirt', 75], ['batik', 25]]);
+    else if (eth === 'asli') at = 'shirt';
     else if (t.headwear === 'songkok') {
       at = wpick(a, year < 1970 ? [['bajuMelayu', 60], ['suit', 40]]
         : year < 1993 ? [['bajuMelayu', 45], ['suit', 30], ['batik', 15], ['bush', 10]]
@@ -308,6 +328,7 @@ function proceduralTypes(c) {
   t.attire = at;
   t.tie = at === 'suit' && (year < 2010 || U('tie') < 0.6);
 
+  t.floral = at === 'bajuKurung' && U('floral') < 0.4;
   t.bindi = !M && eth === 'indian' && U('bindi') < 0.55;
   t.earrings = !M && U('ear') < 0.55;
   t.lipstick = !M && U('lip') < 0.7;
@@ -326,7 +347,7 @@ function hairColour(age, onset, dark) {
  * A star may carry `eras: [{ until: 1990, ...partial }, …]`; the first entry whose `until`
  * is >= the scenario year is merged over the star's base values.
  */
-export function avatarParams(person) {
+export function avatarParams(person, override) {
   const c = context(person);
   const U = k => uni(c.id, k);
   const bg = person && person._bg ? person._bg : (PARTY_STYLE[c.party] ? PARTY_STYLE[c.party].color : NAVY);
@@ -340,8 +361,9 @@ export function avatarParams(person) {
       const e = star.eras.find(x => c.year <= (x.until == null ? Infinity : x.until));
       if (e) Object.assign(ov, e);
     }
-    delete ov.eras; delete ov.until; delete ov.name; delete ov.demo;
   }
+  if (override) Object.assign(ov, override);
+  delete ov.eras; delete ov.until; delete ov.name; delete ov.demo;
   const p = { ...t, ...ov };
 
   // derived, unless pinned by the override
@@ -400,8 +422,8 @@ function geom(p) {
   const F = FACES[p.face] || FACES.oval;
   const b = clamp(+p.build || 0, 0, 1), j = clamp(p.jaw == null ? 0.5 : +p.jaw, 0, 1), f = p.sex === 'F';
   return {
-    hw: F.hw + (b - 0.5) * 2.2 - (f ? 0.7 : 0),
-    jw: F.jw + (j - 0.5) * 2.6 + (b - 0.5) * 2 - (f ? 1.3 : 0),
+    hw: F.hw + (b - 0.5) * 2.8 - (f ? 0.7 : 0),
+    jw: F.jw + (j - 0.5) * 2.6 + (b - 0.5) * 3.2 - (f ? 1.3 : 0),
     cw: F.cw + (j - 0.5) * 1.4 - (f ? 0.8 : 0),
     chin: F.chin - (f ? 0.8 : 0),
     nw: (f ? 5.4 : 6.6) + b * 1.8,
@@ -482,7 +504,7 @@ function drawAttire(p, g, S, S2) {
       break;
     }
     case 'bajuKurung': {
-      under += (p.accent2 ? dots(7, lt(C, 0.35), lt(C, 0.2)) : '') + shade;
+      under += (p.floral ? dots(7, lt(C, 0.4), dk(C, 0.18)) : '') + shade;
       over += ln(P`M${xl - 0.8} 66.5Q50 79.5 ${xr + 0.8} 66.5`, C3, 1.5) + ln('M50 73.4v5', C2, 0.8) + `<circle cx="50" cy="73.9" r="1" fill="${acc}"/>`;
       break;
     }
@@ -539,7 +561,6 @@ function drawHair(p, g, H) {
     return ['', el(d(1) + d(-1), H), false];
   }
 
-  const fem = p.sex === 'F';
   let o = 2.3, sy = 43, fh = T + 8, back = '', hl, cover = false;
   // hairline from right temple to left temple (mirrors where symmetric)
   switch (style) {
@@ -564,14 +585,16 @@ function drawHair(p, g, H) {
       hl = P`L${50 + hw - 1.6} ${sy}L${50 + hw - 2} 37Q${50 + hw - 2} ${T + 6.5} ${50 + 8.5} ${T + 3.2}Q${50 + 4} ${fh + 0.6} 50 ${fh}Q${50 - 4} ${fh + 0.6} ${50 - 8.5} ${T + 3.2}Q${50 - hw + 2} ${T + 6.5} ${50 - hw + 2} 37L${50 - hw + 1.6} ${sy}`;
       break;
     case 'bun':
+    case 'tied':
     case 'long':
     case 'shoulder': {
       // centre parting, hair drawn back or falling behind the shoulders
-      o = style === 'bun' ? 2 : 3; sy = style === 'bun' ? 43 : 50; fh = T + 7; cover = style !== 'bun';
-      const iy = style === 'bun' ? 37 : 41;
+      const up = style === 'bun' || style === 'tied';
+      o = up ? 2 : 3; sy = up ? 43 : 50; fh = T + 7; cover = !up;
+      const iy = up ? 37 : 41;
       hl = P`L${50 + hw - (cover ? 0.6 : 1.6)} ${sy}L${50 + hw - 1.8} ${iy}Q${50 + hw - 4} ${fh + 3.4} 50.5 ${fh - 0.6}Q${50 - hw + 4} ${fh + 3.4} ${50 - hw + 1.8} ${iy}L${50 - hw + (cover ? 0.6 : 1.6)} ${sy}`;
       if (style === 'bun') back = `<ellipse cx="50" cy="${fmt(T - 3)}" rx="7.4" ry="4.4" fill="${H}"/>`;
-      else {
+      else if (!up) {
         const by = style === 'long' ? 84 : 73;
         back = el(P`M${50 - hw - 3.5} 40C${50 - hw - 6} 52 ${50 - hw - 6.5} ${by - 8} ${50 - hw - 3} ${by}H${50 + hw + 3}C${50 + hw + 6.5} ${by - 8} ${50 + hw + 6} 52 ${50 + hw + 3.5} 40Z`, dk(H, 0.12));
       }
@@ -613,7 +636,7 @@ function drawFacialHair(p, g, H) {
   }
   const bl = kind === 'longbeard' ? 8.5 : kind === 'stubble' ? 0.4 : 2.6; // how far it hangs below the chin
   const d = P`M${50 - hw} 44C${50 - hw} 51 ${50 - jw - 2} 56 ${50 - jw - 0.6} 59.5C${50 - jw + 0.6} ${chin + bl * 0.5} ${50 - cw - 1.5} ${chin + bl} 50 ${chin + bl}C${50 + cw + 1.5} ${chin + bl} ${50 + jw - 0.6} ${chin + bl * 0.5} ${50 + jw + 0.6} 59.5C${50 + jw + 2} 56 ${50 + hw} 51 ${50 + hw} 44L${50 + hw - 2.4} 46C${50 + hw - 3} 53 ${50 + 9.5} ${my - 3.4} ${50 + 5.6} ${my - 3.2}Q50 ${my - 4.6} ${50 - 5.6} ${my - 3.2}C${50 - 9.5} ${my - 3.4} ${50 - hw + 3} 53 ${50 - hw + 2.4} 46Z`;
-  return el(d, H, kind === 'stubble' ? ' opacity=".32"' : '');
+  return el(d, H, kind === 'stubble' ? ' opacity=".22"' : '');
 }
 
 function drawFeatures(p, g, S, S2, S3, brow) {
@@ -791,7 +814,7 @@ export function avatarSVG(person, opts = {}) {
   const party = String((person && person.party) || '').toUpperCase();
   const bg = hex(rgb(opts.bg || (PARTY_STYLE[party] ? PARTY_STYLE[party].color : NAVY)));
   const size = opts.size == null ? 96 : opts.size;
-  const p = avatarParams({ ...(person || {}), _bg: bg });
+  const p = avatarParams({ ...(person || {}), _bg: bg }, opts.override);
   const g = geom(p);
   const { hw, nw, chin } = g;
 

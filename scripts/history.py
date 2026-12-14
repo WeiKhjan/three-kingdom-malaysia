@@ -107,3 +107,59 @@ STATE_GOV_OVERRIDES = {
               "Selangor": {"lead": "PKR", "partners": ["DAP", "AMANAH"], "note": "Amirudin Shari (PKR) is Menteri Besar (2018 assembly)."},
               "Pulau Pinang": {"lead": "DAP", "partners": ["PKR", "AMANAH"], "note": "Chow Kon Yeow (DAP) is Chief Minister (2018 assembly)."}},
 }
+
+
+# Who led each party on polling day. Each entry is (pattern matched against the candidate's
+# name, title). A leader who did not stand for a peninsular seat is simply left out, and the
+# game falls back to the party's most senior MP.
+def _l(pattern, title="President"):
+    return (pattern, title)
+
+
+_SG = "Secretary-General"
+LEADERS = {
+    "GE-00": {"UMNO": _l("tunku abdul rahman"), "MIC": _l("sambanthan"), "NEG": _l("onn bin jaafar")},
+    "GE-01": {"UMNO": _l("tunku abdul rahman"), "MIC": _l("sambanthan"), "PAS": _l("burhanuddin"),
+              "PPP": _l("dharma raja seenivasagam"), "PR": _l("boestamam"), "NEG": _l("onn bin jaafar"),
+              "LPM": _l("ishak bin mohammad", "Chairman")},
+    "GE-02": {"UMNO": _l("tunku abdul rahman"), "MCA": _l("tan siew sin"), "MIC": _l("sambanthan"),
+              "PPP": _l("dharma raja seenivasagam"), "UDP": _l("lim chong eu", "Founder and leader"),
+              "PAP": _l("devan nair", "Leader in Malaya")},
+    "GE-03": {"UMNO": _l("tunku abdul rahman"), "MCA": _l("tan siew sin"), "MIC": _l("sambanthan"),
+              "PAS": _l("asri bin muda", "Acting President"), "DAP": _l("goh hock guan", _SG),
+              "PPP": _l("sri padhmaraja seenivasagam")},
+    "GE-04": {"UMNO": _l("abdul razak bin hussein"), "MCA": _l("lee san choon", "Acting President"),
+              "MIC": _l("manickavasagam"), "PAS": _l("asri bin muda"), "GERAKAN": _l("lim chong eu"),
+              "DAP": _l("lim kit siang", _SG), "PEKEMAS": _l("tan chee khoon"),
+              "PPP": _l("sri padhmaraja seenivasagam")},
+    "GE-05": {"UMNO": _l("hussein bin onn"), "MCA": _l("lee san choon"), "MIC": _l("manickavasagam"),
+              "PAS": _l("asri bin muda"), "DAP": _l("lim kit siang", _SG)},
+    "GE-06": {"UMNO": _l("mahathir bin mohamad"), "MCA": _l("lee san choon"), "MIC": _l("samy vellu"),
+              "PAS": _l("asri bin muda"), "DAP": _l("lim kit siang", _SG)},
+    "GE-07": {"UMNO": _l("mahathir bin mohamad"), "MCA": _l("tan koon swan"), "MIC": _l("samy vellu"),
+              "PAS": _l("yusof rawa"), "GERAKAN": _l("lim keng yaik"), "DAP": _l("lim kit siang", _SG)},
+    "GE-08": {"UMNO": _l("mahathir bin mohamad"), "MCA": _l("ling liong sik"), "MIC": _l("samy vellu"),
+              "PAS": _l("fadzil bin md"), "GERAKAN": _l("lim keng yaik"), "DAP": _l("lim kit siang", _SG),
+              "S46": _l("razaleigh")},
+    "GE-09": {"UMNO": _l("mahathir bin mohamad"), "MCA": _l("ling liong sik"), "MIC": _l("samy vellu"),
+              "PAS": _l("fadzil bin md"), "GERAKAN": _l("lim keng yaik"), "DAP": _l("lim kit siang", _SG),
+              "S46": _l("razaleigh")},
+    "GE-10": {"UMNO": _l("mahathir bin mohamad"), "MCA": _l("ling liong sik"), "MIC": _l("samy vellu"),
+              "PAS": _l("fadzil bin md"), "GERAKAN": _l("lim keng yaik"), "DAP": _l("lim kit siang", _SG),
+              "PKN": _l("wan azizah"), "PRM": _l("syed husin bin ali")},
+    "GE-11": {"UMNO": _l("abdullah bin ahmad badawi"), "MCA": _l("ong ka ting"), "MIC": _l("samy vellu"),
+              "PAS": _l("abdul hadi bin awang"), "GERAKAN": _l("lim keng yaik"), "DAP": _l("kerk kim hock", _SG),
+              "PKR": _l("wan azizah")},
+    "GE-12": {"UMNO": _l("abdullah bin ahmad badawi"), "MCA": _l("ong ka ting"), "MIC": _l("samy vellu"),
+              "PAS": _l("abdul hadi bin awang"), "GERAKAN": _l("koh tsu koon", "Acting President"),
+              "DAP": _l("lim guan eng", _SG), "PKR": _l("wan azizah")},
+    "GE-13": {"UMNO": _l("najib bin abdul razak"), "MIC": _l("palanivel"), "PAS": _l("abdul hadi bin awang"),
+              "DAP": _l("lim guan eng", _SG), "PKR": _l("anwar bin ibrahim", "Ketua Umum (de facto leader)")},
+    "GE-14": {"UMNO": _l("najib bin abdul razak"), "MCA": _l("liow tiong lai"), "MIC": _l("subramaniam a/l sathasivam"),
+              "PAS": _l("abdul hadi bin awang"), "GERAKAN": _l("mah siew keong"), "DAP": _l("lim guan eng", _SG),
+              "PKR": _l("wan azizah"), "BERSATU": _l("mahathir bin mohamad", "Chairman"), "AMANAH": _l("mohamad bin sabu")},
+    "GE-15": {"UMNO": _l("ahmad zahid bin hamidi"), "MCA": _l("wee ka siong"), "MIC": _l("vigneswaran"),
+              "PAS": _l("abdul hadi bin awang"), "BERSATU": _l("muhyiddin"), "DAP": _l("loke siew fook", _SG),
+              "PKR": _l("anwar bin ibrahim"), "AMANAH": _l("mohamad bin sabu"), "MUDA": _l("syed saddiq"),
+              "PEJUANG": _l("mukhriz")},
+}

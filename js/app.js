@@ -143,14 +143,14 @@ async function showParties(id) {
     <div class="setup-opts"><span class="kicker">Rivals</span><div class="seg">${["Gentle", "Standard", "Ruthless"].map((n, i) => `<button data-act="difficulty" data-d="${i}" aria-pressed="${app.difficulty === i}">${n}</button>`).join("")}</div>
       <span class="muted">${sc.demoEstimated ? "Community figures for this era are estimates." : esc(sc.demoSource)}</span></div>
     <div class="party-grid">${parties.map(([p, m]) => {
-      const mp = g.seniorMP(p), per = g.person(mp), d = difficultyOf(g, p);
+      const ld = g.leaderOf(p), mp = ld.i, per = g.person(mp), d = difficultyOf(g, p);
       const bloc = g.blocOf(p), states = Object.entries(g.s.stateGov).filter(([, x]) => x.lead === p).map(([s]) => s);
       const fed = g.s.federal.lead === p ? "Leads the federal government" : g.s.federal.partners.includes(p) ? "In the federal government" : "Opposition";
       return `<button class="pty panel" style="--accent:${partyColor(p)}" data-act="start" data-id="${id}" data-party="${esc(p)}">
         ${logo(p, 56)}<div><div class="nm">${esc(pname(p))}</div><div class="full">${esc(m.en)}${m.bm && m.bm !== m.en ? ` · ${esc(m.bm)}` : ""}</div>
         <div class="row"><span class="chip"><b>${m.won}</b>&nbsp;seat${m.won === 1 ? "" : "s"}</span>${bloc !== p ? `<span class="chip">${esc(g.blocName(bloc))}</span>` : `<span class="chip">Stands alone</span>`}<span class="chip">${fed}</span></div>
         ${states.length ? `<div class="row note">Governs ${esc(states.join(", "))}</div>` : ""}
-        <div class="leader">${avatar(g, mp, p, 38)}<span><b>${esc(per.ballot)}</b><br><span class="muted">most senior MP · ${esc(g.seat(g.s.used[mp]).name)}</span></span></div>
+        <div class="leader">${avatar(g, mp, p, 38)}<span><b>${esc(per.ballot)}</b><br><span class="muted">${esc(ld.title)} · ${ld.seat ? esc(g.seat(ld.seat).name) : "not in Parliament"}</span></span></div>
         <div class="row"><span class="muted">Challenge</span> <span class="diff">${"★".repeat(d)}${"☆".repeat(5 - d)}</span></div></div></button>`;
     }).join("")}</div></div>`;
 }
@@ -374,7 +374,9 @@ function partyModal(tab = "overview") {
   let body = "";
   if (tab === "overview") {
     const states = Object.entries(g.s.stateGov).map(([s, x]) => `<tr><td>${esc(s)}</td><td>${ptag(x.lead, 16)}</td><td class="muted">${x.partners.map((q) => esc(pname(q))).join(", ")}</td><td class="r">${g.stateSeats[s].filter((c) => g.st(c).owner === me).length} / ${g.stateSeats[s].length}</td></tr>`).join("");
-    body = `<div class="section">Monthly accounts</div>
+    const ld = g.leaderOf(me);
+    body = `${ld ? `<div class="leader" style="margin-bottom:10px">${avatar(g, ld.i, me, 46)}<span><b>${esc(g.person(ld.i).ballot)}</b><br><span class="muted">${esc(ld.title)} · ${ld.seat ? esc(g.seat(ld.seat).name) : "not in Parliament"}</span></span></div>` : ""}
+      <div class="section">Monthly accounts</div>
       <div class="kv"><span>Membership dues</span><b class="num">${rm(inc.base)}</b></div><div class="kv"><span>Seats (${counts[me] || 0})</span><b class="num">${rm(inc.seats)}</b></div>
       <div class="kv"><span>State governments</span><b class="num">${rm(inc.state)}</b></div><div class="kv"><span>Federal government</span><b class="num">${rm(inc.federal)}</b></div>
       <div class="kv"><span>Jentera fundraising</span><b class="num">${rm(inc.units)}</b></div><div class="kv"><span>Upkeep of ${g.unitsOf(me).length} units</span><b class="num bad">−${rm(inc.upkeep)}</b></div>

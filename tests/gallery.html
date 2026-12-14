@@ -55,6 +55,9 @@
 <h2 id="stars">Stars — hand-tuned overrides (<span id="starCount"></span>)</h2>
 <div class="panel"><div class="grid" id="starGrid"></div></div>
 
+<h2 id="time">Stars through time (era variants + procedural greying)</h2>
+<div class="panel"><div class="grid" id="timeGrid"></div></div>
+
 <script type="module">
 import { avatarSVG, avatarParams } from '../js/avatar.js';
 import { STARS } from '../js/avatar-stars.js';
@@ -120,15 +123,19 @@ $('ageGrid').innerHTML = strips.map(s => eras.filter(y => y - s.born >= 24 && y 
 const bigPick = [0, 1, 3, 5, 8, 13, 40, 42, 45, 49, 62, 64, 67, 80, 82, 85, 94, 96, 99, 102, 108, 111, 114, 116].map(i => combos[i]).filter(Boolean);
 $('bigGrid').innerHTML = bigPick.map(p => cell(p, 160, false)).join('');
 
-// (e) stars
+// (e) stars — each at its sample year, then a few followed through time
 const starIds = Object.keys(STARS);
+const starPerson = (id, year) => {
+  const s = STARS[id], d = s.demo || {};
+  const y = year || d.year || 2000, age = d.born ? y - d.born : null;
+  return { id, name: s.name || id, sex: d.sex || 'M', ethnicity: d.ethnicity || 'Malay', age, party: d.party || 'BEBAS', year: y, label: `${d.party || ''} · ${y}${age ? ' · age ' + age : ''}` };
+};
 $('starCount').textContent = starIds.length;
-$('starGrid').innerHTML = starIds.map(id => {
-  const s = STARS[id];
-  const year = s.demoYear || 2000, age = s.born ? year - s.born : null;
-  const p = { id, name: s.name || id, sex: s.sex || 'M', ethnicity: s.ethnicity || 'Malay', age, party: s.party || 'BEBAS', year, label: `${s.party || ''} · ${year}${age ? ' · age ' + age : ''}` };
-  return cell(p);
-}).join('');
+$('starGrid').innerHTML = starIds.map(id => cell(starPerson(id))).join('');
+const timelines = { ZAT99: [1964, 1974, 1986, 1999, 2018], '4XZBA': [1982, 1995, 2008, 2022], A1MW6: [1978, 1990, 2004, 2018], YQJ5S: [1969, 1982, 1995, 2008, 2018], PSEP4: [1967, 1986, 2004], KX9VT: [1978, 1995, 2013], '2EWWY': [1999, 2018], PJJMW: [1974, 1990, 2008, 2022] };
+const bigStars = ['CMVBA', '5T56W', 'ZAT99', '4XZBA', 'A1MW6', 'YQJ5S', 'KX9VT', 'PSEP4', 'NBCDR', '2EWWY', '21FC5', 'HK14R', 'Z1HZG', 'KHMCT', '57M06', 'ZVB8Z', 'XB7C2', 'FT9NN'].filter(id => STARS[id]);
+$('bigGrid').insertAdjacentHTML('beforeend', bigStars.map(id => cell(starPerson(id), 160, false)).join(''));
+$('timeGrid').innerHTML = Object.entries(timelines).filter(([id]) => STARS[id]).map(([id, ys]) => ys.map(y => cell(starPerson(id, y))).join('')).join('');
 window.__ready = true;
 window.__dbg = { avatarParams };
 </script>
