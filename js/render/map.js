@@ -37,12 +37,26 @@ export class MapView {
     this.tween = null;                 // camera flight
     this.fade = null;                  // cross-fade from a snapshot of the previous frame
     this.bind();
-    const loop = () => { if (this.dirty || this.targets || this.fx.length || this.tween || this.fade) this.draw(); requestAnimationFrame(loop); };
+    this.gl = null;                    // optional WebGL terrain under the map (render/gl.js)
+    const loop = (now) => {
+      if (this.dirty || this.targets || this.fx.length || this.tween || this.fade) this.draw();
+      this.gl?.frame(now, this);
+      requestAnimationFrame(loop);
+    };
     requestAnimationFrame(loop);
     new ResizeObserver(() => this.resize()).observe(canvas);
     this.resize();
   }
-  setGeo(geo) { this.geo = geo; ensurePaths(geo); this.selected = this.hover = null; this.held.clear(); this.fx = []; this.tween = this.fade = null; this.fit(); }
+  // With terrain attached, seat fills are drawn to an offscreen land layer that the terrain lights and
+  // sets in an animated sea; this canvas then keeps only the crisp parts (borders, labels, effects).
+  attachGL(scene) {
+    this.gl = scene; this.land = document.createElement("canvas"); this.lctx = this.land.getContext("2d");
+    scene.onLost = () => this.detachGL();
+    if (this.geo) scene.setGeo(this.geo);
+    this.resize(); this.dirty = true;
+  }
+  detachGL() { if (this.gl) this.gl.canvas.hidden = true; this.gl = null; this.land = this.lctx = null; this.dirty = true; }
+  setGeo(geo) { this.geo = geo; ensurePaths(geo); this.gl?.setGeo(geo); this.selected = this.hover = null; this.held.clear(); this.fx = []; this.tween = this.fade = null; this.fit(); }
   invalidate() { this.dirty = true; }
   resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -50,6 +64,7 @@ export class MapView {
     if (!w || !h) return;
     this.canvas.width = Math.round(w * dpr); this.canvas.height = Math.round(h * dpr);
     this.dpr = dpr; this.w = w; this.h = h;
+    if (this.gl) { this.ldpr = Math.min(dpr, 1); this.land.width = Math.round(w * this.ldpr); this.land.height = Math.round(h * this.ldpr); this.gl.resize(w, h); }
     if (this.geo && !this.userMoved) this.fit(); else this.dirty = true;
   }
   fit() {
@@ -113,7 +128,9 @@ export class MapView {
     const img = document.createElement("canvas");
     img.width = this.canvas.width; img.height = this.canvas.height;
     img.getContext("2d").drawImage(this.canvas, 0, 0);
-    this.fade = { img, t0: performance.now(), dur: ms / this.speed, cam: { ...this.cam } };
+    let land = null;
+    if (this.gl && this.land.width) { land = document.createElement("canvas"); land.width = this.land.width; land.height = this.land.height; land.getContext("2d").drawImage(this.land, 0, 0); }
+    this.fade = { img, land, t0: performance.now(), dur: ms / this.speed, cam: { ...this.cam } };
   }
   // An effect is { dur, delay?, world?(ctx, k, p, view), screen?(ctx, p, view), end?() }. Resolves when it has played.
   addFx(fx) {
@@ -194,31 +211,43 @@ export class MapView {
       this.cam.k = T.a.k * Math.pow(T.b.k / T.a.k, e);
       if (p >= 1) { this.tween = null; T.done(); }
     }
-    const dpr = this.dpr, k = this.cam.k;
+    const dpr = this.dpr, k = this.cam.k, gl = !!this.gl;
+    const L = gl ? this.lctx : ctx, ld = gl ? this.ldpr : dpr;
+    const world = (c, d) => c.setTransform(d * k, 0, 0, d * k, d * (this.w / 2 - this.cam.x * k), d * (this.h / 2 - this.cam.y * k));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // sea
-    const g = ctx.createRadialGradient(this.w * 0.5, this.h * 0.45, 50, this.w * 0.5, this.h * 0.5, Math.max(this.w, this.h) * 0.75);
-    g.addColorStop(0, "#1d5d93"); g.addColorStop(0.55, "#154876"); g.addColorStop(1, "#0b2743");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, this.w, this.h);
-    const world = () => ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (this.w / 2 - this.cam.x * k), dpr * (this.h / 2 - this.cam.y * k));
-    // shallow-water glow and land shadow
-    world();
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(120,190,225,.18)"; ctx.lineWidth = 16 / k; ctx.stroke(geo.coastPath);
-    ctx.strokeStyle = "rgba(150,210,235,.22)"; ctx.lineWidth = 7 / k; ctx.stroke(geo.coastPath);
-    ctx.save(); ctx.translate(2.5 / k, 3.5 / k); ctx.fillStyle = "rgba(4,14,26,.55)"; ctx.fill(geo.landPath); ctx.restore();
+    if (gl) {
+      ctx.clearRect(0, 0, this.w, this.h);
+      L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, this.land.width, this.land.height);
+    } else {
+      // sea
+      const g = ctx.createRadialGradient(this.w * 0.5, this.h * 0.45, 50, this.w * 0.5, this.h * 0.5, Math.max(this.w, this.h) * 0.75);
+      g.addColorStop(0, "#1d5d93"); g.addColorStop(0.55, "#154876"); g.addColorStop(1, "#0b2743");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, this.w, this.h);
+      // shallow-water glow and land shadow
+      world(ctx, dpr);
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(120,190,225,.18)"; ctx.lineWidth = 16 / k; ctx.stroke(geo.coastPath);
+      ctx.strokeStyle = "rgba(150,210,235,.22)"; ctx.lineWidth = 7 / k; ctx.stroke(geo.coastPath);
+      ctx.save(); ctx.translate(2.5 / k, 3.5 / k); ctx.fillStyle = "rgba(4,14,26,.55)"; ctx.fill(geo.landPath); ctx.restore();
+    }
     // seats
-    for (const s of Object.values(geo.shapes)) { ctx.fillStyle = this.held.get(s.code)?.fill ?? this.fill(s.code); ctx.fill(s.path); }
+    world(L, ld);
+    for (const s of Object.values(geo.shapes)) { L.fillStyle = this.held.get(s.code)?.fill ?? this.fill(s.code); L.fill(s.path); }
     // effects that paint the land itself (a seat changing colour, a flash)
     const live = this.fx.filter((f) => now >= f.t0);
-    for (const f of live) if (f.world) { ctx.save(); f.world(ctx, k, Math.min(1, (now - f.t0) / f.dur), this); ctx.restore(); }
-    // paper-like shading over the land
-    ctx.save(); ctx.clip(geo.landPath);
-    const [bx0, by0, bx1, by1] = geo.bounds;
-    const sh = ctx.createLinearGradient(bx0, by0, bx1, by1);
-    sh.addColorStop(0, "rgba(255,240,200,.10)"); sh.addColorStop(1, "rgba(0,10,30,.16)");
-    ctx.fillStyle = sh; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
-    ctx.restore();
+    for (const f of live) if (f.world) { L.save(); f.world(L, k, Math.min(1, (now - f.t0) / f.dur), this); L.restore(); }
+    if (gl && this.fade?.land) { L.setTransform(1, 0, 0, 1, 0, 0); L.globalAlpha = 1 - easeOut(Math.min(1, (now - this.fade.t0) / this.fade.dur)); L.drawImage(this.fade.land, 0, 0); L.globalAlpha = 1; }
+    world(ctx, dpr);
+    ctx.lineJoin = "round";
+    if (!gl) {
+      // paper-like shading over the land (the terrain lights the land instead)
+      ctx.save(); ctx.clip(geo.landPath);
+      const [bx0, by0, bx1, by1] = geo.bounds;
+      const sh = ctx.createLinearGradient(bx0, by0, bx1, by1);
+      sh.addColorStop(0, "rgba(255,240,200,.10)"); sh.addColorStop(1, "rgba(0,10,30,.16)");
+      ctx.fillStyle = sh; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
+      ctx.restore();
+    }
     ctx.strokeStyle = "rgba(10,16,24,.55)"; ctx.lineWidth = 0.8 / k; ctx.stroke(geo.innerPath);
     ctx.strokeStyle = "rgba(16,12,6,.9)"; ctx.lineWidth = 3.2 / k; ctx.stroke(geo.statePath);
     ctx.strokeStyle = "rgba(236,208,142,.85)"; ctx.lineWidth = 1.4 / k; ctx.stroke(geo.statePath);
@@ -288,5 +317,6 @@ export class MapView {
       if (p >= 1 || F.cam.x !== this.cam.x || F.cam.y !== this.cam.y || F.cam.k !== this.cam.k || F.img.width !== this.canvas.width) this.fade = null;
       else { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - easeOut(p); ctx.drawImage(F.img, 0, 0); ctx.globalAlpha = 1; }
     }
+    if (gl) this.landFresh = true;
   }
 }

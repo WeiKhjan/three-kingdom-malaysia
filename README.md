@@ -120,6 +120,13 @@ outwards, and election night counts the seats one by one on a small map with a r
 Click, tap or press Space to skip any animation. The menu has **Animation: Full / Fast / Off**;
 it defaults to Off when the device asks for reduced motion.
 
+With **Graphics: Rich** (the default), WebGL draws an animated sea with surf along the real
+coastline, and lights the seat colours with a relief model of the main ranges (Titiwangsa,
+Bintang, Tahan, Benom, Gunung Jerai, Ledang and others), so the highlands stand out. Clashes throw
+sparks, seats that change hands burst into confetti in the new colour, and election night ends in
+fireworks in the winners' colours. **Simple** turns all of this off and draws the flat 2D map,
+which is also what you get on a device without WebGL (js/render/gl.js).
+
 The game works on phones and tablets: the seat panel becomes a bottom sheet you can drag open,
 dialogs fill the screen and the top bar folds into two rows. Pinch to zoom, drag to pan.
 

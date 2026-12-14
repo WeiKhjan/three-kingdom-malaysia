@@ -761,6 +761,9 @@ export default {
   "Your candidate lost the deposit in 1 seat (−{x}).": "你的候选人在 1 个议席失去按柜金（−{x}）。",
   "Your candidates lost their deposits in {n} seats (−{x}).": "你的候选人在 {n} 个议席失去按柜金（−{x}）。",
   // guided tour, divisions, jelajah negeri
+  "Graphics": "画面",
+  "Rich": "精美",
+  "Simple": "简洁",
   "Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.": "每局游戏都从你所选大选的开票之夜开始：真实成绩在暗下来的地图上逐席揭晓，下个月你便接掌你的政党。",
   "Choose an election": "选择一届大选",
   "Got it": "知道了",

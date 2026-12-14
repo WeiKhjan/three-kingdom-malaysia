@@ -25,6 +25,8 @@ button { font: inherit; color: inherit; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 #map { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; display: block; touch-action: none; }
+#map-gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
 #map.dragging { cursor: grabbing; }
 #map.targeting { cursor: crosshair; }
 #loading { position: fixed; inset: 0; display: grid; place-items: center; font: italic 20px var(--serif); color: var(--gold-bright); background: #0d2a47; z-index: 100; }

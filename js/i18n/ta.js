@@ -737,6 +737,9 @@ export default {
   "Your candidate lost the deposit in 1 seat (−{x}).": "1 தொகுதியில் உங்கள் வேட்பாளர் வைப்புத்தொகையை இழந்தார் (−{x}).",
   "Your candidates lost their deposits in {n} seats (−{x}).": "{n} தொகுதிகளில் உங்கள் வேட்பாளர்கள் வைப்புத்தொகையை இழந்தனர் (−{x}).",
   // guided tour, divisions, jelajah negeri
+  "Graphics": "வரைகலை",
+  "Rich": "செறிவான",
+  "Simple": "எளிய",
   "Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.": "ஒவ்வொரு ஆட்டமும் நீங்கள் தேர்ந்தெடுத்த தேர்தலின் இரவில் தொடங்குகிறது: இருண்ட வரைபடத்தில் உண்மையான முடிவுகள் தொகுதி தொகுதியாக வருகின்றன; அடுத்த மாதம் உங்கள் கட்சியின் பொறுப்பை ஏற்கிறீர்கள்.",
   "Choose an election": "ஒரு தேர்தலைத் தேர்ந்தெடுங்கள்",
   "Got it": "சரி",

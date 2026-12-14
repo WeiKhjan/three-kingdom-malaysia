@@ -666,6 +666,9 @@ export default {
   "Your candidate lost the deposit in 1 seat (−{x}).": "Calon anda hilang deposit di 1 kerusi (−{x}).",
   "Your candidates lost their deposits in {n} seats (−{x}).": "Calon anda hilang deposit di {n} kerusi (−{x}).",
   // guided tour, divisions, jelajah negeri
+  "Graphics": "Grafik",
+  "Rich": "Kaya",
+  "Simple": "Ringkas",
   "Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.": "Setiap permainan bermula pada malam pilihan raya yang anda pilih: keputusan sebenar diumumkan kerusi demi kerusi di atas peta yang gelap, dan anda mengambil alih parti anda pada bulan berikutnya.",
   "Choose an election": "Pilih pilihan raya",
   "Got it": "Faham",

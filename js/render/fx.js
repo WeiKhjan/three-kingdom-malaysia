@@ -34,6 +34,8 @@ export function marchFx(view, from, to, { color = "#c9a45c", ink = "#fff", icons
       trail(6, "rgba(6,10,16,.75)", []);
       trail(2.6, attack ? "#ff9a80" : "#8fd3ff", [7, 6]);
       ctx.setLineDash([]);
+      // dust kicked up at the head of the column
+      if (view.sparks && p > 0.05 && p < 0.95 && Math.random() < 0.45) { const q = at(head); view.sparks.dust(q[0], q[1] + 8); }
       // the column, last unit first so the leader is drawn on top
       for (let i = n - 1; i >= 0; i--) {
         const t = Math.max(0, Math.min(1, head - 0.1 * i));
@@ -61,6 +63,7 @@ export function marchFx(view, from, to, { color = "#c9a45c", ink = "#fff", icons
 // The two sides meet: rings, sparks in both colours, crossed swords, and a flash over the seat.
 export function clashFx(view, code, { colorA = "#fff", colorB = "#fff", win = true, dur = 560 } = {}) {
   const seed = code.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  let lit = false;
   return {
     dur,
     world(ctx, k, p) {
@@ -70,6 +73,7 @@ export function clashFx(view, code, { colorA = "#fff", colorB = "#fff", win = tr
     },
     screen(ctx, p) {
       const [x, y] = pt(view, code), e = easeOut(p);
+      if (!lit && view.sparks) { lit = true; view.sparks.glow(x, y, { color: "#fff3cf", size: 110, life: 0.4 }); view.sparks.burst(x, y, { color: colorA, count: 22 }); view.sparks.burst(x, y, { color: colorB, count: 22, speed: 140 }); }
       for (const [d, c] of [[0, "#fff3cf"], [0.18, win ? colorA : colorB]]) {
         const q = Math.max(0, (p - d) / (1 - d)); if (q <= 0) continue;
         ctx.beginPath(); ctx.arc(x, y, 8 + 34 * easeOut(q), 0, TAU); ctx.strokeStyle = c; ctx.globalAlpha = 1 - q; ctx.lineWidth = 3 * (1 - q) + 1; ctx.stroke();
@@ -90,9 +94,14 @@ export function clashFx(view, code, { colorA = "#fff", colorB = "#fff", win = tr
 
 // A seat changes hands: the new colour spreads out from its centre, then the frozen look is released.
 export function flipFx(view, code, { dur = 620, delay = 0 } = {}) {
+  let lit = false;
   return {
     dur, delay,
     world(ctx, k, p) {
+      if (!lit && view.sparks) {
+        lit = true; const [x, y] = pt(view, code), c = view.fill(code);
+        view.sparks.glow(x, y, { color: c, size: 150, life: 0.7 }); view.sparks.confetti(x, y, [c, c, "#ffe9a8"], { count: 26, spread: 220 });
+      }
       const s = view.geo.shapes[code], b = s.bbox;
       const r = Math.hypot(b[2] - b[0], b[3] - b[1]) * easeOut(p);
       ctx.save(); ctx.clip(s.path);
@@ -107,10 +116,12 @@ export function flipFx(view, code, { dur = 620, delay = 0 } = {}) {
 
 // A ripple at a seat with an optional caption that floats up (recruiting, development, a ceramah).
 export function pulseFx(view, code, { color = "#ecd08e", text = "", dur = 900, delay = 0 } = {}) {
+  let lit = false;
   return {
     dur, delay,
     screen(ctx, p) {
       const [x, y] = pt(view, code);
+      if (!lit && view.sparks) { lit = true; view.sparks.rise(x, y, { color }); }
       for (const d of [0, 0.22]) {
         const q = (p - d) / (0.7 - d); if (q <= 0 || q >= 1) continue;
         ctx.beginPath(); ctx.arc(x, y, 7 + 24 * easeOut(q), 0, TAU); ctx.strokeStyle = color; ctx.globalAlpha = 1 - q; ctx.lineWidth = 2.5; ctx.stroke();

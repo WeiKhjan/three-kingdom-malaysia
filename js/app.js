@@ -3,6 +3,7 @@ import { loadIndex, loadScenario, loadMap, loadJSON, decodeMap } from "./data.js
 import { Game } from "./game/engine.js";
 import * as R from "./game/rules.js";
 import { MapView, mix } from "./render/map.js";
+import { Terrain, Sparks } from "./render/gl.js";
 import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
@@ -15,7 +16,7 @@ const fmt = (n) => Math.round(n).toLocaleString("en-MY");
 const rm = (n) => `RM${fmt(n)}k`;
 const pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}%`;
 const SAVE_KEY = "tiga-negara-save-v1";
-const ANIM_KEY = "tiga-negara-anim";
+const ANIM_KEY = "tiga-negara-anim", GFX_KEY = "tiga-negara-gfx";
 const ANIM_SPEED = { on: 1, fast: 2.2, off: 0 };
 const ETH = { M: "Malay", C: "Chinese", I: "Indian", A: "Orang Asli", O: "Other" };
 
@@ -81,7 +82,31 @@ function setAnim(mode) {
   app.anim = ANIM_SPEED[mode] === undefined ? "on" : mode;
   try { localStorage.setItem(ANIM_KEY, app.anim); } catch { /* ignore */ }
   if (app.view) app.view.speed = ANIM_SPEED[app.anim];
+  if (app.sparks) app.sparks.speed = ANIM_SPEED[app.anim];
   document.body.classList.toggle("anim-off", app.anim === "off");
+}
+// Rich graphics: WebGL terrain and sea under the map, and sparks over it. Simple: the plain 2D map.
+function setGfx(mode) {
+  const v = app.view;
+  app.gfx = mode === "simple" ? "simple" : "rich";
+  if (app.gfx === "rich" && !v.gl) {
+    try {
+      if (!app.terrain || app.terrain.lost) app.terrain = new Terrain($("#map-gl"));
+      $("#map-gl").hidden = false; v.attachGL(app.terrain);
+    } catch (e) { console.warn("WebGL unavailable: simple graphics", e); app.gfx = "simple"; }
+  }
+  if (app.gfx === "rich" && !app.sparks) { try { app.sparks = new Sparks($("#sparks")); } catch (e) { console.warn("no sparks", e); } }
+  if (app.gfx === "simple") { v.detachGL(); app.sparks?.clear(); }
+  if (app.sparks) app.sparks.speed = ANIM_SPEED[app.anim];
+  v.sparks = app.gfx === "rich" ? app.sparks || null : null;
+  $("#sparks").hidden = !v.sparks;
+  try { if (mode) localStorage.setItem(GFX_KEY, app.gfx); } catch { /* ignore */ }
+}
+// fireworks over the screen in the winners' colours
+function celebrate(colors, n = 6) {
+  const s = app.view.sparks;
+  if (!s || !animOn()) return;
+  for (let i = 0; i < n; i++) s.firework(innerWidth * (0.12 + 0.76 * Math.random()), innerHeight * (0.12 + 0.3 * Math.random()), colors, { delay: i * 280 + Math.random() * 120, scale: innerWidth < 600 ? 0.7 : 1 });
 }
 const animOn = () => ANIM_SPEED[app.anim] > 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, animOn() ? ms / ANIM_SPEED[app.anim] : 0));
@@ -719,6 +744,8 @@ function electionNight(g, e, onClose) {
       $("#en-final").innerHTML = `<p class="note">${stateNote()}</p>`;
     }
     $("#en-title").classList.add("stamp");
+    if (national) celebrate([partyColor(e.gov.lead), ...e.gov.partners.slice(0, 2).map(partyColor), "#ffe9a8"], 7);
+    else celebrate(["#ffe9a8", "#fff3cf", partyColor(me)], 3);
     $("#en-final").hidden = false; $("#en-skip").hidden = true; $("#en-continue").hidden = false;
     paint(); done();
   };
@@ -927,12 +954,14 @@ const acts = {
     <div class="modal-body"><p class="note">${T("The game saves itself at the end of every month, in this browser.")}${app.game ? ` ${T("Rules: {name}.", { name: app.game.s.rules === "real" ? T("Realistic") : T("Three Kingdoms") })}` : ""}</p>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Language")}</span>${langSeg()}</div>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Animation")}</span><div class="seg">${[["on", N("Full")], ["fast", N("Fast")], ["off", N("Off")]].map(([k, n]) => `<button data-act="anim" data-m="${k}" aria-pressed="${app.anim === k}">${T(n)}</button>`).join("")}</div>
-      <span class="muted">${T("Tap the map or press Space to skip one that is playing.")}</span></div></div>
+      <span class="muted">${T("Tap the map or press Space to skip one that is playing.")}</span></div>
+      <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Graphics")}</span><div class="seg">${[["rich", N("Rich")], ["simple", N("Simple")]].map(([k, n]) => `<button data-act="gfx" data-m="${k}" aria-pressed="${app.gfx === k}">${T(n)}</button>`).join("")}</div></div></div>
     <div class="modal-foot"><button class="btn" data-act="help">${T("How to play")}</button>${app.game ? `<button class="btn" data-act="tour">${T("Guided tour")}</button>` : ""}<button class="btn danger" data-act="title">${T("Quit to title")}</button><button class="btn gold" data-act="close">${T("Resume")}</button></div>`),
   lang: async (d) => {
     await setLang(d.l); applyStatic();
     if (app.game) { refresh(); if (modal.open) acts.menu(); } else if (app.screen) app.screen();
   },
+  gfx: (d) => { setGfx(d.m); document.querySelectorAll('[data-act="gfx"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === app.gfx)); },
   anim: (d) => { setAnim(d.m); document.querySelectorAll('[data-act="anim"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === d.m)); },
   "en-skip": () => modal.finish?.(),
   party: () => partyModal(), "party-tab": (d) => partyModal(d.tab),
@@ -1067,6 +1096,10 @@ async function boot() {
   let mode = null;
   try { mode = new URLSearchParams(location.search).get("anim") || localStorage.getItem(ANIM_KEY); } catch { /* ignore */ }
   setAnim(mode || (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "off" : "on"));
+  let gfx = null;
+  try { gfx = new URLSearchParams(location.search).get("gfx") || localStorage.getItem(GFX_KEY); } catch { /* ignore */ }
+  setGfx(gfx || "rich");
+  if (/[?&]debug=1/.test(location.search)) window.__app = app;
   new MutationObserver(screenIn).observe($("#screen"), { childList: true });
   // a living backdrop for the title screen: the most recent election
   const last = app.index.scenarios[app.index.scenarios.length - 1];
