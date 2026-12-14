@@ -1,7 +1,7 @@
 // Game engine: state, monthly turn, campaigns, elections and AI. No DOM, runs under Node for tests.
 import {
   UNITS, MAX_UNITS_PER_SEAT, DEV_MAX, devCost, COST, ELECTION_CYCLE, FLIP_MARGIN, recruitable, seatBaseIncome,
-  armyPower, tigerRoar, unitPower, MONTHS, DEV_EN, PARTY_BASE_INCOME,
+  armyPower, tigerRoar, unitPower, MONTHS, DEV_EN, PARTY_BASE_INCOME, MANIFESTOS, PARTY_MANIFESTO, DEPOSIT, DEPOSIT_SHARE,
 } from "./rules.js";
 
 // Messages are stored as { k: English text with {placeholders}, v: values } and put into the player's
@@ -38,24 +38,35 @@ export class Game {
     for (const c of this.codes) (this.stateSeats[scenario.seats[c].state] ||= []).push(c);
     for (const c of this.codes) scenario.seats[c].code = c;
     this._stats = new Map();
-    if (saved) this.s = saved;
+    if (saved) { this.s = saved; this.migrate(); }
     else this.init(opts);
     this.rng = mulberry32(this.s.seed + this.s.turn * 7919);
   }
 
   // ------------------------------------------------------------ setup
-  init({ player, difficulty = 1, seed = 12345 }) {
+  // bring a save from an earlier version up to date
+  migrate() {
+    const s = this.s, t = s.turn, half = ELECTION_CYCLE / 2;
+    s.nextNat ??= (Math.floor(t / ELECTION_CYCLE) + 1) * ELECTION_CYCLE;
+    s.nextState ??= Math.max(0, Math.floor((t - half) / ELECTION_CYCLE) + 1) * ELECTION_CYCLE + half;
+    s.rules ??= "classic"; s.prk ??= null; s.cool ??= {}; s.dissolved ??= false;
+    for (const [p, P] of Object.entries(s.parties)) P.manifesto ??= PARTY_MANIFESTO[p] || "sara";
+  }
+  init({ player, difficulty = 1, seed = 12345, rules = "classic" }) {
     const sc = this.sc;
     const [y, m] = sc.date.split("-").map(Number);
     const s = (this.s = {
       v: 1, scenario: sc.id, seed, turn: 0, year0: y, month0: m - 1, player, difficulty,
       parties: {}, bloc: {}, pacts: [], seats: {}, extra: [], loy: {}, used: {},
       stateGov: {}, federal: null, log: [], uid: 1, won: null, lost: false, lastNational: null, attacks: {}, mood: {},
+      // "classic": a seat falls as soon as a campaign leaves you far enough ahead. "real": seats change hands only at
+      // elections, at by-elections and when an MP crosses the floor.
+      rules, nextNat: ELECTION_CYCLE, nextState: ELECTION_CYCLE / 2, dissolved: false, prk: null, cool: {},
     });
     const rng = mulberry32(seed);
     for (const [p, meta] of Object.entries(sc.parties)) {
       s.bloc[p] = meta.coal === "ALONE" ? p : meta.coal;
-      s.parties[p] = { funds: 0, inf: 20, ap: 0, seats0: meta.won };
+      s.parties[p] = { funds: 0, inf: 20, ap: 0, seats0: meta.won, manifesto: PARTY_MANIFESTO[p] || "sara" };
     }
     s.pacts = (sc.pacts || []).map((x) => x.slice());
     // state-wide vote totals, for seeding support where a seat was uncontested
@@ -158,7 +169,7 @@ export class Game {
     if (L) {
       const c = this.s.used[L[0]];
       const seated = c !== undefined && this.s.seats[c].owner === p && this.s.seats[c].mp === L[0];
-      if (seated || (c === undefined && this.s.turn < ELECTION_CYCLE)) return { i: L[0], title: L[1], seat: seated ? c : null, real: true };
+      if (seated || (c === undefined && !this.s.lastNational)) return { i: L[0], title: L[1], seat: seated ? c : null, real: true };
     }
     const i = this.seniorMP(p);
     return i === null ? null : { i, title: N("Most senior MP"), seat: this.s.used[i] ?? null, real: false };
@@ -180,11 +191,15 @@ export class Game {
   }
   govOf(state) { return FT(state) ? this.s.federal : this.s.stateGov[state]; }
   nextElection() {
-    const t = this.s.turn, half = ELECTION_CYCLE / 2;
-    const nextNat = (Math.floor(t / ELECTION_CYCLE) + 1) * ELECTION_CYCLE;
-    const k = Math.floor((t - half) / ELECTION_CYCLE) + 1;
-    const nextState = Math.max(0, k) * ELECTION_CYCLE + half;
-    return nextState < nextNat ? { type: "state", turn: nextState, in: nextState - t } : { type: "national", turn: nextNat, in: nextNat - t };
+    const s = this.s, t = s.turn;
+    return s.nextState < s.nextNat ? { type: "state", turn: s.nextState, in: s.nextState - t }
+      : { type: "national", turn: s.nextNat, in: s.nextNat - t, called: !!s.dissolved };
+  }
+  manifestoBonus(p, c) {
+    const m = MANIFESTOS[this.s.parties[p]?.manifesto];
+    if (!m) return 0;
+    const f = this.s.federal;
+    return m.bonus(this.seat(c), f.lead === p || f.partners.includes(p));
   }
   log(type, text, extra = {}) { this.s.log.push({ t: this.s.turn, type, text, ...extra }); if (this.s.log.length > 400) this.s.log.splice(0, 100); }
 
@@ -364,7 +379,7 @@ export class Game {
     st.rec++;
     const u = this.addUnit(c, p, type);
     u.moved = true;
-    return { ok: true, unit: u, msg: M("{unit} raised in {seat}.", { unit: { u: type }, seat: seat.name }) };
+    return { ok: true, unit: u, msg: M("{unit} raised in {seat}.", { unit: { u: type, w: p, y: this.year() }, seat: seat.name }) };
   }
 
   move(p, from, to, ids) {
@@ -416,10 +431,11 @@ export class Game {
     this.s.attacks[key] = this.s.turn;
     const rep = { ok: true, attacker: p, defender, from, to, A: Math.round(A), D: Math.round(D), ratio, win, swing: moved, lossA, lossD,
       attTypes: pv.att.map((u) => u.type), defTypes: pv.def.map((u) => u.type), flipped: false, how: null };
-    if (win && this.lead(to, p) >= FLIP_MARGIN) {
+    const real = this.s.rules === "real";
+    if (win && this.lead(to, p) >= FLIP_MARGIN && (!real || (!this.antiHop() && this.loyalty(dst.mp) < 60))) {
       rep.flipped = true;
       rep.oldMp = dst.mp;
-      rep.how = this.flipSeat(to, p, from);
+      rep.how = this.flipSeat(to, p, from, real);
       rep.newMp = dst.mp;
     }
     const tv = { a: { p }, d: { p: defender }, seat: seat.name, n: moved.toFixed(1) };
@@ -430,10 +446,10 @@ export class Game {
     return rep;
   }
 
-  flipSeat(c, p, from = null) {
+  flipSeat(c, p, from = null, defectOnly = false) {
     const st = this.st(c), old = st.owner, mp = st.mp;
     let how = "byelection";
-    if (!this.antiHop() && this.loyalty(mp) < 62 + this.rng() * 20) {
+    if (defectOnly || (!this.antiHop() && this.loyalty(mp) < 62 + this.rng() * 20)) {
       how = "defect";
       this.s.loy[mp] = 50;
     } else {
@@ -552,6 +568,60 @@ export class Game {
     }
     return { ok: true, success: false, msg: M("{b} declines.", { b: { b } }) };
   }
+  // Entice a whole party to walk out of its coalition and join yours: how governments have fallen without an election.
+  lureChance(p, other) {
+    const s = this.s, counts = this.seatCounts(), ob = this.blocOf(other);
+    if (other === p || other === "BEBAS" || ob === this.blocOf(p) || !counts[other]) return 0;
+    const mates = Object.keys(s.parties).filter((q) => q !== other && this.blocOf(q) === ob && counts[q]);
+    if (!mates.length) return 0;                                   // a party standing alone is courted with a pact instead
+    const blocSeats = mates.reduce((a, q) => a + counts[q], counts[other]);
+    if (counts[other] * 2 > blocSeats) return 0;                   // the senior partner does not walk out of its own coalition
+    const last = s.attacks[[p, other].sort().join("|")];
+    let score = 12 + (1 - counts[other] / blocSeats) * 14 - (s.mood[ob] || 0) * 4 + (s.mood[this.blocOf(p)] || 0) * 3
+      + Math.min(15, (counts[p] || 0) * 0.3) + (last !== undefined && s.turn - last < 18 ? -30 : 0);
+    if (this.antiHop()) score += 5;                                // the law binds MPs, not parties
+    return clamp(score, 0, 70);
+  }
+  lure(p, other) {
+    const s = this.s, P = s.parties[p];
+    const chance = this.lureChance(p, other);
+    if (!chance) return { ok: false, msg: M("That party cannot be drawn out of its coalition.") };
+    if (P.inf < 80) return { ok: false, msg: M("Not enough influence (need {n}).", { n: 80 }) };
+    if (P.ap < 2) return { ok: false, msg: M("The approach takes 2 actions.") };
+    P.inf -= 80; P.ap -= 2;
+    const ob = this.blocOf(other), nb = this.blocOf(p);
+    if (this.rng() * 100 >= chance) {
+      this.log("info", M("{party} is rumoured to have courted {other}, which stays loyal to {b}.", { party: { p }, other: { p: other }, b: { b: ob } }), { parties: [p, other] });
+      return { ok: true, success: false, msg: M("{other} stays where it is.", { other: { p: other } }) };
+    }
+    if (nb === p) { s.bloc[other] = other; s.pacts.push([p, other]); } else s.bloc[other] = nb;
+    for (const g of [s.federal, ...Object.values(s.stateGov)]) g.partners = g.partners.filter((x) => x === g.lead || this.allied(x, g.lead));
+    for (const g of [s.federal, ...Object.values(s.stateGov)]) if ((g.lead === p || g.partners.includes(p)) && g.lead !== other && !g.partners.includes(other)) g.partners.push(other);
+    this.log("election", M("{other} walks out of {b} and throws in its lot with {party}.", { other: { p: other }, b: { b: ob }, party: { p } }), { parties: [p, other] });
+    return { ok: true, success: true, msg: M("{other} has crossed over to your side.", { other: { p: other } }) };
+  }
+  // Culaan: how each seat stands today from one party's point of view, and what the count would be if the rakyat voted now.
+  standing(c, p) {
+    const st = this.st(c), tot = {};
+    for (const [q, v] of Object.entries(st.sup)) { const b = q === "BEBAS" ? "BEBAS" : this.blocOf(q); tot[b] = (tot[b] || 0) + v; }
+    // in a seat held by an ally, your side is the ally's candidate
+    const side = this.allied(p, st.owner) ? this.blocOf(st.owner) : this.blocOf(p);
+    let best = 0, n = 0;
+    for (const [b, v] of Object.entries(tot)) { if (v >= DEPOSIT_SHARE) n++; if (b !== side && v > best) best = v; }
+    const lead = (tot[side] || 0) - best;
+    if (n < 2 && Object.values(tot).filter((v) => v >= 2).length > 1) n = 2;   // the runner-up always makes it a fight
+    return { lead, corners: n, shade: lead >= 10 ? "putih" : lead > -10 ? "kelabu" : "hitam" };
+  }
+  // seats the party itself would win on today's support
+  projected(p) {
+    let n = 0;
+    for (const c of this.codes) {
+      const st = this.st(c);
+      if (st.owner === p) { if (this.standing(c, p).lead >= 0) n++; }
+      else if (!this.allied(p, st.owner) && this.topOfBloc(c, this.blocOf(p)) === p && this.standing(c, p).lead > 0) n++;
+    }
+    return n;
+  }
   breakPact(p, other) {
     const a = this.blocOf(p), b = this.blocOf(other);
     const n = this.s.pacts.length;
@@ -587,6 +657,115 @@ export class Game {
     return { ok: true, msg: M("You have left {b}.", { b: { b } }) };
   }
 
+  // The Prime Minister picks the moment: the party leading the federal government may go to the country early.
+  dissolve(p) {
+    const s = this.s;
+    if (s.federal.lead !== p) return { ok: false, msg: M("Only the party that leads the federal government can advise a dissolution.") };
+    if (s.dissolved) return { ok: false, msg: M("Parliament has already been dissolved.") };
+    if (s.turn - (s.lastNational?.turn ?? 0) < 18) return { ok: false, msg: M("Too soon: this Parliament has sat for less than 18 months.") };
+    if (s.nextNat - s.turn <= 2) return { ok: false, msg: M("The general election is already due.") };
+    s.nextNat = s.turn + 2; s.dissolved = true; s.prk = null;
+    this.log("election", M("Parliament is dissolved on the advice of {party}. Polling day is in two months.", { party: { p } }), { parties: [p] });
+    return { ok: true, msg: M("Parliament is dissolved. Polling day is in two months.") };
+  }
+  // Bantuan Rakyat: the federal government announces cash aid. It costs money and it works.
+  bantuan(p) {
+    const s = this.s, b = this.blocOf(p);
+    if (s.federal.lead !== p) return { ok: false, msg: M("Only the party that leads the federal government can announce national aid.") };
+    if (s.turn - (s.cool.bantuan ?? -99) < 12) return { ok: false, msg: M("Aid was announced less than a year ago.") };
+    const err = this.can(p, 2, 200);
+    if (err) return { ok: false, msg: err };
+    this.pay(p, 2, 200);
+    s.cool.bantuan = s.turn;
+    s.mood[b] = clamp((s.mood[b] || 0) + 1.5, -8, 8);
+    this.centreMood();
+    this.log("info", M("{party} announces a round of Bantuan Rakyat. The opposition calls it election sweets; the mood warms towards {b}.", { party: { p }, b: { b } }), { parties: [p] });
+    return { ok: true, msg: M("Bantuan Rakyat is announced. National mood for {b} improves.", { b: { b } }) };
+  }
+  setManifesto(p, id) {
+    const s = this.s, P = s.parties[p];
+    if (!MANIFESTOS[id]) return { ok: false, msg: M("No such manifesto.") };
+    if (P.manifesto === id) return { ok: false, msg: M("That is already your manifesto.") };
+    if (P.pledged && s.nextNat - s.turn <= 3) return { ok: false, msg: M("Too late: the manifesto has been launched for this election.") };
+    if (P.pledged && P.inf < 40) return { ok: false, msg: M("Not enough influence (need {n}).", { n: 40 }) };
+    if (P.pledged) P.inf -= 40;
+    P.manifesto = id; P.pledged = true;
+    return { ok: true, msg: M("The party adopts a new manifesto.") };
+  }
+  // A government that can no longer count a majority of MPs falls without an election, as in 2020:
+  // whoever can show the Palace enough statutory declarations is sworn in.
+  checkConfidence() {
+    const s = this.s, f = s.federal, counts = this.seatCounts(), total = this.codes.length;
+    if (!f?.lead || s.turn < 6 || s.turn - (s.govChange ?? -99) < 9) return null;
+    const have = [f.lead, ...f.partners].reduce((a, q) => a + (counts[q] || 0), 0);
+    if (have * 2 > total) return null;
+    const alt = this.formGovernment(counts, total);
+    if (!alt.lead || !alt.majority) return null;
+    const old = f.lead, oldPartners = f.partners.slice();
+    if (alt.lead === old && alt.partners.length === oldPartners.length && alt.partners.every((q) => oldPartners.includes(q))) return null;
+    s.federal = { lead: alt.lead, partners: alt.partners };
+    s.govChange = s.turn;
+    for (const a of [alt.lead, ...alt.partners]) for (const b of [alt.lead, ...alt.partners]) if (a < b && !this.allied(a, b)) s.pacts.push([this.blocOf(a), this.blocOf(b)]);
+    const rep = { old, lead: alt.lead, partners: alt.partners, seats: alt.seats, total, reshuffle: alt.lead === old };
+    if (rep.reshuffle) {
+      this.log("election", M("{party} has lost its majority in the Dewan Rakyat and rebuilds its government with new partners: {n} of {total} seats.", { party: { p: old }, n: alt.seats, total }), { parties: [old] });
+    } else {
+      // a government formed without an election starts with a mandate problem
+      const b = this.blocOf(alt.lead);
+      s.mood[b] = clamp((s.mood[b] || 0) - 1, -8, 8); this.centreMood();
+      this.log("election", M("THE GOVERNMENT FALLS: {old} has lost its majority in the Dewan Rakyat. With statutory declarations from {n} of {total} MPs, {party} is sworn in at Istana Negara.", { old: { p: old }, party: { p: alt.lead }, n: alt.seats, total }), { parties: [alt.lead, old] });
+      if (!s.won && alt.lead === s.player) s.won = { turn: s.turn, kind: "pm" };
+    }
+    return rep;
+  }
+  // By-elections: now and then a seat falls vacant, and every party treats the contest as a referendum.
+  maybeVacancy() {
+    const s = this.s;
+    if (s.prk || s.dissolved || s.nextNat - s.turn <= 24 || this.rng() > (s.rules === "real" ? 0.09 : 0.045)) return null;
+    // any seat can fall vacant, but the close ones are the by-elections people remember
+    const close = this.codes.filter((c) => { const v = Object.values(this.st(c).sup).sort((a, b) => b - a); return v[0] - (v[1] || 0) < 12; });
+    const pool = close.length && this.rng() < 0.6 ? close : this.codes;
+    const c = pool[Math.floor(this.rng() * pool.length)];
+    s.prk = { c, turn: s.turn + 2 };
+    this.log("event", M("The seat of {seat} has fallen vacant. A by-election will be held in two months.", { seat: this.seat(c).name }), { seats: [c] });
+    return { c, turn: s.prk.turn };
+  }
+  resolveByElection() {
+    const s = this.s;
+    if (!s.prk || s.turn < s.prk.turn) return null;
+    const c = s.prk.c, st = this.st(c), old = st.owner;
+    s.prk = null;
+    const swing = { nat: {}, state: {} };
+    for (const [b, m] of Object.entries(s.mood)) swing.nat[b] = m * 0.9;
+    const res = this.seatVote(c, 5, swing), w = res[0];
+    for (const r of res) { const d = r.pct - Object.entries(st.sup).filter(([q]) => (q === "BEBAS" ? "BEBAS" : this.blocOf(q)) === r.bloc).reduce((a, [, v]) => a + v, 0); if (d > 0.5) this.shift(c, r.party, d * 0.6); }
+    if (w.party !== old) this.changeOwner(c, w.party);
+    else { const prev = st.mp; st.mp = this.pickCandidate(old, c); delete s.used[prev]; s.used[st.mp] = c; }   // the seat was vacated: a new face
+    st.base = { ...st.sup };
+    // a by-election is read as a verdict on the national mood
+    const wb = this.blocOf(w.party);
+    if (wb in s.mood) s.mood[wb] = clamp(s.mood[wb] + (w.party !== old ? 1.2 : 0.5), -8, 8);
+    this.centreMood();
+    const rep = { c, party: w.party, from: old, pct: w.pct, margin: w.pct - (res[1]?.pct || 0), mp: st.mp, gain: w.party !== old };
+    const tv = { seat: this.seat(c).name, party: { p: w.party }, old: { p: old }, n: rep.margin.toFixed(1) };
+    this.log(rep.gain ? "flip" : "election", rep.gain ? M("BY-ELECTION: {party} takes {seat} from {old}, by a margin of {n} points.", tv) : M("BY-ELECTION: {party} holds {seat}, by a margin of {n} points.", tv), { seats: [c], parties: [w.party, old] });
+    return rep;
+  }
+  changeOwner(c, party) {
+    const s = this.s, st = this.st(c);
+    delete s.used[st.mp];
+    st.mp = this.pickCandidate(party, c);
+    s.used[st.mp] = c;
+    st.owner = party;
+    st.units = st.units.filter((u) => {
+      if (this.allied(u.p, party)) return true;
+      const back = this.adj[c].filter((a) => this.st(a).owner === u.p && this.st(a).units.length < MAX_UNITS_PER_SEAT + 2);
+      if (back.length) this.st(back[0]).units.push(u);
+      return false;
+    });
+    if (!st.units.length) this.addUnit(c, party, "petugas");
+  }
+
   // ------------------------------------------------------------ elections
   // One-off campaign-period swing for each bloc, nationally and state by state.
   electionSwing(scale = 1) {
@@ -597,8 +776,11 @@ export class Game {
     for (const c of this.codes) for (const [p, v] of Object.entries(this.st(c).sup)) { const b = p === "BEBAS" ? "BEBAS" : this.blocOf(p); if (b in this.s.mood) w[b] = (w[b] || 0) + v; }
     const wt = blocs.reduce((a, b) => a + (w[b] || 0), 0) || 1;
     const centre = (o) => { const m = blocs.reduce((a, b) => a + o[b] * (w[b] || 0), 0) / wt; for (const b of blocs) o[b] -= m; return o; };
-    for (const b of blocs) sw.nat[b] = (this.gauss() * 6.5 + this.s.mood[b] * 0.5) * scale;
+    // most elections confirm the map; now and then a wave ("tsunami") redraws it
+    const wave = this.rng() < 0.3 ? 1.9 : 1;
+    for (const b of blocs) sw.nat[b] = (this.gauss() * 6.5 * wave + this.s.mood[b] * 0.8) * scale;
     centre(sw.nat);
+    sw.wave = wave > 1;
     for (const st of this.states) { sw.state[st] = {}; for (const b of blocs) sw.state[st][b] = this.gauss() * 3 * scale; centre(sw.state[st]); }
     return sw;
   }
@@ -620,6 +802,11 @@ export class Game {
         e.votes += Math.min(2.5, armyPower(st.units.filter((u) => this.allied(u.p, st.owner)), this.seat(c), st.owner) / 260);
       }
       if (swing && e.votes >= 6) e.votes += ((swing.nat[b] || 0) + (swing.state[this.seat(c).state]?.[b] || 0)) * Math.min(1, e.votes / 30);
+      if (swing && e.cand && e.cand !== "BEBAS") {
+        e.votes += this.manifestoBonus(e.cand, c) * Math.min(1, e.votes / 30);
+        // polling and counting agents guard the count for whoever holds the seat
+        if (e.cand === st.owner) e.votes += Math.min(1.6, 0.8 * st.units.filter((u) => UNITS[u.type].paca && this.allied(u.p, st.owner)).length);
+      }
       e.votes = Math.max(0.1, e.votes * (1 + (this.rng() * 2 - 1) * noise / 100) + (this.rng() * 2 - 1) * noise * 0.5);
       total += e.votes;
     }
@@ -636,7 +823,8 @@ export class Game {
     let n = list[0].n;
     const friendly = (x) => gov.some((g) => g.ps.some(([p]) => x.ps.some(([q]) => this.allied(p, q))));
     for (const x of list.slice(1)) if (friendly(x)) { gov.push(x); n += x.n; }
-    if (n * 2 <= total) {
+    const hung = n * 2 <= total;
+    if (hung) {
       for (const x of list.slice(1)) {
         if (gov.includes(x)) continue;
         const feud = gov.some((g) => g.ps.some(([p]) => x.ps.some(([q]) => { const t = this.s.attacks[[p, q].sort().join("|")]; return t !== undefined && this.s.turn - t < 12; })));
@@ -646,14 +834,14 @@ export class Game {
       }
     }
     const members = gov.flatMap((g) => g.ps).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
-    return { lead: members[0][0], partners: members.slice(1).map((x) => x[0]), seats: n, majority: n * 2 > total, blocs: gov.map((g) => g.b) };
+    return { lead: members[0][0], partners: members.slice(1).map((x) => x[0]), seats: n, majority: n * 2 > total, hung, blocs: gov.map((g) => g.b) };
   }
 
   nationalElection() {
     const s = this.s;
     const before = this.seatCounts();
     const changes = [], results = [];
-    const votes = {};
+    const votes = {}, deposits = {};
     const swing = this.electionSwing();
     for (const c of this.codes) {
       const st = this.st(c);
@@ -663,20 +851,12 @@ export class Game {
       const w = res[0];
       results.push({ c, party: w.party, from: st.owner, pct: w.pct, margin: w.pct - (res[1]?.pct || 0) });
       for (const r of res) votes[r.party] = (votes[r.party] || 0) + r.pct * this.seat(c).electors / 100;
+      // a candidate who polls under one-eighth of the vote forfeits the deposit
+      for (const r of res.slice(1)) if (r.party && r.party !== "BEBAS" && r.pct >= 2 && r.pct < DEPOSIT_SHARE) deposits[r.party] = (deposits[r.party] || 0) + 1;
       if (w.party !== st.owner) {
         const old = st.owner;
         changes.push({ c, from: old, to: w.party, pct: w.pct, margin: w.pct - (res[1]?.pct || 0) });
-        delete s.used[st.mp];
-        st.mp = this.pickCandidate(w.party, c);
-        s.used[st.mp] = c;
-        st.owner = w.party;
-        st.units = st.units.filter((u) => {
-          if (this.allied(u.p, w.party)) return true;
-          const back = this.adj[c].filter((a) => this.st(a).owner === u.p && this.st(a).units.length < MAX_UNITS_PER_SEAT + 2);
-          if (back.length) this.st(back[0]).units.push(u);
-          return false;
-        });
-        if (!st.units.length) this.addUnit(c, w.party, "petugas");
+        this.changeOwner(c, w.party);
       }
       st.lastVote = res.slice(0, 4).map((r) => [r.party, Math.round(r.pct * 10) / 10]);
       for (const q of new Set([...Object.keys(st.sup), ...Object.keys(st.base)])) st.base[q] = ((st.base[q] || 0) + (st.sup[q] || 0)) / 2;
@@ -688,7 +868,10 @@ export class Game {
     for (const p of [gov.lead, ...gov.partners]) for (const q of [gov.lead, ...gov.partners]) {
       if (p < q && !this.allied(p, q)) s.pacts.push([this.blocOf(p), this.blocOf(q)]);
     }
-    const rep = { type: "national", date: this.dateLabel(), t: this.s.turn, before, after, changes, results, gov, prevLead: prev.lead, votes, total: this.codes.length, swing: swing.nat };
+    for (const [p, n] of Object.entries(deposits)) if (s.parties[p]) s.parties[p].funds = Math.max(-200, s.parties[p].funds - DEPOSIT * n);
+    for (const P of Object.values(s.parties)) P.pledged = false;
+    s.govChange = s.turn;
+    const rep = { type: "national", date: this.dateLabel(), t: this.s.turn, before, after, changes, results, gov, prevLead: prev.lead, votes, deposits, total: this.codes.length, swing: swing.nat, wave: !!swing.wave };
     for (const b of Object.keys(s.mood)) s.mood[b] *= 0.4;
     s.lastNational = { turn: s.turn, after, gov };
     this.log("election", M(gov.majority ? "GENERAL ELECTION {year}: {party} leads the new federal government with {n} of {total} seats." : "GENERAL ELECTION {year}: {party} leads a minority federal government with {n} of {total} seats.", { year: this.year(), party: { p: gov.lead }, n: gov.seats, total: this.codes.length }), { parties: [gov.lead] });
@@ -784,7 +967,16 @@ export class Game {
     const s = this.s, P = s.parties[p];
     const mine = this.seatsOf(p);
     if (!mine.length || p === "BEBAS") return;
+    // a Prime Minister riding a favourable mood goes to the country early
+    if (s.federal.lead === p && !s.dissolved && s.turn - (s.lastNational?.turn ?? 0) >= 30 && s.nextNat - s.turn > 6
+      && (s.mood[this.blocOf(p)] || 0) >= 2.5 && this.rng() < 0.2) this.dissolve(p);
+    if (P.inf >= 160 && P.ap >= 3 && s.federal.lead !== p && !s.federal.partners.includes(p) && mine.length >= 12 && this.rng() < 0.06) {
+      const counts = this.seatCounts(), have = [s.federal.lead, ...s.federal.partners].reduce((a, q) => a + (counts[q] || 0), 0);
+      const t = s.federal.partners.filter((q) => q !== s.player && have - (counts[q] || 0) <= this.codes.length / 2 && this.lureChance(p, q) > 20);
+      if (t.length) this.lure(p, t[0]);
+    }
     const nextE = this.nextElection();
+    if (s.federal.lead === p && nextE.in <= 8 && P.funds > 700 && P.ap >= 3 && this.rng() < 0.3) this.bantuan(p);
     const borders = mine.filter((c) => this.hostileNeighbours(p, c).length);
     const pick = (arr) => arr[Math.floor(this.rng() * arr.length)];
     let guard = 0;
@@ -895,12 +1087,21 @@ export class Game {
     this.drift();
     s.turn++;
     const event = this.randomEvent();
-    let election = null;
-    if (s.turn % ELECTION_CYCLE === 0) election = this.nationalElection();
-    else if (s.turn % ELECTION_CYCLE === ELECTION_CYCLE / 2) election = this.stateElections();
+    const vacancy = this.maybeVacancy();
+    let election = null, byelection = null, fall = null;
+    if (s.turn >= s.nextNat) {
+      s.prk = null;
+      election = this.nationalElection();
+      s.nextNat = s.turn + ELECTION_CYCLE; s.dissolved = false;
+      if (s.nextState <= s.turn) s.nextState = s.turn + 1;
+    } else {
+      byelection = this.resolveByElection();
+      if (s.turn >= s.nextState) { election = this.stateElections(); s.nextState = s.turn + ELECTION_CYCLE; }
+      fall = this.checkConfidence();
+    }
     if (!this.seatsOf(s.player).length && !this.unitsOf(s.player).length) s.lost = true;
     if (!s.won && this.seatsOf(s.player).length === this.codes.length) s.won = { turn: s.turn, kind: "unify" };
     this.beginMonth();
-    return { battles, event, election };
+    return { battles, event, election, vacancy, byelection, fall };
   }
 }

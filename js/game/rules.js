@@ -46,6 +46,15 @@ export const UNITS = {
   siber: { name: "Jentera Siber", en: "Cyber troopers", group: "core", cost: 70, upkeep: 5, from: 2008,
     eff: [1.1, 1.2, 1.15, 0.3, 1.1], terr: { urban: 1.5, semi: 1.1, rural: 0.6 }, home: null,
     text: "Blogs, then Facebook, then TikTok. Devastating in the cities, faint where the signal drops.", need: () => true },
+  wanita: { name: "Sayap Wanita", en: "Women's wing", group: "core", cost: 55, upkeep: 3, defBonus: 0.25, wing: true,
+    eff: [1.15, 1.1, 1.1, 0.9, 1.05], terr: { urban: 1, semi: 1.1, rural: 1.15 }, home: null,
+    text: "The backbone of every jentera: house-to-house visits, the voter list and the polling-day kitchen.", need: () => true },
+  pemuda: { name: "Sayap Pemuda", en: "Youth wing", group: "core", cost: 55, upkeep: 3, attBonus: 0.2, morale: 0.04, wing: true,
+    eff: [1.1, 1.05, 1.05, 0.8, 1], terr: { urban: 1.15, semi: 1.1, rural: 1 }, home: null,
+    text: "Motorcycle convoys, the poster war and the front rows of every ceramah. At their best on the attack.", need: () => true },
+  paca: { name: "PACA", en: "Polling and counting agents", group: "core", cost: 45, upkeep: 2, defBonus: 0.8, paca: true,
+    eff: [0.6, 0.6, 0.6, 0.5, 0.6], terr: { urban: 1, semi: 1, rural: 1 }, home: null,
+    text: "Trained agents at every saluran and every count. Little use on the attack; on polling day they are worth votes to whoever holds the seat.", need: () => true },
 
   kompang: { name: "Pasukan Kompang", en: "Kompang troupe", group: "community", cost: 55, upkeep: 3, morale: 0.08,
     eff: [1.55, 0.6, 0.7, 0.8, 0.8], terr: { urban: 0.95, semi: 1.1, rural: 1.2 }, home: "m",
@@ -142,14 +151,53 @@ export const UNITS = {
 
 // Units a party's machinery is historically good at (+20% strength).
 export const PARTY_AFFINITY = {
-  UMNO: ["felda", "penjawat", "silat", "kompang"], PAS: ["surau", "penceramah", "pesawah"],
+  UMNO: ["felda", "penjawat", "silat", "kompang", "wanita"], PAS: ["surau", "penceramah", "pesawah", "pemuda"],
   MCA: ["huiguan", "kgbaru", "singa"], MIC: ["ladang", "kuil"], DAP: ["kopitiam", "penjaja", "penceramah"],
-  GERAKAN: ["kopitiam", "peranakan", "kilang"], PKR: ["mahasiswa", "siber", "kilang"], PKN: ["mahasiswa", "penceramah"],
-  AMANAH: ["surau", "siber"], BERSATU: ["felda", "kompang"], PPP: ["pelombong", "kuil"], MYPPP: ["kuil"],
+  GERAKAN: ["kopitiam", "peranakan", "kilang"], PKR: ["mahasiswa", "siber", "kilang", "pemuda"], PKN: ["mahasiswa", "penceramah"],
+  AMANAH: ["surau", "siber"], BERSATU: ["felda", "kompang", "pemuda"], PPP: ["pelombong", "kuil"], MYPPP: ["kuil"],
   LPM: ["pelombong", "ladang", "kgbaru"], PR: ["nelayan", "pesawah"], PRM: ["nelayan", "mahasiswa"],
   S46: ["kompang", "silat"], PSM: ["ladang", "kilang"], MUDA: ["siber", "mahasiswa"], NEG: ["pesawah"],
   PAP: ["kilang", "kopitiam"], PEKEMAS: ["mahasiswa"], HAMIM: ["surau"], UDP: ["kopitiam"],
 };
+
+// The real names of each party's women's and youth wings.
+export const WINGS = {
+  UMNO: { wanita: "Wanita UMNO", pemuda: "Pemuda UMNO" }, PAS: { wanita: "Dewan Muslimat PAS", pemuda: "Dewan Pemuda PAS" },
+  MCA: { wanita: "Wanita MCA", pemuda: "Pemuda MCA" }, MIC: { wanita: "Wanita MIC", pemuda: "Pemuda MIC" },
+  DAP: { wanita: "Wanita DAP", pemuda: "DAPSY" }, PKR: { wanita: "Wanita Keadilan", pemuda: "Angkatan Muda Keadilan" },
+  PKN: { wanita: "Wanita Keadilan", pemuda: "Angkatan Muda Keadilan" }, GERAKAN: { wanita: "Wanita Gerakan", pemuda: "Pemuda Gerakan" },
+  AMANAH: { wanita: "AWAN (Wanita Amanah)", pemuda: "Pemuda Amanah" }, BERSATU: { wanita: "Srikandi Bersatu", pemuda: "Armada Bersatu" },
+  S46: { wanita: "Wanita Semangat 46", pemuda: "Pemuda Semangat 46" }, PEJUANG: { wanita: "Wanita Pejuang", pemuda: "Pemuda Pejuang" },
+  PPP: { wanita: "Wanita PPP", pemuda: "Pemuda PPP" }, PSM: { wanita: "Wanita PSM", pemuda: "Pemuda Sosialis" },
+};
+// Wanita UMNO was Kaum Ibu until 1971.
+export function wingName(type, party, year) {
+  if (type === "wanita" && party === "UMNO" && year && year < 1971) return "Kaum Ibu UMNO";
+  return WINGS[party]?.[type] || null;
+}
+
+// Manifestos: what a party promises decides where it gains and where it pays on polling day.
+// bonus(seat, inFederalGovernment) -> points added to the party's candidate when the rakyat vote.
+const malay = (s) => s.demo[0];
+export const MANIFESTOS = {
+  sara: { name: "Kos sara hidup", en: "Cost of living", text: "Prices, wages and housing. Plays best in the towns.",
+    bonus: (s) => ({ urban: 3, semi: 1.5, rural: 0 }[s.cls]) },
+  desa: { name: "Pembangunan luar bandar", en: "Rural development", text: "Roads, subsidies and land schemes. Plays best in the kampung, FELDA and the padi belt.",
+    bonus: (s) => ({ urban: 0, semi: 1, rural: 3 }[s.cls]) + (s.tags.includes("felda") || s.tags.includes("padi") ? 1 : 0) },
+  agama: { name: "Agama, bangsa dan tanah air", en: "Faith, race and homeland", text: "Rallies the Malay heartland and costs you the mixed seats.",
+    bonus: (s) => (malay(s) >= 70 ? 3.5 : malay(s) >= 50 ? 1 : -3) },
+  majmuk: { name: "Malaysia untuk semua", en: "A Malaysia for all", text: "Wins the mixed and non-Malay seats and costs you the rural Malay heartland.",
+    bonus: (s) => (malay(s) < 50 ? 3 : malay(s) < 70 ? 1.5 : malay(s) >= 85 && s.cls === "rural" ? -2.5 : 0) },
+  bersih: { name: "Reformasi dan integriti", en: "Reform and integrity", text: "Clean government and institutional reform. Strong from the opposition benches, awkward once you are in the federal government.",
+    bonus: (s, inFed) => (inFed ? -1 : s.cls === "rural" ? 1 : 2.5) },
+};
+export const PARTY_MANIFESTO = {
+  UMNO: "desa", PAS: "agama", BERJASA: "agama", HAMIM: "agama", S46: "agama", BERSATU: "agama", PEJUANG: "agama", PUTRA: "agama", NEG: "agama",
+  DAP: "majmuk", GERAKAN: "majmuk", PPP: "majmuk", MYPPP: "majmuk", LPM: "majmuk", PAP: "majmuk", UDP: "majmuk", MUDA: "majmuk", PSM: "majmuk", PRM: "majmuk", PSRM: "majmuk", PR: "majmuk",
+  PKR: "bersih", PKN: "bersih", AMANAH: "bersih", PEKEMAS: "bersih", MCA: "sara", MIC: "sara",
+};
+export const DEPOSIT = 10;          // RM10,000 lost by a candidate who polls under one-eighth of the vote
+export const DEPOSIT_SHARE = 12.5;
 
 // Tiger effect (Bangsa Johor): stronger on Johor soil, and its roar weakens the opposing army anywhere.
 export const TIGER = { home: 1.3, roar: 0.07, roarMax: 0.14 };
@@ -222,6 +270,7 @@ export function armyPower(units, seat, party, { defending = false, leader = null
     const u = UNITS[un.type];
     let x = unitPower(un, seat, party);
     if (defending && u.defBonus) x *= 1 + u.defBonus;
+    if (!defending && u.attBonus) x *= 1 + u.attBonus;
     p += x;
     if (u.morale) morale += u.morale;
   }

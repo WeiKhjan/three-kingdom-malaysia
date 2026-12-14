@@ -5,7 +5,7 @@ import * as R from "./game/rules.js";
 import { MapView, mix } from "./render/map.js";
 import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
-import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel } from "./i18n.js";
+import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
 
 const $ = (s) => document.querySelector(s);
@@ -25,7 +25,7 @@ let avatarSVG = (p, o = {}) => {
 };
 let logoFiles = new Set();
 
-const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
+const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, rules: "real", preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
 window.__app = app;
 
 // ------------------------------------------------------------------ small render helpers
@@ -126,15 +126,18 @@ const unitIcons = (types) => types.map((t) => `<span title="${esc(unitName(t).ma
 
 // ------------------------------------------------------------------ map colouring
 const LENSES = [
-  { id: "control", name: N("Control") }, { id: "support", name: N("My support") }, { id: "margin", name: N("Marginal seats") },
+  { id: "control", name: N("Control") }, { id: "support", name: N("My support") }, { id: "culaan", name: N("Culaan") },
   { id: "community", name: N("Communities") }, { id: "dev", name: N("Development") }, { id: "stategov", name: N("State governments") },
   { id: "type", name: N("Urban / rural") },
 ];
+// culaan: the canvasser's colours for a seat that is safe, in play, or out of reach
+const SHADE = { putih: "#efe6cf", kelabu: "#8f979f", hitam: "#23272d" };
+const SHADE_NAME = { putih: N("Putih"), kelabu: N("Kelabu"), hitam: N("Hitam") };
 function fillFor(g, code) {
   const st = g.st(code), seat = g.seat(code);
   switch (app.lens) {
     case "support": { const v = st.sup[g.s.player] || 0; return mix("#1b2733", partyColor(g.s.player), Math.min(1, v / 60)); }
-    case "margin": { const v = Object.values(st.sup).sort((a, b) => b - a); const m = v[0] - (v[1] || 0); return mix("#f2e4b5", partyColor(st.owner), Math.min(1, 0.15 + m / 35)); }
+    case "culaan": return SHADE[g.standing(code, g.s.player).shade];
     case "community": { const i = seat.demo.indexOf(Math.max(...seat.demo)); return mix("#27313b", R.COMMUNITIES[i].color, Math.min(1, 0.25 + (seat.demo[i] - 35) / 60)); }
     case "dev": { const d = st.dev[0] + st.dev[1] + st.dev[2]; return mix("#232d38", "#e8c56a", d / 15); }
     case "stategov": { const gov = g.govOf(seat.state); return gov?.lead ? partyColor(gov.lead) : "#55606b"; }
@@ -147,7 +150,7 @@ function legendHTML(g) {
   if (app.lens === "type") return [[N("Urban"), "#c98a4a"], [N("Semi-urban"), "#8f9a5a"], [N("Rural"), "#3f7a4f"]].map(([n, c]) => `<span><i class="sw" style="background:${c}"></i>${T(n)}</span>`).join("");
   if (app.lens === "dev") return `<span><i class="sw" style="background:#232d38"></i>${T("Undeveloped")}</span><span><i class="sw" style="background:#e8c56a"></i>${T("Fully developed")}</span>`;
   if (app.lens === "support") return `<span><i class="sw" style="background:#1b2733"></i>${T("No support")}</span><span><i class="sw" style="background:${partyColor(g.s.player)}"></i>${T("60% or more for {party}", { party: esc(pname(g.s.player)) })}</span>`;
-  if (app.lens === "margin") return `<span><i class="sw" style="background:#f2e4b5"></i>${T("Knife-edge")}</span><span>${T("Darker party colour = safer seat")}</span>`;
+  if (app.lens === "culaan") return `<span><i class="sw" style="background:${SHADE.putih}"></i>${T("Putih: you lead by 10 points or more")}</span><span><i class="sw" style="background:${SHADE.kelabu}"></i>${T("Kelabu: within 10 points either way")}</span><span><i class="sw" style="background:${SHADE.hitam}"></i>${T("Hitam: you trail by 10 or more")}</span>`;
   const counts = app.lens === "stategov" ? Object.values(g.s.stateGov).reduce((a, x) => ((a[x.lead] = (a[x.lead] || 0) + 1), a), {}) : g.seatCounts();
   return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span><i class="sw" style="background:${partyColor(p)}"></i>${esc(pname(p))} <b>${n}</b></span>`).join("");
 }
@@ -190,6 +193,9 @@ function showScenarios() {
         <div class="meta"><span>${T("{n} seats", { n: s.seats })} · PRU ${Number(s.id.slice(3)) || "1955"}</span><span>${esc(scPM(s, s.pm).split(/[,，(（]/)[0].trim())}</span></div></button>`;
     }).join("")}</div></div>`;
 }
+const rulesNote = (r = app.rules) => (r === "real"
+  ? T("Seats change hands only at elections and by-elections, or when an MP crosses the floor. Campaigns win you support for polling day.")
+  : T("A seat falls at once when a winning campaign leaves you {n} points ahead, as a province falls to an army.", { n: R.FLIP_MARGIN }));
 function difficultyOf(g, p) {
   const n = g.seatsOf(p).length, total = g.codes.length;
   const fed = g.s.federal.lead === p || g.s.federal.partners.includes(p);
@@ -210,6 +216,8 @@ async function showParties(id) {
     <p class="note" style="max-width:900px;margin:0 0 10px">${esc(scBlurb(sc))} ${T("The game opens the month after polling day, with every seat held by the candidate who really won it. Prime Minister: <b>{pm}</b>.", { pm: esc(scPM(sc, sc.federal.pm)) })}</p>
     <div class="setup-opts"><span class="kicker">${T("Rivals")}</span><div class="seg">${[N("Gentle"), N("Standard"), N("Ruthless")].map((n, i) => `<button data-act="difficulty" data-d="${i}" aria-pressed="${app.difficulty === i}">${T(n)}</button>`).join("")}</div>
       <span class="muted">${sc.demoEstimated ? T("Community figures for this era are estimates.") : esc(T(sc.demoSource))}</span></div>
+    <div class="setup-opts"><span class="kicker">${T("Rules")}</span><div class="seg">${[["real", N("Realistic")], ["classic", N("Three Kingdoms")]].map(([k, n]) => `<button data-act="rules" data-r="${k}" aria-pressed="${app.rules === k}">${T(n)}</button>`).join("")}</div>
+      <span class="muted" id="rules-note">${rulesNote()}</span></div>
     <div class="party-grid">${parties.map(([p, m]) => {
       const ld = g.leaderOf(p), mp = ld.i, per = g.person(mp), d = difficultyOf(g, p);
       const bloc = g.blocOf(p), states = Object.entries(g.s.stateGov).filter(([, x]) => x.lead === p).map(([s]) => s);
@@ -226,7 +234,7 @@ async function showParties(id) {
 async function startGame(id, party) {
   const sc = await loadScenario(id), map = await loadMap(sc.delim);
   setNames(sc);
-  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, seed: (Date.now() % 2147483647) | 0 });
+  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, rules: app.rules, seed: (Date.now() % 2147483647) | 0 });
   enterGame(map);
   const g = app.game, hq = g.strongholdOf(party);
   selectSeat(hq, true);
@@ -234,8 +242,8 @@ async function startGame(id, party) {
     <div class="modal-body help"><p>${esc(scBlurb(sc))}</p>
     <p>${T("You lead <b>{party}</b> with <b>{n}</b> of {total} peninsular seats. Your stronghold is <b>{seat}</b>.", { party: esc(pfull(party)), n: g.seatsOf(party).length, total: g.codes.length, seat: esc(g.seat(hq).name) })}</p>
     <ul><li>${T("Each month you have <b>action points</b> to develop seats, raise jentera, hold ceramah, win over rival MPs and campaign in neighbouring seats.")}</li>
-    <li>${T("A successful campaign swings voters. Lead a rival by {n} points and the seat falls to you at once.", { n: R.FLIP_MARGIN })}</li>
-    <li>${T("State elections come in <b>{a}</b>, the general election in <b>{b}</b>. Lead the federal government to win.", { a: esc(dl(g, 30)), b: esc(dl(g, 60)) })}</li></ul></div>
+    <li>${g.s.rules === "real" ? T("A successful campaign swings voters towards you. Seats change hands at elections and by-elections, or when an MP crosses the floor.") : T("A successful campaign swings voters. Lead a rival by {n} points and the seat falls to you at once.", { n: R.FLIP_MARGIN })}</li>
+    <li>${T("State elections come in <b>{a}</b>. The general election is due by <b>{b}</b>, sooner if the Prime Minister dissolves Parliament. Lead the federal government to win.", { a: esc(dl(g, 30)), b: esc(dl(g, 60)) })}</li></ul></div>
     <div class="modal-foot"><button class="btn" data-act="help">${T("How to play")}</button><button class="btn gold" data-act="close">${T("Begin")}</button></div>`);
 }
 function enterGame(map) {
@@ -269,7 +277,7 @@ function refresh() {
 }
 function renderTopbar() {
   const g = app.game, p = g.s.player, P = g.s.parties[p], inc = g.income(p), counts = g.seatCounts(), ne = g.nextElection();
-  const max = g.maxAP(p);
+  const max = g.maxAP(p), proj = g.projected(p);
   $("#topbar").innerHTML = `<button class="brand" data-act="menu" title="${T("Menu")}"><span class="brand-emblem">三</span><span class="brand-text">Tiga Negara</span></button>
     <button class="tb-party" data-act="party" title="${T("Party headquarters")}">${logo(p, 26)}<span class="nm">${esc(pname(p))}</span></button>
     <div class="yields">
@@ -277,8 +285,9 @@ function renderTopbar() {
       <span class="yield" title="${T("Influence: spent on winning over MPs and on pacts")}"><span class="lab">${T("Influence")}</span><span class="val" data-roll="inf" data-v="${Math.round(P.inf)}">${fmt(P.inf)}</span></span>
       <span class="yield" title="${T("Seats held in the Peninsula")}"><span class="lab">${T("Seats")}</span><span class="val" data-roll="seats" data-v="${counts[p] || 0}">${counts[p] || 0}</span><span class="sub muted">/ ${g.codes.length}</span></span>
       <span class="yield" title="${T("Action points left this month")}"><span class="lab">${T("Actions")}</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? (i >= (app.nums.ap ?? 99) ? "gain" : "") : i < (app.nums.ap ?? 0) ? "off spent" : "off"}"></i>`).join("")}</span></span>
+      <span class="yield hide-m" title="${T("Culaan: the seats you would win if the rakyat voted today")}"><span class="lab">${T("Culaan")}</span><span class="val" data-roll="proj" data-v="${proj}">${proj}</span></span>
     </div><div class="spacer"></div>
-    <div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.type === "national" ? TN(ne.in, "General election in 1 month", "General election in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>
+    <div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.called ? TN(ne.in, "Parliament dissolved: polling day in 1 month", "Parliament dissolved: polling day in {n} months") : ne.type === "national" ? TN(ne.in, "General election due in 1 month", "General election due in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.called ? T("Polling day in {n} mo", { n: ne.in }) : ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>
     <div class="tb-buttons"><button class="btn" data-act="auto" title="${T("Let your organising secretary spend the remaining action points on defence and development")}">${T("Delegate")}</button>
       <button class="btn hide-m" data-act="help" title="${T("How to play")}">?</button>
       <button class="btn only-m" data-act="news-modal" title="${T("News")}">${T("News")}</button>
@@ -326,7 +335,8 @@ function renderSeat() {
   const sups = Object.entries(st.sup).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const myUnits = st.units.filter((u) => u.p === me), others = st.units.filter((u) => u.p !== me);
   const adjMine = g.adj[c].filter((a) => g.st(a).owner === me);
-  const inGov = g.inGov(me, c);
+  const inGov = g.inGov(me, c), sd = g.standing(c, me), mfb = g.manifestoBonus(me, c), yr = g.year();
+  const corners = sd.corners <= 1 ? T("No contest") : sd.corners === 2 ? T("Straight fight") : sd.corners === 3 ? T("Three-cornered fight") : T("Multi-cornered fight");
   el.style.setProperty("--accent", partyColor(st.owner));
   let actions = "";
   if (own) {
@@ -350,14 +360,14 @@ function renderSeat() {
   const devHTML = st.dev.map((lv, k) => `<div class="dev-row" title="${esc(T(R.DEV_TEXT[k]))}"><span>${devName(k).main} <span class="muted">${devName(k).sub}</span></span>
       <span class="pips">${Array.from({ length: R.DEV_MAX }, (_, i) => `<i class="${i < lv ? "on" : ""}"></i>`).join("")}</span>
       ${own ? (lv < R.DEV_MAX ? `<button class="btn small" data-act="develop" data-k="${k}" ${P.ap < 1 || P.funds < g.developCost(me, c, k) ? "disabled" : ""}>${rm(g.developCost(me, c, k))}</button>` : `<span class="muted">${T("max")}</span>`) : ""}</div>`).join("");
-  const unitRow = (u, mine) => { const U = R.UNITS[u.type], un = unitName(u.type); const pw = Math.round(R.unitPower(u, seat, u.p)); return `<div class="unit ${mine && !u.moved ? "clickable" : ""} ${u.moved ? "spent" : ""} ${app.selUnits.has(u.id) ? "sel" : ""}" ${mine && !u.moved ? `data-act="unit" data-id="${u.id}"` : ""} title="${esc(T(U.text))}">
+  const unitRow = (u, mine) => { const U = R.UNITS[u.type], un = unitName(u.type, u.p, yr); const pw = Math.round(R.unitPower(u, seat, u.p)); return `<div class="unit ${mine && !u.moved ? "clickable" : ""} ${u.moved ? "spent" : ""} ${app.selUnits.has(u.id) ? "sel" : ""}" ${mine && !u.moved ? `data-act="unit" data-id="${u.id}"` : ""} title="${esc(T(U.text))}">
       <span class="ic">${UNIT_ICON[u.type] || "•"}</span><div><div class="nm">${esc(un.main)}<small>${esc(un.sub)}</small></div><div class="bar"><i style="width:${u.str}%;background:${partyColor(u.p)}"></i></div></div>
       <span class="num muted" title="${T("Pull in this seat")}">${mine ? "" : esc(pname(u.p)) + " · "}${pw}${u.moved ? ` · ${T("acted")}` : ""}</span></div>`; };
   const res = seat.res.map((r) => { const per = g.person(r[0]); return `<div class="res-row ${r[4] ? "won" : ""}">${logo(r[1], 20)}<span class="nm">${esc(per.ballot)} <span class="muted">${esc(pname(r[1]))}</span></span><span class="num">${r[2] ? fmt(r[2]) : T("unopposed")}${r[2] ? ` · ${r[3]}%` : ""}</span></div>`; }).join("");
   el.innerHTML = `<div class="ip-head"><button class="sheet-grip" data-act="sheet" aria-label="${T("Make the panel taller or shorter")}"></button><button class="icon-btn close" data-act="deselect" aria-label="${T("Close")}">✕</button>
       <div class="kicker">${T("Parliament")} · ${c} · ${esc(stateName(seat.state))}</div><h2>${esc(seat.name)}</h2>
       <div class="ip-sub">${ptag(st.owner, 18)} · ${own ? T("your seat") : ally ? T("ally") : T("rival")}</div>
-      <div class="ip-chips"><span class="chip">${T(R.CLS_NAME[seat.cls])}</span>${seat.tags.map((tg) => `<span class="chip" title="${esc(T(R.TAG_INFO[tg]?.note || ""))}">${esc(T(R.TAG_INFO[tg]?.name || tg))}</span>`).join("")}</div></div>
+      <div class="ip-chips">${g.s.prk?.c === c ? `<span class="chip prk">${T("By-election: {date}", { date: esc(dl(g, g.s.prk.turn)) })}</span>` : ""}<span class="chip culaan-${sd.shade}" title="${T("Culaan: how the seat stands for your side today")}">${T(SHADE_NAME[sd.shade])}</span><span class="chip" title="${T("Parties polling above one-eighth of the vote here")}">${corners}</span><span class="chip">${T(R.CLS_NAME[seat.cls])}</span>${seat.tags.map((tg) => `<span class="chip" title="${esc(T(R.TAG_INFO[tg]?.note || ""))}">${esc(T(R.TAG_INFO[tg]?.name || tg))}</span>`).join("")}</div></div>
     <div class="ip-body">
       <div class="mp-card">${avatar(g, st.mp, st.owner, 76)}<div class="who"><div class="kicker">${T("Member of Parliament")}</div><div class="name">${esc(mp.ballot)}</div>
         <div class="muted" style="font-size:12px">${mp.fictional ? T("Fictional candidate") : esc(mp.name)}${g.ageNow(mp) ? ` · ${g.ageNow(mp)}` : ""}${mp.wins ? ` · ${TN(mp.wins, "1 earlier term", "{n} earlier terms")}` : ""}</div>
@@ -365,7 +375,8 @@ function renderSeat() {
       ${actions}
       <div class="section">${T("Support")}</div>
       ${sups.map(([p, v]) => `<div class="sup-row"><span class="party-tag">${logo(p, 16)}${esc(pname(p))}</span><div class="bar"><i style="width:${Math.min(100, v * 1.4)}%;background:${partyColor(p)}"></i></div><b class="num">${pct(v)}</b></div>`).join("")}
-      ${!own && !ally ? `<div class="note">${T("You trail the incumbent by <b>{x}</b>. A lead of {n} points after a winning campaign takes the seat.", { x: pct(Math.max(0, -g.lead(c, me))), n: R.FLIP_MARGIN })}</div>` : ""}
+      ${!own && !ally ? `<div class="note">${g.s.rules === "real" ? T("You trail the incumbent by <b>{x}</b>. What you win here is counted at the next election or by-election.", { x: pct(Math.max(0, -sd.lead)) }) : T("You trail the incumbent by <b>{x}</b>. A lead of {n} points after a winning campaign takes the seat.", { x: pct(Math.max(0, -g.lead(c, me))), n: R.FLIP_MARGIN })}</div>` : ""}
+      ${mfb ? `<div class="note">${T("Your manifesto, {name}, is worth <b>{x}</b> points here on polling day.", { name: `<i>${esc(manifestoName(g.s.parties[me].manifesto).main)}</i>`, x: `${mfb > 0 ? "+" : "−"}${Math.abs(mfb)}` })}</div>` : ""}
       <div class="section">${T("Jentera in the seat")}</div>
       ${myUnits.map((u) => unitRow(u, true)).join("")}${others.map((u) => unitRow(u, false)).join("")}
       ${st.units.length ? "" : `<div class="note">${T("No organised machinery here, only the incumbent's local supporters.")}</div>`}
@@ -380,7 +391,7 @@ function renderSeat() {
       <div class="section">${seat.state.startsWith("W.P.") ? T("Federal Territory") : T("State government")}</div>
       <div class="kv"><span>${esc(stateName(seat.state))}</span><b>${gov?.lead ? ptag(gov.lead, 16) : "—"}</b></div>
       ${gov?.partners?.length ? `<div class="note">${T("with {parties}", { parties: gov.partners.map((x) => esc(pname(x))).join(", ") })}</div>` : ""}
-      ${inGov ? `<div class="note">${seat.tags.includes("capital") ? T("You are in government here: development is 15% cheaper and civil servants can be rallied.") : T("You are in government here: development is 15% cheaper.")}</div>` : ""}
+      ${inGov ? `<div class="note">${seat.tags.includes("capital") ? T("Government allocation (peruntukan): development here is 15% cheaper, and civil servants can be rallied.") : T("Government allocation (peruntukan): development here is 15% cheaper.")}</div>` : `<div class="note">${T("No government allocation: you are in opposition here, so development costs full price.")}</div>`}
       <details><summary class="section">${T("Result in {year}", { year: g.sc.year })}</summary>${res}
         <div class="note" style="margin-top:6px">${seat.turnout ? `${T("Turnout {n}%.", { n: seat.turnout })} ` : ""}${T("Source: Malaysian Election Corpus.")}</div></details>
     </div>`;
@@ -395,7 +406,7 @@ function openRecruit() {
   const g = app.game, c = app.sel, seat = g.seat(c), me = g.s.player, P = g.s.parties[me];
   const types = R.recruitable(seat, g.year(), me, g.inGov(me, c));
   const aff = R.PARTY_AFFINITY[me] || [];
-  const card = (t) => { const U = R.UNITS[t], un = unitName(t); const pw = Math.round(R.unitPower({ type: t, str: 100 }, seat, me));
+  const card = (t) => { const U = R.UNITS[t], un = unitName(t, me, g.year()); const pw = Math.round(R.unitPower({ type: t, str: 100 }, seat, me));
     return `<button class="recruit-card" data-act="recruit" data-type="${t}" ${P.funds < U.cost ? "disabled" : ""}><span class="ic">${UNIT_ICON[t] || "•"}</span><div>
       <div class="nm">${esc(un.main)}</div><div class="muted" style="font-size:12px">${esc(un.sub)}</div><div class="txt">${esc(T(U.text))}</div>
       <div>${U.tiger ? `<span class="badge tiger">${T("🐯 Tiger's Heart +30% in Johor · Roar −7% to rivals")}</span>` : ""}${aff.includes(t) ? `<span class="badge">${T("Party speciality +20%")}</span>` : ""}${U.defBonus ? `<span class="badge">${T("Defence +{n}%", { n: Math.round(U.defBonus * 100) })}</span>` : ""}${U.morale ? `<span class="badge">${T("Morale")}</span>` : ""}${U.income ? `<span class="badge">${T("+{x}/mo", { x: rm(U.income) })}</span>` : ""}</div>
@@ -438,10 +449,11 @@ function openCampaign(from, to, ids) {
       <div class="result-line">${T("{odds} · about {n}%", { odds, n: Math.round(pv.ratio * 100) })}</div>
       <div class="kv"><span>${T("Expected swing if you win")}</span><b class="num">${T("{x} pts", { x: `+${pv.swing.toFixed(1)}` })}</b></div>
       <div class="kv"><span>${T("Your position in the seat now")}</span><b class="num">${T("{x} pts vs {party}", { x: `${lead >= 0 ? "+" : ""}${lead.toFixed(1)}`, party: esc(pname(dst.owner)) })}</b></div>
-      <div class="kv"><span>${T("Seat falls if you lead by")}</span><b class="num">${T("{x} pts", { x: R.FLIP_MARGIN })} ${pv.ratio > 0.5 && after >= R.FLIP_MARGIN ? `<span class="good">· ${T("within reach")}</span>` : ""}</b></div>
+      ${g.s.rules === "real" ? `<div class="kv"><span>${T("If you win")}</span><b>${T("support shifts now; the seat is decided at the ballot box")}</b></div>`
+        : `<div class="kv"><span>${T("Seat falls if you lead by")}</span><b class="num">${T("{x} pts", { x: R.FLIP_MARGIN })} ${pv.ratio > 0.5 && after >= R.FLIP_MARGIN ? `<span class="good">· ${T("within reach")}</span>` : ""}</b></div>`}
       <div class="kv"><span>${T("Muhibbah bonus")}</span><b>${mb ? `<span class="good">${T("+{n}% (every large community covered)", { n: Math.round(mb * 100) })}</span>` : `<span class="muted">${T("none")}</span>`}</b></div>
       <div class="kv"><span>${T("Cost")}</span><b class="num">${T("{x} · 1 action", { x: rm(cost) })}</b></div>
-      <div class="section">${T("Who marches")}</div>${all.map((u) => { const un = unitName(u.type); return `<div class="unit clickable ${chosen.has(u.id) ? "sel" : ""}" data-act="pick" data-id="${u.id}"><span class="ic">${UNIT_ICON[u.type] || "•"}</span><div><div class="nm">${esc(un.main)}<small>${esc(un.sub)}</small></div><div class="bar"><i style="width:${u.str}%"></i></div></div><span class="num muted">${T("pull {n}", { n: Math.round(R.unitPower(u, seat, me)) })}</span></div>`; }).join("")}
+      <div class="section">${T("Who marches")}</div>${all.map((u) => { const un = unitName(u.type, me, g.year()); return `<div class="unit clickable ${chosen.has(u.id) ? "sel" : ""}" data-act="pick" data-id="${u.id}"><span class="ic">${UNIT_ICON[u.type] || "•"}</span><div><div class="nm">${esc(un.main)}<small>${esc(un.sub)}</small></div><div class="bar"><i style="width:${u.str}%"></i></div></div><span class="num muted">${T("pull {n}", { n: Math.round(R.unitPower(u, seat, me)) })}</span></div>`; }).join("")}
       <div class="section">${esc(seat.name)}</div>${demoBar(seat.demo)}</div>
     <div class="modal-foot"><button class="btn" data-act="close">${T("Call it off")}</button><button class="btn gold" data-act="campaign-go" ${pv.att.length ? "" : "disabled"}>${T("Launch campaign")}</button></div>`, { onClose: () => (app.pending = null) });
 }
@@ -461,7 +473,7 @@ function battleHTML(g, b, title) {
 function partyModal(tab = "overview") {
   const g = app.game, me = g.s.player, inc = g.income(me), counts = g.seatCounts();
   const bloc = g.blocOf(me);
-  const tabs = [["overview", N("Overview")], ["parliament", N("Parliament & pacts")], ["mps", N("Your MPs")]];
+  const tabs = [["overview", N("Overview")], ["strategy", N("Manifesto & government")], ["parliament", N("Parliament & pacts")], ["mps", N("Your MPs")]];
   let body = "";
   if (tab === "overview") {
     const states = Object.entries(g.s.stateGov).map(([s, x]) => `<tr><td>${esc(stateName(s))}</td><td>${ptag(x.lead, 16)}</td><td class="muted">${x.partners.map((q) => esc(pname(q))).join(", ")}</td><td class="r">${g.stateSeats[s].filter((c) => g.st(c).owner === me).length} / ${g.stateSeats[s].length}</td></tr>`).join("");
@@ -476,11 +488,35 @@ function partyModal(tab = "overview") {
       <div class="section">${T("The states")}</div><table class="t"><tr><th>${T("State")}</th><th>${T("Government")}</th><th>${T("Partners")}</th><th class="r">${T("Your seats")}</th></tr>${states}</table>
       <div class="section">${T("Coalition")}</div><div class="note">${bloc === me ? T("You stand alone.") : T("You sit in <b>{bloc}</b> with {parties}. Allies do not contest each other and share one candidate per seat.", { bloc: esc(blocName(bloc)), parties: Object.keys(g.s.parties).filter((q) => q !== me && g.blocOf(q) === bloc && counts[q]).map((q) => esc(pname(q))).join(", ") || T("no other seated party") })}</div>
       ${bloc !== me ? `<button class="btn danger" style="margin-top:8px" data-act="leave-bloc">${T("Leave {bloc}", { bloc: esc(blocName(bloc)) })}</button>` : ""}`;
+  } else if (tab === "strategy") {
+    const P = g.s.parties[me], f = g.s.federal, lead = f.lead === me, ne = g.nextElection();
+    const cards = Object.entries(R.MANIFESTOS).map(([id, m]) => {
+      const nm = manifestoName(id); let up = 0, down = 0;
+      for (const c of g.codes) { const b = m.bonus(g.seat(c), lead || f.partners.includes(me)); if (b > 0) up++; else if (b < 0) down++; }
+      return `<button class="recruit-card manifesto" data-act="manifesto" data-id="${id}" aria-pressed="${P.manifesto === id}"><span class="ic">${P.manifesto === id ? "✔" : "○"}</span><div>
+        <div class="nm">${esc(nm.main)}</div><div class="muted" style="font-size:12px">${esc(nm.sub)}</div><div class="txt">${esc(T(m.text))}</div>
+        <div><span class="badge">${T("helps in {n} seats", { n: up })}</span>${down ? `<span class="badge bad-badge">${T("hurts in {n} seats", { n: down })}</span>` : ""}</div></div></button>`; }).join("");
+    const since = g.s.turn - (g.s.lastNational?.turn ?? 0);
+    body = `<div class="section">${T("Manifesto")}</div>
+      <p class="note">${T("What the party promises decides where it gains and where it pays on polling day. The first choice is free; a change of course costs 40 influence, and none is possible in the last three months before a general election.")}</p>
+      <div class="recruit-grid">${cards}</div>
+      <div class="section">${T("The Prime Minister's prerogatives")}</div>
+      ${lead ? `<p class="note">${g.s.dissolved ? T("Parliament is dissolved. Polling day is {date}.", { date: `<b>${esc(dl(g, g.s.nextNat))}</b>` }) : T("The Prime Minister picks the moment. Parliament must be dissolved by {date}; you may go to the country sooner, once it has sat for 18 months.", { date: `<b>${esc(dl(g, g.s.nextNat))}</b>` })}</p>
+        <div class="actions"><button class="btn" data-act="dissolve-ask" ${g.s.dissolved || since < 18 || g.s.nextNat - g.s.turn <= 2 ? "disabled" : ""}>${T("Dissolve Parliament")}</button>
+        <button class="btn" data-act="bantuan" ${P.funds < 200 || P.ap < 2 || g.s.turn - (g.s.cool.bantuan ?? -99) < 12 ? "disabled" : ""} title="${T("Cash aid for households, announced by the federal government. Once a year.")}">${T("Bantuan Rakyat")} · ${rm(200)} · ${T("2 actions")}</button></div>`
+        : `<p class="note">${T("Only the party that leads the federal government can dissolve Parliament or announce Bantuan Rakyat. Today that is {party}; the general election is due by {date}.", { party: `<b>${esc(pname(f.lead))}</b>`, date: `<b>${esc(dl(g, g.s.nextNat))}</b>` })}</p>`}
+      <div class="section">${T("Culaan")}</div>
+      <div class="kv"><span>${T("Seats you hold")}</span><b class="num">${counts[me] || 0}</b></div>
+      <div class="kv"><span>${T("Seats you would win if the rakyat voted today")}</span><b class="num">${g.projected(me)}</b></div>
+      <div class="kv"><span>${T("Putih · Kelabu · Hitam")}</span><b class="num">${["putih", "kelabu", "hitam"].map((k) => g.codes.filter((c) => g.standing(c, me).shade === k).length).join(" · ")}</b></div>
+      <p class="note">${ne.type === "state" ? T("Next: state elections, {date}.", { date: esc(dl(g, ne.turn)) }) : T("Next: the general election, {date}.", { date: esc(dl(g, ne.turn)) })}</p>`;
   } else if (tab === "parliament") {
     const rows = Object.keys(g.s.parties).filter((q) => counts[q] || q === me).sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).map((q) => {
       const b = g.blocOf(q), mood = g.s.mood[b] || 0, same = b === bloc, pact = !same && g.allied(me, q);
       const act = q === me || q === "BEBAS" ? "" : same ? `<span class="muted">${T("partner")}</span>` : pact ? `<button class="btn small danger" data-act="break-pact" data-party="${esc(q)}">${T("Break pact")}</button>` : `<button class="btn small" data-act="propose-pact" data-party="${esc(q)}" ${g.s.parties[me].inf < 40 ? "disabled" : ""}><span class="long">${T("Propose pact")}</span><span class="short">${T("Pact")}</span> · 40</button>`;
-      return `<tr class="${q === me ? "me" : ""}"><td>${ptag(q, 18)}</td><td class="hide-m">${b === q ? `<span class="muted">${T("alone")}</span>` : esc(blocName(b))}</td><td class="r num">${counts[q] || 0}</td><td title="${T("National mood")}">${mood > 1.2 ? `<span class="good">▲<span class="long"> ${T("rising")}</span></span>` : mood < -1.2 ? `<span class="bad">▼<span class="long"> ${T("sliding")}</span></span>` : `<span class="muted"><span class="long">${T("steady")}</span><span class="short">–</span></span>`}</td><td class="r">${act}</td></tr>`; }).join("");
+      const lc = q === me || same ? 0 : Math.round(g.lureChance(me, q));
+      const lure = lc ? ` <button class="btn small" data-act="lure" data-party="${esc(q)}" ${g.s.parties[me].inf < 80 || g.s.parties[me].ap < 2 ? "disabled" : ""} title="${T("Draw this party out of its coalition and into yours. 80 influence, 2 actions.")}">${T("Lure")} · ${lc}%</button>` : "";
+      return `<tr class="${q === me ? "me" : ""}"><td>${ptag(q, 18)}</td><td class="hide-m">${b === q ? `<span class="muted">${T("alone")}</span>` : esc(blocName(b))}</td><td class="r num">${counts[q] || 0}</td><td title="${T("National mood")}">${mood > 1.2 ? `<span class="good">▲<span class="long"> ${T("rising")}</span></span>` : mood < -1.2 ? `<span class="bad">▼<span class="long"> ${T("sliding")}</span></span>` : `<span class="muted"><span class="long">${T("steady")}</span><span class="short">–</span></span>`}</td><td class="r">${act}${lure}</td></tr>`; }).join("");
     const myMood = g.s.mood[bloc] || 0, P = g.s.parties[me];
     body = `<div class="section">${T("National mood")}</div>
       <div class="kv"><span>${T("The rakyat's mood towards {bloc}", { bloc: esc(blocName(bloc)) })}</span><b class="${myMood > 1.2 ? "good" : myMood < -1.2 ? "bad" : ""}">${myMood > 3.5 ? T("A wave is building") : myMood > 1.2 ? T("Warming") : myMood < -3.5 ? T("Angry") : myMood < -1.2 ? T("Cooling") : T("Steady")}</b></div>
@@ -488,7 +524,8 @@ function partyModal(tab = "overview") {
       <button class="btn" data-act="jelajah" ${P.inf < 60 || P.ap < 2 || myMood >= 6 ? "disabled" : ""}>${T("Jelajah nasional · 60 influence · 2 actions")}</button>
       <div class="section">${T("Parties")}</div>
       <p class="note">${T("A pact is a promise not to campaign against each other and to govern together. It costs 40 influence to propose, and a party you have fought in the last 18 months will rarely agree.")}</p>
-      <table class="t"><tr><th>${T("Party")}</th><th class="hide-m">${T("Coalition")}</th><th class="r">${T("Seats")}</th><th>${T("Mood")}</th><th class="r"></th></tr>${rows}</table>`;
+      <table class="t"><tr><th>${T("Party")}</th><th class="hide-m">${T("Coalition")}</th><th class="r">${T("Seats")}</th><th>${T("Mood")}</th><th class="r"></th></tr>${rows}</table>
+      <p class="note">${T("Lure: draw a junior partner out of its coalition and into yours, for 80 influence and 2 actions. A government that loses its majority this way falls without an election.")}</p>`;
   } else {
     const rows = g.seatsOf(me).map((c) => ({ c, i: g.st(c).mp })).sort((a, b) => g.stats(b.i).kar - g.stats(a.i).kar).map(({ c, i }) => { const p = g.person(i), s = g.stats(i);
       return `<tr class="clickable" data-act="goto" data-seat="${c}"><td>${avatar(g, i, me, 34)}</td><td><b>${esc(p.ballot)}</b><br><span class="muted">${esc(g.seat(c).name)}, ${esc(stateName(g.seat(c).state))}</span></td><td class="r num hide-m">${g.ageNow(p) || "—"}</td><td class="r num">${s.kar}</td><td class="r num">${s.pen}</td><td class="r num">${s.str}</td><td class="r num">${Math.round(g.loyalty(i))}</td></tr>`; }).join("");
@@ -501,7 +538,7 @@ function partyModal(tab = "overview") {
 
 // ------------------------------------------------------------------ end of month
 const withPartners = (list) => (list.length ? `<br><span class="muted">${T("with {parties}", { parties: list.map((q) => esc(pname(q))).join(", ") })}</span>` : "");
-const govLine = (e) => `${e.gov.majority ? T("{n} of {total} seats.", { n: e.gov.seats, total: e.total }) : T("{n} of {total} seats — a minority government.", { n: e.gov.seats, total: e.total })} ${e.gov.partners.length ? T("Partners: {parties}.", { parties: e.gov.partners.map((q) => esc(pname(q))).join(", ") }) : T("It governs alone.")} ${TN(e.changes.length, "1 seat changed hands.", "{n} seats changed hands.")}`;
+const govLine = (e, me) => { const lost = e.deposits?.[me] || 0; return `${e.changes.length >= e.total * 0.2 || (e.wave && e.changes.length >= e.total * 0.12) ? `<b>${T("A political tsunami.")}</b> ` : ""}${e.gov.hung ? `${T("A hung Parliament: no coalition won a majority on its own, and the government was settled at Istana Negara.")} ` : ""}${lost ? `${TN(lost, "Your candidate lost the deposit in 1 seat (−{x}).", "Your candidates lost their deposits in {n} seats (−{x}).", { x: rm(R.DEPOSIT * lost) })} ` : ""}${e.gov.majority ? T("{n} of {total} seats.", { n: e.gov.seats, total: e.total }) : T("{n} of {total} seats — a minority government.", { n: e.gov.seats, total: e.total })} ${e.gov.partners.length ? T("Partners: {parties}.", { parties: e.gov.partners.map((q) => esc(pname(q))).join(", ") }) : T("It governs alone.")} ${TN(e.changes.length, "1 seat changed hands.", "{n} seats changed hands.")}`; };
 const changesHTML = (g, e, me) => (e.changes.length ? `<div class="section">${T("Seats that changed hands")}</div><div class="note">${e.changes.slice(0, 60).map((x) => `${esc(g.seat(x.c).name)} <span class="muted">(${esc(pname(x.from))} → </span><b style="color:${x.to === me ? "var(--good)" : x.from === me ? "var(--bad)" : "inherit"}">${esc(pname(x.to))}</b><span class="muted">)</span>`).join(" · ")}</div>` : "");
 const stateNote = () => T("The party leading a state government collects most of that state's revenue. Seats in Parliament do not change hands in a state election.");
 function electionHTML(g, e) {
@@ -517,7 +554,7 @@ function electionHTML(g, e) {
   const govSet = new Set([e.gov.lead, ...e.gov.partners]);
   return `<div class="modal-head"><div><div class="kicker">${esc(edate(g, e))} · ${T("General election")}</div><h2>${T("{party} forms the government", { party: esc(pname(e.gov.lead)) })}</h2></div></div><div class="modal-body">
     <div class="stack" style="height:16px;margin-top:12px">${parties.map((p) => `<i style="width:${((e.after[p] || 0) * 100) / e.total}%;background:${partyColor(p)}" title="${esc(pname(p))} ${e.after[p] || 0}"></i>`).join("")}</div>
-    <p class="note">${govLine(e)}</p>
+    <p class="note">${govLine(e, me)}</p>
     <table class="t"><tr><th>${T("Party")}</th><th class="r hide-m">${T("Before")}</th><th class="r">${T("Now")}</th><th class="r">${T("Change")}</th><th></th></tr>${parties.map((p) => { const d = (e.after[p] || 0) - (e.before[p] || 0); return `<tr class="${p === me ? "me" : ""}"><td>${ptag(p, 18)}</td><td class="r num hide-m">${e.before[p] || 0}</td><td class="r num"><b>${e.after[p] || 0}</b></td><td class="r num ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}">${d > 0 ? "+" : ""}${d}</td><td>${p === e.gov.lead ? `<span class="badge">${T("leads government")}</span>` : govSet.has(p) ? `<span class="badge">${T("in government")}</span>` : ""}</td></tr>`; }).join("")}</table>
     ${changesHTML(g, e, me)}</div>
     <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`;
@@ -588,7 +625,7 @@ function electionNight(g, e, onClose) {
       }
       $("#en-ticker").hidden = true;
       $("#en-title").textContent = T("{party} forms the government", { party: pname(e.gov.lead) });
-      $("#en-final").innerHTML = `<p class="note">${govLine(e)}</p>${changesHTML(g, e, me)}`;
+      $("#en-final").innerHTML = `<p class="note">${govLine(e, me)}</p>${changesHTML(g, e, me)}`;
     } else {
       document.querySelectorAll(".en-table tr.pending").forEach((r) => r.classList.remove("pending"));
       $("#en-title").textContent = T("State elections");
@@ -649,11 +686,23 @@ async function endMonth() {
   const queue = [];
   const mine = r.battles.filter((b) => b.defender === me || (b.pujuk && g.s.log.slice(-30).some((l) => l.type === "flip" && l.seats?.[0] === b.to && l.parties?.includes(me))));
   const flips = r.battles.filter((b) => (b.flipped || b.pujuk) && !mine.includes(b));
-  if (mine.length || r.event || flips.length) {
+  const by = r.byelection;
+  if (mine.length || r.event || flips.length || r.vacancy || by) {
     queue.push(`<div class="modal-head"><div><div class="kicker">${T("Monthly report")}</div><h2>${esc(dl(g))}</h2></div></div><div class="modal-body">
       ${r.event ? `<div class="section">${T("Event")}</div><p>${T("<b>{title}.</b> {text}", { title: esc(say(r.event.title)), text: esc(say(r.event.text)) })}</p>` : ""}
+      ${by ? `<div class="section">${T("By-election result")}</div><div class="result-line" style="${by.party === me ? "" : by.from === me ? "color:var(--bad)" : ""}">${by.gain ? T("{party} takes {seat} from {old}", { party: esc(pname(by.party)), seat: esc(g.seat(by.c).name), old: esc(pname(by.from)) }) : T("{party} holds {seat}", { party: esc(pname(by.party)), seat: esc(g.seat(by.c).name) })}</div>
+        <div class="kv"><span>${T("New MP")}</span><b>${esc(g.person(by.mp).ballot)}</b></div><div class="kv"><span>${T("Share of the vote")}</span><b class="num">${T("{x}% · majority {y} pts", { x: by.pct.toFixed(1), y: by.margin.toFixed(1) })}</b></div>` : ""}
+      ${r.vacancy ? `<div class="section">${T("By-election called")}</div><p>${T("The seat of <b>{seat}</b> has fallen vacant. Polling is in two months, and every party will treat it as a verdict on the national mood.", { seat: esc(g.seat(r.vacancy.c).name) })}</p>` : ""}
       ${mine.map((b) => battleHTML(g, b, T("Rivals campaign in {seat}", { seat: esc(g.seat(b.to).name) }))).join("")}
       ${flips.length ? `<div class="section">${T("Elsewhere")}</div><div class="note">${flips.map((b) => T("{seat} falls to {party}", { seat: esc(g.seat(b.to).name), party: esc(pname(b.attacker)) })).join(" · ")}</div>` : ""}</div>
+      <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`);
+  }
+  if (r.fall) {
+    const f = r.fall;
+    queue.push(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))} · Dewan Rakyat</div><h2>${f.reshuffle ? T("The government is rebuilt") : T("The government falls")}</h2></div></div><div class="modal-body help" style="text-align:center">
+      <div style="margin:14px 0">${logo(f.lead, 84)}</div>
+      <p style="font-size:16px">${f.reshuffle ? T("{party} lost its majority in the Dewan Rakyat and has rebuilt its government with new partners.", { party: esc(pname(f.old)) }) : T("{old} has lost its majority in the Dewan Rakyat. With statutory declarations from {n} of {total} MPs, {party} is sworn in at Istana Negara.", { old: esc(pname(f.old)), party: `<b>${esc(pname(f.lead))}</b>`, n: f.seats, total: f.total })}</p>
+      <p class="muted">${f.partners.length ? T("Partners: {parties}.", { parties: f.partners.map((q) => esc(pname(q))).join(", ") }) : T("It governs alone.")}</p></div>
       <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`);
   }
   if (r.election) queue.push({ election: r.election });
@@ -675,9 +724,9 @@ const acts = {
   new: () => showScenarios(), title: () => { closeModal(); showTitle(); }, continue: () => continueGame(),
   scenario: (d) => showParties(d.id), start: (d) => startGame(d.id, d.party),
   difficulty: (d) => { app.difficulty = Number(d.d); document.querySelectorAll('[data-act="difficulty"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d.d)); },
-  help: () => modal(helpHTML(), { wide: true }), close: () => closeModal(),
+  help: () => modal(helpHTML(app.game?.s.player, app.game?.year()), { wide: true }), close: () => closeModal(),
   menu: () => modal(`<div class="modal-head"><div><div class="kicker">Tiga Negara</div><h2>${T("Menu")}</h2></div><button class="icon-btn" data-act="close">✕</button></div>
-    <div class="modal-body"><p class="note">${T("The game saves itself at the end of every month, in this browser.")}</p>
+    <div class="modal-body"><p class="note">${T("The game saves itself at the end of every month, in this browser.")}${app.game ? ` ${T("Rules: {name}.", { name: app.game.s.rules === "real" ? T("Realistic") : T("Three Kingdoms") })}` : ""}</p>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Language")}</span>${langSeg()}</div>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Animation")}</span><div class="seg">${[["on", N("Full")], ["fast", N("Fast")], ["off", N("Off")]].map(([k, n]) => `<button data-act="anim" data-m="${k}" aria-pressed="${app.anim === k}">${T(n)}</button>`).join("")}</div>
       <span class="muted">${T("Tap the map or press Space to skip one that is playing.")}</span></div></div>
@@ -708,7 +757,7 @@ const acts = {
     if (r.ok) { toast(say(r.msg), true); save(); refresh(); seatFx(c, "✗", "#ff9a80"); } else report(r);
   },
   "recruit-open": () => openRecruit(),
-  recruit: (d) => { const r = app.game.recruit(app.game.s.player, app.sel, d.type); if (report(r)) { closeModal(); seatFx(app.sel, `${UNIT_ICON[d.type] || ""} ${unitName(d.type).main}`, "#ecd08e"); } },
+  recruit: (d) => { const r = app.game.recruit(app.game.s.player, app.sel, d.type); if (report(r)) { closeModal(); seatFx(app.sel, `${UNIT_ICON[d.type] || ""} ${unitName(d.type, app.game.s.player, app.game.year()).main}`, "#ecd08e"); } },
   target: () => enterTargeting(), "cancel-target": () => leaveTargeting(),
   "attack-from": (d) => openCampaign(d.from, app.sel),
   pick: (d) => { const p = app.pending; if (!p) return; const id = Number(d.id); p.chosen.has(id) ? p.chosen.delete(id) : p.chosen.add(id); const { from, to, chosen } = p; modal.onClose = null; openCampaign(from, to, [...chosen]); },
@@ -736,6 +785,15 @@ const acts = {
   "propose-pact": (d) => { const r = app.game.proposePact(app.game.s.player, d.party); toast(say(r.msg), !r.ok || !r.success); save(); refresh(); partyModal("parliament"); },
   "break-pact": (d) => { const r = app.game.breakPact(app.game.s.player, d.party); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("parliament"); },
   jelajah: () => { const r = app.game.jelajah(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("parliament"); },
+  rules: (d) => { app.rules = d.r; document.querySelectorAll('[data-act="rules"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === d.r)); const n = $("#rules-note"); if (n) n.textContent = rulesNote(); },
+  manifesto: (d) => { const r = app.game.setManifesto(app.game.s.player, d.id); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("strategy"); },
+  "dissolve-ask": () => { const g = app.game; modal(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Dissolve Parliament?")}</h2></div></div>
+    <div class="modal-body help"><p>${T("You will advise the Yang di-Pertuan Agong to dissolve Parliament. Polling day will be {date}, two months from now, and every seat will be contested.", { date: `<b>${esc(dl(g, g.s.turn + 2))}</b>` })}</p>
+    <p class="muted">${T("Your culaan today: {n} of {total} seats.", { n: g.projected(g.s.player), total: g.codes.length })}</p></div>
+    <div class="modal-foot"><button class="btn" data-act="party-tab" data-tab="strategy">${T("Not yet")}</button><button class="btn gold" data-act="dissolve">${T("Dissolve Parliament")}</button></div>`); },
+  dissolve: () => { const r = app.game.dissolve(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("strategy"); },
+  bantuan: () => { const r = app.game.bantuan(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("strategy"); },
+  lure: (d) => { const r = app.game.lure(app.game.s.player, d.party); toast(say(r.msg), !r.ok || !r.success); save(); refresh(); partyModal("parliament"); },
   "leave-bloc": () => { const r = app.game.leaveBloc(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("overview"); },
   auto: () => { const n = app.game.autoManage(app.game.s.player); toast(n ? TN(n, "Your organising secretary carried out 1 order.", "Your organising secretary carried out {n} orders.") : T("Nothing useful left to do this month.")); save(); refresh(); },
   end: () => endMonth(),

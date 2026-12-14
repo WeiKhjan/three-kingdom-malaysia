@@ -9,7 +9,8 @@ for (const id of ids) {
   const sc = JSON.parse(fs.readFileSync(`${root}data/scenarios/${id}.json`));
   const map = JSON.parse(fs.readFileSync(`${root}data/maps/${sc.delim}.json`));
   const player = Object.entries(sc.parties).filter(([p, m]) => m.won && p !== "BEBAS").sort((a, b) => a[1].won - b[1].won)[0][0];
-  const g = new Game(sc, map, null, { player, seed: 42 });
+  const g = new Game(sc, map, null, { player, seed: 42, rules: process.env.RULES || "real" });
+  let falls = 0, reshuffles = 0, prk = 0, prkGain = 0, early = 0;
   const start = g.seatCounts();
   let flips = 0, battles = 0;
   const line = [];
@@ -18,6 +19,9 @@ for (const id of ids) {
     const r = g.endTurn();
     battles += r.battles.length;
     flips += r.battles.filter((b) => b.flipped || b.pujuk).length;
+    if (r.fall) { if (r.fall.reshuffle) reshuffles++; else falls++; }
+    if (r.byelection) { prk++; if (r.byelection.gain) prkGain++; }
+    if (r.election?.type === "national" && (t + 1) % 60 !== 0) early++;
     if (r.election?.type === "national") line.push(`${g.year()}: gov ${r.election.gov.lead}+${r.election.gov.partners.length} (${r.election.gov.seats}), ${r.election.changes.length} seats changed`);
     for (const c of g.codes) {
       const sup = g.st(c).sup; const tot = Object.values(sup).reduce((a, b) => a + b, 0);
@@ -27,6 +31,6 @@ for (const id of ids) {
   }
   const end = g.seatCounts();
   const funds = Object.entries(g.s.parties).filter(([p]) => end[p]).map(([p, P]) => `${p}:${Math.round(P.funds)}`).join(" ");
-  console.log(`${id} start ${JSON.stringify(start)}\n   end   ${JSON.stringify(end)}\n   battles ${battles}, flips ${flips}; ${line.join(" | ")}\n   funds ${funds}`);
+  console.log(`${id} start ${JSON.stringify(start)}\n   end   ${JSON.stringify(end)}\n   battles ${battles}, flips ${flips}; ${line.join(" | ")}\n   governments fallen ${falls}, rebuilt ${reshuffles}; by-elections ${prk} (${prkGain} gains); early general elections ${early}\n   funds ${funds}`);
 }
 process.exit(failed ? 1 : 0);

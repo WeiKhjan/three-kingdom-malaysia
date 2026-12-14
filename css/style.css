@@ -82,7 +82,7 @@ h1, h2, h3, .serif { font-family: var(--serif); }
 .ap-pips i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 4px rgba(236,208,142,.7); }
 .ap-pips i.off { background: rgba(255,255,255,.12); box-shadow: none; }
 .spacer { flex: 1; min-width: 0; }
-.turn { font-family: var(--serif); color: var(--ink-dim); font-size: 13px; white-space: nowrap; text-align: right; line-height: 1.2; }
+.turn { font-family: var(--serif); color: var(--ink-dim); font-size: 13px; white-space: nowrap; text-align: right; line-height: 1.2; max-width: 30vw; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .turn b { color: var(--gold-bright); font-size: 15px; }
 .turn .soon { color: #ffb27a; }
 .tb-buttons { display: flex; gap: 6px; }
@@ -249,7 +249,7 @@ body { touch-action: manipulation; }
   .yields { grid-column: 3 / -1; gap: 10px; min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-end; }
   .yields::-webkit-scrollbar, .lens-dock::-webkit-scrollbar { display: none; }
   .yield .val { font-size: 14px; } .ap-pips i { width: 7px; height: 7px; }
-  .turn { grid-column: 1 / 3; grid-row: 2; text-align: left; font-size: 12px; line-height: 1.15; white-space: normal; }
+  .turn { grid-column: 1 / 3; grid-row: 2; text-align: left; font-size: 12px; line-height: 1.15; white-space: normal; max-width: none; }
   .turn b { font-size: 13px; }
   .tb-buttons { grid-column: 3 / -1; grid-row: 2; justify-content: flex-end; }
   .tb-buttons .btn { padding: 5px 10px; min-height: 36px; }
@@ -410,3 +410,11 @@ html:lang(ta) .ip-head h2, html:lang(ta) .modal-head h2 { line-height: 1.3; }
   table.t .btn.small { white-space: normal; padding-left: 7px; padding-right: 7px; }
   html:lang(ta) table.t td, html:lang(ta) table.t th { padding-left: 3px; padding-right: 3px; }
 }
+/* ---------- culaan, by-elections, manifestos */
+.chip.culaan-putih { background: #efe6cf; color: #1b1408; border-color: #fff4d2; font-weight: 600; }
+.chip.culaan-kelabu { background: #8f979f; color: #0f1418; border-color: #b9c0c7; font-weight: 600; }
+.chip.culaan-hitam { background: #101317; color: #d9d2bd; border-color: #5a626b; font-weight: 600; }
+.chip.prk { background: linear-gradient(180deg, #e3c477, #a9843c); color: #1b1408; border-color: #f3dfa6; font-weight: 700; }
+.recruit-card.manifesto[aria-pressed="true"] { border-color: var(--gold-bright); background: linear-gradient(180deg, rgba(90,74,36,.55), rgba(40,33,16,.55)); }
+.recruit-card.manifesto .ic { font-size: 20px; color: var(--gold-bright); }
+.badge.bad-badge { color: var(--bad); border-color: rgba(240,138,114,.6); }

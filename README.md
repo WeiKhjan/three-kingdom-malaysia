@@ -23,12 +23,47 @@ Then open `http://localhost:8000`.
    PKR, Amanah, Bersatu, Gerakan, Semangat 46, the Socialist Front and the rest.
 3. **Play month by month.** One round is one month, twelve rounds a year.
    * 30 months after the start, and every five years after that, the **state elections** decide who governs each state.
-   * Every 60 months the **general election** decides every seat and who forms the federal government.
-   * Between elections, a seat changes hands when a campaign leaves you at least 8 points ahead:
-     the MP crosses the floor, or a by-election is forced. From October 2022 the anti-hopping
-     law applies, so only by-elections remain.
+   * A Parliament lasts at most 60 months. The **general election** decides every seat and who
+     forms the federal government. The Prime Minister may dissolve Parliament early, any time
+     after 18 months, and polling follows two months later.
+   * A government lasts only while it commands a majority. If partners walk out or MPs cross
+     the floor, it falls without an election and whoever has the numbers is sworn in.
+   * When a seat falls vacant there is a **by-election** two months later.
 
-You win by leading the federal government after a general election.
+You win by leading the federal government, whether you get there at a general election or by
+gathering a majority in the Dewan Rakyat.
+
+### Two sets of rules
+
+Chosen when you pick your party.
+
+* **Realistic** (the default). Seats change hands only when the rakyat vote, in a general
+  election or a by-election, or when an MP crosses the floor (impossible from October 2022,
+  when the anti-hopping law applies). Campaigns between elections build the support that is
+  counted on polling day.
+* **Three Kingdoms.** All of the above, and a seat also falls at once when a winning campaign
+  leaves you at least 8 points ahead, as a province falls to an army.
+
+### The politics
+
+The game was re-examined from the point of view of someone who has actually run for office in
+Malaysia, and these are the things that were added so that it rings true:
+
+| Feature | In the game |
+| --- | --- |
+| Culaan | The canvass. A map lens and a chip on every seat show where your side stands: *putih* (ahead by 10 points or more), *kelabu* (in play), *hitam* (out of reach). The top bar counts the seats you would win today. |
+| Manifesto | Five platforms: cost of living, rural development, faith-race-and-homeland, a Malaysia for all, reform and integrity. Each gains votes in some seats and loses them in others. None wins both the Malay heartland and the mixed towns, and reform is awkward once you are in government. |
+| Dissolution | The party that leads the federal government picks the election date. |
+| Bantuan Rakyat | Once a year the federal government can announce cash aid, which warms the national mood. |
+| Peruntukan | Development is cheaper in seats on the government side. |
+| Confidence | A government without a majority falls. A junior partner can be lured out of a rival coalition, and enough statutory declarations make a new Prime Minister. |
+| By-elections | A vacancy now and then, most often in a marginal seat. The result moves the national mood. |
+| Corners | Every seat is a straight fight, three-cornered or multi-cornered. A split opposition lets the incumbent through. |
+| Deposits | A candidate who polls under one-eighth of the vote loses the RM10,000 deposit. |
+| Tsunami | Most elections confirm the map. Now and then the swing becomes a wave and safe seats fall. |
+| Wings and PACA | Wanita and Pemuda appear under each party's real wing names (Kaum Ibu UMNO before 1971, Dewan Muslimat PAS, DAPSY, Angkatan Muda Keadilan, Srikandi and Armada Bersatu). Polling and counting agents protect the vote of the party that holds the seat. |
+
+Sabah and Sarawak are not on the map. A majority is counted among the Peninsula's seats only.
 
 ### What you do with your turn
 
@@ -40,6 +75,9 @@ You win by leading the federal government after a general election.
 | Ceramah | A rally in a seat that is close, for a quick lift before polling day. |
 | Win over the MP | Persuade a rival MP to cross the floor (until the anti-hopping law). |
 | Pacts | Agree with another coalition not to fight each other and to govern together. |
+| Lure | Draw a junior partner out of a rival coalition and into yours. |
+| Manifesto | Choose the platform the party fights the election on. |
+| Dissolve Parliament, Bantuan Rakyat | Only for the party that leads the federal government. |
 | Jelajah nasional | A national roadshow that spends influence to lift the national mood for your coalition. |
 
 Each party is led by its real leader of that election (president, chairman or secretary-general),
@@ -75,7 +113,8 @@ A unit can only be raised where its community or livelihood is present, and it i
 among its own voters.
 
 * **Core**, available everywhere: Petugas (party workers), Penceramah (speakers), Pasukan Poster,
-  the party newspaper (until 2012) and Pasukan Siber (from 2008).
+  the party newspaper (until 2012), Pasukan Siber (from 2008), the Wanita and Pemuda wings, and
+  PACA (polling and counting agents).
 * **Community**, by the electoral roll of the seat: Pasukan Kompang, Jemaah Surau and Perguruan
   Silat in Malay-majority seats; Lion Dance troupes, Kopitiam circles, Huiguan (clan
   associations) and New Village committees in Chinese communities; Estate unions, Urumi Melam
@@ -119,7 +158,8 @@ node tests/sim.mjs
 ```
 
 Plays every scenario for ten years with all parties under computer control and checks the
-game state stays consistent. `node tests/sim.mjs GE-12 240` plays one scenario for 240 months.
+game state stays consistent. `node tests/sim.mjs GE-12 240` plays one scenario for 240 months,
+and `RULES=classic node tests/sim.mjs` uses the Three Kingdoms rules.
 
 ## Credits and licences
 

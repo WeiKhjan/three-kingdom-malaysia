@@ -28,6 +28,7 @@ for (const v of Object.values(R.CLS_NAME)) add(v, undefined, "seat type");
 for (const v of Object.values(R.TAG_INFO)) { add(v.name, undefined, "seat tag"); add(v.note, undefined, "seat tag note"); }
 for (const v of R.DEV_EN) add(v, undefined, "development track");
 for (const v of R.DEV_TEXT) add(v, undefined, "development track");
+for (const m of Object.values(R.MANIFESTOS)) { add(m.en, undefined, `manifesto (Malay name: ${m.name})`); add(m.text, undefined, `manifesto description: ${m.name}`); }
 for (const [id, u] of Object.entries(R.UNITS)) { add(u.en, undefined, `unit name (Malay name: ${u.name})`); add(u.text, undefined, `unit description: ${u.name}`); }
 
 // 3. scenario data: titles, notes, names

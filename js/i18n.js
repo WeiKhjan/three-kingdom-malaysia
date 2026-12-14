@@ -1,7 +1,7 @@
 // Languages. English text is the key; js/i18n/<lang>.js maps each English string to its translation.
 // Seat names and people's names are proper nouns and stay as they appear on the ballot.
 import { PARTY_STYLE } from "./logos.js";
-import { UNITS, DEV_NAMES, DEV_EN } from "./game/rules.js";
+import { UNITS, DEV_NAMES, DEV_EN, MANIFESTOS, wingName } from "./game/rules.js";
 
 export const LANGS = [
   { id: "ms", label: "BM", name: "Bahasa Melayu", tag: "ms" },
@@ -60,7 +60,7 @@ function val(x) {
   if ("p" in x) return x.p ? pname(x.p) : "—";
   if ("b" in x) return blocName(x.b);
   if ("st" in x) return stateName(x.st);
-  if ("u" in x) return unitName(x.u).main;
+  if ("u" in x) return unitName(x.u, x.w, x.y).main;
   if ("dev" in x) return devName(x.dev).main;
   if ("pm" in x) return tk(`${x.pm}.pm`, x.f);
   return String(x);
@@ -79,13 +79,22 @@ export function blocName(code) {
   return lang === "ms" ? c.bm || c.en : tk(`co.${code}`, c.en);
 }
 export const stateName = (s) => tk(`st.${s}`, s);
-// jentera keep their Malay names; other languages lead with a translation and keep the Malay name beside it
-export function unitName(type) {
+// jentera keep their Malay names; other languages lead with a translation and keep the Malay name beside it.
+// A party's women's and youth wings go by their real names (Wanita UMNO, DAPSY, Dewan Pemuda PAS ...).
+export function unitName(type, party, year) {
   const U = UNITS[type];
   if (!U) return { main: type, sub: "" };
-  if (lang === "en") return { main: U.name, sub: U.en };
-  if (lang === "ms") return { main: U.name, sub: "" };
-  return { main: t(U.en), sub: U.name };
+  const own = wingName(type, party, year) || U.name;
+  if (lang === "en") return { main: own, sub: U.en };
+  if (lang === "ms") return { main: own, sub: "" };
+  return { main: t(U.en), sub: own };
+}
+export function manifestoName(id) {
+  const m = MANIFESTOS[id];
+  if (!m) return { main: id, sub: "" };
+  if (lang === "en") return { main: m.name, sub: m.en };
+  if (lang === "ms") return { main: m.name, sub: "" };
+  return { main: t(m.en), sub: m.name };
 }
 export function devName(k) {
   if (lang === "en") return { main: DEV_NAMES[k], sub: DEV_EN[k] };
