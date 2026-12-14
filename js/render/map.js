@@ -10,6 +10,9 @@ function hexToRgb(h) {
 export function mix(a, b, t) { const x = hexToRgb(a), y = hexToRgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",")})`; }
 export function rgba(h, a) { return `rgba(${hexToRgb(h).join(",")},${a})`; }
 
+export const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+export const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
 export class MapView {
   constructor(canvas, { onSelect, onHover } = {}) {
     this.canvas = canvas;
@@ -27,13 +30,19 @@ export class MapView {
     this.hit = document.createElement("canvas").getContext("2d");
     this.dirty = true;
     this.t0 = performance.now();
+    this.fx = [];                      // running effects (marches, clashes, ripples)
+    this.held = new Map();             // code -> { fill, label } frozen while an animation plays
+    this.speed = 1;                    // animation speed; 0 switches animation off
+    this.skipAll = false;              // set when the player skips: later effects finish at once
+    this.tween = null;                 // camera flight
+    this.fade = null;                  // cross-fade from a snapshot of the previous frame
     this.bind();
-    const loop = () => { if (this.dirty || this.targets) this.draw(); requestAnimationFrame(loop); };
+    const loop = () => { if (this.dirty || this.targets || this.fx.length || this.tween || this.fade) this.draw(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     new ResizeObserver(() => this.resize()).observe(canvas);
     this.resize();
   }
-  setGeo(geo) { this.geo = geo; ensurePaths(geo); this.selected = this.hover = null; this.fit(); }
+  setGeo(geo) { this.geo = geo; ensurePaths(geo); this.selected = this.hover = null; this.held.clear(); this.fx = []; this.tween = this.fade = null; this.fit(); }
   invalidate() { this.dirty = true; }
   resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -65,15 +74,58 @@ export class MapView {
     }
     return null;
   }
-  focus(code, zoom = false) {
+  focus(code, zoom = false, animate = true) {
     const s = this.geo?.shapes[code];
     if (!s) return;
     const b = s.bbox;
-    if (zoom) this.cam.k = Math.max(this.cam.k, Math.min(this.minK * 9, 0.25 * Math.min(this.w, this.h) / Math.max(b[2] - b[0], b[3] - b[1], 0.02)));
-    this.cam.x = (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / this.cam.k;
-    this.cam.y = (b[1] + b[3]) / 2;
+    const k = zoom ? Math.max(this.cam.k, Math.min(this.minK * 9, 0.25 * Math.min(this.w, this.h) / Math.max(b[2] - b[0], b[3] - b[1], 0.02))) : this.cam.k;
+    const to = { k, x: (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / k, y: (b[1] + b[3]) / 2 + (this.pad.bottom - this.pad.top) / 2 / k };
     this.userMoved = true;
-    this.dirty = true;
+    if (animate) this.flyTo(to, 420); else { Object.assign(this.cam, to); this.tween = null; this.dirty = true; }
+  }
+  // ---- animation helpers
+  flyTo(to, ms = 500) {
+    if (!this.speed || this.skipAll) { Object.assign(this.cam, to); this.tween = null; this.dirty = true; return Promise.resolve(); }
+    this.tween?.done();
+    return new Promise((done) => { this.tween = { a: { ...this.cam }, b: to, t0: performance.now(), dur: ms / this.speed, done }; });
+  }
+  onScreen(code, margin = 30) {
+    const s = this.geo?.shapes[code];
+    if (!s) return false;
+    const [x, y] = this.toScreen(s.pt[0], s.pt[1]);
+    return x > this.pad.left + margin && x < this.w - this.pad.right - margin && y > this.pad.top + margin && y < this.h - this.pad.bottom - margin;
+  }
+  // Bring a group of seats into view, moving the camera only if one of them is off screen.
+  frame(codes, ms = 380) {
+    const ss = codes.map((c) => this.geo?.shapes[c]).filter(Boolean);
+    if (!ss.length || codes.every((c) => this.onScreen(c, 46))) return Promise.resolve();
+    const b = [Math.min(...ss.map((s) => s.bbox[0])), Math.min(...ss.map((s) => s.bbox[1])), Math.max(...ss.map((s) => s.bbox[2])), Math.max(...ss.map((s) => s.bbox[3]))];
+    const aw = this.w - this.pad.left - this.pad.right - 80, ah = this.h - this.pad.top - this.pad.bottom - 80;
+    const k = Math.max(this.minK, Math.min(this.cam.k, aw / (b[2] - b[0]), ah / (b[3] - b[1])));
+    this.userMoved = true;
+    return this.flyTo({ k, x: (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / k, y: (b[1] + b[3]) / 2 + (this.pad.bottom - this.pad.top) / 2 / k }, ms);
+  }
+  hold(codes) { for (const c of codes) if (!this.held.has(c) && this.geo?.shapes[c]) this.held.set(c, { fill: this.fill(c), label: this.label(c) }); }
+  holdAll() { if (this.geo) this.hold(Object.keys(this.geo.shapes)); }
+  release(codes) { if (codes) for (const c of codes) this.held.delete(c); else this.held.clear(); this.dirty = true; }
+  crossfade(ms = 320) {
+    if (!this.speed || !this.w || !this.canvas.width) return;
+    const img = document.createElement("canvas");
+    img.width = this.canvas.width; img.height = this.canvas.height;
+    img.getContext("2d").drawImage(this.canvas, 0, 0);
+    this.fade = { img, t0: performance.now(), dur: ms / this.speed, cam: { ...this.cam } };
+  }
+  // An effect is { dur, delay?, world?(ctx, k, p, view), screen?(ctx, p, view), end?() }. Resolves when it has played.
+  addFx(fx) {
+    if (!this.speed || this.skipAll || !this.geo) { fx.end?.(); this.dirty = true; return Promise.resolve(); }
+    return new Promise((done) => { fx.t0 = performance.now() + (fx.delay || 0) / this.speed; fx.dur = fx.dur / this.speed; fx.done = done; this.fx.push(fx); });
+  }
+  skipFx() {
+    this.skipAll = true;
+    const list = this.fx; this.fx = [];
+    for (const f of list) { f.end?.(); f.done(); }
+    if (this.tween) { const t = this.tween; this.tween = null; Object.assign(this.cam, t.b); t.done(); }
+    this.fade = null; this.dirty = true;
   }
   zoomAt(px, py, f) {
     const [wx, wy] = this.toWorld(px, py);
@@ -91,6 +143,7 @@ export class MapView {
     const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     c.addEventListener("pointerdown", (e) => {
       c.setPointerCapture(e.pointerId);
+      if (this.tween) { const t = this.tween; this.tween = null; t.done(); }
       pts.set(e.pointerId, pos(e));
       drag = pos(e); moved = 0;
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
@@ -134,6 +187,13 @@ export class MapView {
     const { ctx, geo } = this;
     this.dirty = false;
     if (!geo || !this.w) return;
+    const now = performance.now();
+    if (this.tween) {
+      const T = this.tween, p = Math.min(1, (now - T.t0) / T.dur), e = easeInOut(p);
+      this.cam.x = T.a.x + (T.b.x - T.a.x) * e; this.cam.y = T.a.y + (T.b.y - T.a.y) * e;
+      this.cam.k = T.a.k * Math.pow(T.b.k / T.a.k, e);
+      if (p >= 1) { this.tween = null; T.done(); }
+    }
     const dpr = this.dpr, k = this.cam.k;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // sea
@@ -148,7 +208,10 @@ export class MapView {
     ctx.strokeStyle = "rgba(150,210,235,.22)"; ctx.lineWidth = 7 / k; ctx.stroke(geo.coastPath);
     ctx.save(); ctx.translate(2.5 / k, 3.5 / k); ctx.fillStyle = "rgba(4,14,26,.55)"; ctx.fill(geo.landPath); ctx.restore();
     // seats
-    for (const s of Object.values(geo.shapes)) { ctx.fillStyle = this.fill(s.code); ctx.fill(s.path); }
+    for (const s of Object.values(geo.shapes)) { ctx.fillStyle = this.held.get(s.code)?.fill ?? this.fill(s.code); ctx.fill(s.path); }
+    // effects that paint the land itself (a seat changing colour, a flash)
+    const live = this.fx.filter((f) => now >= f.t0);
+    for (const f of live) if (f.world) { ctx.save(); f.world(ctx, k, Math.min(1, (now - f.t0) / f.dur), this); ctx.restore(); }
     // paper-like shading over the land
     ctx.save(); ctx.clip(geo.landPath);
     const [bx0, by0, bx1, by1] = geo.bounds;
@@ -190,7 +253,7 @@ export class MapView {
       const [sx, sy] = this.toScreen(s.pt[0], s.pt[1]);
       if (sx < -60 || sy < 0 || sx > this.w + 60 || sy > this.h + 20) continue;
       const wpx = (s.bbox[2] - s.bbox[0]) * k, hpx = (s.bbox[3] - s.bbox[1]) * k;
-      const L = this.label(s.code);
+      const L = this.held.get(s.code)?.label ?? this.label(s.code);
       if (!L) continue;
       const big = Math.min(wpx, hpx);
       const sel = s.code === this.selected || s.code === this.hover;
@@ -213,6 +276,17 @@ export class MapView {
         ctx.lineWidth = 3; ctx.strokeStyle = "rgba(8,12,18,.85)"; ctx.strokeText(text, sx, sy + r + fs / 2 + 4);
         ctx.fillStyle = sel ? "#fff3cf" : "#efe4c6"; ctx.fillText(text, sx, sy + r + fs / 2 + 4);
       }
+    }
+    // effects drawn over the map (marching columns, clashes, ripples)
+    for (const f of live) if (f.screen) { ctx.save(); f.screen(ctx, Math.min(1, (now - f.t0) / f.dur), this); ctx.restore(); }
+    if (this.fx.length) {
+      const over = this.fx.filter((f) => now - f.t0 >= f.dur);
+      if (over.length) { this.fx = this.fx.filter((f) => !over.includes(f)); for (const f of over) { f.end?.(); f.done(); } this.dirty = true; }
+    }
+    if (this.fade) {
+      const F = this.fade, p = (now - F.t0) / F.dur;
+      if (p >= 1 || F.cam.x !== this.cam.x || F.cam.y !== this.cam.y || F.cam.k !== this.cam.k || F.img.width !== this.canvas.width) this.fade = null;
+      else { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - easeOut(p); ctx.drawImage(F.img, 0, 0); ctx.globalAlpha = 1; }
     }
   }
 }

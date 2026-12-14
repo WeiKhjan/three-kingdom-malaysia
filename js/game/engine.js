@@ -639,7 +639,7 @@ export class Game {
   nationalElection() {
     const s = this.s;
     const before = this.seatCounts();
-    const changes = [];
+    const changes = [], results = [];
     const votes = {};
     const swing = this.electionSwing();
     for (const c of this.codes) {
@@ -648,6 +648,7 @@ export class Game {
       // the result becomes the new baseline of support in the seat
       for (const r of res) { const d = r.pct - Object.entries(st.sup).filter(([p]) => (p === "BEBAS" ? "BEBAS" : this.blocOf(p)) === r.bloc).reduce((a, [, v]) => a + v, 0); if (d > 0.5) this.shift(c, r.party, d * 0.6); }
       const w = res[0];
+      results.push({ c, party: w.party, from: st.owner, pct: w.pct, margin: w.pct - (res[1]?.pct || 0) });
       for (const r of res) votes[r.party] = (votes[r.party] || 0) + r.pct * this.seat(c).electors / 100;
       if (w.party !== st.owner) {
         const old = st.owner;
@@ -674,7 +675,7 @@ export class Game {
     for (const p of [gov.lead, ...gov.partners]) for (const q of [gov.lead, ...gov.partners]) {
       if (p < q && !this.allied(p, q)) s.pacts.push([this.blocOf(p), this.blocOf(q)]);
     }
-    const rep = { type: "national", date: this.dateLabel(), before, after, changes, gov, prevLead: prev.lead, votes, total: this.codes.length, swing: swing.nat };
+    const rep = { type: "national", date: this.dateLabel(), before, after, changes, results, gov, prevLead: prev.lead, votes, total: this.codes.length, swing: swing.nat };
     for (const b of Object.keys(s.mood)) s.mood[b] *= 0.4;
     s.lastNational = { turn: s.turn, after, gov };
     this.log("election", `GENERAL ELECTION ${this.year()}: ${gov.lead} leads the new federal government with ${gov.seats} of ${this.codes.length} seats${gov.majority ? "" : " (a minority)"}.`, { parties: [gov.lead] });

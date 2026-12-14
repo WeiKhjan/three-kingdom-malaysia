@@ -238,6 +238,11 @@ export const STARS = {
   SHFFP: { name: 'Devan Nair', demo: { party: 'PAP', year: 1964, born: 1923, ethnicity: 'Indian' },
     face: 'round', build: 0.6, hair: 'receding', glasses: 'rect', glassesColor: '#1c1c1f', facialHair: 'moustache', attire: 'shirt', attireColor: '#f1efe9' },
 
+  S2C9M: { name: 'Ramkarpal Singh', demo: { party: 'DAP', year: 2018, born: 1976, ethnicity: 'Other' },
+    ...BARE, hair: 'crew' },
+  BC9Q2: { name: 'Jagdeep Singh Deo', demo: { party: 'DAP', year: 2018, born: 1971, ethnicity: 'Other' },
+    ...BARE },
+
   // ───────────────────────── PAS ─────────────────────────
   '6W6HV': { name: 'Burhanuddin al-Helmy', demo: { party: 'PAS', year: 1959, born: 1911 },
     face: 'oval', build: 0.45, ...BLACK_SONGKOK, glasses: 'rect', glassesColor: '#1c1c1f', facialHair: 'moustache', attire: 'bajuMelayu', attireColor: '#e8e2d2' },

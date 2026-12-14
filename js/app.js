@@ -3,6 +3,7 @@ import { loadIndex, loadScenario, loadMap, loadJSON, decodeMap } from "./data.js
 import { Game } from "./game/engine.js";
 import * as R from "./game/rules.js";
 import { MapView, mix } from "./render/map.js";
+import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
 import { PARTY_STYLE, partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
 
@@ -12,6 +13,8 @@ const fmt = (n) => Math.round(n).toLocaleString("en-MY");
 const rm = (n) => `RM${fmt(n)}k`;
 const pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}%`;
 const SAVE_KEY = "tiga-negara-save-v1";
+const ANIM_KEY = "tiga-negara-anim";
+const ANIM_SPEED = { on: 1, fast: 2.2, off: 0 };
 const ETH = { M: "Malay", C: "Chinese", I: "Indian", A: "Orang Asli", O: "Other" };
 
 let avatarSVG = (p, o = {}) => {
@@ -21,7 +24,7 @@ let avatarSVG = (p, o = {}) => {
 };
 let logoFiles = new Set();
 
-const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, preview: null, newsOpen: true };
+const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
 window.__app = app;
 
 // ------------------------------------------------------------------ small render helpers
@@ -39,23 +42,77 @@ const statRow = (lab, v, title) => `<div class="stat-row" title="${esc(title)}">
 function toast(msg, bad = false) {
   const t = $("#toast");
   t.textContent = msg; t.classList.toggle("bad", bad); t.hidden = false;
+  replay(t);
   clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 3200);
 }
+// restart an element's CSS entrance animation
+function replay(el) { if (!el) return; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
 function modal(html, { wide = false, onClose = null } = {}) {
   const m = $("#modal"), card = m.querySelector(".modal-card");
+  const fresh = !modal.open;
   card.classList.toggle("wide", wide);
   card.innerHTML = html;
   m.hidden = false;
+  modal.open = true;
   modal.onClose = onClose;
   card.scrollTop = 0;
+  if (fresh) { replay(m); replay(card); }
 }
 function closeModal() {
   const m = $("#modal");
-  if (m.hidden) return;
-  m.hidden = true;
+  if (!modal.open) return;
+  m.hidden = true; modal.open = false;
+  clearInterval(modal.timer); cancelAnimationFrame(modal.raf); modal.timer = modal.raf = 0;
   const f = modal.onClose; modal.onClose = null;
   if (f) f();
 }
+// ---- animation settings and small helpers
+function setAnim(mode) {
+  app.anim = ANIM_SPEED[mode] === undefined ? "on" : mode;
+  try { localStorage.setItem(ANIM_KEY, app.anim); } catch { /* ignore */ }
+  if (app.view) app.view.speed = ANIM_SPEED[app.anim];
+  document.body.classList.toggle("anim-off", app.anim === "off");
+}
+const animOn = () => ANIM_SPEED[app.anim] > 0;
+const wait = (ms) => new Promise((r) => setTimeout(r, animOn() ? ms / ANIM_SPEED[app.anim] : 0));
+function beginBusy() { app.busy = true; app.view.skipAll = false; document.body.classList.add("busy"); }
+function endBusy() { app.busy = false; app.view.skipAll = false; document.body.classList.remove("busy"); }
+function skipAnim() { app.view.skipFx(); }
+function screenIn() {
+  const el = $("#screen").firstElementChild;
+  if (!el) return;
+  el.classList.add("screen-in");
+  el.querySelectorAll(".scn, .pty").forEach((c, i) => c.style.setProperty("--i", Math.min(i, 16)));
+  $("#screen").scrollTop = 0;
+}
+function monthBanner(text) {
+  if (!animOn()) return;
+  document.querySelector(".month-banner")?.remove();
+  const el = document.createElement("div");
+  el.className = "month-banner"; el.innerHTML = `<span>${esc(text)}</span>`;
+  document.body.appendChild(el);
+  el.addEventListener("animationend", (e) => { if (e.target === el) el.remove(); });
+  setTimeout(() => el.remove(), 2600);
+}
+// numbers in the top bar roll to their new value
+function rollNumbers() {
+  document.querySelectorAll("#topbar [data-roll]").forEach((el) => {
+    const key = el.dataset.roll, to = Number(el.dataset.v), from = app.nums[key];
+    app.nums[key] = to;
+    const show = (v) => (el.textContent = el.dataset.fmt === "rm" ? rm(v) : fmt(v));
+    if (from === undefined || from === to || !animOn()) return show(to);
+    const t0 = performance.now(), dur = 520 / ANIM_SPEED[app.anim];
+    el.classList.add(to > from ? "up" : "down");
+    const step = (now) => {
+      if (!el.isConnected) return;
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      show(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step); else el.classList.remove("up", "down");
+    };
+    show(from); requestAnimationFrame(step);
+  });
+}
+function seatFx(code, text, color) { if (code && app.view.onScreen(code, 0)) app.view.addFx(pulseFx(app.view, code, { text, color })); }
 const demoBar = (demo) => `<div class="stack">${R.COMMUNITIES.map((c, i) => `<i style="width:${demo[i]}%;background:${c.color}" title="${c.name} ${demo[i]}%"></i>`).join("")}</div>
   <div class="legend-row">${R.COMMUNITIES.map((c, i) => (demo[i] >= 0.5 ? `<span><i class="sw" style="background:${c.color}"></i>${c.name} <b>${demo[i] < 10 ? demo[i].toFixed(1) : Math.round(demo[i])}%</b></span>` : "")).join("")}</div>`;
 const unitIcons = (types) => types.map((t) => `<span title="${esc(R.UNITS[t].name)}">${UNIT_ICON[t] || "•"}</span>`).join("");
@@ -173,8 +230,9 @@ function enterGame(map) {
   app.geo = decodeMap(map); app.view.userMoved = false;
   app.view.pad = { left: 0, right: 0, top: 44, bottom: 0 };
   app.view.setGeo(app.geo); bindMap(app.game);
-  app.sel = null; app.mode = null; app.selUnits.clear(); app.lens = "control";
+  app.sel = null; app.mode = null; app.selUnits.clear(); app.lens = "control"; app.nums = {}; endBusy();
   hud(true); refresh();
+  if (animOn()) { const c = document.createElement("div"); c.className = "curtain"; document.body.appendChild(c); c.addEventListener("animationend", () => c.remove()); setTimeout(() => c.remove(), 1500); }
 }
 function hud(on) { for (const id of ["#topbar", "#news", "#lens-dock", "#legend"]) $(id).hidden = !on; if (!on) { $("#seat-panel").hidden = true; $("#mode-banner").hidden = true; } }
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(app.game.s)); } catch { /* storage full or blocked */ } }
@@ -200,15 +258,19 @@ function renderTopbar() {
   $("#topbar").innerHTML = `<button class="brand" data-act="menu" title="Menu"><span class="brand-emblem">三</span><span class="brand-text">Tiga Negara</span></button>
     <button class="tb-party" data-act="party" title="Party headquarters">${logo(p, 26)}<span class="nm">${esc(pname(p))}</span></button>
     <div class="yields">
-      <span class="yield" title="Party funds. Monthly: seats ${rm(inc.seats + inc.base)}, state governments ${rm(inc.state)}, federal government ${rm(inc.federal)}, jentera ${rm(inc.units)}, upkeep −${rm(inc.upkeep)}"><span class="lab">Funds</span><span class="val">${rm(P.funds)}</span><span class="sub ${inc.net >= 0 ? "good" : "bad"}">${inc.net >= 0 ? "+" : "−"}${fmt(Math.abs(inc.net))}</span></span>
-      <span class="yield" title="Influence: spent on winning over MPs and on pacts"><span class="lab">Influence</span><span class="val">${fmt(P.inf)}</span></span>
-      <span class="yield" title="Seats held in the Peninsula"><span class="lab">Seats</span><span class="val">${counts[p] || 0}</span><span class="sub muted">/ ${g.codes.length}</span></span>
-      <span class="yield" title="Action points left this month"><span class="lab">Actions</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? "" : "off"}"></i>`).join("")}</span></span>
+      <span class="yield" title="Party funds. Monthly: seats ${rm(inc.seats + inc.base)}, state governments ${rm(inc.state)}, federal government ${rm(inc.federal)}, jentera ${rm(inc.units)}, upkeep −${rm(inc.upkeep)}"><span class="lab">Funds</span><span class="val" data-roll="funds" data-fmt="rm" data-v="${Math.round(P.funds)}">${rm(P.funds)}</span><span class="sub ${inc.net >= 0 ? "good" : "bad"}">${inc.net >= 0 ? "+" : "−"}${fmt(Math.abs(inc.net))}</span></span>
+      <span class="yield" title="Influence: spent on winning over MPs and on pacts"><span class="lab">Influence</span><span class="val" data-roll="inf" data-v="${Math.round(P.inf)}">${fmt(P.inf)}</span></span>
+      <span class="yield" title="Seats held in the Peninsula"><span class="lab">Seats</span><span class="val" data-roll="seats" data-v="${counts[p] || 0}">${counts[p] || 0}</span><span class="sub muted">/ ${g.codes.length}</span></span>
+      <span class="yield" title="Action points left this month"><span class="lab">Actions</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? (i >= (app.nums.ap ?? 99) ? "gain" : "") : i < (app.nums.ap ?? 0) ? "off spent" : "off"}"></i>`).join("")}</span></span>
     </div><div class="spacer"></div>
     <div class="turn"><b>${esc(g.dateLabel())}</b><br><span class="${ne.in <= 6 ? "soon" : ""}">${ne.type === "national" ? "General election" : "State elections"} in ${ne.in} month${ne.in === 1 ? "" : "s"}</span></div>
     <div class="tb-buttons"><button class="btn" data-act="auto" title="Let your organising secretary spend the remaining action points on defence and development">Delegate</button>
       <button class="btn" data-act="help" title="How to play">?</button>
       <button class="btn gold" data-act="end" title="End the month (E)">End month</button></div>`;
+  const date = g.dateLabel();
+  if (app.nums.date !== undefined && app.nums.date !== date) $("#topbar .turn b")?.classList.add("tick");
+  app.nums.date = date; app.nums.ap = P.ap;
+  rollNumbers();
 }
 function renderNews() {
   const g = app.game, el = $("#news");
@@ -222,10 +284,13 @@ function renderLens() {
   $("#legend").innerHTML = `<div class="legend-row">${legendHTML(app.game)}</div>`;
 }
 function selectSeat(code, focus = false) {
+  const changed = code !== app.sel, wasOpen = !$("#seat-panel").hidden;
   app.sel = code; app.selUnits.clear();
   app.view.selected = code;
+  renderSeat();
   if (code && focus) app.view.focus(code, true);
-  renderSeat(); app.view.invalidate();
+  if (code && changed && wasOpen) { const el = $("#seat-panel"); el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
+  app.view.invalidate();
 }
 
 function renderSeat() {
@@ -427,13 +492,131 @@ function electionHTML(g, e) {
     ${e.changes.length ? `<div class="section">Seats that changed hands</div><div class="note">${e.changes.slice(0, 60).map((x) => `${esc(g.seat(x.c).name)} <span class="muted">(${esc(pname(x.from))} → </span><b style="color:${x.to === me ? "var(--good)" : x.from === me ? "var(--bad)" : "inherit"}">${esc(pname(x.to))}</b><span class="muted">)</span>`).join(" · ")}</div>` : ""}</div>
     <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`;
 }
-function endMonth() {
+// Election night: seats are declared one at a time, safest first, on a small map of the peninsula.
+function electionNight(g, e, onClose) {
+  const me = g.s.player, v = app.view, geo = app.geo, speed = ANIM_SPEED[app.anim] || 1;
+  const national = e.type === "national";
+  const done = () => { v.crossfade(300); v.release(); refresh(); };
+  if (!animOn()) { done(); return modal(electionHTML(g, e), { wide: true, onClose }); }
+  const colour = new Map(), flash = new Map(), BLANK = "#27323f";
+  let steps, total, parties = [], counts = {}, majority = 0;
+  if (national) {
+    const jitter = (c) => (c.split("").reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7) / 997) * 14;
+    steps = e.results.slice().sort((a, b) => (b.margin - (b.party !== b.from ? 18 : 0) + jitter(b.c)) - (a.margin - (a.party !== a.from ? 18 : 0) + jitter(a.c)));
+    total = e.total; majority = Math.floor(total / 2) + 1;
+    parties = [...new Set([...Object.keys(e.before), ...Object.keys(e.after)])].filter((p) => (e.before[p] || 0) + (e.after[p] || 0) > 0).sort((a, b) => (e.after[b] || 0) - (e.after[a] || 0));
+  } else { steps = e.results; total = steps.length; }
+  const govSet = national ? new Set([e.gov.lead, ...e.gov.partners]) : null;
+  const side = national
+    ? `<div class="en-count"><b id="en-n">0</b> of ${total} seats declared</div>
+       <div class="en-bar"><div class="stack" id="en-stack">${parties.map((p) => `<i data-p="${esc(p)}" style="width:0;background:${partyColor(p)}" title="${esc(pname(p))}"></i>`).join("")}</div><span class="en-maj" style="left:${(majority * 100) / total}%"></span></div>
+       <div class="en-majlab">${majority} seats for a majority</div>
+       <table class="t en-table"><tr><th>Party</th><th class="r">Before</th><th class="r">Now</th><th class="r">Change</th><th></th></tr>${parties.map((p) => `<tr data-p="${esc(p)}" class="${p === me ? "me" : ""}"><td>${ptag(p, 18)}</td><td class="r num">${e.before[p] || 0}</td><td class="r num"><b class="now">0</b></td><td class="r num chg muted">·</td><td class="tag"></td></tr>`).join("")}</table>
+       <div class="en-ticker" id="en-ticker"></div>`
+    : `<table class="t en-table"><tr><th>State</th><th>New government</th><th>Seats won</th></tr>${steps.map((r, i) => `<tr data-i="${i}" class="pending ${r.gov.lead === me ? "me" : ""}"><td>${esc(r.state)}</td><td>${ptag(r.gov.lead, 18)}${r.gov.partners.length ? `<br><span class="muted">with ${r.gov.partners.map((q) => esc(pname(q))).join(", ")}</span>` : ""}${r.changed ? `<br><span class="badge">changed from ${esc(pname(r.prevLead))}</span>` : ""}</td>
+        <td>${Object.entries(r.counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="chip">${logo(p, 14)} ${n}</span>`).join(" ")}</td></tr>`).join("")}</table>`;
+  modal(`<div class="modal-head"><div><div class="kicker">${esc(e.date)} · ${national ? "General election" : "State elections"}</div><h2 id="en-title">${national ? "Election night" : "The states decide"}</h2></div></div>
+    <div class="modal-body"><div class="en-grid ${national ? "" : "state"}"><canvas id="en-map" class="en-map"></canvas><div class="en-side">${side}</div></div>
+      <div id="en-final" class="en-final" hidden></div></div>
+    <div class="modal-foot"><button class="btn" data-act="en-skip" id="en-skip">Skip to the result</button><button class="btn gold" data-act="close" id="en-continue" hidden>Continue</button></div>`, { wide: true, onClose: () => { modal.finish = null; if (!finished) { finished = true; done(); } onClose?.(); } });
+  const cv = $("#en-map");
+  const paint = () => drawMiniMap(cv, geo, (c) => colour.get(c) || BLANK, flash);
+  let i = 0, finished = false, nextAt = performance.now() + 500 / speed;
+  const declare = (k, quiet) => {
+    const now = performance.now();
+    if (national) {
+      const r = steps[k], gain = r.party !== r.from;
+      counts[r.party] = (counts[r.party] || 0) + 1;
+      colour.set(r.c, partyColor(r.party)); if (!quiet) flash.set(r.c, now);
+      v.release([r.c]);
+      if (quiet) return;
+      const row = document.querySelector(`.en-table tr[data-p="${CSS.escape(r.party)}"]`);
+      if (row) { row.querySelector(".now").textContent = counts[r.party]; if (gain) { row.classList.remove("bump"); void row.offsetWidth; row.classList.add("bump"); } }
+      const seg = document.querySelector(`#en-stack i[data-p="${CSS.escape(r.party)}"]`); if (seg) seg.style.width = `${(counts[r.party] * 100) / total}%`;
+      $("#en-n").textContent = k + 1;
+      const t = $("#en-ticker");
+      t.insertAdjacentHTML("afterbegin", `<div class="${gain ? "gain" : ""}">${gain ? `<b>GAIN</b> ` : ""}${esc(g.seat(r.c).name)} — ${logo(r.party, 14)} ${esc(pname(r.party))}${gain ? ` <span class="muted">from ${esc(pname(r.from))}</span>` : ` <span class="muted">hold</span>`} <span class="muted num">${r.pct.toFixed(0)}%</span></div>`);
+      while (t.children.length > 5) t.lastChild.remove();
+    } else {
+      const r = steps[k];
+      for (const c of g.stateSeats[r.state]) { colour.set(c, r.gov.lead ? partyColor(r.gov.lead) : BLANK); if (!quiet) flash.set(c, now); }
+      document.querySelector(`.en-table tr[data-i="${k}"]`)?.classList.remove("pending");
+    }
+  };
+  const finish = () => {
+    if (finished) return; finished = true;
+    for (; i < steps.length; i++) declare(i, true);
+    cancelAnimationFrame(modal.raf);
+    if (national) {
+      $("#en-n").textContent = total;
+      for (const p of parties) {
+        const row = document.querySelector(`.en-table tr[data-p="${CSS.escape(p)}"]`), n = e.after[p] || 0, d = n - (e.before[p] || 0);
+        row.querySelector(".now").textContent = n;
+        const chg = row.querySelector(".chg"); chg.textContent = `${d > 0 ? "+" : ""}${d}`; chg.className = `r num chg ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}`;
+        row.querySelector(".tag").innerHTML = p === e.gov.lead ? `<span class="badge">leads government</span>` : govSet.has(p) ? `<span class="badge">in government</span>` : "";
+        const seg = document.querySelector(`#en-stack i[data-p="${CSS.escape(p)}"]`); if (seg) seg.style.width = `${(n * 100) / total}%`;
+      }
+      $("#en-ticker").hidden = true;
+      $("#en-title").textContent = `${pname(e.gov.lead)} forms the government`;
+      $("#en-final").innerHTML = `<p class="note">${e.gov.seats} of ${e.total} seats${e.gov.majority ? "" : " — a minority government"}. ${e.gov.partners.length ? `Partners: ${e.gov.partners.map((q) => esc(pname(q))).join(", ")}.` : "It governs alone."} ${e.changes.length} seat${e.changes.length === 1 ? "" : "s"} changed hands.</p>
+        ${e.changes.length ? `<div class="section">Seats that changed hands</div><div class="note">${e.changes.slice(0, 60).map((x) => `${esc(g.seat(x.c).name)} <span class="muted">(${esc(pname(x.from))} → </span><b style="color:${x.to === me ? "var(--good)" : x.from === me ? "var(--bad)" : "inherit"}">${esc(pname(x.to))}</b><span class="muted">)</span>`).join(" · ")}</div>` : ""}`;
+    } else {
+      document.querySelectorAll(".en-table tr.pending").forEach((r) => r.classList.remove("pending"));
+      $("#en-title").textContent = "State elections";
+      $("#en-final").innerHTML = `<p class="note">The party leading a state government collects most of that state's revenue. Seats in Parliament do not change hands in a state election.</p>`;
+    }
+    $("#en-title").classList.add("stamp");
+    $("#en-final").hidden = false; $("#en-skip").hidden = true; $("#en-continue").hidden = false;
+    paint(); done();
+  };
+  modal.finish = finish;
+  const tick = (now) => {
+    if (finished || !cv.isConnected) return;
+    while (i < steps.length && now >= nextAt) {
+      declare(i, false); i++;
+      const left = steps.length - i;
+      nextAt += (national ? (left > total * 0.4 ? 26 : left > 12 ? 58 : 150) : 520) / speed;
+    }
+    paint();
+    if (i >= steps.length && now >= nextAt + 250 / speed) return finish();
+    modal.raf = requestAnimationFrame(tick);
+  };
+  paint();
+  modal.raf = requestAnimationFrame(tick);
+}
+// The month plays out on the map: rival columns march, clash, and seats change colour.
+async function playBattles(battles) {
+  const g = app.game, v = app.view, jobs = [];
+  let n = 0;
+  for (const b of battles) {
+    if (b.pujuk) { if (v.onScreen(b.to, 0)) jobs.push(v.addFx(flipFx(v, b.to, { delay: n++ * 150 }))); continue; }
+    if (!b.from || !(v.onScreen(b.from, 0) || v.onScreen(b.to, 0)) || n >= 12) continue;
+    const delay = n++ * 170;
+    jobs.push((async () => {
+      await v.addFx(marchFx(v, b.from, b.to, { color: partyColor(b.attacker), ink: partyInk(b.attacker), icons: b.attTypes.map((t) => UNIT_ICON[t]), attack: true, delay }));
+      await v.addFx(clashFx(v, b.to, { colorA: partyColor(b.attacker), colorB: partyColor(b.defender), win: b.win }));
+      if (b.flipped) await v.addFx(flipFx(v, b.to)); else v.release([b.from, b.to]);
+    })());
+  }
+  await Promise.all(jobs);
+}
+async function endMonth() {
   const g = app.game;
-  if (!g || !$("#modal").hidden) return;
+  if (!g || modal.open || app.busy) return;
   leaveTargeting();
-  const me = g.s.player;
+  const me = g.s.player, v = app.view;
+  if (animOn()) v.holdAll();
   const r = g.endTurn();
   save();
+  if (animOn()) {
+    beginBusy();
+    monthBanner(g.dateLabel());
+    renderTopbar(); renderNews();
+    await playBattles(r.battles);
+    if (r.battles.length) await wait(120);
+    endBusy();
+    if (!r.election) { v.crossfade(320); v.release(); }
+  }
   const queue = [];
   const mine = r.battles.filter((b) => b.defender === me || (b.pujuk && g.s.log.slice(-30).some((l) => l.type === "flip" && l.seats?.[0] === b.to && l.parties?.includes(me))));
   const flips = r.battles.filter((b) => (b.flipped || b.pujuk) && !mine.includes(b));
@@ -444,7 +627,7 @@ function endMonth() {
       ${flips.length ? `<div class="section">Elsewhere</div><div class="note">${flips.map((b) => `${esc(g.seat(b.to).name)} falls to ${esc(pname(b.attacker))}`).join(" · ")}</div>` : ""}</div>
       <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`);
   }
-  if (r.election) queue.push(electionHTML(g, r.election));
+  if (r.election) queue.push({ election: r.election });
   if (g.s.won && !g.s.wonShown) {
     g.s.wonShown = true; save();
     const kind = g.s.won.kind;
@@ -453,7 +636,7 @@ function endMonth() {
       <p class="muted">Victory in ${Math.floor(g.s.turn / 12)} years and ${g.s.turn % 12} months. You may keep playing.</p></div><div class="modal-foot"><button class="btn gold" data-act="close">Carry on governing</button></div>`);
   }
   if (g.s.lost) queue.push(`<div class="modal-head"><div><div class="kicker">${esc(g.dateLabel())}</div><h2>Wiped out</h2></div></div><div class="modal-body help"><p>${esc(pname(me))} no longer holds a single seat. The party fades into the footnotes of history.</p></div><div class="modal-foot"><button class="btn gold" data-act="title">Back to the title</button></div>`);
-  const next = () => { const h = queue.shift(); if (h) modal(h, { wide: true, onClose: next }); else refresh(); };
+  const next = () => { const h = queue.shift(); if (!h) return refresh(); if (h.election) electionNight(g, h.election, next); else modal(h, { wide: true, onClose: next }); };
   if (app.sel && !g.st(app.sel)) app.sel = null;
   refresh(); next();
 }
@@ -465,27 +648,50 @@ const acts = {
   difficulty: (d) => { app.difficulty = Number(d.d); document.querySelectorAll('[data-act="difficulty"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d.d)); },
   help: () => modal(helpHTML(), { wide: true }), close: () => closeModal(),
   menu: () => modal(`<div class="modal-head"><div><div class="kicker">Tiga Negara</div><h2>Menu</h2></div><button class="icon-btn" data-act="close">✕</button></div>
-    <div class="modal-body"><p class="note">The game saves itself at the end of every month, in this browser.</p></div>
+    <div class="modal-body"><p class="note">The game saves itself at the end of every month, in this browser.</p>
+      <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">Animation</span><div class="seg">${[["on", "Full"], ["fast", "Fast"], ["off", "Off"]].map(([k, n]) => `<button data-act="anim" data-m="${k}" aria-pressed="${app.anim === k}">${n}</button>`).join("")}</div>
+      <span class="muted">Tap the map or press Space to skip one that is playing.</span></div></div>
     <div class="modal-foot"><button class="btn" data-act="help">How to play</button><button class="btn danger" data-act="title">Quit to title</button><button class="btn gold" data-act="close">Resume</button></div>`),
+  anim: (d) => { setAnim(d.m); document.querySelectorAll('[data-act="anim"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === d.m)); },
+  "en-skip": () => modal.finish?.(),
   party: () => partyModal(), "party-tab": (d) => partyModal(d.tab),
   news: () => { app.newsOpen = !app.newsOpen; renderNews(); },
-  lens: (d) => { app.lens = d.id; renderLens(); app.view.invalidate(); },
+  lens: (d) => { if (app.lens === d.id) return; app.view.crossfade(340); app.lens = d.id; renderLens(); app.view.invalidate(); },
   goto: (d) => { closeModal(); selectSeat(d.seat, true); },
   deselect: () => selectSeat(null),
   unit: (d) => { const id = Number(d.id); app.selUnits.has(id) ? app.selUnits.delete(id) : app.selUnits.add(id); renderSeat(); },
-  develop: (d) => report(app.game.develop(app.game.s.player, app.sel, Number(d.k))),
-  ceramah: () => report(app.game.ceramah(app.game.s.player, app.sel)),
-  pujuk: () => { const r = app.game.pujuk(app.game.s.player, app.sel); if (r.ok && !r.success) { toast(r.msg, true); save(); refresh(); } else report(r); },
+  develop: (d) => { if (report(app.game.develop(app.game.s.player, app.sel, Number(d.k)))) seatFx(app.sel, `▲ ${R.DEV_NAMES[Number(d.k)]}`, "#ecd08e"); },
+  ceramah: () => { const r = app.game.ceramah(app.game.s.player, app.sel); if (report(r)) seatFx(app.sel, `📣 +${r.gain.toFixed(1)}`, "#9be29b"); },
+  pujuk: () => {
+    const g = app.game, c = app.sel, v = app.view;
+    v.hold([c]);
+    const r = g.pujuk(g.s.player, c);
+    if (r.ok && r.success) { save(); refresh(); toast(r.msg); v.addFx(flipFx(v, c)); return; }
+    v.release([c]);
+    if (r.ok) { toast(r.msg, true); save(); refresh(); seatFx(c, "✗", "#ff9a80"); } else report(r);
+  },
   "recruit-open": () => openRecruit(),
-  recruit: (d) => { const r = app.game.recruit(app.game.s.player, app.sel, d.type); if (report(r)) closeModal(); },
+  recruit: (d) => { const r = app.game.recruit(app.game.s.player, app.sel, d.type); if (report(r)) { closeModal(); seatFx(app.sel, `${UNIT_ICON[d.type] || ""} ${R.UNITS[d.type].name}`, "#ecd08e"); } },
   target: () => enterTargeting(), "cancel-target": () => leaveTargeting(),
   "attack-from": (d) => openCampaign(d.from, app.sel),
   pick: (d) => { const p = app.pending; if (!p) return; const id = Number(d.id); p.chosen.has(id) ? p.chosen.delete(id) : p.chosen.add(id); const { from, to, chosen } = p; modal.onClose = null; openCampaign(from, to, [...chosen]); },
-  "campaign-go": () => {
-    const p = app.pending, g = app.game; if (!p) return;
-    const r = g.campaign(g.s.player, p.from, p.to, [...p.chosen]);
-    if (!r.ok) return toast(r.msg, true);
+  "campaign-go": async () => {
+    const p = app.pending, g = app.game, v = app.view; if (!p || app.busy) return;
+    const me = g.s.player, pair = [p.from, p.to];
+    v.hold(pair);
+    const r = g.campaign(me, p.from, p.to, [...p.chosen]);
+    if (!r.ok) { v.release(pair); return toast(r.msg, true); }
     app.pending = null; modal.onClose = null; save();
+    closeModal(); renderTopbar();
+    if (animOn()) {
+      beginBusy();
+      await v.frame(pair);
+      await v.addFx(marchFx(v, p.from, p.to, { color: partyColor(me), ink: partyInk(me), icons: r.attTypes.map((t) => UNIT_ICON[t]), attack: true }));
+      await v.addFx(clashFx(v, p.to, { colorA: partyColor(me), colorB: partyColor(r.defender), win: r.win }));
+      if (r.flipped) await v.addFx(flipFx(v, p.to));
+      endBusy();
+    }
+    v.release(pair);
     modal(`<div class="modal-head"><div><div class="kicker">Campaign report · ${esc(g.dateLabel())}</div><h2>${esc(g.seat(r.to).name)}</h2></div></div><div class="modal-body">${battleHTML(g, r)}</div>
       <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`, { onClose: () => { selectSeat(r.to); refresh(); } });
     refresh();
@@ -498,24 +704,38 @@ const acts = {
   end: () => endMonth(),
 };
 document.addEventListener("click", (e) => {
+  if (app.busy) { skipAnim(); return; }
   const el = e.target.closest("[data-act]");
   if (el) { if (el.disabled) return; const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
   if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"]')) closeModal();
 });
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input,textarea")) return;
+  if (app.busy) { if (["Escape", " ", "Enter"].includes(e.key)) { e.preventDefault(); skipAnim(); } return; }
   if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
   else if ((e.key === "e" || e.key === "E") && app.game && $("#modal").hidden && !$("#screen").innerHTML) endMonth();
 });
+async function moveUnits(from, to, ids) {
+  const g = app.game, v = app.view, me = g.s.player;
+  const types = g.st(from).units.filter((u) => ids.includes(u.id)).map((u) => u.type);
+  v.hold([from, to]);
+  const r = g.move(me, from, to, ids);
+  if (!r.ok) { v.release([from, to]); return toast(r.msg, true); }
+  save();
+  if (animOn()) { beginBusy(); await v.addFx(marchFx(v, from, to, { color: partyColor(me), ink: partyInk(me), icons: types.map((t) => UNIT_ICON[t]), attack: false, dur: 620 })); endBusy(); }
+  v.release([from, to]);
+  toast(r.msg); refresh(); selectSeat(to);
+}
 function onMapSelect(code) {
   const g = app.game;
+  if (app.busy) return skipAnim();
   if (!g) return;
   if (app.mode) {
     const { from, ids } = app.mode;
     if (!code || !app.view.targets.has(code)) { leaveTargeting(); if (code) selectSeat(code); return; }
     const kind = app.view.targets.get(code);
     leaveTargeting();
-    if (kind === "move") { if (report(g.move(g.s.player, from, code, ids))) selectSeat(code); } else openCampaign(from, code, ids);
+    if (kind === "move") moveUnits(from, code, ids); else openCampaign(from, code, ids);
     return;
   }
   selectSeat(code);
@@ -539,6 +759,10 @@ async function boot() {
   try { logoFiles = new Set((await loadJSON("assets/logos/manifest.json")).files || []); } catch { /* no overrides */ }
   app.index = await loadIndex();
   app.view = new MapView($("#map"), { onSelect: onMapSelect, onHover: onMapHover });
+  let mode = null;
+  try { mode = new URLSearchParams(location.search).get("anim") || localStorage.getItem(ANIM_KEY); } catch { /* ignore */ }
+  setAnim(mode || (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "off" : "on"));
+  new MutationObserver(screenIn).observe($("#screen"), { childList: true });
   // a living backdrop for the title screen: the most recent election
   const last = app.index.scenarios[app.index.scenarios.length - 1];
   const sc = await loadScenario(last.id), map = await loadMap(sc.delim);

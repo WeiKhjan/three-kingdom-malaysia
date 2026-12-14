@@ -250,3 +250,86 @@ table.t tr.clickable:hover td { background: rgba(201,164,92,.12); }
   .brand-text, .tb-party span.nm { display: none; }
   .recruit-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- motion ---------- */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.965); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-100%); } }
+@keyframes slide-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40px); } }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes curtain { from { opacity: 1; } to { opacity: 0; } }
+@keyframes month-sweep { 0% { opacity: 0; transform: translate(-50%, -12px) scale(.94); letter-spacing: .5em; } 18% { opacity: 1; transform: translate(-50%, 0) scale(1); letter-spacing: .3em; } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 6px) scale(1.02); letter-spacing: .34em; } }
+@keyframes pip-spend { 0% { background: var(--gold-bright); transform: scale(1.7); box-shadow: 0 0 10px rgba(236,208,142,.9); } 100% { transform: scale(1); } }
+@keyframes pip-gain { 0% { transform: scale(0); } 70% { transform: scale(1.35); } }
+@keyframes tick { 0% { transform: translateY(-9px); opacity: 0; } }
+@keyframes stamp { 0% { opacity: 0; transform: scale(1.35); letter-spacing: .2em; } 60% { opacity: 1; transform: scale(.98); } 100% { transform: scale(1); } }
+@keyframes bump { 0% { background: rgba(236,208,142,.34); } 100% { background: transparent; } }
+@keyframes ticker-in { from { opacity: 0; transform: translateY(-8px); } }
+
+.modal { animation: fade-in .18s ease both; }
+.modal-card { animation: pop-in .26s cubic-bezier(.2,.85,.3,1.12) both; }
+.toast { animation: toast-in .22s ease both; }
+.screen-in { animation: rise-in .34s ease both; }
+.screen-in .scn, .screen-in .pty { animation: rise-in .36s ease both; animation-delay: calc(var(--i, 0) * 28ms + 60ms); }
+.screen-in .title-seal { animation: pop-in .6s cubic-bezier(.2,.85,.3,1.2) both; }
+.screen-in .title-card h1 { animation: stamp .7s ease .12s both; }
+.screen-in .title-actions { animation: rise-in .4s ease .45s both; }
+#topbar { animation: drop-in .38s ease both; }
+.info-panel { animation: slide-right .26s ease both; }
+.info-panel.swap > * { animation: rise-in .22s ease both; }
+.info-panel.swap .bar i, .info-panel.swap .stack i { animation: grow-x .5s ease both; transform-origin: left; }
+.news, .legend, .lens-dock { animation: slide-left .34s ease .08s both; }
+.mode-banner { animation: fade-in .2s ease both; }
+.curtain { position: fixed; inset: 0; z-index: 30; background: #0b1622; pointer-events: none; animation: curtain .8s ease .05s both; }
+.month-banner { position: fixed; left: 50%; top: 26%; z-index: 9; pointer-events: none; transform: translateX(-50%); animation: month-sweep 1.5s ease both; white-space: nowrap; }
+.month-banner span { display: block; padding: 10px 34px; font: 500 clamp(22px, 5vw, 38px) var(--serif); text-transform: uppercase; color: var(--gold-bright); text-shadow: 0 3px 12px rgba(0,0,0,.85); background: linear-gradient(90deg, transparent, rgba(8,14,22,.78) 22%, rgba(8,14,22,.78) 78%, transparent); border-top: 1px solid rgba(201,164,92,.7); border-bottom: 1px solid rgba(201,164,92,.7); }
+.ap-pips i.spent { animation: pip-spend .5s ease both; }
+.ap-pips i.gain { animation: pip-gain .4s ease both; }
+.turn b.tick { display: inline-block; animation: tick .4s ease both; }
+.yield .val.up { color: #a8e6a1; } .yield .val.down { color: #ffb3a1; }
+.yield .val { transition: color .3s; }
+.btn { transition: transform .08s ease, filter .15s ease, border-color .15s ease; }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+.lens-btn { transition: background .18s ease, color .18s ease, border-color .18s ease; }
+body.busy #map { cursor: progress; }
+body.busy .info-panel, body.busy .tb-buttons { opacity: .6; transition: opacity .2s; }
+
+/* election night */
+.en-grid { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 18px; align-items: start; margin-top: 12px; }
+.en-map { width: 100%; height: min(52vh, 430px); background: radial-gradient(circle at 50% 45%, #1d5d93, #0b2743); border: 1px solid var(--line); border-radius: 6px; display: block; }
+.en-side { min-width: 0; }
+.en-count { font: 14px var(--serif); color: var(--ink-dim); letter-spacing: .04em; }
+.en-count b { font-size: 26px; color: var(--gold-bright); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.en-bar { position: relative; margin-top: 8px; }
+.en-bar .stack { height: 18px; }
+.en-bar .stack i { transition: width .25s ease; }
+.en-maj { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff3cf; box-shadow: 0 0 6px rgba(255,243,207,.9); }
+.en-majlab { font-size: 11.5px; color: var(--ink-dim); margin: 5px 0 8px; }
+.en-table tr.bump td { animation: bump .7s ease both; }
+.en-table tr.pending { opacity: 0; transform: translateY(8px); }
+.en-table tr { transition: opacity .35s ease, transform .35s ease; }
+.en-table .now { font-variant-numeric: tabular-nums; }
+.en-ticker { margin-top: 10px; min-height: 108px; font-size: 12.5px; line-height: 1.35; overflow: hidden; }
+.en-ticker > div { padding: 3px 0; border-bottom: 1px dotted rgba(201,164,92,.18); animation: ticker-in .22s ease both; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.en-ticker > div.gain { color: var(--gold-bright); }
+.en-ticker > div.gain b { font: 700 10.5px var(--serif); letter-spacing: .14em; background: var(--gold); color: #1a1208; padding: 1px 5px; border-radius: 3px; margin-right: 4px; }
+.en-ticker .logo { vertical-align: -3px; }
+.en-final { animation: rise-in .4s ease both; }
+#en-title.stamp { animation: stamp .6s ease both; transform-origin: left center; }
+
+@media (max-width: 900px) {
+  .info-panel { animation-name: slide-up; }
+  .en-grid { grid-template-columns: 1fr; gap: 10px; }
+  .en-map { height: 26vh; }
+  .en-grid.state .en-map { height: 22vh; }
+  .en-ticker { min-height: 66px; }
+  .en-ticker > div:nth-child(n+4) { display: none; }
+}
+body.anim-off *, body.anim-off *::before, body.anim-off *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
