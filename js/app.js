@@ -228,7 +228,7 @@ async function startGame(id, party) {
 function enterGame(map) {
   $("#screen").innerHTML = "";
   app.geo = decodeMap(map); app.view.userMoved = false;
-  app.view.pad = { left: 0, right: 0, top: 44, bottom: 0 };
+  $("#seat-panel").hidden = true; app.sheet = "half"; hud(true); syncPad();
   app.view.setGeo(app.geo); bindMap(app.game);
   app.sel = null; app.mode = null; app.selUnits.clear(); app.lens = "control"; app.nums = {}; endBusy();
   hud(true); refresh();
@@ -263,9 +263,10 @@ function renderTopbar() {
       <span class="yield" title="Seats held in the Peninsula"><span class="lab">Seats</span><span class="val" data-roll="seats" data-v="${counts[p] || 0}">${counts[p] || 0}</span><span class="sub muted">/ ${g.codes.length}</span></span>
       <span class="yield" title="Action points left this month"><span class="lab">Actions</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? (i >= (app.nums.ap ?? 99) ? "gain" : "") : i < (app.nums.ap ?? 0) ? "off spent" : "off"}"></i>`).join("")}</span></span>
     </div><div class="spacer"></div>
-    <div class="turn"><b>${esc(g.dateLabel())}</b><br><span class="${ne.in <= 6 ? "soon" : ""}">${ne.type === "national" ? "General election" : "State elections"} in ${ne.in} month${ne.in === 1 ? "" : "s"}</span></div>
+    <div class="turn"><b>${esc(g.dateLabel())}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.type === "national" ? "General election" : "State elections"} in ${ne.in} month${ne.in === 1 ? "" : "s"}</span><span class="short">${ne.type === "national" ? "General election" : "State polls"} in ${ne.in} mo</span></span></div>
     <div class="tb-buttons"><button class="btn" data-act="auto" title="Let your organising secretary spend the remaining action points on defence and development">Delegate</button>
-      <button class="btn" data-act="help" title="How to play">?</button>
+      <button class="btn hide-m" data-act="help" title="How to play">?</button>
+      <button class="btn only-m" data-act="news-modal" title="News">News</button>
       <button class="btn gold" data-act="end" title="End the month (E)">End month</button></div>`;
   const date = g.dateLabel();
   if (app.nums.date !== undefined && app.nums.date !== date) $("#topbar .turn b")?.classList.add("tick");
@@ -293,9 +294,17 @@ function selectSeat(code, focus = false) {
   app.view.invalidate();
 }
 
+// Tell the map how much of the screen the HUD covers, so "centre on this seat" means the part you can see.
+const isPhone = () => window.innerWidth <= 900;
+function syncPad() {
+  const v = app.view, el = $("#seat-panel"), open = app.game && !el.hidden && getComputedStyle(el).display !== "none";
+  const top = app.game ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 44) + (isPhone() ? 50 : 0) : 0;
+  const side = open && el.getBoundingClientRect().top < top + 30;      // docked at the right rather than a bottom sheet
+  v.pad = { left: 0, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 : 0 };
+}
 function renderSeat() {
   const g = app.game, el = $("#seat-panel"), c = app.sel;
-  if (!g || !c) { el.hidden = true; app.view.pad.right = 0; return; }
+  if (!g || !c) { el.hidden = true; syncPad(); return; }
   const seat = g.seat(c), st = g.st(c), me = g.s.player, own = st.owner === me, ally = !own && g.allied(me, st.owner);
   const mp = g.person(st.mp), ms = g.stats(st.mp), P = g.s.parties[me];
   const gov = g.govOf(seat.state);
@@ -330,7 +339,7 @@ function renderSeat() {
       <span class="ic">${UNIT_ICON[u.type] || "•"}</span><div><div class="nm">${esc(U.name)}<small>${esc(U.en)}</small></div><div class="bar"><i style="width:${u.str}%;background:${partyColor(u.p)}"></i></div></div>
       <span class="num muted" title="Pull in this seat">${mine ? "" : esc(pname(u.p)) + " · "}${pw}${u.moved ? " · acted" : ""}</span></div>`; };
   const res = seat.res.map((r) => { const per = g.person(r[0]); return `<div class="res-row ${r[4] ? "won" : ""}">${logo(r[1], 20)}<span class="nm">${esc(per.ballot)} <span class="muted">${esc(pname(r[1]))}</span></span><span class="num">${r[2] ? fmt(r[2]) : "unopposed"}${r[2] ? ` · ${r[3]}%` : ""}</span></div>`; }).join("");
-  el.innerHTML = `<div class="ip-head"><button class="icon-btn close" data-act="deselect" aria-label="Close">✕</button>
+  el.innerHTML = `<div class="ip-head"><button class="sheet-grip" data-act="sheet" aria-label="Make the panel taller or shorter"></button><button class="icon-btn close" data-act="deselect" aria-label="Close">✕</button>
       <div class="kicker">Parliament · ${c} · ${esc(seat.state)}</div><h2>${esc(seat.name)}</h2>
       <div class="ip-sub">${ptag(st.owner, 18)} ${own ? "· your seat" : ally ? "· ally" : "· rival"}</div>
       <div class="ip-chips"><span class="chip">${R.CLS_NAME[seat.cls]}</span>${seat.tags.map((t) => `<span class="chip" title="${esc(R.TAG_INFO[t]?.note || "")}">${esc(R.TAG_INFO[t]?.name || t)}</span>`).join("")}</div></div>
@@ -361,7 +370,8 @@ function renderSeat() {
         <div class="note" style="margin-top:6px">${seat.turnout ? `Turnout ${seat.turnout}%. ` : ""}Source: Malaysian Election Corpus.</div></details>
     </div>`;
   el.hidden = false;
-  app.view.pad.right = window.innerWidth > 900 ? 394 : 0;
+  el.classList.toggle("sheet-full", app.sheet === "full"); el.classList.toggle("sheet-peek", app.sheet === "peek");
+  syncPad();
 }
 
 // ------------------------------------------------------------------ orders
@@ -389,11 +399,12 @@ function enterTargeting() {
   const targets = new Map();
   for (const a of g.adj[c]) targets.set(a, g.allied(me, g.st(a).owner) ? "move" : "attack");
   app.mode = { from: c, ids };
-  app.view.targets = targets; app.view.canvas.classList.add("targeting");
+  app.view.targets = targets; app.view.canvas.classList.add("targeting"); document.body.classList.add("targeting"); syncPad();
+  if (isPhone()) app.view.frame([c, ...targets.keys()]);
   $("#mode-banner").innerHTML = `<span>Choose a neighbouring seat: <b style="color:#8fd3ff">blue</b> to move, <b style="color:#ff9a80">red</b> to campaign</span><button class="btn small" data-act="cancel-target">Cancel</button>`;
   $("#mode-banner").hidden = false;
 }
-function leaveTargeting() { app.mode = null; app.view.targets = null; app.view.canvas.classList.remove("targeting"); $("#mode-banner").hidden = true; app.view.invalidate(); }
+function leaveTargeting() { app.mode = null; app.view.targets = null; app.view.canvas.classList.remove("targeting"); document.body.classList.remove("targeting"); $("#mode-banner").hidden = true; syncPad(); app.view.invalidate(); }
 function openCampaign(from, to, ids) {
   const g = app.game, me = g.s.player, dst = g.st(to), seat = g.seat(to), src = g.st(from);
   const all = src.units.filter((u) => u.p === me && !u.moved);
@@ -453,8 +464,8 @@ function partyModal(tab = "overview") {
   } else if (tab === "parliament") {
     const rows = Object.keys(g.s.parties).filter((q) => counts[q] || q === me).sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).map((q) => {
       const b = g.blocOf(q), mood = g.s.mood[b] || 0, same = b === bloc, pact = !same && g.allied(me, q);
-      const act = q === me || q === "BEBAS" ? "" : same ? `<span class="muted">coalition partner</span>` : pact ? `<button class="btn small danger" data-act="break-pact" data-party="${esc(q)}">Break pact</button>` : `<button class="btn small" data-act="propose-pact" data-party="${esc(q)}" ${g.s.parties[me].inf < 40 ? "disabled" : ""}>Propose pact · 40 inf</button>`;
-      return `<tr class="${q === me ? "me" : ""}"><td>${ptag(q, 18)}</td><td>${b === q ? `<span class="muted">alone</span>` : esc(g.blocName(b))}</td><td class="r num">${counts[q] || 0}</td><td title="National mood">${mood > 1.2 ? `<span class="good">▲ rising</span>` : mood < -1.2 ? `<span class="bad">▼ sliding</span>` : `<span class="muted">steady</span>`}</td><td class="r">${act}</td></tr>`; }).join("");
+      const act = q === me || q === "BEBAS" ? "" : same ? `<span class="muted"><span class="long">coalition </span>partner</span>` : pact ? `<button class="btn small danger" data-act="break-pact" data-party="${esc(q)}">Break pact</button>` : `<button class="btn small" data-act="propose-pact" data-party="${esc(q)}" ${g.s.parties[me].inf < 40 ? "disabled" : ""}><span class="long">Propose pact</span><span class="short">Pact</span> · 40<span class="long"> inf</span></button>`;
+      return `<tr class="${q === me ? "me" : ""}"><td>${ptag(q, 18)}</td><td class="hide-m">${b === q ? `<span class="muted">alone</span>` : esc(g.blocName(b))}</td><td class="r num">${counts[q] || 0}</td><td title="National mood">${mood > 1.2 ? `<span class="good">▲ rising</span>` : mood < -1.2 ? `<span class="bad">▼ sliding</span>` : `<span class="muted">steady</span>`}</td><td class="r">${act}</td></tr>`; }).join("");
     const myMood = g.s.mood[bloc] || 0, P = g.s.parties[me];
     body = `<div class="section">National mood</div>
       <div class="kv"><span>The rakyat's mood towards ${esc(g.blocName(bloc))}</span><b class="${myMood > 1.2 ? "good" : myMood < -1.2 ? "bad" : ""}">${myMood > 3.5 ? "A wave is building" : myMood > 1.2 ? "Warming" : myMood < -3.5 ? "Angry" : myMood < -1.2 ? "Cooling" : "Steady"}</b></div>
@@ -462,11 +473,11 @@ function partyModal(tab = "overview") {
       <button class="btn" data-act="jelajah" ${P.inf < 60 || P.ap < 2 || myMood >= 6 ? "disabled" : ""}>Jelajah nasional · 60 influence · 2 actions</button>
       <div class="section">Parties</div>
       <p class="note">A pact is a promise not to campaign against each other and to govern together. It costs 40 influence to propose, and a party you have fought in the last 18 months will rarely agree.</p>
-      <table class="t"><tr><th>Party</th><th>Coalition</th><th class="r">Seats</th><th>Mood</th><th class="r"></th></tr>${rows}</table>`;
+      <table class="t"><tr><th>Party</th><th class="hide-m">Coalition</th><th class="r">Seats</th><th>Mood</th><th class="r"></th></tr>${rows}</table>`;
   } else {
     const rows = g.seatsOf(me).map((c) => ({ c, i: g.st(c).mp })).sort((a, b) => g.stats(b.i).kar - g.stats(a.i).kar).map(({ c, i }) => { const p = g.person(i), s = g.stats(i);
-      return `<tr class="clickable" data-act="goto" data-seat="${c}"><td>${avatar(g, i, me, 34)}</td><td><b>${esc(p.ballot)}</b><br><span class="muted">${esc(g.seat(c).name)}, ${esc(g.seat(c).state)}</span></td><td class="r num">${g.ageNow(p) || "—"}</td><td class="r num">${s.kar}</td><td class="r num">${s.pen}</td><td class="r num">${s.str}</td><td class="r num">${Math.round(g.loyalty(i))}</td></tr>`; }).join("");
-    body = `<table class="t"><tr><th></th><th>Member</th><th class="r">Age</th><th class="r" title="Karisma">KAR</th><th class="r" title="Pentadbiran">TAD</th><th class="r" title="Strategi">STR</th><th class="r" title="Kesetiaan">SET</th></tr>${rows}</table>`;
+      return `<tr class="clickable" data-act="goto" data-seat="${c}"><td>${avatar(g, i, me, 34)}</td><td><b>${esc(p.ballot)}</b><br><span class="muted">${esc(g.seat(c).name)}, ${esc(g.seat(c).state)}</span></td><td class="r num hide-m">${g.ageNow(p) || "—"}</td><td class="r num">${s.kar}</td><td class="r num">${s.pen}</td><td class="r num">${s.str}</td><td class="r num">${Math.round(g.loyalty(i))}</td></tr>`; }).join("");
+    body = `<table class="t"><tr><th></th><th>Member</th><th class="r hide-m">Age</th><th class="r" title="Karisma">KAR</th><th class="r" title="Pentadbiran">TAD</th><th class="r" title="Strategi">STR</th><th class="r" title="Kesetiaan">SET</th></tr>${rows}</table>`;
   }
   modal(`<div class="modal-head"><div><div class="kicker">Party headquarters · ${esc(g.dateLabel())}</div><h2>${logo(me, 30)} ${esc(g.sc.parties[me]?.en || me)}</h2>
       <div class="tabs">${tabs.map(([k, n]) => `<button class="lens-btn" data-act="party-tab" data-tab="${k}" aria-pressed="${k === tab}">${n}</button>`).join("")}</div></div><button class="icon-btn" data-act="close">✕</button></div>
@@ -553,7 +564,7 @@ function electionNight(g, e, onClose) {
         const row = document.querySelector(`.en-table tr[data-p="${CSS.escape(p)}"]`), n = e.after[p] || 0, d = n - (e.before[p] || 0);
         row.querySelector(".now").textContent = n;
         const chg = row.querySelector(".chg"); chg.textContent = `${d > 0 ? "+" : ""}${d}`; chg.className = `r num chg ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}`;
-        row.querySelector(".tag").innerHTML = p === e.gov.lead ? `<span class="badge">leads government</span>` : govSet.has(p) ? `<span class="badge">in government</span>` : "";
+        row.querySelector(".tag").innerHTML = p === e.gov.lead ? `<span class="badge">leads<span class="long"> government</span></span>` : govSet.has(p) ? `<span class="badge"><span class="long">in government</span><span class="short">in gov</span></span>` : "";
         const seg = document.querySelector(`#en-stack i[data-p="${CSS.escape(p)}"]`); if (seg) seg.style.width = `${(n * 100) / total}%`;
       }
       $("#en-ticker").hidden = true;
@@ -656,6 +667,9 @@ const acts = {
   "en-skip": () => modal.finish?.(),
   party: () => partyModal(), "party-tab": (d) => partyModal(d.tab),
   news: () => { app.newsOpen = !app.newsOpen; renderNews(); },
+  "news-modal": () => { const g = app.game; modal(`<div class="modal-head"><div><div class="kicker">${esc(g.dateLabel())}</div><h2>Berita · News</h2></div><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="modal-body"><div class="news-list" style="padding:6px 0">${g.s.log.slice(-60).reverse().map((it) => `<div class="news-item ${it.type}" ${it.seats?.length === 1 ? `data-act="goto" data-seat="${it.seats[0]}"` : ""}><span class="when">${esc(g.dateLabel(it.t))}</span>${esc(it.text)}</div>`).join("")}</div></div>`); },
+  sheet: () => { const el = $("#seat-panel"); app.sheet = app.sheet === "full" ? "half" : app.sheet === "peek" ? "half" : "full"; el.classList.toggle("sheet-full", app.sheet === "full"); el.classList.remove("sheet-peek"); setTimeout(syncPad, 280); },
   lens: (d) => { if (app.lens === d.id) return; app.view.crossfade(340); app.lens = d.id; renderLens(); app.view.invalidate(); },
   goto: (d) => { closeModal(); selectSeat(d.seat, true); },
   deselect: () => selectSeat(null),
@@ -752,6 +766,8 @@ function onMapHover(code, x, y) {
   tip.style.left = `${Math.min(window.innerWidth - w - 8, x + 14)}px`;
   tip.style.top = `${Math.min(window.innerHeight - h - 8, y + 16)}px`;
 }
+
+window.addEventListener("resize", () => { if (app.game) { syncPad(); app.view.invalidate(); } });
 
 // ------------------------------------------------------------------ boot
 async function boot() {

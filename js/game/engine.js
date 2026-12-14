@@ -304,6 +304,11 @@ export class Game {
         if (mine.length) {
           const u = mine[Math.floor(this.rng() * mine.length)];
           this.damage(u.seat, u.id, 30);
+          // a computer-run party that cannot pay its way stands a unit down rather than sink further
+          if (p !== s.player && inc.net < 0) {
+            const w = mine.slice().sort((a, b) => a.str - b.str)[0], list = s.seats[w.seat].units, k = list.findIndex((x) => x.id === w.id);
+            if (k >= 0 && list.length > 1) list.splice(k, 1);
+          }
           if (p === s.player) this.log("warn", "The party is in debt: unpaid volunteers are drifting away.");
         }
         P.funds = Math.max(P.funds, -200);
