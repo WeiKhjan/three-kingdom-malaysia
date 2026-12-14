@@ -70,6 +70,29 @@ Sabah and Sarawak are not on the map. A majority is counted among the Peninsula'
 
 ### What you do with your turn
 
+Every game opens on **election night** of the election you picked: the map goes dark and the
+real results come in seat by seat, gains flashing as they are declared, until the government is
+formed. Your first month starts after that.
+
+A first game starts with a **guided tour**: a spotlight walks through the map, a seat, your
+resources and one month of play, and you raise jentera and run a campaign along the way. Short
+tips also appear the first time you choose an election and a party. The tour can be replayed
+from the menu.
+
+You have **action points** for your own orders: 4 a month, plus one for every 8 seats you hold,
+up to 15. The routine work is done by your **divisions**: every seat you hold works by itself at
+the end of the month, following a standing order you give each state at party headquarters.
+
+| Division order | What it does |
+| --- | --- |
+| Groundwork (Gerak kerja) | Free. Builds up to 2 extra points for the seat holder on polling day. |
+| Develop (Bina) | Spends funds raising the seat's development, lowest track first. |
+| Raise jentera (Jentera) | In seats facing a rival, raises the best unit while fewer than two stand guard. |
+| Hold the line (Pertahan) | Free. Units in the seat recover to full strength. |
+| Stand down (Rehat) | Nothing. |
+
+Divisions never spend funds below RM150k, nor more than half of what is above it in one month.
+
 | Action | What it does |
 | --- | --- |
 | Develop | Raise a seat's Economy (income), Infrastructure (defence, faster recruiting) or Welfare (support for the sitting MP). |
@@ -82,6 +105,7 @@ Sabah and Sarawak are not on the map. A majority is counted among the Peninsula'
 | Manifesto | Choose the platform the party fights the election on. |
 | Dissolve Parliament, Bantuan Rakyat | Only for the party that leads the federal government. |
 | Jelajah nasional | A national roadshow that spends influence to lift the national mood for your coalition. |
+| Jelajah negeri | A state tour from any seat: support rises in every seat of that state where you have a following. |
 
 Each party is led by its real leader of that election (president, chairman or secretary-general),
 who is its strongest officer for as long as they hold a seat.

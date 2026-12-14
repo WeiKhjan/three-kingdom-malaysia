@@ -1,5 +1,5 @@
 // How-to-play text and the unit glyphs.
-import { UNITS, FLIP_MARGIN, TIGER } from "../game/rules.js";
+import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI } from "../game/rules.js";
 import { t, unitName } from "../i18n.js";
 
 export const UNIT_ICON = {
@@ -32,6 +32,7 @@ export function helpHTML(party, year) {
     <ul><li>${t("<b>Realistic</b>: seats change hands only when the rakyat vote, in a general election or a by-election, or when an MP crosses the floor. Your campaigns between elections build the support that is counted on polling day.")}</li>
     <li>${t("<b>Three Kingdoms</b>: all of that, and a seat also falls at once when a winning campaign leaves you {n} points ahead, as a province falls to an army.", { n: FLIP_MARGIN })}</li></ul>
     <h3>${t("Your month")}</h3>
+    <p>${t("Every month you have <b>action points</b> for your own orders: 4, and one more for every 8 seats you hold, up to 15. Everything else is done by your divisions.")}</p>
     <ul><li>${t("<b>Develop</b> a seat: <i>Ekonomi</i> raises income, <i>Prasarana</i> strengthens its defence, <i>Kebajikan</i> draws voters to the sitting MP.")}</li>
     <li>${t("<b>Raise jentera</b>: units depend on who lives in the seat and how they earn a living.")}</li>
     <li>${t("<b>Ceramah</b>: a rally that lifts your support in your own seat or a neighbour.")}</li>
@@ -43,7 +44,12 @@ export function helpHTML(party, year) {
     <li>${t("<b>Culaan</b>: the canvass. The map lens and every seat show where you stand: <i>putih</i> is safe, <i>kelabu</i> is in play, <i>hitam</i> is out of reach. The top bar counts the seats you would win today.")}</li>
     <li>${t("<b>The Prime Minister's prerogatives</b>: the party that leads the federal government picks the election date and can announce <i>Bantuan Rakyat</i>, cash aid that warms the national mood. Seats on the government side also enjoy <i>peruntukan</i>: cheaper development.")}</li>
     <li>${t("<b>Lure</b>: draw a junior partner out of a rival coalition and into yours. Take enough of them and a government falls.")}</li>
+    <li>${t("<b>Jelajah negeri</b>: from any seat, take the leadership on a tour of its state. Support rises in every seat there where the party has a following. {inf} influence and 1 action; once every {n} months per state.", { inf: JELAJAH_NEGERI.inf, n: JELAJAH_NEGERI.cooldown })}</li>
     <li>${t("<b>Delegate</b> spends any remaining action points on defence and development for you.")}</li></ul>
+    <h3>${t("Divisions")}</h3>
+    <p>${t("Every seat you hold is a party division (<i>bahagian</i>) that works by itself at the end of each month, without using your action points. At party headquarters you give each state a standing order, or one order for all states:")}</p>
+    <ul>${Object.values(DIVISION_ORDERS).map((o) => `<li>${o.icon} <b>${t(o.en)}</b> (${o.name}). ${t(o.text, { n: GROUND.cap })}</li>`).join("")}</ul>
+    <p>${t("Groundwork is spent at each general election and lost with the seat. Divisions that cannot afford their order go back to groundwork.")}</p>
     <h3>${t("Communities and muhibbah")}</h3>
     <p>${t("Every unit has a different pull with Malay, Chinese, Indian, Orang Asli and other voters, and is stronger in town or in the kampung. A unit's strength in a seat is weighted by that seat's real community mix, so the right army for Kepong is the wrong one for Pengkalan Chepa. An army whose units between them speak to every community that makes up 15% or more of the seat earns the <b>muhibbah bonus</b> (+18%). No single-community force can win the whole Peninsula.")}</p>
     <h3>${t("Community jentera")}</h3><ul>${group("community")}</ul>
@@ -54,6 +60,10 @@ export function helpHTML(party, year) {
     <h3>${t("Officers")}</h3>
     <p>${t("Each seat's MP has four ratings worked out from the record: <b>KAR</b> karisma (vote share and terms served) drives campaigns and ceramah; <b>TAD</b> pentadbiran raises income and cuts development costs; <b>STR</b> strategi reduces losses; <b>SET</b> kesetiaan is loyalty.")}</p>
     <p>${t("Each party is led by its real leader of that election, who is its strongest officer while they hold a seat.")}</p>
+    <h3>${t("Election night")}</h3>
+    <p>${t("Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.")}</p>
+    <h3>${t("Guided tour")}</h3>
+    <p>${t("The tour starts by itself the first time you begin a game. Replay it from the menu at any time.")}</p>
     <h3>${t("Animation")}</h3>
     <p>${t("Marches, campaigns and election night are animated. Click, tap or press Space to skip. Choose Full, Fast or Off in the menu.")}</p>
     <h3>${t("Languages")}</h3>

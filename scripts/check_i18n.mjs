@@ -14,7 +14,7 @@ const add = (k, src = k, note = "") => { if (k && !keys.has(k)) keys.set(k, { sr
 const lit = String.raw`("(?:[^"\\]|\\.)*"|` + "`(?:[^`\\\\$]|\\\\.)*`)";
 const call = new RegExp(String.raw`\b(?:t|T|tn|TN|M|N)\(\s*(?:[\w.$|()\s]+,\s*)?` + lit + String.raw`(?:\s*,\s*` + lit + ")?", "g");
 const unq = (s) => (s[0] === '"' ? JSON.parse(s) : s.slice(1, -1).replace(/\\`/g, "`"));
-for (const f of ["js/app.js", "js/ui/help.js", "js/game/engine.js"]) {
+for (const f of ["js/app.js", "js/ui/help.js", "js/ui/tour.js", "js/game/engine.js"]) {
   const src = read(f);
   for (const m of src.matchAll(call)) { add(unq(m[1]), undefined, f); if (m[2] && /\b(?:tn|TN)\($/.test(m[0].slice(0, m[0].indexOf("(") + 1))) add(unq(m[2]), undefined, f); }
   // conditional keys: M(cond ? "a" : "b", ...)
@@ -28,6 +28,7 @@ for (const v of Object.values(R.CLS_NAME)) add(v, undefined, "seat type");
 for (const v of Object.values(R.TAG_INFO)) { add(v.name, undefined, "seat tag"); add(v.note, undefined, "seat tag note"); }
 for (const v of R.DEV_EN) add(v, undefined, "development track");
 for (const v of R.DEV_TEXT) add(v, undefined, "development track");
+for (const o of Object.values(R.DIVISION_ORDERS)) { add(o.en, undefined, `division order (Malay name: ${o.name})`); add(o.text, undefined, `division order description: ${o.name}`); }
 for (const m of Object.values(R.MANIFESTOS)) { add(m.en, undefined, `manifesto (Malay name: ${m.name})`); add(m.text, undefined, `manifesto description: ${m.name}`); }
 for (const [id, u] of Object.entries(R.UNITS)) { add(u.en, undefined, `unit name (Malay name: ${u.name})`); add(u.text, undefined, `unit description: ${u.name}`); }
 

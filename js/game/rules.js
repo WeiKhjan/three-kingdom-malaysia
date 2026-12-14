@@ -196,6 +196,19 @@ export const PARTY_MANIFESTO = {
   DAP: "majmuk", GERAKAN: "majmuk", PPP: "majmuk", MYPPP: "majmuk", LPM: "majmuk", PAP: "majmuk", UDP: "majmuk", MUDA: "majmuk", PSM: "majmuk", PRM: "majmuk", PSRM: "majmuk", PR: "majmuk",
   PKR: "bersih", PKN: "bersih", AMANAH: "bersih", PEKEMAS: "bersih", MCA: "sara", MIC: "sara",
 };
+// Divisions (bahagian): every seat a party holds does its own work each month, following the standing order
+// the player gives each state. They need no action points; the leader's action points are kept for the big moves.
+export const DIVISION_ORDERS = {
+  kerja: { name: "Gerak kerja", en: "Groundwork", icon: "🏠", text: "House visits, kenduri and the voter list. Free. Builds up to {n} extra points for the seat holder on polling day." },
+  bina: { name: "Bina", en: "Develop", icon: "🏗️", text: "Spends party funds raising the seat's development, starting with the lowest track." },
+  jentera: { name: "Jentera", en: "Raise jentera", icon: "🥁", text: "In seats that face a rival, raises the best unit for the seat while fewer than two stand guard." },
+  pertahan: { name: "Pertahan", en: "Hold the line", icon: "🛡️", text: "Free. Your jentera in the seat recover to full strength every month." },
+  rehat: { name: "Rehat", en: "Stand down", icon: "💤", text: "Does nothing and spends nothing." },
+};
+export const GROUND = { perMonth: 0.1, karBonus: 0.001, cap: 2 };   // groundwork: points on polling day, per month and at most
+export const DIVISION_RESERVE = 150;  // divisions never spend party funds below RM150k, nor more than half of what is above it in a month
+export const JELAJAH_NEGERI = { ap: 1, inf: 25, cooldown: 6 };
+export const maxActionPoints = (seats) => Math.min(15, 4 + Math.floor(seats / 8));
 export const DEPOSIT = 10;          // RM10,000 lost by a candidate who polls under one-eighth of the vote
 export const DEPOSIT_SHARE = 12.5;
 

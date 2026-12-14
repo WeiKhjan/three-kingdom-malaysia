@@ -2,6 +2,7 @@
 import {
   UNITS, MAX_UNITS_PER_SEAT, DEV_MAX, devCost, COST, ELECTION_CYCLE, FLIP_MARGIN, recruitable, seatBaseIncome,
   armyPower, tigerRoar, unitPower, MONTHS, DEV_EN, PARTY_BASE_INCOME, MANIFESTOS, PARTY_MANIFESTO, DEPOSIT, DEPOSIT_SHARE,
+  DIVISION_ORDERS, GROUND, DIVISION_RESERVE, JELAJAH_NEGERI, maxActionPoints,
 } from "./rules.js";
 
 // Messages are stored as { k: English text with {placeholders}, v: values } and put into the player's
@@ -305,7 +306,62 @@ export class Game {
     const gross = (base + seats + units + stateShare + fedShare) * diff;
     return { base, seats, units, state: stateShare, federal: fedShare, upkeep, net: gross - upkeep };
   }
-  maxAP(p) { return Math.min(12, 3 + Math.floor(this.seatsOf(p).length / 6)); }
+  maxAP(p) { return maxActionPoints(this.seatsOf(p).length); }
+  // the standing order of the divisions in one state (the player's choice; computer-run parties do groundwork)
+  orderFor(p, state) { return (p === this.s.player && this.s.parties[p].orders?.[state]) || "kerja"; }
+  setOrder(p, state, id) {
+    if (!DIVISION_ORDERS[id]) return { ok: false, msg: M("No such order.") };
+    const P = this.s.parties[p];
+    P.orders ||= {};
+    for (const st of state === "*" ? [...new Set(this.seatsOf(p).map((c) => this.seat(c).state))] : [state]) P.orders[st] = id;
+    return { ok: true };
+  }
+  // Every seat a party holds works by itself each month. Returns what the divisions did.
+  divisionWork(p) {
+    const s = this.s, P = s.parties[p], out = { kerja: 0, bina: 0, jentera: 0, pertahan: 0, rehat: 0, spent: 0 };
+    let budget = Math.max(0, (P.funds - DIVISION_RESERVE) * 0.5);
+    const mine = this.seatsOf(p).sort((a, b) => this.seat(a).state.localeCompare(this.seat(b).state) || a.localeCompare(b));
+    for (const c of mine) {
+      const st = this.st(c);
+      let o = this.orderFor(p, this.seat(c).state);
+      if (o === "bina") {
+        const k = [0, 1, 2].filter((x) => st.dev[x] < DEV_MAX).sort((a, b) => st.dev[a] - st.dev[b])[0];
+        const cost = k === undefined ? Infinity : this.developCost(p, c, k);
+        if (cost <= budget) { st.dev[k]++; if (k === 2) this.shift(c, p, 1.5); P.funds -= cost; budget -= cost; out.spent += cost; out.bina++; continue; }
+        o = "kerja";      // nothing left to build, or no money: the division goes back to groundwork
+      }
+      if (o === "jentera") {
+        const ok = this.hostileNeighbours(p, c).length && st.units.filter((u) => u.p === p).length < 2 && !st.rec;
+        const type = ok ? this.bestUnitType(c, p) : null, cost = type ? UNITS[type].cost : Infinity;
+        if (cost <= budget) { st.rec++; this.addUnit(c, p, type); P.funds -= cost; budget -= cost; out.spent += cost; out.jentera++; continue; }
+        o = "kerja";
+      }
+      if (o === "pertahan") { for (const u of st.units) if (u.p === p) u.str = 100; out.pertahan++; continue; }
+      if (o === "rehat") { out.rehat++; continue; }
+      st.ground = Math.min(GROUND.cap, (st.ground || 0) + GROUND.perMonth + this.stats(st.mp).kar * GROUND.karBonus);
+      out.kerja++;
+    }
+    return out;
+  }
+  // Jelajah negeri: the leadership tours one state; every seat there where the party has a following feels it.
+  jelajahNegeriWait(p, state) { const last = this.s.cool[`jn:${p}:${state}`]; return last === undefined ? 0 : Math.max(0, last + JELAJAH_NEGERI.cooldown - this.s.turn); }
+  jelajahNegeri(p, state) {
+    const P = this.s.parties[p];
+    const wait = this.jelajahNegeriWait(p, state);
+    if (wait) return { ok: false, msg: M("The leadership toured {st} recently. Again in {n} months.", { st: { st: state }, n: wait }) };
+    if (P.inf < JELAJAH_NEGERI.inf) return { ok: false, msg: M("Not enough influence (need {n}).", { n: JELAJAH_NEGERI.inf }) };
+    const err = this.can(p, JELAJAH_NEGERI.ap, 0);
+    if (err) return { ok: false, msg: err };
+    const seats = this.stateSeats[state].filter((c) => (this.st(c).sup[p] || 0) >= 2 || this.st(c).owner === p);
+    if (!seats.length) return { ok: false, msg: M("{party} has no following in {st} to rally.", { party: { p }, st: { st: state } }) };
+    P.inf -= JELAJAH_NEGERI.inf; P.ap -= JELAJAH_NEGERI.ap;
+    this.s.cool[`jn:${p}:${state}`] = this.s.turn;
+    const ld = this.leaderOf(p), kar = ld ? this.stats(ld.i).kar : 50;
+    let total = 0;
+    for (const c of seats) total += this.shift(c, p, (0.6 + kar / 120) * (0.85 + this.rng() * 0.3));
+    this.log("info", M("{party} takes its leaders on a jelajah through {st}: support rises in {n} seats.", { party: { p }, st: { st: state }, n: seats.length }), { parties: [p] });
+    return { ok: true, seats: seats.length, gain: total, msg: M("Jelajah {st}: support rises in {n} seats.", { st: { st: state }, n: seats.length }) };
+  }
 
   beginMonth(first = false) {
     const s = this.s;
@@ -457,7 +513,7 @@ export class Game {
       st.mp = this.pickCandidate(p, c);
       this.s.used[st.mp] = c;
     }
-    st.owner = p;
+    st.owner = p; st.ground = 0;
     st.base = { ...st.sup };
     // the loser's machinery pulls back to a neighbouring seat it still holds, or disbands
     const stay = [];
@@ -536,7 +592,7 @@ export class Game {
     if (this.rng() * 100 < chance) {
       const take = (st.sup[old] || 0) * 0.45;
       this.shift(c, p, take, old);
-      st.owner = p;
+      st.owner = p; st.ground = 0;
       st.base = { ...st.sup };
       this.s.loy[mp] = 45;
       st.units = st.units.filter((u) => this.allied(u.p, p));
@@ -756,7 +812,7 @@ export class Game {
     delete s.used[st.mp];
     st.mp = this.pickCandidate(party, c);
     s.used[st.mp] = c;
-    st.owner = party;
+    st.owner = party; st.ground = 0;
     st.units = st.units.filter((u) => {
       if (this.allied(u.p, party)) return true;
       const back = this.adj[c].filter((a) => this.st(a).owner === u.p && this.st(a).units.length < MAX_UNITS_PER_SEAT + 2);
@@ -798,7 +854,7 @@ export class Game {
     for (const [b, e] of Object.entries(blocs)) {
       for (const [p, v] of e.parts) e.votes += p === e.cand ? v : v * 0.85;
       if (e.cand === st.owner) {
-        e.votes += (this.stats(st.mp).kar - 50) * 0.06;
+        e.votes += (this.stats(st.mp).kar - 50) * 0.06 + (st.ground || 0);
         e.votes += Math.min(2.5, armyPower(st.units.filter((u) => this.allied(u.p, st.owner)), this.seat(c), st.owner) / 260);
       }
       if (swing && e.votes >= 6) e.votes += ((swing.nat[b] || 0) + (swing.state[this.seat(c).state]?.[b] || 0)) * Math.min(1, e.votes / 30);
@@ -870,6 +926,7 @@ export class Game {
     }
     for (const [p, n] of Object.entries(deposits)) if (s.parties[p]) s.parties[p].funds = Math.max(-200, s.parties[p].funds - DEPOSIT * n);
     for (const P of Object.values(s.parties)) P.pledged = false;
+    for (const c of this.codes) s.seats[c].ground = 0;
     s.govChange = s.turn;
     const rep = { type: "national", date: this.dateLabel(), t: this.s.turn, before, after, changes, results, gov, prevLead: prev.lead, votes, deposits, total: this.codes.length, swing: swing.nat, wave: !!swing.wave };
     for (const b of Object.keys(s.mood)) s.mood[b] *= 0.4;
@@ -1083,6 +1140,8 @@ export class Game {
     const battles = [];
     const order = Object.keys(s.parties).filter((p) => p !== s.player).sort((a, b) => hashStr(a + s.turn) - hashStr(b + s.turn));
     for (const p of order) this.aiTurn(p, battles);
+    let divisions = null;
+    for (const p of Object.keys(s.parties)) { const d = this.divisionWork(p); if (p === s.player) divisions = d; }
     this.stepMood();
     this.drift();
     s.turn++;
@@ -1102,6 +1161,6 @@ export class Game {
     if (!this.seatsOf(s.player).length && !this.unitsOf(s.player).length) s.lost = true;
     if (!s.won && this.seatsOf(s.player).length === this.codes.length) s.won = { turn: s.turn, kind: "unify" };
     this.beginMonth();
-    return { battles, event, election, vacancy, byelection, fall };
+    return { battles, event, election, vacancy, byelection, fall, divisions };
   }
 }
