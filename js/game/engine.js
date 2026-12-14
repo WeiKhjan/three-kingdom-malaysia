@@ -221,6 +221,14 @@ export class Game {
       s.mood[b] = clamp(m, -8, 8);
     }
     for (const b of Object.keys(s.mood)) if (!blocs.has(b)) delete s.mood[b];
+    this.centreMood();
+  }
+  // The mood is relative: one coalition's gain is the others' loss.
+  centreMood() {
+    const m = this.s.mood, ks = Object.keys(m);
+    if (ks.length < 2) return;
+    const mean = ks.reduce((a, b) => a + m[b], 0) / ks.length;
+    for (const b of ks) m[b] = clamp(m[b] - mean, -8, 8);
   }
   topOfBloc(c, b) {
     const sup = this.s.seats[c].sup;
@@ -525,6 +533,18 @@ export class Game {
     this.log("info", `${this.blocName(a)} tears up its pact with ${this.blocName(b)}.`, { parties: [p, other] });
     return { ok: true, msg: "The pact is over." };
   }
+  // Jelajah: a national roadshow spends influence to lift the mood for your coalition before the rakyat vote.
+  jelajah(p) {
+    const P = this.s.parties[p], b = this.blocOf(p);
+    if (P.inf < 60) return { ok: false, msg: "Not enough influence (need 60)." };
+    if (P.ap < 2) return { ok: false, msg: "A national roadshow takes 2 actions." };
+    if ((this.s.mood[b] || 0) >= 6) return { ok: false, msg: "The mood is already running your way." };
+    P.inf -= 60; P.ap -= 2;
+    this.s.mood[b] = clamp((this.s.mood[b] || 0) + 1.5, -8, 8);
+    this.centreMood();
+    this.log("info", `${p} takes its leaders on a jelajah across the peninsula; the mood shifts towards ${this.blocName(b)}.`, { parties: [p] });
+    return { ok: true, msg: `The jelajah draws crowds. National mood for ${this.blocName(b)} improves.` };
+  }
   leaveBloc(p) {
     const b = this.blocOf(p);
     if (b === p) return { ok: false, msg: "You are not in a coalition." };
@@ -544,8 +564,12 @@ export class Game {
   electionSwing(scale = 1) {
     const sw = { nat: {}, state: {} };
     const blocs = Object.keys(this.s.mood);
-    const centre = (o) => { const m = blocs.reduce((a, b) => a + o[b], 0) / (blocs.length || 1); for (const b of blocs) o[b] -= m; return o; };
-    for (const b of blocs) sw.nat[b] = (this.gauss() * 5 + this.s.mood[b] * 0.4) * scale;
+    // swings are centred on the vote-weighted mean, so that a tiny bloc cannot move the big ones
+    const w = {};
+    for (const c of this.codes) for (const [p, v] of Object.entries(this.st(c).sup)) { const b = p === "BEBAS" ? "BEBAS" : this.blocOf(p); if (b in this.s.mood) w[b] = (w[b] || 0) + v; }
+    const wt = blocs.reduce((a, b) => a + (w[b] || 0), 0) || 1;
+    const centre = (o) => { const m = blocs.reduce((a, b) => a + o[b] * (w[b] || 0), 0) / wt; for (const b of blocs) o[b] -= m; return o; };
+    for (const b of blocs) sw.nat[b] = (this.gauss() * 6.5 + this.s.mood[b] * 0.5) * scale;
     centre(sw.nat);
     for (const st of this.states) { sw.state[st] = {}; for (const b of blocs) sw.state[st][b] = this.gauss() * 3 * scale; centre(sw.state[st]); }
     return sw;
@@ -605,7 +629,7 @@ export class Game {
     const swing = this.electionSwing();
     for (const c of this.codes) {
       const st = this.st(c);
-      const res = this.seatVote(c, 3, swing);
+      const res = this.seatVote(c, 5, swing);
       // the result becomes the new baseline of support in the seat
       for (const r of res) { const d = r.pct - Object.entries(st.sup).filter(([p]) => (p === "BEBAS" ? "BEBAS" : this.blocOf(p)) === r.bloc).reduce((a, [, v]) => a + v, 0); if (d > 0.5) this.shift(c, r.party, d * 0.6); }
       const w = res[0];
@@ -674,6 +698,15 @@ export class Game {
       const ceiling = (base[o] || 0) + 1.5 * st.dev[2];
       if ((sup[o] || 0) < ceiling) this.shift(c, o, 0.1 * st.dev[2] + Math.max(0, (this.stats(st.mp).pen - 50) / 300));
       if (fedGov) this.shiftAway(c, o, 0.1);
+      // complacency: a very safe seat slowly drifts back towards a contest
+      const ob = this.blocOf(o);
+      let rival = null, rv = 0, own = 0;
+      for (const [q, v] of Object.entries(base)) {
+        if (q !== "BEBAS" && this.blocOf(q) === ob) own += v;
+        else if (v > rv) { rv = v; rival = q; }
+      }
+      const excess = own - rv - 16;
+      if (rival && excess > 0 && (base[o] || 0) > 1) { const d = Math.min(base[o] - 1, excess * 0.012); base[o] -= d; base[rival] += d; }
       for (const [b, m] of Object.entries(s.mood)) {
         const top = this.topOfBloc(c, b);
         if (!top) continue;
@@ -772,6 +805,7 @@ export class Game {
       if (P.funds < UNITS[type].cost + reserve) break;
       this.recruit(p, c, type);
     }
+    if (nextE.in <= 6 && mine.length >= 8 && P.inf >= 200 && P.ap >= 3 && this.rng() < 0.2) this.jelajah(p);
     // 4. ceramah before an election, in the seats that are close
     if (nextE.in <= 6) {
       const close = mine.filter((c) => { const sup = this.st(c).sup; const top = Math.max(...Object.entries(sup).filter(([q]) => !this.allied(q, p)).map(([, v]) => v), 0); return (sup[p] || 0) - top < 10; });

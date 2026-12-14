@@ -1,0 +1,218 @@
+// Canvas map: seats coloured by a lens, pan/zoom camera, hover and selection, labels and unit pips.
+import { ensurePaths } from "../data.js";
+
+function hexToRgb(h) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(h || "");
+  if (!m) return [120, 130, 140];
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+export function mix(a, b, t) { const x = hexToRgb(a), y = hexToRgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",")})`; }
+export function rgba(h, a) { return `rgba(${hexToRgb(h).join(",")},${a})`; }
+
+export class MapView {
+  constructor(canvas, { onSelect, onHover } = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.onSelect = onSelect || (() => {});
+    this.onHover = onHover || (() => {});
+    this.geo = null;
+    this.fill = () => "#55606b";       // (code) -> css colour
+    this.label = () => null;           // (code) -> { name, color, ink, units, star }
+    this.targets = null;               // Map(code -> 'move' | 'attack') while choosing a destination
+    this.selected = null;
+    this.hover = null;
+    this.cam = { x: 0, y: 0, k: 100 };
+    this.pad = { left: 0, right: 0, top: 44, bottom: 0 };
+    this.hit = document.createElement("canvas").getContext("2d");
+    this.dirty = true;
+    this.t0 = performance.now();
+    this.bind();
+    const loop = () => { if (this.dirty || this.targets) this.draw(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    new ResizeObserver(() => this.resize()).observe(canvas);
+    this.resize();
+  }
+  setGeo(geo) { this.geo = geo; ensurePaths(geo); this.selected = this.hover = null; this.fit(); }
+  invalidate() { this.dirty = true; }
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+    if (!w || !h) return;
+    this.canvas.width = Math.round(w * dpr); this.canvas.height = Math.round(h * dpr);
+    this.dpr = dpr; this.w = w; this.h = h;
+    if (this.geo && !this.userMoved) this.fit(); else this.dirty = true;
+  }
+  fit() {
+    if (!this.geo || !this.w) return;
+    const [x0, y0, x1, y1] = this.geo.bounds;
+    const aw = this.w - this.pad.left - this.pad.right - 40, ah = this.h - this.pad.top - this.pad.bottom - 40;
+    this.cam.k = Math.min(aw / (x1 - x0), ah / (y1 - y0));
+    this.cam.x = (x0 + x1) / 2 - (this.pad.left + aw / 2 + 20 - this.w / 2) / this.cam.k;
+    this.cam.y = (y0 + y1) / 2 - (this.pad.top + ah / 2 + 20 - this.h / 2) / this.cam.k;
+    this.minK = this.cam.k * 0.7;
+    this.dirty = true;
+  }
+  toWorld(px, py) { return [(px - this.w / 2) / this.cam.k + this.cam.x, (py - this.h / 2) / this.cam.k + this.cam.y]; }
+  toScreen(x, y) { return [(x - this.cam.x) * this.cam.k + this.w / 2, (y - this.cam.y) * this.cam.k + this.h / 2]; }
+  seatAt(px, py) {
+    if (!this.geo) return null;
+    const [x, y] = this.toWorld(px, py);
+    for (const s of Object.values(this.geo.shapes)) {
+      const b = s.bbox;
+      if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
+      if (this.hit.isPointInPath(s.path, x, y)) return s.code;
+    }
+    return null;
+  }
+  focus(code, zoom = false) {
+    const s = this.geo?.shapes[code];
+    if (!s) return;
+    const b = s.bbox;
+    if (zoom) this.cam.k = Math.max(this.cam.k, Math.min(this.minK * 9, 0.25 * Math.min(this.w, this.h) / Math.max(b[2] - b[0], b[3] - b[1], 0.02)));
+    this.cam.x = (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / this.cam.k;
+    this.cam.y = (b[1] + b[3]) / 2;
+    this.userMoved = true;
+    this.dirty = true;
+  }
+  zoomAt(px, py, f) {
+    const [wx, wy] = this.toWorld(px, py);
+    const k = Math.max(this.minK || 10, Math.min((this.minK || 10) * 40, this.cam.k * f));
+    this.cam.k = k;
+    this.cam.x = wx - (px - this.w / 2) / k;
+    this.cam.y = wy - (py - this.h / 2) / k;
+    this.userMoved = true;
+    this.dirty = true;
+  }
+  bind() {
+    const c = this.canvas;
+    const pts = new Map();
+    let drag = null, moved = 0, pinch = 0;
+    const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    c.addEventListener("pointerdown", (e) => {
+      c.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, pos(e));
+      drag = pos(e); moved = 0;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    });
+    c.addEventListener("pointermove", (e) => {
+      const p = pos(e);
+      if (pts.has(e.pointerId)) {
+        const prev = pts.get(e.pointerId);
+        pts.set(e.pointerId, p);
+        if (pts.size === 2) {
+          const [a, b] = [...pts.values()];
+          const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+          if (pinch) this.zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch);
+          pinch = d; moved = 99;
+        } else {
+          this.cam.x -= (p[0] - prev[0]) / this.cam.k; this.cam.y -= (p[1] - prev[1]) / this.cam.k;
+          moved += Math.abs(p[0] - prev[0]) + Math.abs(p[1] - prev[1]);
+          if (moved > 4) { c.classList.add("dragging"); this.userMoved = true; }
+          this.dirty = true;
+        }
+        return;
+      }
+      const code = this.seatAt(p[0], p[1]);
+      if (code !== this.hover) { this.hover = code; this.dirty = true; }
+      this.onHover(code, e.clientX, e.clientY);
+    });
+    const up = (e) => {
+      const had = pts.has(e.pointerId);
+      pts.delete(e.pointerId);
+      c.classList.remove("dragging");
+      if (pts.size < 2) pinch = 0;
+      if (had && moved <= 4 && e.type === "pointerup") { const p = pos(e); this.onSelect(this.seatAt(p[0], p[1])); }
+    };
+    c.addEventListener("pointerup", up);
+    c.addEventListener("pointercancel", up);
+    c.addEventListener("pointerleave", () => { if (this.hover) { this.hover = null; this.dirty = true; } this.onHover(null); });
+    c.addEventListener("wheel", (e) => { e.preventDefault(); const p = pos(e); this.zoomAt(p[0], p[1], Math.exp(-e.deltaY * 0.0016)); }, { passive: false });
+  }
+
+  draw() {
+    const { ctx, geo } = this;
+    this.dirty = false;
+    if (!geo || !this.w) return;
+    const dpr = this.dpr, k = this.cam.k;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // sea
+    const g = ctx.createRadialGradient(this.w * 0.5, this.h * 0.45, 50, this.w * 0.5, this.h * 0.5, Math.max(this.w, this.h) * 0.75);
+    g.addColorStop(0, "#1d5d93"); g.addColorStop(0.55, "#154876"); g.addColorStop(1, "#0b2743");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, this.w, this.h);
+    const world = () => ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (this.w / 2 - this.cam.x * k), dpr * (this.h / 2 - this.cam.y * k));
+    // shallow-water glow and land shadow
+    world();
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(120,190,225,.18)"; ctx.lineWidth = 16 / k; ctx.stroke(geo.coastPath);
+    ctx.strokeStyle = "rgba(150,210,235,.22)"; ctx.lineWidth = 7 / k; ctx.stroke(geo.coastPath);
+    ctx.save(); ctx.translate(2.5 / k, 3.5 / k); ctx.fillStyle = "rgba(4,14,26,.55)"; ctx.fill(geo.landPath); ctx.restore();
+    // seats
+    for (const s of Object.values(geo.shapes)) { ctx.fillStyle = this.fill(s.code); ctx.fill(s.path); }
+    // paper-like shading over the land
+    ctx.save(); ctx.clip(geo.landPath);
+    const [bx0, by0, bx1, by1] = geo.bounds;
+    const sh = ctx.createLinearGradient(bx0, by0, bx1, by1);
+    sh.addColorStop(0, "rgba(255,240,200,.10)"); sh.addColorStop(1, "rgba(0,10,30,.16)");
+    ctx.fillStyle = sh; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(10,16,24,.55)"; ctx.lineWidth = 0.8 / k; ctx.stroke(geo.innerPath);
+    ctx.strokeStyle = "rgba(16,12,6,.9)"; ctx.lineWidth = 3.2 / k; ctx.stroke(geo.statePath);
+    ctx.strokeStyle = "rgba(236,208,142,.85)"; ctx.lineWidth = 1.4 / k; ctx.stroke(geo.statePath);
+    ctx.strokeStyle = "rgba(245,232,190,.75)"; ctx.lineWidth = 1.2 / k; ctx.stroke(geo.coastPath);
+    // sea links
+    ctx.setLineDash([4 / k, 4 / k]); ctx.strokeStyle = "rgba(236,208,142,.55)"; ctx.lineWidth = 1.2 / k;
+    for (const [a, b] of geo.seaLinks) { const p = geo.shapes[a]?.pt, q = geo.shapes[b]?.pt; if (!p || !q) continue; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+    ctx.setLineDash([]);
+    // targets, hover, selection
+    if (this.targets) {
+      const pulse = 0.55 + 0.35 * Math.sin((performance.now() - this.t0) / 260);
+      this.targets.forEach((kind, code) => {
+        const s = geo.shapes[code]; if (!s) return;
+        ctx.fillStyle = kind === "attack" ? `rgba(225,70,50,${0.22 * pulse + 0.1})` : `rgba(90,190,255,${0.2 * pulse + 0.08})`;
+        ctx.fill(s.path);
+        ctx.strokeStyle = kind === "attack" ? `rgba(255,120,90,${pulse})` : `rgba(140,215,255,${pulse})`;
+        ctx.lineWidth = 2.4 / k; ctx.stroke(s.path);
+      });
+    }
+    if (this.hover && geo.shapes[this.hover]) { ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fill(geo.shapes[this.hover].path); }
+    if (this.selected && geo.shapes[this.selected]) {
+      const s = geo.shapes[this.selected];
+      ctx.strokeStyle = "rgba(0,0,0,.8)"; ctx.lineWidth = 5 / k; ctx.stroke(s.path);
+      ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2.6 / k; ctx.stroke(s.path);
+    }
+    // labels in screen space
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const placed = [];
+    const order = Object.values(geo.shapes).map((s) => ({ s, size: (s.bbox[2] - s.bbox[0]) * (s.bbox[3] - s.bbox[1]) })).sort((a, b) => b.size - a.size);
+    for (const { s } of order) {
+      const [sx, sy] = this.toScreen(s.pt[0], s.pt[1]);
+      if (sx < -60 || sy < 0 || sx > this.w + 60 || sy > this.h + 20) continue;
+      const wpx = (s.bbox[2] - s.bbox[0]) * k, hpx = (s.bbox[3] - s.bbox[1]) * k;
+      const L = this.label(s.code);
+      if (!L) continue;
+      const big = Math.min(wpx, hpx);
+      const sel = s.code === this.selected || s.code === this.hover;
+      if (big < 16 && !sel) continue;
+      // party pip + unit count
+      const r = big > 70 ? 8 : big > 34 ? 6.5 : 5;
+      ctx.beginPath(); ctx.arc(sx, sy, r + 1.5, 0, 7); ctx.fillStyle = "rgba(10,14,20,.85)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fillStyle = L.color; ctx.fill();
+      ctx.strokeStyle = L.star ? "#ffe9a8" : "rgba(236,208,142,.7)"; ctx.lineWidth = L.star ? 2 : 1; ctx.stroke();
+      if (L.units) { ctx.fillStyle = L.ink; ctx.font = `700 ${r > 6 ? 9 : 8}px system-ui, sans-serif`; ctx.fillText(String(L.units), sx, sy + 0.5); }
+      if (big > 42 || sel) {
+        const fs = sel ? 12 : big > 110 ? 12 : 10.5;
+        ctx.font = `600 ${fs}px "Palatino Linotype", Palatino, Georgia, serif`;
+        const text = L.name.toUpperCase();
+        const tw = ctx.measureText(text).width;
+        if (tw > wpx * 1.25 && !sel) continue;
+        const box = [sx - tw / 2 - 2, sy + r + 2, sx + tw / 2 + 2, sy + r + fs + 5];
+        if (!sel && placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+        placed.push(box);
+        ctx.lineWidth = 3; ctx.strokeStyle = "rgba(8,12,18,.85)"; ctx.strokeText(text, sx, sy + r + fs / 2 + 4);
+        ctx.fillStyle = sel ? "#fff3cf" : "#efe4c6"; ctx.fillText(text, sx, sy + r + fs / 2 + 4);
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tiga Negara: Semenanjung — a Three Kingdoms strategy game on Malaysia's parliament seats</title>
+  <meta name="description" content="A Romance of the Three Kingdoms-style strategy game played on the real parliamentary constituencies of Peninsular Malaysia, with real parties, candidates and results from every general election since 1955.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23152c4a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ecd08e'%3E%E4%B8%89%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="map" role="img" aria-label="Map of the parliamentary seats of Peninsular Malaysia"></canvas>
+
+  <header id="topbar" hidden></header>
+  <div id="mode-banner" class="panel mode-banner" hidden></div>
+  <aside id="seat-panel" class="panel info-panel" aria-label="Seat details" hidden></aside>
+  <section id="news" class="panel news" aria-label="News" hidden></section>
+  <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Map lenses" hidden></div>
+  <div id="legend" class="panel legend" hidden></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <div id="screen" class="screen"></div>
+  <div id="modal" class="modal" hidden><div class="modal-card panel" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="loading">Surveying the constituencies…</div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

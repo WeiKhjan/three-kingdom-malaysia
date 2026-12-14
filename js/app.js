@@ -1,0 +1,549 @@
+// Tiga Negara: Semenanjung — interface. Screens, HUD, seat panel, dialogs. All game rules live in js/game/.
+import { loadIndex, loadScenario, loadMap, loadJSON, decodeMap } from "./data.js";
+import { Game } from "./game/engine.js";
+import * as R from "./game/rules.js";
+import { MapView, mix } from "./render/map.js";
+import { PARTY_STYLE, partyColor, partyInk, partyLogoSVG } from "./logos.js";
+import { helpHTML, UNIT_ICON } from "./ui/help.js";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Math.round(n).toLocaleString("en-MY");
+const rm = (n) => `RM${fmt(n)}k`;
+const pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}%`;
+const SAVE_KEY = "tiga-negara-save-v1";
+const ETH = { M: "Malay", C: "Chinese", I: "Indian", A: "Orang Asli", O: "Other" };
+
+let avatarSVG = (p, o = {}) => {
+  const s = o.size || 64, c = o.bg || "#2a4d8f";
+  const ini = esc((p.name || "?").split(/\s+/).filter((w) => !/^(bin|binti|a\/l|a\/p|haji|dr|dato)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase());
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${c}" stroke="#c9a45c" stroke-width="3"/><text x="50" y="62" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="#fff">${ini}</text></svg>`;
+};
+let logoFiles = new Set();
+
+const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, preview: null, newsOpen: true };
+window.__app = app;
+
+// ------------------------------------------------------------------ small render helpers
+const pname = (p) => PARTY_STYLE[p]?.name || p;
+function logo(code, size = 20) {
+  if (logoFiles.has(code)) return `<span class="logo"><img src="assets/logos/${esc(code)}.svg" width="${size}" height="${size}" alt=""></span>`;
+  return `<span class="logo" title="${esc(pname(code))}">${partyLogoSVG(code, size)}</span>`;
+}
+const ptag = (p, size = 18) => `<span class="party-tag">${logo(p, size)}${esc(pname(p))}</span>`;
+function avatar(g, idx, party, size = 56) {
+  const p = g.person(idx);
+  return `<span class="ava">${avatarSVG({ id: p.id, name: p.name, sex: p.sex, ethnicity: ETH[p.eth] || "Other", age: g.ageNow(p), party, year: g.year() }, { size, bg: partyColor(party), ring: true })}</span>`;
+}
+const statRow = (lab, v, title) => `<div class="stat-row" title="${esc(title)}"><span>${lab}</span><div class="bar"><i style="width:${v}%"></i></div><span class="num">${v}</span></div>`;
+function toast(msg, bad = false) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.toggle("bad", bad); t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 3200);
+}
+function modal(html, { wide = false, onClose = null } = {}) {
+  const m = $("#modal"), card = m.querySelector(".modal-card");
+  card.classList.toggle("wide", wide);
+  card.innerHTML = html;
+  m.hidden = false;
+  modal.onClose = onClose;
+  card.scrollTop = 0;
+}
+function closeModal() {
+  const m = $("#modal");
+  if (m.hidden) return;
+  m.hidden = true;
+  const f = modal.onClose; modal.onClose = null;
+  if (f) f();
+}
+const demoBar = (demo) => `<div class="stack">${R.COMMUNITIES.map((c, i) => `<i style="width:${demo[i]}%;background:${c.color}" title="${c.name} ${demo[i]}%"></i>`).join("")}</div>
+  <div class="legend-row">${R.COMMUNITIES.map((c, i) => (demo[i] >= 0.5 ? `<span><i class="sw" style="background:${c.color}"></i>${c.name} <b>${demo[i] < 10 ? demo[i].toFixed(1) : Math.round(demo[i])}%</b></span>` : "")).join("")}</div>`;
+const unitIcons = (types) => types.map((t) => `<span title="${esc(R.UNITS[t].name)}">${UNIT_ICON[t] || "•"}</span>`).join("");
+
+// ------------------------------------------------------------------ map colouring
+const LENSES = [
+  { id: "control", name: "Control" }, { id: "support", name: "My support" }, { id: "margin", name: "Marginal seats" },
+  { id: "community", name: "Communities" }, { id: "dev", name: "Development" }, { id: "stategov", name: "State governments" },
+  { id: "type", name: "Urban / rural" },
+];
+function fillFor(g, code) {
+  const st = g.st(code), seat = g.seat(code);
+  switch (app.lens) {
+    case "support": { const v = st.sup[g.s.player] || 0; return mix("#1b2733", partyColor(g.s.player), Math.min(1, v / 60)); }
+    case "margin": { const v = Object.values(st.sup).sort((a, b) => b - a); const m = v[0] - (v[1] || 0); return mix("#f2e4b5", partyColor(st.owner), Math.min(1, 0.15 + m / 35)); }
+    case "community": { const i = seat.demo.indexOf(Math.max(...seat.demo)); return mix("#27313b", R.COMMUNITIES[i].color, Math.min(1, 0.25 + (seat.demo[i] - 35) / 60)); }
+    case "dev": { const d = st.dev[0] + st.dev[1] + st.dev[2]; return mix("#232d38", "#e8c56a", d / 15); }
+    case "stategov": { const gov = g.govOf(seat.state); return gov?.lead ? partyColor(gov.lead) : "#55606b"; }
+    case "type": return { urban: "#c98a4a", semi: "#8f9a5a", rural: "#3f7a4f" }[seat.cls];
+    default: return mix("#1b2733", partyColor(st.owner), 0.62 + Math.min(0.38, (st.sup[st.owner] || 0) / 160));
+  }
+}
+function legendHTML(g) {
+  if (app.lens === "community") return R.COMMUNITIES.map((c) => `<span><i class="sw" style="background:${c.color}"></i>${c.name}</span>`).join("");
+  if (app.lens === "type") return [["Urban", "#c98a4a"], ["Semi-urban", "#8f9a5a"], ["Rural", "#3f7a4f"]].map(([n, c]) => `<span><i class="sw" style="background:${c}"></i>${n}</span>`).join("");
+  if (app.lens === "dev") return `<span><i class="sw" style="background:#232d38"></i>Undeveloped</span><span><i class="sw" style="background:#e8c56a"></i>Fully developed</span>`;
+  if (app.lens === "support") return `<span><i class="sw" style="background:#1b2733"></i>No support</span><span><i class="sw" style="background:${partyColor(g.s.player)}"></i>60% or more for ${esc(pname(g.s.player))}</span>`;
+  if (app.lens === "margin") return `<span><i class="sw" style="background:#f2e4b5"></i>Knife-edge</span><span>Darker party colour = safer seat</span>`;
+  const counts = app.lens === "stategov" ? Object.values(g.s.stateGov).reduce((a, x) => ((a[x.lead] = (a[x.lead] || 0) + 1), a), {}) : g.seatCounts();
+  return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span><i class="sw" style="background:${partyColor(p)}"></i>${esc(pname(p))} <b>${n}</b></span>`).join("");
+}
+function bindMap(g) {
+  const v = app.view;
+  v.fill = (c) => fillFor(g, c);
+  v.label = (c) => { const st = g.st(c); return { name: g.seat(c).name, color: partyColor(st.owner), ink: partyInk(st.owner), units: st.units.length || "", star: st.owner === g.s.player }; };
+  v.invalidate();
+}
+
+// ------------------------------------------------------------------ title and setup screens
+function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } }
+function showTitle() {
+  app.game = null; hud(false);
+  $("#screen").innerHTML = `<div class="title-wrap"><div class="title-card">
+    <div class="title-seal">三</div>
+    <div class="kicker">Semenanjung Malaysia · 1955 – 2022</div>
+    <h1>Tiga Negara</h1>
+    <div class="sub">Three Kingdoms of the Peninsula</div>
+    <div class="rule"></div>
+    <p>A grand strategy game in the tradition of <i>Romance of the Three Kingdoms</i>, played on the real parliamentary seats of Peninsular Malaysia. Choose a general election, take charge of a real party with its real candidates, build up your seats, raise your <i>jentera</i> and campaign from constituency to constituency. One round is one month; the rakyat vote for their state governments and for Parliament in turn, every two and a half years.</p>
+    <div class="title-actions">
+      <button class="btn gold" data-act="new">New game</button>
+      ${hasSave() ? `<button class="btn" data-act="continue">Continue</button>` : ""}
+      <button class="btn" data-act="help">How to play</button>
+    </div>
+    <div class="foot-note">A civic-education project built on open data: election results and boundaries from the Malaysian Election Corpus (electiondata.my), electoral-roll composition from TindakMalaysia, household income from DOSM (data.gov.my). Portraits are cartoons, emblems are simplified redrawings, and everything after the opening month is fiction.</div>
+  </div></div>`;
+}
+function showScenarios() {
+  $("#screen").innerHTML = `<div class="setup"><div class="setup-head"><div><div class="kicker">Step 1 of 2</div><h1>Choose your election</h1></div><button class="btn" data-act="title">Back</button></div>
+    <div class="scn-grid">${app.index.scenarios.map((s) => {
+      const top = Object.entries(s.won).slice(0, 6);
+      return `<button class="scn panel" data-act="scenario" data-id="${s.id}">
+        <div class="yr">${s.year}</div><div class="ttl">${esc(s.title.split("·")[1]?.trim() || s.title)}</div>
+        <div class="blurb">${esc(s.blurb)}</div>
+        <div class="stack">${top.map(([p, n]) => `<i style="width:${(n * 100) / s.seats}%;background:${partyColor(p)}" title="${esc(pname(p))} ${n}"></i>`).join("")}</div>
+        <div class="meta"><span>${s.seats} seats · PRU ${Number(s.id.slice(3)) || "1955"}</span><span>${esc(s.pm.split(",")[0])}</span></div></button>`;
+    }).join("")}</div></div>`;
+}
+function difficultyOf(g, p) {
+  const n = g.seatsOf(p).length, total = g.codes.length;
+  const fed = g.s.federal.lead === p || g.s.federal.partners.includes(p);
+  const score = n / total + (fed ? 0.25 : 0) + (g.s.federal.lead === p ? 0.2 : 0);
+  return score > 0.55 ? 1 : score > 0.3 ? 2 : score > 0.14 ? 3 : score > 0.05 ? 4 : 5;
+}
+async function showParties(id) {
+  $("#screen").innerHTML = `<div class="setup"><p class="muted">Opening the returns…</p></div>`;
+  const sc = await loadScenario(id), map = await loadMap(sc.delim);
+  const first = Object.keys(sc.parties).find((p) => sc.parties[p].won && p !== "BEBAS");
+  const g = new Game(sc, map, null, { player: first });
+  app.preview = { id, g };
+  app.geo = decodeMap(map); app.view.setGeo(app.geo); bindMap(g);
+  const parties = Object.entries(sc.parties).filter(([p, m]) => m.won && p !== "BEBAS").sort((a, b) => b[1].won - a[1].won);
+  $("#screen").innerHTML = `<div class="setup"><div class="setup-head"><div><div class="kicker">Step 2 of 2 · ${esc(sc.title)}</div><h1>Choose your party</h1></div><button class="btn" data-act="new">Back</button></div>
+    <p class="note" style="max-width:900px;margin:0 0 10px">${esc(sc.blurb)} The game opens the month after polling day, with every seat held by the candidate who really won it. Prime Minister: <b>${esc(sc.federal.pm)}</b>.</p>
+    <div class="setup-opts"><span class="kicker">Rivals</span><div class="seg">${["Gentle", "Standard", "Ruthless"].map((n, i) => `<button data-act="difficulty" data-d="${i}" aria-pressed="${app.difficulty === i}">${n}</button>`).join("")}</div>
+      <span class="muted">${sc.demoEstimated ? "Community figures for this era are estimates." : esc(sc.demoSource)}</span></div>
+    <div class="party-grid">${parties.map(([p, m]) => {
+      const mp = g.seniorMP(p), per = g.person(mp), d = difficultyOf(g, p);
+      const bloc = g.blocOf(p), states = Object.entries(g.s.stateGov).filter(([, x]) => x.lead === p).map(([s]) => s);
+      const fed = g.s.federal.lead === p ? "Leads the federal government" : g.s.federal.partners.includes(p) ? "In the federal government" : "Opposition";
+      return `<button class="pty panel" style="--accent:${partyColor(p)}" data-act="start" data-id="${id}" data-party="${esc(p)}">
+        ${logo(p, 56)}<div><div class="nm">${esc(pname(p))}</div><div class="full">${esc(m.en)}${m.bm && m.bm !== m.en ? ` · ${esc(m.bm)}` : ""}</div>
+        <div class="row"><span class="chip"><b>${m.won}</b>&nbsp;seats</span>${bloc !== p ? `<span class="chip">${esc(g.blocName(bloc))}</span>` : `<span class="chip">Stands alone</span>`}<span class="chip">${fed}</span></div>
+        ${states.length ? `<div class="row note">Governs ${esc(states.join(", "))}</div>` : ""}
+        <div class="leader">${avatar(g, mp, p, 38)}<span><b>${esc(per.ballot)}</b><br><span class="muted">most senior MP · ${esc(g.seat(g.s.used[mp]).name)}</span></span></div>
+        <div class="row"><span class="muted">Challenge</span> <span class="diff">${"★".repeat(d)}${"☆".repeat(5 - d)}</span></div></div></button>`;
+    }).join("")}</div></div>`;
+}
+async function startGame(id, party) {
+  const sc = await loadScenario(id), map = await loadMap(sc.delim);
+  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, seed: (Date.now() % 2147483647) | 0 });
+  enterGame(map);
+  const g = app.game, hq = g.strongholdOf(party);
+  selectSeat(hq, true);
+  modal(`<div class="modal-head"><div><div class="kicker">${esc(g.dateLabel())}</div><h2>${esc(pname(party))} takes the field</h2></div></div>
+    <div class="modal-body help"><p>${esc(sc.blurb)}</p>
+    <p>You lead <b>${esc(sc.parties[party].en)}</b> with <b>${g.seatsOf(party).length}</b> of ${g.codes.length} peninsular seats. Your stronghold is <b>${esc(g.seat(hq).name)}</b>.</p>
+    <ul><li>Each month you have <b>action points</b> to develop seats, raise jentera, hold ceramah, win over rival MPs and campaign in neighbouring seats.</li>
+    <li>A successful campaign swings voters. Lead a rival by ${R.FLIP_MARGIN} points and the seat falls to you at once.</li>
+    <li>State elections come in <b>${esc(g.dateLabel(30))}</b>, the general election in <b>${esc(g.dateLabel(60))}</b>. Lead the federal government to win.</li></ul></div>
+    <div class="modal-foot"><button class="btn" data-act="help">How to play</button><button class="btn gold" data-act="close">Begin</button></div>`);
+}
+function enterGame(map) {
+  $("#screen").innerHTML = "";
+  app.geo = decodeMap(map); app.view.userMoved = false;
+  app.view.pad = { left: 0, right: 0, top: 44, bottom: 0 };
+  app.view.setGeo(app.geo); bindMap(app.game);
+  app.sel = null; app.mode = null; app.selUnits.clear(); app.lens = "control";
+  hud(true); refresh();
+}
+function hud(on) { for (const id of ["#topbar", "#news", "#lens-dock", "#legend"]) $(id).hidden = !on; if (!on) { $("#seat-panel").hidden = true; $("#mode-banner").hidden = true; } }
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(app.game.s)); } catch { /* storage full or blocked */ } }
+async function continueGame() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    const sc = await loadScenario(s.scenario), map = await loadMap(sc.delim);
+    app.game = new Game(sc, map, s);
+    enterGame(map);
+    toast(`Welcome back. ${app.game.dateLabel()}.`);
+  } catch (e) { console.error(e); toast("That save could not be loaded.", true); }
+}
+
+// ------------------------------------------------------------------ HUD
+function refresh() {
+  const g = app.game;
+  if (!g) return;
+  renderTopbar(); renderNews(); renderLens(); renderSeat(); app.view.invalidate();
+}
+function renderTopbar() {
+  const g = app.game, p = g.s.player, P = g.s.parties[p], inc = g.income(p), counts = g.seatCounts(), ne = g.nextElection();
+  const max = g.maxAP(p);
+  $("#topbar").innerHTML = `<button class="brand" data-act="menu" title="Menu"><span class="brand-emblem">三</span><span class="brand-text">Tiga Negara</span></button>
+    <button class="tb-party" data-act="party" title="Party headquarters">${logo(p, 26)}<span class="nm">${esc(pname(p))}</span></button>
+    <div class="yields">
+      <span class="yield" title="Party funds. Monthly: seats ${rm(inc.seats + inc.base)}, state governments ${rm(inc.state)}, federal government ${rm(inc.federal)}, jentera ${rm(inc.units)}, upkeep −${rm(inc.upkeep)}"><span class="lab">Funds</span><span class="val">${rm(P.funds)}</span><span class="sub ${inc.net >= 0 ? "good" : "bad"}">${inc.net >= 0 ? "+" : "−"}${fmt(Math.abs(inc.net))}</span></span>
+      <span class="yield" title="Influence: spent on winning over MPs and on pacts"><span class="lab">Influence</span><span class="val">${fmt(P.inf)}</span></span>
+      <span class="yield" title="Seats held in the Peninsula"><span class="lab">Seats</span><span class="val">${counts[p] || 0}</span><span class="sub muted">/ ${g.codes.length}</span></span>
+      <span class="yield" title="Action points left this month"><span class="lab">Actions</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? "" : "off"}"></i>`).join("")}</span></span>
+    </div><div class="spacer"></div>
+    <div class="turn"><b>${esc(g.dateLabel())}</b><br><span class="${ne.in <= 6 ? "soon" : ""}">${ne.type === "national" ? "General election" : "State elections"} in ${ne.in} month${ne.in === 1 ? "" : "s"}</span></div>
+    <div class="tb-buttons"><button class="btn" data-act="auto" title="Let your organising secretary spend the remaining action points on defence and development">Delegate</button>
+      <button class="btn" data-act="help" title="How to play">?</button>
+      <button class="btn gold" data-act="end" title="End the month (E)">End month</button></div>`;
+}
+function renderNews() {
+  const g = app.game, el = $("#news");
+  el.classList.toggle("collapsed", !app.newsOpen);
+  const items = g.s.log.slice(-40).reverse();
+  el.innerHTML = `<div class="news-head" data-act="news"><span>Berita · News</span><span>${app.newsOpen ? "▾" : "▸"}</span></div>
+    <div class="news-list">${items.map((it) => `<div class="news-item ${it.type}" ${it.seats?.length === 1 ? `data-act="goto" data-seat="${it.seats[0]}"` : ""}><span class="when">${esc(g.dateLabel(it.t))}</span>${esc(it.text)}</div>`).join("")}</div>`;
+}
+function renderLens() {
+  $("#lens-dock").innerHTML = LENSES.map((l) => `<button class="lens-btn" data-act="lens" data-id="${l.id}" aria-pressed="${app.lens === l.id}">${l.name}</button>`).join("");
+  $("#legend").innerHTML = `<div class="legend-row">${legendHTML(app.game)}</div>`;
+}
+function selectSeat(code, focus = false) {
+  app.sel = code; app.selUnits.clear();
+  app.view.selected = code;
+  if (code && focus) app.view.focus(code, true);
+  renderSeat(); app.view.invalidate();
+}
+
+function renderSeat() {
+  const g = app.game, el = $("#seat-panel"), c = app.sel;
+  if (!g || !c) { el.hidden = true; app.view.pad.right = 0; return; }
+  const seat = g.seat(c), st = g.st(c), me = g.s.player, own = st.owner === me, ally = !own && g.allied(me, st.owner);
+  const mp = g.person(st.mp), ms = g.stats(st.mp), P = g.s.parties[me];
+  const gov = g.govOf(seat.state);
+  const sups = Object.entries(st.sup).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const myUnits = st.units.filter((u) => u.p === me), others = st.units.filter((u) => u.p !== me);
+  const adjMine = g.adj[c].filter((a) => g.st(a).owner === me);
+  const inGov = g.inGov(me, c);
+  el.style.setProperty("--accent", partyColor(st.owner));
+  let actions = "";
+  if (own) {
+    const avail = myUnits.filter((u) => !u.moved);
+    actions = `<div class="section">Orders</div><div class="actions">
+      <button class="btn" data-act="recruit-open" ${P.ap < 1 ? "disabled" : ""}>Raise jentera</button>
+      <button class="btn" data-act="ceramah" ${P.ap < 1 || P.funds < R.COST.ceramah ? "disabled" : ""} title="Rally the faithful: raises your support here">Ceramah · ${rm(R.COST.ceramah)}</button>
+      <button class="btn gold" style="grid-column:1/-1" data-act="target" ${avail.length ? "" : "disabled"}>March out: move or campaign (${app.selUnits.size || avail.length} unit${(app.selUnits.size || avail.length) === 1 ? "" : "s"})</button></div>
+      <div class="note" style="margin-top:6px">Tap units below to choose who marches. Unselected: everyone who has not acted.</div>`;
+  } else if (!ally) {
+    const canCer = g.ceramahTargets(me).has(c);
+    const chance = adjMine.length && !g.antiHop() ? Math.round(g.pujukChance(me, c)) : 0;
+    actions = `<div class="section">Orders</div>
+      ${adjMine.length ? adjMine.map((a) => { const n = g.st(a).units.filter((u) => u.p === me && !u.moved).length; return `<button class="btn gold block" style="margin-bottom:6px" data-act="attack-from" data-from="${a}" ${n && P.ap >= 1 ? "" : "disabled"}>Campaign from ${esc(g.seat(a).name)} (${n} ready)</button>`; }).join("") : `<div class="note">You hold no neighbouring seat, so you cannot campaign here yet.</div>`}
+      <div class="actions"><button class="btn" data-act="ceramah" ${canCer && P.ap >= 1 && P.funds >= R.COST.ceramah ? "" : "disabled"}>Ceramah · ${rm(R.COST.ceramah)}</button>
+      <button class="btn" data-act="pujuk" ${chance && P.ap >= 1 && P.inf >= R.COST.pujukInfluence && P.funds >= R.COST.pujukFunds ? "" : "disabled"} title="${g.antiHop() ? "Blocked by the anti-hopping law" : `Invite the MP to cross the floor. Costs ${rm(R.COST.pujukFunds)} and ${R.COST.pujukInfluence} influence.`}">${g.antiHop() ? "Anti-hopping law" : `Win over the MP · ${chance}%`}</button></div>`;
+  } else {
+    actions = `<div class="section">Orders</div><div class="note">Held by your ally ${esc(pname(st.owner))}. You may station units here by marching from a neighbouring seat of yours.</div>
+      <div class="actions"><button class="btn" data-act="ceramah" ${g.ceramahTargets(me).has(c) && P.ap >= 1 && P.funds >= R.COST.ceramah ? "" : "disabled"}>Ceramah · ${rm(R.COST.ceramah)}</button></div>`;
+  }
+  const devHTML = st.dev.map((lv, k) => `<div class="dev-row" title="${esc(R.DEV_TEXT[k])}"><span>${R.DEV_NAMES[k]} <span class="muted">${R.DEV_EN[k]}</span></span>
+      <span class="pips">${Array.from({ length: R.DEV_MAX }, (_, i) => `<i class="${i < lv ? "on" : ""}"></i>`).join("")}</span>
+      ${own ? (lv < R.DEV_MAX ? `<button class="btn small" data-act="develop" data-k="${k}" ${P.ap < 1 || P.funds < g.developCost(me, c, k) ? "disabled" : ""}>${rm(g.developCost(me, c, k))}</button>` : `<span class="muted">max</span>`) : ""}</div>`).join("");
+  const unitRow = (u, mine) => { const U = R.UNITS[u.type]; const pw = Math.round(R.unitPower(u, seat, u.p)); return `<div class="unit ${mine && !u.moved ? "clickable" : ""} ${u.moved ? "spent" : ""} ${app.selUnits.has(u.id) ? "sel" : ""}" ${mine && !u.moved ? `data-act="unit" data-id="${u.id}"` : ""} title="${esc(U.text)}">
+      <span class="ic">${UNIT_ICON[u.type] || "•"}</span><div><div class="nm">${esc(U.name)}<small>${esc(U.en)}</small></div><div class="bar"><i style="width:${u.str}%;background:${partyColor(u.p)}"></i></div></div>
+      <span class="num muted" title="Pull in this seat">${mine ? "" : esc(pname(u.p)) + " · "}${pw}${u.moved ? " · acted" : ""}</span></div>`; };
+  const res = seat.res.map((r) => { const per = g.person(r[0]); return `<div class="res-row ${r[4] ? "won" : ""}">${logo(r[1], 20)}<span class="nm">${esc(per.ballot)} <span class="muted">${esc(pname(r[1]))}</span></span><span class="num">${r[2] ? fmt(r[2]) : "unopposed"}${r[2] ? ` · ${r[3]}%` : ""}</span></div>`; }).join("");
+  el.innerHTML = `<div class="ip-head"><button class="icon-btn close" data-act="deselect" aria-label="Close">✕</button>
+      <div class="kicker">Parliament · ${c} · ${esc(seat.state)}</div><h2>${esc(seat.name)}</h2>
+      <div class="ip-sub">${ptag(st.owner, 18)} ${own ? "· your seat" : ally ? "· ally" : "· rival"}</div>
+      <div class="ip-chips"><span class="chip">${R.CLS_NAME[seat.cls]}</span>${seat.tags.map((t) => `<span class="chip" title="${esc(R.TAG_INFO[t]?.note || "")}">${esc(R.TAG_INFO[t]?.name || t)}</span>`).join("")}</div></div>
+    <div class="ip-body">
+      <div class="mp-card">${avatar(g, st.mp, st.owner, 76)}<div class="who"><div class="kicker">Member of Parliament</div><div class="name">${esc(mp.ballot)}</div>
+        <div class="muted" style="font-size:12px">${mp.fictional ? "Fictional candidate" : esc(mp.name)}${g.ageNow(mp) ? ` · ${g.ageNow(mp)}` : ""}${mp.wins ? ` · ${mp.wins} earlier term${mp.wins > 1 ? "s" : ""}` : ""}</div>
+        ${statRow("KAR", ms.kar, "Karisma: campaigning and ceramah")}${statRow("TAD", ms.pen, "Pentadbiran: income and cheaper development")}${statRow("STR", ms.str, "Strategi: fewer losses on campaign")}${statRow("SET", Math.round(g.loyalty(st.mp)), "Kesetiaan: loyalty to the party")}</div></div>
+      ${actions}
+      <div class="section">Support</div>
+      ${sups.map(([p, v]) => `<div class="sup-row"><span class="party-tag">${logo(p, 16)}${esc(pname(p))}</span><div class="bar"><i style="width:${Math.min(100, v * 1.4)}%;background:${partyColor(p)}"></i></div><b class="num">${pct(v)}</b></div>`).join("")}
+      ${!own && !ally ? `<div class="note">You trail the incumbent by <b>${pct(Math.max(0, -g.lead(c, me)))}</b>. A lead of ${R.FLIP_MARGIN} points after a winning campaign takes the seat.</div>` : ""}
+      <div class="section">Jentera in the seat</div>
+      ${myUnits.map((u) => unitRow(u, true)).join("")}${others.map((u) => unitRow(u, false)).join("")}
+      ${st.units.length ? "" : `<div class="note">No organised machinery here, only the incumbent's local supporters.</div>`}
+      <div class="section">Electorate</div>
+      <div class="kv"><span>Registered voters</span><b class="num">${fmt(seat.electors)}</b></div>
+      ${seat.income ? `<div class="kv"><span>Median household income</span><b class="num">RM${fmt(seat.income)} / mo</b></div>` : ""}
+      ${seat.poverty != null ? `<div class="kv"><span>Absolute poverty</span><b class="num">${seat.poverty}%</b></div>` : ""}
+      <div style="margin-top:9px">${demoBar(seat.demo)}</div>
+      ${g.sc.demoEstimated ? `<div class="note" style="margin-top:6px">Community mix is an estimate for this era.</div>` : ""}
+      <div class="section">Development</div>${devHTML}
+      <div class="kv"><span>Income for the holder</span><b class="num">${rm(g.seatIncome(c))} / month</b></div>
+      <div class="section">${seat.state.startsWith("W.P.") ? "Federal Territory" : "State government"}</div>
+      <div class="kv"><span>${esc(seat.state)}</span><b>${gov?.lead ? ptag(gov.lead, 16) : "—"}</b></div>
+      ${gov?.partners?.length ? `<div class="note">with ${gov.partners.map((x) => esc(pname(x))).join(", ")}</div>` : ""}
+      ${inGov ? `<div class="note">You are in government here: development is 15% cheaper${seat.tags.includes("capital") ? " and civil servants can be rallied" : ""}.</div>` : ""}
+      <details><summary class="section">Result in ${g.sc.year}</summary>${res}
+        <div class="note" style="margin-top:6px">${seat.turnout ? `Turnout ${seat.turnout}%. ` : ""}Source: Malaysian Election Corpus.</div></details>
+    </div>`;
+  el.hidden = false;
+  app.view.pad.right = window.innerWidth > 900 ? 394 : 0;
+}
+
+// ------------------------------------------------------------------ orders
+function report(r) { if (!r.ok) { toast(r.msg, true); return false; } if (r.msg) toast(r.msg); save(); refresh(); return true; }
+function openRecruit() {
+  const g = app.game, c = app.sel, seat = g.seat(c), me = g.s.player, P = g.s.parties[me];
+  const types = R.recruitable(seat, g.year(), me, g.inGov(me, c));
+  const aff = R.PARTY_AFFINITY[me] || [];
+  const card = (t) => { const U = R.UNITS[t]; const pw = Math.round(R.unitPower({ type: t, str: 100 }, seat, me));
+    return `<button class="recruit-card" data-act="recruit" data-type="${t}" ${P.funds < U.cost ? "disabled" : ""}><span class="ic">${UNIT_ICON[t] || "•"}</span><div>
+      <div class="nm">${esc(U.name)}</div><div class="muted" style="font-size:12px">${esc(U.en)}</div><div class="txt">${esc(U.text)}</div>
+      <div>${U.tiger ? `<span class="badge tiger">🐯 Tiger's Heart +30% in Johor · Roar −7% to rivals</span>` : ""}${aff.includes(t) ? `<span class="badge">Party speciality +20%</span>` : ""}${U.defBonus ? `<span class="badge">Defence +${Math.round(U.defBonus * 100)}%</span>` : ""}${U.morale ? `<span class="badge">Morale</span>` : ""}${U.income ? `<span class="badge">+${rm(U.income)}/mo</span>` : ""}</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px"><span class="eff" title="Pull with Malay, Chinese, Indian, Orang Asli and other voters">${U.eff.map((e, i) => `<i style="height:${Math.min(20, e * 7)}px;background:${R.COMMUNITIES[i].color}"></i>`).join("")}</span>
+      <span class="num"><b>${rm(U.cost)}</b> <span class="muted">· ${U.upkeep}/mo · pull ${pw}</span></span></div></div></button>`; };
+  const groups = [["community", "Community"], ["livelihood", "Livelihood"], ["core", "Party machine"]];
+  modal(`<div class="modal-head"><div><div class="kicker">${esc(seat.name)} · ${R.CLS_NAME[seat.cls]}</div><h2>Raise jentera</h2></div><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="modal-body"><div style="margin-top:10px">${demoBar(seat.demo)}</div>
+    <p class="note">What you can raise depends on who lives here and how they make a living. "Pull" is the unit's strength among this seat's voters. An army that speaks to every large community earns the <b>muhibbah</b> bonus.</p>
+    ${groups.map(([k, n]) => { const list = types.filter((t) => R.UNITS[t].group === k); return list.length ? `<div class="section">${n}</div><div class="recruit-grid">${list.map(card).join("")}</div>` : ""; }).join("")}</div>`, { wide: true });
+}
+function enterTargeting() {
+  const g = app.game, c = app.sel, me = g.s.player;
+  const ids = app.selUnits.size ? [...app.selUnits] : g.st(c).units.filter((u) => u.p === me && !u.moved).map((u) => u.id);
+  if (!ids.length) return toast("No units ready to march.", true);
+  const targets = new Map();
+  for (const a of g.adj[c]) targets.set(a, g.allied(me, g.st(a).owner) ? "move" : "attack");
+  app.mode = { from: c, ids };
+  app.view.targets = targets; app.view.canvas.classList.add("targeting");
+  $("#mode-banner").innerHTML = `<span>Choose a neighbouring seat: <b style="color:#8fd3ff">blue</b> to move, <b style="color:#ff9a80">red</b> to campaign</span><button class="btn small" data-act="cancel-target">Cancel</button>`;
+  $("#mode-banner").hidden = false;
+}
+function leaveTargeting() { app.mode = null; app.view.targets = null; app.view.canvas.classList.remove("targeting"); $("#mode-banner").hidden = true; app.view.invalidate(); }
+function openCampaign(from, to, ids) {
+  const g = app.game, me = g.s.player, dst = g.st(to), seat = g.seat(to), src = g.st(from);
+  const all = src.units.filter((u) => u.p === me && !u.moved);
+  const chosen = new Set(ids ?? all.map((u) => u.id));
+  app.pending = { from, to, chosen };
+  const pv = g.previewCampaign(me, from, to, [...chosen]);
+  const cost = 15 * pv.att.length, lead = g.lead(to, me), after = lead + pv.swing * 1.75;
+  const odds = pv.ratio > 0.62 ? "Strong" : pv.ratio > 0.52 ? "Favourable" : pv.ratio > 0.45 ? "Even" : "Risky";
+  const mb = R.muhibbahBonus(pv.att, seat);
+  modal(`<div class="modal-head"><div><div class="kicker">Campaign · ${esc(g.seat(from).name)} → ${esc(seat.name)}</div><h2>Take the fight to ${esc(seat.name)}</h2></div><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="modal-body">
+      <div class="versus"><div class="side">${avatar(g, src.mp, me, 64)}<div>${ptag(me)}</div><div class="pw num">${Math.round(pv.A)}</div><div class="unit-icons">${unitIcons(pv.att.map((u) => u.type))}</div></div>
+        <div class="vs">vs</div>
+        <div class="side">${avatar(g, dst.mp, dst.owner, 64)}<div>${ptag(dst.owner)}</div><div class="pw num">${Math.round(pv.D)}</div><div class="unit-icons">${unitIcons(pv.def.map((u) => u.type))} <span title="Local supporters">🏠</span></div></div></div>
+      <div class="ratio"><i style="width:${pv.ratio * 100}%;background:${partyColor(me)}"></i><i style="flex:1;background:${partyColor(dst.owner)}"></i></div>
+      <div class="result-line">${odds} · about ${Math.round(pv.ratio * 100)}%</div>
+      <div class="kv"><span>Expected swing if you win</span><b class="num">+${pv.swing.toFixed(1)} pts</b></div>
+      <div class="kv"><span>Your position in the seat now</span><b class="num">${lead >= 0 ? "+" : ""}${lead.toFixed(1)} pts vs ${esc(pname(dst.owner))}</b></div>
+      <div class="kv"><span>Seat falls if you lead by</span><b class="num">${R.FLIP_MARGIN} pts ${pv.ratio > 0.5 && after >= R.FLIP_MARGIN ? `<span class="good">· within reach</span>` : ""}</b></div>
+      <div class="kv"><span>Muhibbah bonus</span><b>${mb ? `<span class="good">+${Math.round(mb * 100)}% (every large community covered)</span>` : `<span class="muted">none</span>`}</b></div>
+      <div class="kv"><span>Cost</span><b class="num">${rm(cost)} · 1 action</b></div>
+      <div class="section">Who marches</div>${all.map((u) => { const U = R.UNITS[u.type]; return `<div class="unit clickable ${chosen.has(u.id) ? "sel" : ""}" data-act="pick" data-id="${u.id}"><span class="ic">${UNIT_ICON[u.type] || "•"}</span><div><div class="nm">${esc(U.name)}<small>${esc(U.en)}</small></div><div class="bar"><i style="width:${u.str}%"></i></div></div><span class="num muted">pull ${Math.round(R.unitPower(u, seat, me))}</span></div>`; }).join("")}
+      <div class="section">${esc(seat.name)}</div>${demoBar(seat.demo)}</div>
+    <div class="modal-foot"><button class="btn" data-act="close">Call it off</button><button class="btn gold" data-act="campaign-go" ${pv.att.length ? "" : "disabled"}>Launch campaign</button></div>`, { onClose: () => (app.pending = null) });
+}
+function battleHTML(g, b, title) {
+  const seat = g.seat(b.to), me = g.s.player;
+  if (b.pujuk) return `<div class="kv"><span>${esc(seat.name)}</span><b>${esc(b.msg)}</b></div>`;
+  const headline = b.flipped ? `${esc(seat.name)} falls to ${esc(pname(b.attacker))}` : b.win ? `${esc(pname(b.attacker))} wins the campaign` : `${esc(pname(b.defender))} holds firm`;
+  return `${title ? `<div class="section">${title}</div>` : ""}
+    <div class="versus"><div class="side"><div>${ptag(b.attacker)}</div><div class="pw num">${b.A}</div><div class="unit-icons">${unitIcons(b.attTypes)}</div></div><div class="vs">vs</div>
+      <div class="side"><div>${ptag(b.defender)}</div><div class="pw num">${b.D}</div><div class="unit-icons">${unitIcons(b.defTypes)} 🏠</div></div></div>
+    <div class="ratio"><i style="width:${b.ratio * 100}%;background:${partyColor(b.attacker)}"></i><i style="flex:1;background:${partyColor(b.defender)}"></i></div>
+    <div class="result-line" style="${(b.attacker === me) === b.win ? "" : "color:var(--bad)"}">${headline}</div>
+    <div class="kv"><span>Swing in ${esc(seat.name)}</span><b class="num">${b.swing.toFixed(1)} pts to ${esc(pname(b.attacker))}</b></div>
+    ${b.flipped ? `<div class="kv"><span>How</span><b>${b.how === "defect" ? `${esc(g.person(b.newMp).ballot)} crosses the floor` : `By-election: ${esc(g.person(b.newMp).ballot)} is the new MP`}</b></div>` : ""}
+    <div class="kv"><span>Losses</span><b class="num">attackers −${Math.round(b.lossA)} · defenders −${Math.round(b.lossD)} strength</b></div>`;
+}
+function partyModal(tab = "overview") {
+  const g = app.game, me = g.s.player, inc = g.income(me), counts = g.seatCounts();
+  const bloc = g.blocOf(me);
+  const tabs = [["overview", "Overview"], ["parliament", "Parliament & pacts"], ["mps", "Your MPs"]];
+  let body = "";
+  if (tab === "overview") {
+    const states = Object.entries(g.s.stateGov).map(([s, x]) => `<tr><td>${esc(s)}</td><td>${ptag(x.lead, 16)}</td><td class="muted">${x.partners.map((q) => esc(pname(q))).join(", ")}</td><td class="r">${g.stateSeats[s].filter((c) => g.st(c).owner === me).length} / ${g.stateSeats[s].length}</td></tr>`).join("");
+    body = `<div class="section">Monthly accounts</div>
+      <div class="kv"><span>Membership dues</span><b class="num">${rm(inc.base)}</b></div><div class="kv"><span>Seats (${counts[me] || 0})</span><b class="num">${rm(inc.seats)}</b></div>
+      <div class="kv"><span>State governments</span><b class="num">${rm(inc.state)}</b></div><div class="kv"><span>Federal government</span><b class="num">${rm(inc.federal)}</b></div>
+      <div class="kv"><span>Jentera fundraising</span><b class="num">${rm(inc.units)}</b></div><div class="kv"><span>Upkeep of ${g.unitsOf(me).length} units</span><b class="num bad">−${rm(inc.upkeep)}</b></div>
+      <div class="kv"><span><b>Net</b></span><b class="num ${inc.net >= 0 ? "good" : "bad"}">${inc.net >= 0 ? "+" : "−"}${rm(Math.abs(inc.net))}</b></div>
+      <div class="section">Federal government</div><div class="kv"><span>Leads</span><b>${ptag(g.s.federal.lead, 16)}</b></div><div class="note">with ${g.s.federal.partners.map((q) => esc(pname(q))).join(", ") || "no partners"}</div>
+      <div class="section">The states</div><table class="t"><tr><th>State</th><th>Government</th><th>Partners</th><th class="r">Your seats</th></tr>${states}</table>
+      <div class="section">Coalition</div><div class="note">${bloc === me ? "You stand alone." : `You sit in <b>${esc(g.blocName(bloc))}</b> with ${Object.keys(g.s.parties).filter((q) => q !== me && g.blocOf(q) === bloc && counts[q]).map((q) => esc(pname(q))).join(", ") || "no other seated party"}. Allies do not contest each other and share one candidate per seat.`}</div>
+      ${bloc !== me ? `<button class="btn danger" style="margin-top:8px" data-act="leave-bloc">Leave ${esc(g.blocName(bloc))}</button>` : ""}`;
+  } else if (tab === "parliament") {
+    const rows = Object.keys(g.s.parties).filter((q) => counts[q] || q === me).sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).map((q) => {
+      const b = g.blocOf(q), mood = g.s.mood[b] || 0, same = b === bloc, pact = !same && g.allied(me, q);
+      const act = q === me || q === "BEBAS" ? "" : same ? `<span class="muted">coalition partner</span>` : pact ? `<button class="btn small danger" data-act="break-pact" data-party="${esc(q)}">Break pact</button>` : `<button class="btn small" data-act="propose-pact" data-party="${esc(q)}" ${g.s.parties[me].inf < 40 ? "disabled" : ""}>Propose pact · 40 inf</button>`;
+      return `<tr class="${q === me ? "me" : ""}"><td>${ptag(q, 18)}</td><td>${b === q ? `<span class="muted">alone</span>` : esc(g.blocName(b))}</td><td class="r num">${counts[q] || 0}</td><td title="National mood">${mood > 1.2 ? `<span class="good">▲ rising</span>` : mood < -1.2 ? `<span class="bad">▼ sliding</span>` : `<span class="muted">steady</span>`}</td><td class="r">${act}</td></tr>`; }).join("");
+    const myMood = g.s.mood[bloc] || 0, P = g.s.parties[me];
+    body = `<div class="section">National mood</div>
+      <div class="kv"><span>The rakyat's mood towards ${esc(g.blocName(bloc))}</span><b class="${myMood > 1.2 ? "good" : myMood < -1.2 ? "bad" : ""}">${myMood > 3.5 ? "A wave is building" : myMood > 1.2 ? "Warming" : myMood < -3.5 ? "Angry" : myMood < -1.2 ? "Cooling" : "Steady"}</b></div>
+      <p class="note">The mood moves every seat a little each month and counts for much more on polling day. A <i>jelajah</i>, a national roadshow of your leaders, lifts it.</p>
+      <button class="btn" data-act="jelajah" ${P.inf < 60 || P.ap < 2 || myMood >= 6 ? "disabled" : ""}>Jelajah nasional · 60 influence · 2 actions</button>
+      <div class="section">Parties</div>
+      <p class="note">A pact is a promise not to campaign against each other and to govern together. It costs 40 influence to propose, and a party you have fought in the last 18 months will rarely agree.</p>
+      <table class="t"><tr><th>Party</th><th>Coalition</th><th class="r">Seats</th><th>Mood</th><th class="r"></th></tr>${rows}</table>`;
+  } else {
+    const rows = g.seatsOf(me).map((c) => ({ c, i: g.st(c).mp })).sort((a, b) => g.stats(b.i).kar - g.stats(a.i).kar).map(({ c, i }) => { const p = g.person(i), s = g.stats(i);
+      return `<tr class="clickable" data-act="goto" data-seat="${c}"><td>${avatar(g, i, me, 34)}</td><td><b>${esc(p.ballot)}</b><br><span class="muted">${esc(g.seat(c).name)}, ${esc(g.seat(c).state)}</span></td><td class="r num">${g.ageNow(p) || "—"}</td><td class="r num">${s.kar}</td><td class="r num">${s.pen}</td><td class="r num">${s.str}</td><td class="r num">${Math.round(g.loyalty(i))}</td></tr>`; }).join("");
+    body = `<table class="t"><tr><th></th><th>Member</th><th class="r">Age</th><th class="r" title="Karisma">KAR</th><th class="r" title="Pentadbiran">TAD</th><th class="r" title="Strategi">STR</th><th class="r" title="Kesetiaan">SET</th></tr>${rows}</table>`;
+  }
+  modal(`<div class="modal-head"><div><div class="kicker">Party headquarters · ${esc(g.dateLabel())}</div><h2>${logo(me, 30)} ${esc(g.sc.parties[me]?.en || me)}</h2>
+      <div class="tabs">${tabs.map(([k, n]) => `<button class="lens-btn" data-act="party-tab" data-tab="${k}" aria-pressed="${k === tab}">${n}</button>`).join("")}</div></div><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="modal-body">${body}</div>`, { wide: true });
+}
+
+// ------------------------------------------------------------------ end of month
+function electionHTML(g, e) {
+  const me = g.s.player;
+  if (e.type === "state") {
+    return `<div class="modal-head"><div><div class="kicker">${esc(e.date)}</div><h2>State elections</h2></div></div><div class="modal-body">
+      <table class="t"><tr><th>State</th><th>New government</th><th>Seats won by party</th><th></th></tr>${e.results.map((r) => `<tr class="${r.gov.lead === me ? "me" : ""}"><td>${esc(r.state)}</td><td>${ptag(r.gov.lead, 18)}${r.gov.partners.length ? `<br><span class="muted">with ${r.gov.partners.map((q) => esc(pname(q))).join(", ")}</span>` : ""}</td>
+        <td>${Object.entries(r.counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="chip">${logo(p, 14)} ${n}</span>`).join(" ")}</td><td>${r.changed ? `<span class="badge">changed from ${esc(pname(r.prevLead))}</span>` : ""}</td></tr>`).join("")}</table>
+      <p class="note">The party leading a state government collects most of that state's revenue. Seats in Parliament do not change hands in a state election.</p></div>
+      <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`;
+  }
+  const parties = [...new Set([...Object.keys(e.before), ...Object.keys(e.after)])].sort((a, b) => (e.after[b] || 0) - (e.after[a] || 0));
+  const govSet = new Set([e.gov.lead, ...e.gov.partners]);
+  return `<div class="modal-head"><div><div class="kicker">${esc(e.date)} · General election</div><h2>${esc(pname(e.gov.lead))} forms the government</h2></div></div><div class="modal-body">
+    <div class="stack" style="height:16px;margin-top:12px">${parties.map((p) => `<i style="width:${((e.after[p] || 0) * 100) / e.total}%;background:${partyColor(p)}" title="${esc(pname(p))} ${e.after[p] || 0}"></i>`).join("")}</div>
+    <p class="note">${e.gov.seats} of ${e.total} seats${e.gov.majority ? "" : " — a minority government"}. ${e.gov.partners.length ? `Partners: ${e.gov.partners.map((q) => esc(pname(q))).join(", ")}.` : "It governs alone."} ${e.changes.length} seat${e.changes.length === 1 ? "" : "s"} changed hands.</p>
+    <table class="t"><tr><th>Party</th><th class="r">Before</th><th class="r">Now</th><th class="r">Change</th><th></th></tr>${parties.map((p) => { const d = (e.after[p] || 0) - (e.before[p] || 0); return `<tr class="${p === me ? "me" : ""}"><td>${ptag(p, 18)}</td><td class="r num">${e.before[p] || 0}</td><td class="r num"><b>${e.after[p] || 0}</b></td><td class="r num ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}">${d > 0 ? "+" : ""}${d}</td><td>${p === e.gov.lead ? `<span class="badge">leads government</span>` : govSet.has(p) ? `<span class="badge">in government</span>` : ""}</td></tr>`; }).join("")}</table>
+    ${e.changes.length ? `<div class="section">Seats that changed hands</div><div class="note">${e.changes.slice(0, 60).map((x) => `${esc(g.seat(x.c).name)} <span class="muted">(${esc(pname(x.from))} → </span><b style="color:${x.to === me ? "var(--good)" : x.from === me ? "var(--bad)" : "inherit"}">${esc(pname(x.to))}</b><span class="muted">)</span>`).join(" · ")}</div>` : ""}</div>
+    <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`;
+}
+function endMonth() {
+  const g = app.game;
+  if (!g || !$("#modal").hidden) return;
+  leaveTargeting();
+  const me = g.s.player;
+  const r = g.endTurn();
+  save();
+  const queue = [];
+  const mine = r.battles.filter((b) => b.defender === me || (b.pujuk && g.s.log.slice(-30).some((l) => l.type === "flip" && l.seats?.[0] === b.to && l.parties?.includes(me))));
+  const flips = r.battles.filter((b) => (b.flipped || b.pujuk) && !mine.includes(b));
+  if (mine.length || r.event || flips.length) {
+    queue.push(`<div class="modal-head"><div><div class="kicker">Monthly report</div><h2>${esc(g.dateLabel())}</h2></div></div><div class="modal-body">
+      ${r.event ? `<div class="section">Event</div><p><b>${esc(r.event.title)}.</b> ${esc(r.event.text)}</p>` : ""}
+      ${mine.map((b) => battleHTML(g, b, `Rivals campaign in ${esc(g.seat(b.to).name)}`)).join("")}
+      ${flips.length ? `<div class="section">Elsewhere</div><div class="note">${flips.map((b) => `${esc(g.seat(b.to).name)} falls to ${esc(pname(b.attacker))}`).join(" · ")}</div>` : ""}</div>
+      <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`);
+  }
+  if (r.election) queue.push(electionHTML(g, r.election));
+  if (g.s.won && !g.s.wonShown) {
+    g.s.wonShown = true; save();
+    const kind = g.s.won.kind;
+    queue.push(`<div class="modal-head"><div><div class="kicker">${esc(g.dateLabel())}</div><h2>${kind === "unify" ? "The Peninsula is yours" : "Seri Perdana awaits"}</h2></div></div><div class="modal-body help" style="text-align:center">
+      <div style="margin:16px 0">${logo(me, 96)}</div><p style="font-size:16px">${kind === "unify" ? `Every seat in the Peninsula flies the flag of ${esc(pname(me))}.` : kind === "supermajority" ? `${esc(pname(me))} leads the federal government with a two-thirds majority of its own.` : `${esc(pname(me))} leads the federal government. Your president is Prime Minister.`}</p>
+      <p class="muted">Victory in ${Math.floor(g.s.turn / 12)} years and ${g.s.turn % 12} months. You may keep playing.</p></div><div class="modal-foot"><button class="btn gold" data-act="close">Carry on governing</button></div>`);
+  }
+  if (g.s.lost) queue.push(`<div class="modal-head"><div><div class="kicker">${esc(g.dateLabel())}</div><h2>Wiped out</h2></div></div><div class="modal-body help"><p>${esc(pname(me))} no longer holds a single seat. The party fades into the footnotes of history.</p></div><div class="modal-foot"><button class="btn gold" data-act="title">Back to the title</button></div>`);
+  const next = () => { const h = queue.shift(); if (h) modal(h, { wide: true, onClose: next }); else refresh(); };
+  if (app.sel && !g.st(app.sel)) app.sel = null;
+  refresh(); next();
+}
+
+// ------------------------------------------------------------------ input
+const acts = {
+  new: () => showScenarios(), title: () => { closeModal(); showTitle(); }, continue: () => continueGame(),
+  scenario: (d) => showParties(d.id), start: (d) => startGame(d.id, d.party),
+  difficulty: (d) => { app.difficulty = Number(d.d); document.querySelectorAll('[data-act="difficulty"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d.d)); },
+  help: () => modal(helpHTML(), { wide: true }), close: () => closeModal(),
+  menu: () => modal(`<div class="modal-head"><div><div class="kicker">Tiga Negara</div><h2>Menu</h2></div><button class="icon-btn" data-act="close">✕</button></div>
+    <div class="modal-body"><p class="note">The game saves itself at the end of every month, in this browser.</p></div>
+    <div class="modal-foot"><button class="btn" data-act="help">How to play</button><button class="btn danger" data-act="title">Quit to title</button><button class="btn gold" data-act="close">Resume</button></div>`),
+  party: () => partyModal(), "party-tab": (d) => partyModal(d.tab),
+  news: () => { app.newsOpen = !app.newsOpen; renderNews(); },
+  lens: (d) => { app.lens = d.id; renderLens(); app.view.invalidate(); },
+  goto: (d) => { closeModal(); selectSeat(d.seat, true); },
+  deselect: () => selectSeat(null),
+  unit: (d) => { const id = Number(d.id); app.selUnits.has(id) ? app.selUnits.delete(id) : app.selUnits.add(id); renderSeat(); },
+  develop: (d) => report(app.game.develop(app.game.s.player, app.sel, Number(d.k))),
+  ceramah: () => report(app.game.ceramah(app.game.s.player, app.sel)),
+  pujuk: () => { const r = app.game.pujuk(app.game.s.player, app.sel); if (r.ok && !r.success) { toast(r.msg, true); save(); refresh(); } else report(r); },
+  "recruit-open": () => openRecruit(),
+  recruit: (d) => { const r = app.game.recruit(app.game.s.player, app.sel, d.type); if (report(r)) closeModal(); },
+  target: () => enterTargeting(), "cancel-target": () => leaveTargeting(),
+  "attack-from": (d) => openCampaign(d.from, app.sel),
+  pick: (d) => { const p = app.pending; if (!p) return; const id = Number(d.id); p.chosen.has(id) ? p.chosen.delete(id) : p.chosen.add(id); const { from, to, chosen } = p; modal.onClose = null; openCampaign(from, to, [...chosen]); },
+  "campaign-go": () => {
+    const p = app.pending, g = app.game; if (!p) return;
+    const r = g.campaign(g.s.player, p.from, p.to, [...p.chosen]);
+    if (!r.ok) return toast(r.msg, true);
+    app.pending = null; modal.onClose = null; save();
+    modal(`<div class="modal-head"><div><div class="kicker">Campaign report · ${esc(g.dateLabel())}</div><h2>${esc(g.seat(r.to).name)}</h2></div></div><div class="modal-body">${battleHTML(g, r)}</div>
+      <div class="modal-foot"><button class="btn gold" data-act="close">Continue</button></div>`, { onClose: () => { selectSeat(r.to); refresh(); } });
+    refresh();
+  },
+  "propose-pact": (d) => { const r = app.game.proposePact(app.game.s.player, d.party); toast(r.msg, !r.ok || !r.success); save(); refresh(); partyModal("parliament"); },
+  "break-pact": (d) => { const r = app.game.breakPact(app.game.s.player, d.party); toast(r.msg, !r.ok); save(); refresh(); partyModal("parliament"); },
+  jelajah: () => { const r = app.game.jelajah(app.game.s.player); toast(r.msg, !r.ok); save(); refresh(); partyModal("parliament"); },
+  "leave-bloc": () => { const r = app.game.leaveBloc(app.game.s.player); toast(r.msg, !r.ok); save(); refresh(); partyModal("overview"); },
+  auto: () => { const n = app.game.autoManage(app.game.s.player); toast(n ? `Your organising secretary carried out ${n} order${n === 1 ? "" : "s"}.` : "Nothing useful left to do this month."); save(); refresh(); },
+  end: () => endMonth(),
+};
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]");
+  if (el) { if (el.disabled) return; const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
+  if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"]')) closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input,textarea")) return;
+  if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
+  else if ((e.key === "e" || e.key === "E") && app.game && $("#modal").hidden && !$("#screen").innerHTML) endMonth();
+});
+function onMapSelect(code) {
+  const g = app.game;
+  if (!g) return;
+  if (app.mode) {
+    const { from, ids } = app.mode;
+    if (!code || !app.view.targets.has(code)) { leaveTargeting(); if (code) selectSeat(code); return; }
+    const kind = app.view.targets.get(code);
+    leaveTargeting();
+    if (kind === "move") { if (report(g.move(g.s.player, from, code, ids))) selectSeat(code); } else openCampaign(from, code, ids);
+    return;
+  }
+  selectSeat(code);
+}
+function onMapHover(code, x, y) {
+  const tip = $("#tooltip"), g = app.game || app.preview?.g;
+  if (!code || !g || !g.st(code)) { tip.hidden = true; return; }
+  const st = g.st(code), seat = g.seat(code);
+  const top = Object.entries(st.sup).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  tip.innerHTML = `<b>${esc(seat.name.toUpperCase())}</b> <span class="muted">${code} · ${esc(seat.state)}</span><br>${esc(pname(st.owner))} · ${esc(g.person(st.mp).ballot)}<br>
+    <span class="muted">${top.map(([p, v]) => `${esc(pname(p))} ${Math.round(v)}%`).join(" · ")}</span>${app.mode && app.view.targets?.has(code) ? `<br><b>${app.view.targets.get(code) === "attack" ? "Click to campaign here" : "Click to move here"}</b>` : ""}`;
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = `${Math.min(window.innerWidth - w - 8, x + 14)}px`;
+  tip.style.top = `${Math.min(window.innerHeight - h - 8, y + 16)}px`;
+}
+
+// ------------------------------------------------------------------ boot
+async function boot() {
+  try { ({ avatarSVG } = await import("./avatar.js")); } catch (e) { console.warn("avatar module unavailable, using initials", e); }
+  try { logoFiles = new Set((await loadJSON("assets/logos/manifest.json")).files || []); } catch { /* no overrides */ }
+  app.index = await loadIndex();
+  app.view = new MapView($("#map"), { onSelect: onMapSelect, onHover: onMapHover });
+  // a living backdrop for the title screen: the most recent election
+  const last = app.index.scenarios[app.index.scenarios.length - 1];
+  const sc = await loadScenario(last.id), map = await loadMap(sc.delim);
+  const g = new Game(sc, map, null, { player: Object.keys(sc.parties)[0] });
+  app.preview = { id: last.id, g };
+  app.geo = decodeMap(map); app.view.setGeo(app.geo); bindMap(g);
+  $("#loading").remove();
+  showTitle();
+}
+boot().catch((e) => { console.error(e); $("#loading").textContent = `Could not start: ${e.message}`; });
