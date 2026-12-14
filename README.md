@@ -17,6 +17,9 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+Or play it online at **https://tiganegara.aitomate.it.com**. It is published as a single
+Cloudflare Worker by `scripts/deploy_worker.sh`.
+
 1. **Choose an election.** All sixteen general elections are available, PRU 1955 to PRU15 (2022).
    Each starts from the real seat results and the real state governments.
 2. **Choose a party.** Any party that won a seat that year, from UMNO, MCA and MIC to DAP, PAS,
