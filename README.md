@@ -148,6 +148,19 @@ which is also what you get on a device without WebGL (js/render/gl.js).
 The game works on phones and tablets: the seat panel becomes a bottom sheet you can drag open,
 dialogs fill the screen and the top bar folds into two rows. Pinch to zoom, drag to pan.
 
+### Music and sound
+
+All sound is made in the browser with Web Audio (js/audio.js): there are no audio files, so it
+costs nothing to download and plays offline. The music is generated as it plays, in the manner of
+a gamelan: a five-note slendro-like scale, a core melody on the saron with the bonang running ahead
+of it, kenong and kempul marking the phrase, a bamboo flute, and the big gong closing each 16-beat
+cycle in an A A B A form. The campaign adds interlocking kompang drums; election night has a low
+heartbeat and a clock; fights quicken the drums. Effects: the gong for a new month, rally horns,
+crowds and drums on the battle stage, a cheer or a groan, a run up the scale when a seat changes
+hands, a soft ping for every seat declared on counting night, fireworks and a fanfare. Browsers only
+allow sound after the first tap or key press. The speaker button, the M key and the menu turn it
+off, or set music and effects to Soft or Full.
+
 ### Offline play
 
 The first visit stores the whole game in the browser (a service worker, `sw.js`, about 2.5 MB),

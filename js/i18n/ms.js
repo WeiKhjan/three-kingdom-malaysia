@@ -953,4 +953,13 @@ export default {
   "{ally} will not hear of it: too little goodwill.": "{ally} tidak mahu berbincang: muhibah terlalu rendah.",
   "{party} and {ally} swap seats: {party} takes {give}, {ally} takes {take}.": "{party} dan {ally} bertukar kerusi: {party} ambil {give}, {ally} ambil {take}.",
   "<b>Seat talks</b>: within a coalition or pact the sitting MP's party defends its seat; elsewhere the partner with the best chance of winning, counting the candidate it would name, carries the flag. On nomination eve partners propose seat swaps or ask for one of your seats. You may also step aside, claim a partner's seat (a fair claim is cheap, a greedy one costs dear, and a partner with little goodwill refuses), stand against an ally ({x} influence; the vote splits) or try an open seat. Every deal moves the goodwill between partners: it decides how loyally their voters follow each other, and a partner that is crossed or angry fields spoilers in your seats. Each candidate risks a deposit of RM{d}k below one-eighth of the vote.": "<b>Rundingan kerusi</b>: dalam gabungan atau pakatan, parti penyandang mempertahankan kerusinya; di tempat lain rakan yang paling berpeluang menang, termasuk kekuatan calon yang akan diletakkan, bertanding. Pada malam sebelum penamaan calon rakan mencadangkan pertukaran kerusi atau meminta salah satu kerusi anda. Anda juga boleh berundur, menuntut kerusi rakan (tuntutan adil murah, yang tamak mahal, dan rakan yang kurang muhibah akan menolak), bertanding menentang sekutu ({x} pengaruh; undi berpecah) atau mencuba kerusi terbuka. Setiap perjanjian mengubah muhibah antara rakan: ia menentukan sejauh mana penyokong mereka mengundi calon satu sama lain, dan rakan yang dikhianati atau marah akan meletakkan calon pengacau di kerusi anda. Setiap calon berisiko hilang deposit RM{d}k jika kurang satu perlapan undi.",
+  "Mute sound (M)": "Senyapkan bunyi (M)",
+  "Turn sound on (M)": "Hidupkan bunyi (M)",
+  "Sound on": "Bunyi hidup",
+  "Sound off": "Bunyi senyap",
+  "Soft": "Perlahan",
+  "Sound": "Bunyi",
+  "On": "Hidup",
+  "Music": "Muzik",
+  "Sound effects": "Kesan bunyi",
 };

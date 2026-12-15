@@ -1049,4 +1049,13 @@ export default {
   "{ally} will not hear of it: too little goodwill.": "{ally}不肯商量：情谊太薄。",
   "{party} and {ally} swap seats: {party} takes {give}, {ally} takes {take}.": "{party}与{ally}交换议席：{party}拿 {give}，{ally}拿 {take}。",
   "<b>Seat talks</b>: within a coalition or pact the sitting MP's party defends its seat; elsewhere the partner with the best chance of winning, counting the candidate it would name, carries the flag. On nomination eve partners propose seat swaps or ask for one of your seats. You may also step aside, claim a partner's seat (a fair claim is cheap, a greedy one costs dear, and a partner with little goodwill refuses), stand against an ally ({x} influence; the vote splits) or try an open seat. Every deal moves the goodwill between partners: it decides how loyally their voters follow each other, and a partner that is crossed or angry fields spoilers in your seats. Each candidate risks a deposit of RM{d}k below one-eighth of the vote.": "<b>议席谈判</b>：在联盟或协议伙伴之间，现任议员的政党守住自己的议席；其余议席由最有胜算的盟党出战，候选人的素质也计算在内。提名前夕，盟党会提议交换议席，或要求你让出某个议席。你也可以让出议席、争取盟党的议席（合理的要求代价小，贪心的代价大，情谊不足的盟党会拒绝）、与盟党对撞（{x} 影响力；票源分散），或到空缺议席一试。每一项安排都会改变盟党之间的情谊：情谊决定双方支持者是否愿意互相投票，被得罪或被激怒的盟党会在你的议席派人搅局。得票不到八分之一的候选人会失去 RM{d}k 按柜金。",
+  "Mute sound (M)": "静音 (M)",
+  "Turn sound on (M)": "开启声音 (M)",
+  "Sound on": "声音：开",
+  "Sound off": "声音：关",
+  "Soft": "轻柔",
+  "Sound": "声音",
+  "On": "开",
+  "Music": "音乐",
+  "Sound effects": "音效",
 };

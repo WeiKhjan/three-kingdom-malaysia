@@ -10,6 +10,7 @@ import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
 import { Tour } from "./ui/tour.js";
+import { sound } from "./audio.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -54,6 +55,7 @@ const statRow = (lab, v, title) => `<div class="stat-row" title="${esc(title)}">
 function toast(msg, bad = false) {
   const t = $("#toast");
   t.textContent = msg; t.classList.toggle("bad", bad); t.hidden = false;
+  sound.play(bad ? "bad" : "note");
   replay(t);
   clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 3200);
 }
@@ -68,7 +70,7 @@ function modal(html, { wide = false, onClose = null } = {}) {
   modal.open = true;
   modal.onClose = onClose;
   card.scrollTop = 0;
-  if (fresh) { replay(m); replay(card); }
+  if (fresh) { replay(m); replay(card); sound.play("page"); }
 }
 function closeModal() {
   const m = $("#modal");
@@ -109,6 +111,7 @@ function setGfx(mode) {
 function celebrate(colors, n = 6) {
   const s = app.view.sparks;
   if (!s || !animOn()) return;
+  for (let i = 0; i < n; i++) setTimeout(() => sound.play("pop"), i * 280 + 900);
   for (let i = 0; i < n; i++) s.firework(innerWidth * (0.12 + 0.76 * Math.random()), innerHeight * (0.12 + 0.3 * Math.random()), colors, { delay: i * 280 + Math.random() * 120, scale: innerWidth < 600 ? 0.7 : 1 });
 }
 const animOn = () => ANIM_SPEED[app.anim] > 0;
@@ -124,6 +127,7 @@ function screenIn() {
   $("#screen").scrollTop = 0;
 }
 function monthBanner(text) {
+  sound.play("month");
   if (!animOn()) return;
   document.querySelector(".month-banner")?.remove();
   const el = document.createElement("div");
@@ -199,6 +203,7 @@ function bindMap(g) {
 // ------------------------------------------------------------------ title and setup screens
 function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } }
 function showTitle() {
+  sound.setMood("calm");
   if (tour.active) tour.end(false);
   app.pendingTour = false;
   app.game = null; document.body.classList.remove("opening"); hud(false); app.screen = showTitle;
@@ -214,6 +219,7 @@ function showTitle() {
       <button class="btn gold" data-act="new">${T("New game")}</button>
       ${hasSave() ? `<button class="btn" data-act="continue">${T("Continue")}</button>` : ""}
       <button class="btn" data-act="help">${T("How to play")}</button>
+      ${sndBtn()}
       ${fs.can ? `<button class="btn" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${fsLabel()}</button>` : ""}
     </div>
     <div class="foot-note">${T("A civic-education project built on open data: election results and boundaries from the Malaysian Election Corpus (electiondata.my), electoral-roll composition from TindakMalaysia, household income from DOSM (data.gov.my). Portraits are cartoons, emblems are simplified redrawings, and everything after the opening month is fiction.")}</div>
@@ -370,7 +376,10 @@ async function continueGame() {
 }
 
 // ------------------------------------------------------------------ HUD
+// the music under the game: kompang in a campaign, the gamelan otherwise
+const moodFor = () => (app.game?.s.camp ? "campaign" : "calm");
 function refresh() {
+  sound.setMood(moodFor());
   const g = app.game;
   if (!g) return;
   renderTopbar(); renderNews(); renderLens(); renderSeat(); app.view.invalidate();
@@ -390,6 +399,7 @@ function renderTopbar() {
     ${g.s.camp ? `<div class="turn camp-turn"><b>${esc(dl(g))}</b><br><span class="soon"><span class="long">${T("Campaign · week {w} of {n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span><span class="short">${T("Campaign · week {w}/{n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span></span></div>` : `<div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.called ? TN(ne.in, "Parliament dissolved: polling day in 1 month", "Parliament dissolved: polling day in {n} months") : ne.type === "national" ? TN(ne.in, "General election due in 1 month", "General election due in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.called ? T("Polling day in {n} mo", { n: ne.in }) : ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>`}
     <div class="tb-buttons"><button class="btn" data-act="auto" title="${T("Let your organising secretary spend the remaining action points on defence and development")}">${T("Delegate")}</button>
       ${fs.can ? `<button class="btn hide-m fs-icon" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${FS_ICON(fs.on)}</button>` : ""}
+      ${sndBtn("hide-m fs-icon snd-icon")}
       <button class="btn hide-m" data-act="help" title="${T("How to play")}">?</button>
       <button class="btn only-m" data-act="news-modal" title="${T("News")}">${T("News")}</button>
       ${g.s.camp ? `<button class="btn gold camp-end" data-act="end" title="${T("End the campaign week (E)")}">${g.s.camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")}</button>` : `<button class="btn gold" data-act="end" title="${T("End the month (E)")}">${T("End month")}</button>`}</div>`;
@@ -711,7 +721,10 @@ function electionNight(g, e, onClose) {
   const me = g.s.player, v = app.view, geo = app.geo, speed = ANIM_SPEED[app.anim] || 1;
   const national = e.type === "national";
   const done = () => { v.crossfade(300); v.release(); refresh(); };
-  if (!animOn()) { done(); return modal(electionHTML(g, e), { wide: true, onClose }); }
+  // the player's verdict: in government (or running a state) or not
+  const won = national ? [e.gov.lead, ...e.gov.partners].includes(me) : e.results.some((r) => r.gov.lead === me || r.gov.partners?.includes(me));
+  if (!animOn()) { done(); sound.play(won ? "fanfare" : "sad"); return modal(electionHTML(g, e), { wide: true, onClose }); }
+  sound.hold("tension");
   const colour = new Map(), flash = new Map(), BLANK = "#27323f";
   let steps, total, parties = [], counts = {}, majority = 0;
   if (national) {
@@ -732,7 +745,7 @@ function electionNight(g, e, onClose) {
   modal(`<div class="modal-head"><div><div class="kicker">${esc(edate(g, e))} · ${national ? T("General election") : T("State elections")}</div><h2 id="en-title">${national ? T("Election night") : T("The states decide")}</h2></div></div>
     <div class="modal-body"><div class="en-grid ${national ? "" : "state"}"><canvas id="en-map" class="en-map"></canvas><div class="en-side">${side}</div></div>
       <div id="en-final" class="en-final" hidden></div></div>
-    <div class="modal-foot"><button class="btn" data-act="en-skip" id="en-skip">${T("Skip to the result")}</button><button class="btn gold" data-act="close" id="en-continue" hidden>${T("Continue")}</button></div>`, { wide: true, onClose: () => { modal.finish = null; if (!finished) { finished = true; done(); } onClose?.(); } });
+    <div class="modal-foot"><button class="btn" data-act="en-skip" id="en-skip">${T("Skip to the result")}</button><button class="btn gold" data-act="close" id="en-continue" hidden>${T("Continue")}</button></div>`, { wide: true, onClose: () => { modal.finish = null; sound.release(); if (!finished) { finished = true; done(); } onClose?.(); } });
   const cv = $("#en-map");
   const paint = () => drawMiniMap(cv, geo, (c) => colour.get(c) || BLANK, flash);
   let i = 0, finished = false, nextAt = performance.now() + 500 / speed;
@@ -744,6 +757,7 @@ function electionNight(g, e, onClose) {
       colour.set(r.c, partyColor(r.party)); if (!quiet) flash.set(r.c, now);
       v.release([r.c]);
       if (quiet) return;
+      sound.play("tick", { gain });
       const row = document.querySelector(`.en-table tr[data-p="${CSS.escape(r.party)}"]`);
       if (row) { row.querySelector(".now").textContent = counts[r.party]; if (gain) { row.classList.remove("bump"); void row.offsetWidth; row.classList.add("bump"); } }
       const seg = document.querySelector(`#en-stack i[data-p="${CSS.escape(r.party)}"]`); if (seg) seg.style.width = `${(counts[r.party] * 100) / total}%`;
@@ -755,6 +769,7 @@ function electionNight(g, e, onClose) {
       const r = steps[k];
       for (const c of g.stateSeats[r.state]) { colour.set(c, r.gov.lead ? partyColor(r.gov.lead) : BLANK); if (!quiet) flash.set(c, now); }
       document.querySelector(`.en-table tr[data-i="${k}"]`)?.classList.remove("pending");
+      if (!quiet) sound.play("stamp");
     }
   };
   const finish = () => {
@@ -779,6 +794,7 @@ function electionNight(g, e, onClose) {
       $("#en-final").innerHTML = `<p class="note">${stateNote()}</p>`;
     }
     $("#en-title").classList.add("stamp");
+    sound.play(won ? "fanfare" : "sad");
     if (national) celebrate([partyColor(e.gov.lead), ...e.gov.partners.slice(0, 2).map(partyColor), "#ffe9a8"], 7);
     else celebrate(["#ffe9a8", "#fff3cf", partyColor(me)], 3);
     $("#en-final").hidden = false; $("#en-skip").hidden = true; $("#en-continue").hidden = false;
@@ -844,6 +860,10 @@ function stageFor(g, b, canvas) {
   st.play({ colorA: partyColor(b.attacker), inkA: partyInk(b.attacker), colorB: partyColor(b.defender), inkB: partyInk(b.defender), logoA: logo(b.attacker), logoB: logo(b.defender),
     typesA: (b.attTypes || []).map((t) => UNIT_ICON[t] || "•"), typesD: (b.defTypes || []).map((t) => UNIT_ICON[t] || "•"), aidA: side(b.aidA), aidD: side(b.aidD),
     win: b.win, flipped: b.flipped, ratio: b.ratio, cls: g.seat(b.to).cls, seed: g.s.turn * 977 + [...b.to].reduce((a, c) => a * 31 + c.charCodeAt(0), 7), speed: ANIM_SPEED[app.anim] || 1 });
+  // horns and crowds while they march, drums at the clash, then a cheer or a groan from the player's side
+  const me = g.s.player, att = b.attacker === me || (b.aidA || []).some((x) => x.p === me);
+  sound.fight({ speed: ANIM_SPEED[app.anim] || 1 });
+  st.decided.then(() => sound.play((att ? b.win : !b.win) ? "cheer" : "groan"));
   return st;
 }
 async function battleTour(battles, { kicker, home: goHome = true } = {}) {
@@ -856,6 +876,7 @@ async function battleTour(battles, { kicker, home: goHome = true } = {}) {
   const pause = (ms) => new Promise((done) => { bt.next = done; setTimeout(done, ms / (ANIM_SPEED[app.anim] || 1)); });
   // phones have no room for the seat panel and the fight at once: it steps aside while the tour plays
   document.body.classList.add("touring"); syncPad();
+  sound.hold("battle");
   for (const [i, b] of list.entries()) {
     if (bt.skip) break;
     v.skipAll = false;
@@ -865,11 +886,12 @@ async function battleTour(battles, { kicker, home: goHome = true } = {}) {
     const stage = stageFor(g, b, cap.querySelector(".bc-stage"));
     await v.spotlight(b.pujuk ? [b.to] : [b.from, b.to, ...aidSeats(b)], 560);
     if (bt.skip) { unpad(); break; }
-    if (b.pujuk) await v.addFx(flipFx(v, b.to));
+    if (b.pujuk) { sound.play("flip"); await v.addFx(flipFx(v, b.to)); }
     else {
+      if (!stage) sound.play("march");
       await Promise.all([v.addFx(marchFx(v, b.from, b.to, { color: partyColor(b.attacker), ink: partyInk(b.attacker), icons: b.attTypes.map((t) => UNIT_ICON[t]), attack: true })), ...aidFx(v, b).map((fx) => v.addFx(fx)), stage?.decided]);
       await v.addFx(clashFx(v, b.to, { colorA: partyColor(b.attacker), colorB: partyColor(b.defender), win: b.win }));
-      if (b.flipped) await v.addFx(flipFx(v, b.to)); else v.release([b.from, b.to]);
+      if (b.flipped) { sound.play("flip"); await v.addFx(flipFx(v, b.to)); } else v.release([b.from, b.to]);
     }
     out.shown++;
     if (!bt.skip) {
@@ -880,6 +902,7 @@ async function battleTour(battles, { kicker, home: goHome = true } = {}) {
     stage?.stop(); app.stage = null; unpad();
   }
   out.skipped = bt.skip;
+  sound.release();
   app.stage?.stop(); app.stage = null;
   cap.hidden = true; cap.classList.remove("has-stage"); app.bt = null; v.skipAll = false;
   document.body.classList.remove("touring"); syncPad();
@@ -1044,7 +1067,7 @@ async function nominationDay(g, next) {
   app.view.crossfade(700); app.lens = "contests"; renderLens(); app.view.invalidate();
   refresh();
   await wait(900);
-  const filed = () => { g.closeNomination(g.s.player, app.desk?.choices || {}); app.desk = null; save(); refresh(); renderLens(); app.view.invalidate(); modal(nominationHTML(g), { wide: true, onClose: next }); };
+  const filed = () => { sound.play("stamp"); g.closeNomination(g.s.player, app.desk?.choices || {}); app.desk = null; save(); refresh(); renderLens(); app.view.invalidate(); modal(nominationHTML(g), { wide: true, onClose: next }); };
   if (g.s.camp?.desk && g.deskRows(g.s.player).length) { app.desk = { choices: {}, tab: null }; modal(deskHTML(g), { wide: true, onClose: filed }); }
   else filed();
 }
@@ -1250,6 +1273,26 @@ const fs = {
 };
 const FS_ICON = (on) => `<svg class="fs-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${on
   ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg>`;
+// sound: a speaker, struck through when muted
+const SND_ICON = (on) => `<svg class="fs-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on
+  ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M16 9l6 6M22 9l-6 6"/>'}</svg>`;
+const sndTitle = () => (sound.on ? T("Mute sound (M)") : T("Turn sound on (M)"));
+const sndBtn = (cls = "") => `<button class="btn ${cls}" data-act="mute" aria-pressed="${!sound.on}" title="${sndTitle()}">${SND_ICON(sound.on)}${cls.includes("snd-icon") ? "" : `<span>${sound.on ? T("Sound on") : T("Sound off")}</span>`}</button>`;
+function toggleSound() {
+  sound.setMute(sound.on);
+  if (sound.on) sound.play("note");
+  for (const b of document.querySelectorAll('[data-act="mute"]')) {
+    b.setAttribute("aria-pressed", !sound.on); b.title = sndTitle();
+    b.innerHTML = `${SND_ICON(sound.on)}${b.classList.contains("snd-icon") ? "" : `<span>${sound.on ? T("Sound on") : T("Sound off")}</span>`}`;
+  }
+  document.querySelectorAll('[data-act="snd-on"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === "on") === String(sound.on)));
+}
+const sndRows = () => {
+  const lv = (k) => [[0, N("Off")], [1, N("Soft")], [2, N("Full")]].map(([i, n]) => `<button data-act="snd-level" data-k="${k}" data-i="${i}" aria-pressed="${sound.cfg[k] === i}">${T(n)}</button>`).join("");
+  return `<div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Sound")}</span><div class="seg"><button data-act="snd-on" data-m="on" aria-pressed="${sound.on}">${T("On")}</button><button data-act="snd-on" data-m="off" aria-pressed="${!sound.on}">${T("Off")}</button></div></div>
+      <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Music")}</span><div class="seg">${lv("music")}</div></div>
+      <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Sound effects")}</span><div class="seg">${lv("sfx")}</div></div>`;
+};
 const fsLabel = () => `${FS_ICON(fs.on)}<span>${fs.on ? T("Exit full screen") : T("Full screen")}</span>`;
 async function toggleFullscreen() {
   const el = document.documentElement;
@@ -1277,6 +1320,9 @@ function fsRow() {
 // ------------------------------------------------------------------ input
 const acts = {
   fullscreen: () => toggleFullscreen(),
+  mute: () => toggleSound(),
+  "snd-on": (d) => { if ((d.m === "on") !== sound.on) toggleSound(); },
+  "snd-level": (d) => { sound.setLevel(d.k, Number(d.i)); document.querySelectorAll(`[data-act="snd-level"][data-k="${d.k}"]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.i === d.i)); },
   new: () => showScenarios(), title: () => { closeModal(); showTitle(); }, continue: () => continueGame(),
   scenario: (d) => showParties(d.id), start: (d) => startGame(d.id, d.party),
   difficulty: (d) => { app.difficulty = Number(d.d); document.querySelectorAll('[data-act="difficulty"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d.d)); },
@@ -1288,6 +1334,7 @@ const acts = {
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Language")}</span>${langSeg()}</div>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Animation")}</span><div class="seg">${[["on", N("Full")], ["fast", N("Fast")], ["off", N("Off")]].map(([k, n]) => `<button data-act="anim" data-m="${k}" aria-pressed="${app.anim === k}">${T(n)}</button>`).join("")}</div>
       <span class="muted">${T("Tap the map or press Space to skip one that is playing.")}</span></div>
+      ${sndRows()}
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Graphics")}</span><div class="seg">${[["rich", N("Rich")], ["simple", N("Simple")]].map(([k, n]) => `<button data-act="gfx" data-m="${k}" aria-pressed="${app.gfx === k}">${T(n)}</button>`).join("")}</div></div>
       ${fsRow()}</div>
     <div class="modal-foot"><button class="btn" data-act="help">${T("How to play")}</button>${app.game ? `<button class="btn" data-act="tour">${T("Guided tour")}</button>` : ""}<button class="btn danger" data-act="title">${T("Quit to title")}</button><button class="btn gold" data-act="close">${T("Resume")}</button></div>`),
@@ -1320,7 +1367,7 @@ const acts = {
     const g = app.game, c = app.sel, v = app.view;
     v.hold([c]);
     const r = g.pujuk(g.s.player, c);
-    if (r.ok && r.success) { save(); refresh(); toast(say(r.msg)); v.addFx(flipFx(v, c)); return; }
+    if (r.ok && r.success) { save(); refresh(); toast(say(r.msg)); sound.play("flip"); v.addFx(flipFx(v, c)); return; }
     v.release([c]);
     if (r.ok) { toast(say(r.msg), true); save(); refresh(); seatFx(c, "✗", "#ff9a80"); } else report(r);
   },
@@ -1377,7 +1424,7 @@ const acts = {
 document.addEventListener("click", (e) => {
   if (app.busy) { if (e.target.closest('[data-act="bt-skip"]')) skipTour(); else skipAnim(); return; }
   const el = e.target.closest("[data-act]");
-  if (el) { if (el.disabled) return; const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
+  if (el) { if (el.disabled) return; if (el.dataset.act !== "mute" && el.dataset.act !== "snd-on") sound.play("click"); const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
   if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"], #desk-body')) closeModal();
 });
 document.addEventListener("keydown", (e) => {
@@ -1385,6 +1432,7 @@ document.addEventListener("keydown", (e) => {
   if (app.busy) { if (e.key === "Escape" && app.bt) { e.preventDefault(); skipTour(); } else if (["Escape", " ", "Enter"].includes(e.key)) { e.preventDefault(); skipAnim(); } return; }
   if (e.key === "Escape") { if (!$("#modal").hidden) { if (!$("#desk-body")) closeModal(); } else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
   else if ((e.key === "e" || e.key === "E") && app.game && $("#modal").hidden && !$("#screen").innerHTML) endMonth();
+  else if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey) toggleSound();
   else if ((e.key === "f" || e.key === "F") && fs.can && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
 });
 async function moveUnits(from, to, ids) {
@@ -1394,6 +1442,7 @@ async function moveUnits(from, to, ids) {
   const r = g.move(me, from, to, ids);
   if (!r.ok) { v.release([from, to]); return toast(say(r.msg), true); }
   save();
+  sound.play("march");
   if (animOn()) { beginBusy(); await v.addFx(marchFx(v, from, to, { color: partyColor(me), ink: partyInk(me), icons: types.map((t) => UNIT_ICON[t]), attack: false, dur: 620 })); endBusy(); }
   v.release([from, to]);
   toast(say(r.msg)); refresh(); selectSeat(to);
@@ -1447,7 +1496,8 @@ async function boot() {
   let gfx = null;
   try { gfx = new URLSearchParams(location.search).get("gfx") || localStorage.getItem(GFX_KEY); } catch { /* ignore */ }
   setGfx(gfx || "rich");
-  if (/[?&]debug=1/.test(location.search)) window.__app = app;
+  if (/[?&]debug=1/.test(location.search)) { window.__app = app; window.__sound = sound; }
+  sound.init(); sound.setMood("calm");
   new MutationObserver(screenIn).observe($("#screen"), { childList: true });
   // a living backdrop for the title screen: the most recent election
   const last = app.index.scenarios[app.index.scenarios.length - 1];

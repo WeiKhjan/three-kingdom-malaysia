@@ -1024,4 +1024,13 @@ export default {
   "{ally} will not hear of it: too little goodwill.": "{ally} இதைக் கேட்கவே மறுக்கிறது: நல்லெண்ணம் மிகக் குறைவு.",
   "{party} and {ally} swap seats: {party} takes {give}, {ally} takes {take}.": "{party}, {ally} தொகுதிகளைப் பரிமாறுகின்றன: {party} {give}, {ally} {take}.",
   "<b>Seat talks</b>: within a coalition or pact the sitting MP's party defends its seat; elsewhere the partner with the best chance of winning, counting the candidate it would name, carries the flag. On nomination eve partners propose seat swaps or ask for one of your seats. You may also step aside, claim a partner's seat (a fair claim is cheap, a greedy one costs dear, and a partner with little goodwill refuses), stand against an ally ({x} influence; the vote splits) or try an open seat. Every deal moves the goodwill between partners: it decides how loyally their voters follow each other, and a partner that is crossed or angry fields spoilers in your seats. Each candidate risks a deposit of RM{d}k below one-eighth of the vote.": "<b>தொகுதிப் பேச்சுவார்த்தை</b>: கூட்டணி அல்லது ஒப்பந்தத்துக்குள் நடப்பு நா.உ.வின் கட்சி தன் தொகுதியைத் தக்கவைக்கும்; மற்ற இடங்களில், நிறுத்தும் வேட்பாளரின் தரத்தையும் சேர்த்து, வெல்ல அதிக வாய்ப்புள்ள பங்காளி போட்டியிடும். வேட்புமனு நாளுக்கு முந்தைய இரவு பங்காளிகள் தொகுதிப் பரிமாற்றம் முன்மொழிவார்கள் அல்லது உங்கள் தொகுதி ஒன்றைக் கேட்பார்கள். நீங்களும் விலகலாம், பங்காளியின் தொகுதியைக் கோரலாம் (நியாயமான கோரிக்கைக்குக் குறைந்த விலை, பேராசைக் கோரிக்கைக்கு அதிக விலை; நல்லெண்ணம் குறைந்த பங்காளி மறுக்கும்), கூட்டாளிக்கு எதிராகப் போட்டியிடலாம் ({x} செல்வாக்கு; வாக்குகள் பிளவுபடும்) அல்லது திறந்த தொகுதியில் முயலலாம். ஒவ்வொரு உடன்பாடும் பங்காளிகளுக்கிடையேயான நல்லெண்ணத்தை மாற்றும்: அவர்களின் ஆதரவாளர்கள் ஒருவருக்கொருவர் வாக்களிப்பார்களா என்பதை அதுவே தீர்மானிக்கும்; ஏமாற்றப்பட்ட அல்லது கோபமடைந்த பங்காளி உங்கள் தொகுதிகளில் குழப்பும் வேட்பாளர்களை நிறுத்தும். எட்டில் ஒரு பங்குக்குக் குறைவான வாக்குகள் பெறும் வேட்பாளர் RM{d}k வைப்புத்தொகையை இழப்பார்.",
+  "Mute sound (M)": "ஒலியை அணை (M)",
+  "Turn sound on (M)": "ஒலியை இயக்கு (M)",
+  "Sound on": "ஒலி இயக்கத்தில்",
+  "Sound off": "ஒலி அணைப்பில்",
+  "Soft": "மென்மை",
+  "Sound": "ஒலி",
+  "On": "இயக்கு",
+  "Music": "இசை",
+  "Sound effects": "ஒலி விளைவுகள்",
 };
