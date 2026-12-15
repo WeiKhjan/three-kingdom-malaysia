@@ -33,6 +33,8 @@ window.__app = app;
 
 // ------------------------------------------------------------------ small render helpers
 const N = (s) => s;      // marks text that is translated where it is shown
+// an MP's four ratings, as short labels
+const STAT = { kar: N("CHA"), tad: N("ADM"), str: N("STR"), set: N("LOY") };
 const dl = (g, turn = g.s.turn) => { const k = g.s.month0 + turn; return dateLabel(k % 12, g.s.year0 + Math.floor(k / 12)); };
 const scTitle = (s) => tk(`${s.id}.title`, s.title.split("·")[1]?.trim() || s.title);
 const scBlurb = (s) => tk(`${s.id}.blurb`, s.blurb);
@@ -363,6 +365,7 @@ async function continueGame() {
     app.game = new Game(sc, map, s);
     enterGame(map);
     toast(T("Welcome back. {date}.", { date: dl(app.game) }));
+    if (app.game.s.camp?.desk) nominationDay(app.game, refresh);
   } catch (e) { console.error(e); toast(T("That save could not be loaded."), true); }
 }
 
@@ -453,7 +456,7 @@ function renderSeat() {
   // the campaign period: who is on the ballot, and the campaign-only orders
   const campHTML = camp && list.length ? `<div class="contest-line"><span class="kicker">${T("On the ballot")}</span>${list.map((q) => ptag(q, 16)).join(`<span class="muted"> vs </span>`)}</div>
       ${list.includes(me) && list.length > 1 ? `<button class="btn gold block rally-btn" data-act="rally" ${camp.rally[me] === camp.week || P.ap < R.CAMPAIGN.rally.ap || P.funds < R.CAMPAIGN.rally.cost ? "disabled" : ""} title="${T("Your party leader holds a mega-rally here; the neighbouring seats you contest feel it too. Once a week.")}">📢 ${camp.rally[me] === camp.week ? T("Ceramah perdana: held this week") : T("Ceramah perdana · {x} · {n} actions", { x: rm(R.CAMPAIGN.rally.cost), n: R.CAMPAIGN.rally.ap })}</button>` : ""}
-      ${own && !g.canDrop(me, c) ? `<button class="btn block" data-act="drop" title="${T("Replace the sitting MP with a fresh face. A dropped MP with little loyalty may stand as an independent.")}">${T("Field a new candidate (KAR {k} · SET {l})", { k: Math.round(ms.kar), l: Math.round(g.loyalty(st.mp)) })}</button>` : ""}` : "";
+      ${own && !g.canDrop(me, c) ? `<button class="btn block" data-act="drop" title="${T("Replace the sitting MP with a fresh face. A dropped MP with little loyalty may stand as an independent.")}">${T("Field a new candidate ({a} {k} · {b} {l})", { a: T(STAT.kar), k: Math.round(ms.kar), b: T(STAT.set), l: Math.round(g.loyalty(st.mp)) })}</button>` : ""}` : "";
   el.style.setProperty("--accent", partyColor(st.owner));
   let actions = "";
   if (own) {
@@ -489,7 +492,7 @@ function renderSeat() {
     <div class="ip-body">
       <div class="mp-card">${avatar(g, st.mp, st.owner, 76)}<div class="who"><div class="kicker">${T("Member of Parliament")}</div><div class="name">${esc(mp.ballot)}</div>
         <div class="muted" style="font-size:12px">${mp.fictional ? T("Fictional candidate") : esc(mp.name)}${g.ageNow(mp) ? ` · ${g.ageNow(mp)}` : ""}${mp.wins ? ` · ${TN(mp.wins, "1 earlier term", "{n} earlier terms")}` : ""}</div>
-        ${statRow("KAR", ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow("TAD", ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow("STR", ms.str, T("Strategi: fewer losses in the field"))}${statRow("SET", Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}</div></div>
+        ${statRow(T(STAT.kar), ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow(T(STAT.tad), ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow(T(STAT.str), ms.str, T("Strategi: fewer losses in the field"))}${statRow(T(STAT.set), Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}</div></div>
       ${actions}
       <div class="section">${T("Support")}</div>
       ${sups.map(([p, v]) => `<div class="sup-row"><span class="party-tag">${logo(p, 16)}${esc(pname(p))}</span><div class="bar"><i style="width:${Math.min(100, v * 1.4)}%;background:${partyColor(p)}"></i></div><b class="num">${pct(v)}</b></div>`).join("")}
@@ -657,7 +660,7 @@ function partyModal(tab = "overview") {
   } else if (tab === "parliament") {
     const rows = Object.keys(g.s.parties).filter((q) => counts[q] || q === me).sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).map((q) => {
       const b = g.blocOf(q), mood = g.s.mood[b] || 0, same = b === bloc, pact = !same && g.allied(me, q);
-      const act = q === me || q === "BEBAS" ? "" : same ? `<span class="muted">${T("partner")}</span>` : pact ? `<button class="btn small danger" data-act="break-pact" data-party="${esc(q)}">${T("Break pact")}</button>` : `<button class="btn small" data-act="propose-pact" data-party="${esc(q)}" ${g.s.parties[me].inf < 40 ? "disabled" : ""}><span class="long">${T("Propose pact")}</span><span class="short">${T("Pact")}</span> · 40</button>`;
+      const act = q === me || q === "BEBAS" ? "" : same ? `<span class="muted">${T("partner")}</span> ${gwChip(g, me, q)}` : pact ? `${gwChip(g, me, q)} <button class="btn small danger" data-act="break-pact" data-party="${esc(q)}">${T("Break pact")}</button>` : `<button class="btn small" data-act="propose-pact" data-party="${esc(q)}" ${g.s.parties[me].inf < 40 ? "disabled" : ""}><span class="long">${T("Propose pact")}</span><span class="short">${T("Pact")}</span> · 40</button>`;
       const lc = q === me || same ? 0 : Math.round(g.lureChance(me, q));
       const lure = lc ? ` <button class="btn small" data-act="lure" data-party="${esc(q)}" ${g.s.parties[me].inf < 80 || g.s.parties[me].ap < 2 ? "disabled" : ""} title="${T("Draw this party out of its coalition and into yours. 80 influence, 2 actions.")}">${T("Lure")} · ${lc}%</button>` : "";
       return `<tr class="${q === me ? "me" : ""}"><td>${ptag(q, 18)}</td><td class="hide-m">${b === q ? `<span class="muted">${T("alone")}</span>` : esc(blocName(b))}</td><td class="r num">${counts[q] || 0}</td><td title="${T("National mood")}">${mood > 1.2 ? `<span class="good">▲<span class="long"> ${T("rising")}</span></span>` : mood < -1.2 ? `<span class="bad">▼<span class="long"> ${T("sliding")}</span></span>` : `<span class="muted"><span class="long">${T("steady")}</span><span class="short">–</span></span>`}</td><td class="r">${act}${lure}</td></tr>`; }).join("");
@@ -673,7 +676,7 @@ function partyModal(tab = "overview") {
   } else {
     const rows = g.seatsOf(me).map((c) => ({ c, i: g.st(c).mp })).sort((a, b) => g.stats(b.i).kar - g.stats(a.i).kar).map(({ c, i }) => { const p = g.person(i), s = g.stats(i);
       return `<tr class="clickable" data-act="goto" data-seat="${c}"><td>${avatar(g, i, me, 34)}</td><td><b>${esc(p.ballot)}</b><br><span class="muted">${esc(g.seat(c).name)}, ${esc(stateName(g.seat(c).state))}</span></td><td class="r num hide-m">${g.ageNow(p) || "—"}</td><td class="r num">${s.kar}</td><td class="r num">${s.pen}</td><td class="r num">${s.str}</td><td class="r num">${Math.round(g.loyalty(i))}</td></tr>`; }).join("");
-    body = `<table class="t"><tr><th></th><th>${T("Member")}</th><th class="r hide-m">${T("Age")}</th><th class="r" title="Karisma">KAR</th><th class="r" title="Pentadbiran">TAD</th><th class="r" title="Strategi">STR</th><th class="r" title="Kesetiaan">SET</th></tr>${rows}</table>`;
+    body = `<table class="t"><tr><th></th><th>${T("Member")}</th><th class="r hide-m">${T("Age")}</th><th class="r" title="Karisma">${T(STAT.kar)}</th><th class="r" title="Pentadbiran">${T(STAT.tad)}</th><th class="r" title="Strategi">${T(STAT.str)}</th><th class="r" title="Kesetiaan">${T(STAT.set)}</th></tr>${rows}</table>`;
   }
   modal(`<div class="modal-head"><div><div class="kicker">${T("Party headquarters")} · ${esc(dl(g))}</div><h2>${logo(me, 30)} ${esc(pfull(me))}</h2>
       <div class="tabs">${tabs.map(([k, n]) => `<button class="lens-btn" data-act="party-tab" data-tab="${k}" aria-pressed="${k === tab}">${T(n)}</button>`).join("")}</div></div><button class="icon-btn" data-act="close">✕</button></div>
@@ -919,6 +922,15 @@ function pollBars(g, poll, prev) {
   return `<div class="poll">${rows.map(([p, n]) => { const d = prev ? n - (prev.seats[p] || 0) : 0; return `<div class="poll-row ${p === me ? "me" : ""}"><span class="nm">${ptag(p, 16)}</span><span class="bar"><i style="width:${(n / max) * 100}%;background:${partyColor(p)}"></i>${g.s.camp.type === "national" ? `<em style="left:${(need / max) * 100}%"></em>` : ""}</span><b class="num">${n}</b><span class="num delta ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}">${d > 0 ? "▲" + d : d < 0 ? "▼" + -d : "·"}</span></div>`; }).join("")}
     ${g.s.camp.type === "national" ? `<div class="note">${T("{n} seats for a majority. Projected on today's support; polling day has its own luck.", { n: need })}</div>` : `<div class="note">${T("Projected on today's support; polling day has its own luck.")}</div>`}</div>`;
 }
+function lineupNote(g, L) {
+  if (!L) return "";
+  const names = (cs) => esc(cs.map((c) => g.seat(c).name).join(", "));
+  const swapped = (L.swaps || []).flatMap((i) => [g.s.camp.talks[i].give]);
+  const parts = [[swapped, N("Won in seat swaps: {seats}.")], [L.claim, N("Taken over from partners: {seats}.")], [L.clash, N("Standing against an ally: {seats}.")], [L.open, N("New seats contested: {seats}.")], [L.down, N("Stood down: {seats}.")], [L.conceded || [], N("Given up to partners: {seats}.")]]
+    .filter(([cs]) => cs.length).map(([cs, k]) => T(k, { seats: names(cs) }));
+  for (const x of L.spoilers || []) parts.push(`<span class="bad">${T("{ally} fields spoilers against you in {seats}.", { ally: esc(pname(x.q)), seats: names(x.seats) })}</span>`);
+  return parts.length ? `<p class="note">${parts.join(" ")}</p>` : "";
+}
 function nominationHTML(g) {
   const camp = g.s.camp, me = g.s.player, k = camp.kinds;
   const mine = Object.keys(camp.contests).filter((c) => camp.contests[c].includes(me));
@@ -931,8 +943,9 @@ function nominationHTML(g) {
       ${camp.pacts ? `<p class="note">${TN(camp.pacts, "Partners in a pact stood down for each other in 1 seat, to keep it a one-on-one fight.", "Partners in a pact stood down for each other in {n} seats, to keep them one-on-one fights.")}</p>` : ""}
       <div class="section">${T("Your line-up")}</div>
       <p>${TN(mine.length, "{party} fields 1 candidate.", "{party} fields {n} candidates.", { party: `<b>${esc(pfull(me))}</b>` })} ${free.length ? T("Won unopposed: {seats}.", { seats: esc(free.join(", ")) }) : ""}</p>
+      ${lineupNote(g, camp.lineup)}
       ${weak.length && camp.week === 1 ? `<div class="section">${T("Candidates to review")}</div><p class="note">${T("Sitting MPs whose karisma or loyalty ratings are low in this game. A fresh face lifts the seat, but a dropped MP may stand as an independent and split your vote.")}</p>
-        <table class="t weak">${weak.map((x) => `<tr><td>${esc(g.seat(x.c).name)}</td><td>${esc(g.person(x.mp).ballot)}</td><td class="num">KAR ${Math.round(x.kar)} · SET ${Math.round(x.loy)}</td><td class="r"><button class="btn small" data-act="drop" data-seat="${x.c}">${T("New face")}</button></td></tr>`).join("")}</table>` : ""}
+        <table class="t weak">${weak.map((x) => `<tr><td>${esc(g.seat(x.c).name)}</td><td>${esc(g.person(x.mp).ballot)}</td><td class="num">${T(STAT.kar)} ${Math.round(x.kar)} · ${T(STAT.set)} ${Math.round(x.loy)}</td><td class="r"><button class="btn small" data-act="drop" data-seat="${x.c}">${T("New face")}</button></td></tr>`).join("")}</table>` : ""}
       <div class="section">${T("The closest fights")}</div>${hotSeats(g, camp.polls[0])}
       <div class="section">${T("The campaign")}</div>
       <ul class="help-list"><li>${T("The campaign runs for {n} weeks. Each week you get a full set of actions, your rivals move, and the polls are published.", { n: R.CAMPAIGN.weeks })}</li>
@@ -941,12 +954,99 @@ function nominationHTML(g) {
         <li>${T("Nothing changes hands until polling day.")}</li></ul></div>
     <div class="modal-foot"><button class="btn gold" data-act="close">${T("Start campaigning")}</button></div>`;
 }
+// ---- the nomination desk: seat talks with the partners, then the papers are filed
+const DESK_OPT = { stand: N("Contest"), down: N("Step aside"), leave: N("Leave to partner"), claim: N("Claim the seat"), clash: N("Stand against ally"), skip: N("Stay out") };
+const DESK_TABS = [["talks", N("Talks")], ["mine", N("Your candidates")], ["ally", N("Partners' seats")], ["open", N("Open seats")]];
+const pctW = (w) => `${Math.round(w * 100)}%`;
+// goodwill with a partner, as a small chip
+const gwChip = (g, p, q, d = 0) => { const v = Math.round(g.goodwill(p, q) + d); return `<span class="gw ${v >= 60 ? "good" : v < 35 ? "bad" : ""}" title="${T("Goodwill")}">🤝 <b class="num">${v}</b></span>`; };
+// the person a party would put up in a seat, with the karisma that counts on polling day
+function candLine(g, c, q) {
+  const st = g.st(c), i = q === st.owner ? st.mp : g.s.camp?.desk ? g.previewCand(q, c) : g.candidateFor(q, c);
+  return i == null ? `<span class="muted">${T("a new face")}</span>` : `${esc(g.person(i).ballot)} <span class="muted num">${T(STAT.kar)} ${Math.round(g.stats(i).kar)}</span>`;
+}
+// seats already settled by an accepted offer in the talks
+function deskSettled(g) {
+  const out = new Set();
+  (g.s.camp.talks || []).forEach((o, i) => { if (app.desk.choices["talk" + i] === "accept") { out.add(o.take); if (o.give) out.add(o.give); } });
+  return out;
+}
+function deskSum(g) {
+  const me = g.s.player, plan = g.deskCost(me, app.desk.choices), P = g.s.parties[me], over = plan.inf > P.inf;
+  const gws = Object.entries(plan.gw).filter(([, d]) => Math.round(d)).map(([q, d]) => `${ptag(q, 14)} <b class="num ${d > 0 ? "good" : "bad"}">${d > 0 ? "+" : "−"}${Math.abs(Math.round(d))}</b>`).join(" ");
+  const spoil = plan.out.spoilers.map((x) => T("{ally} will field spoilers in {n} of your seats", { ally: esc(pname(x.q)), n: x.seats.length })).join(" · ");
+  return `<span><b class="num">${plan.n}</b> ${TN(plan.n, "candidate", "candidates")}</span>
+    <span><b class="num ${over ? "bad" : ""}">${plan.inf}</b> / ${Math.floor(P.inf)} ${T("influence")}</span>
+    ${gws ? `<span>${T("Goodwill")}: ${gws}</span>` : ""}
+    <span class="muted">${T("Deposit {x} a candidate, lost below one-eighth of the vote", { x: rm(R.DEPOSIT) })}</span>
+    ${spoil ? `<span class="bad">⚠ ${spoil}</span>` : ""}
+    ${over ? `<span class="bad">${T("Not enough influence: the last claims and clashes will not be filed.")}</span>` : ""}`;
+}
+function talkHTML(g, o, i) {
+  const me = g.s.player, ans = app.desk.choices["talk" + i], seat = (c) => `<b>${esc(g.seat(c).name)}</b>`;
+  const text = o.kind === "swap"
+    ? T("{ally} proposes a swap: you take {give}, they take {take}.", { ally: ptag(o.q, 16), give: seat(o.give), take: seat(o.take) })
+    : T("{ally} asks you to give up {take}.", { ally: ptag(o.q, 16), take: seat(o.take) });
+  const odds = [`${seat(o.take)}: ${T("you")} <b class="num">${pctW(o.wp)}</b> · ${esc(pname(o.q))} <b class="num">${pctW(o.wq)}</b> <span class="muted">(${candLine(g, o.take, o.q)})</span>`];
+  if (o.kind === "swap") odds.push(`${seat(o.give)}: ${T("you")} <b class="num">${pctW(o.gp)}</b> · ${esc(pname(o.q))} <b class="num">${pctW(o.gq)}</b> <span class="muted">(${candLine(g, o.give, me)})</span>`);
+  const K = R.CAMPAIGN.talk, yes = o.kind === "swap" ? K.swap : K.concede, no = o.kind === "swap" ? K.decline : K.refuse;
+  return `<div class="talk ${ans || ""}"><div class="talk-q">${text}</div><div class="desk-info">${T("Win chance")}: ${odds.join("<br>")}</div>
+    <div class="talk-a"><div class="seg desk-seg"><button data-act="desk" data-seat="talk${i}" data-ch="accept" aria-pressed="${ans === "accept"}">${o.kind === "swap" ? T("Accept the swap") : T("Give up the seat")} <span class="good num">+${yes}</span></button><button data-act="desk" data-seat="talk${i}" data-ch="decline" aria-pressed="${ans === "decline"}" class="warn">${o.kind === "swap" ? T("Decline") : T("Refuse")} <span class="num">−${no}</span></button></div> ${gwChip(g, me, o.q)}</div></div>`;
+}
+function deskRowHTML(g, r, settled) {
+  const me = g.s.player, st = g.st(r.c), ch = app.desk.choices[r.c] || r.opts[0];
+  const rivals = g.s.camp.defaults[r.c].filter((q) => q !== me && q !== r.ally && !g.allied(me, q));
+  const vs = rivals.length ? `${T("vs")} ${rivals.map((q) => ptag(q, 14)).join(" ")}` : `<span class="good">${T("no rival yet")}</span>`;
+  let info;
+  if (r.kind === "ally") {
+    const t = r.terms;
+    const terms = !t.ok ? `<span class="bad">${t.why === "incumbent" ? T("{ally} defends its sitting MP here.", { ally: esc(pname(r.ally)) }) : T("{ally} will not hear of it: too little goodwill.", { ally: esc(pname(r.ally)) })}</span>`
+      : `${T(t.fair ? "A fair claim" : "A greedy claim")}: <b class="num">${t.inf}</b> ${T("influence")}, ${T("goodwill")} <b class="num bad">${t.gw}</b>`;
+    info = `${ptag(r.ally, 14)} ${candLine(g, r.c, r.ally)} · <b class="num">${pctW(r.wq)}</b><br>${T("You")}: ${candLine(g, r.c, me)} · <b class="num">${pctW(r.wp)}</b> · ${vs}<br>${terms}`;
+  } else info = `${candLine(g, r.c, me)} · ${T("win chance")} <b class="num">${pctW(r.wp)}</b> · ${vs}`;
+  const opts = settled.has(r.c) ? `<span class="muted">${T("Settled in the talks")}</span>`
+    : `<div class="seg desk-seg">${r.opts.map((o) => `<button data-act="desk" data-seat="${r.c}" data-ch="${o}" aria-pressed="${ch === o}" class="${o === "clash" ? "warn" : ""}">${T(DESK_OPT[o])}</button>`).join("")}</div>`;
+  return `<tr data-seat="${r.c}"><td><b>${esc(g.seat(r.c).name)}</b>${st.owner ? ` <span class="muted held">${T("held by")} ${ptag(st.owner, 14)}</span>` : ""}<div class="desk-info">${info}</div></td><td class="r">${opts}</td></tr>`;
+}
+function deskTable(g) {
+  const tab = app.desk.tab;
+  if (tab === "talks") return `<p class="note">${T("On the eve of nomination your partners come to the table. An offer you leave unanswered counts as declined.")}</p>${(g.s.camp.talks || []).map((o, i) => talkHTML(g, o, i)).join("")}`;
+  const settled = deskSettled(g);
+  const rows = g.deskRows(g.s.player).filter((r) => r.kind === tab)
+    .sort((a, b) => g.seat(a.c).state.localeCompare(g.seat(b.c).state) || g.seat(a.c).name.localeCompare(g.seat(b.c).name));
+  let last = null, out = "";
+  for (const r of rows) { const stt = g.seat(r.c).state; if (stt !== last) { out += `<tr class="grp"><td colspan="2">${esc(stateName(stt))}</td></tr>`; last = stt; } out += deskRowHTML(g, r, settled); }
+  const note = {
+    mine: T("Seats where your coalition has named you as its candidate. Stepping aside hands the seat to the partner best placed to win it, and earns goodwill."),
+    ally: T("Seats your coalition gave to a partner: the sitting MP's party defends its seat, otherwise the partner with the best chance of winning carries the flag. You may claim a seat (a fair claim is cheap, a greedy one costs dear) or stand against your ally ({m} influence and {g} goodwill; the coalition vote splits, and an angry partner fields spoilers in your seats).", { m: R.CAMPAIGN.clashInf, g: R.CAMPAIGN.clashGw }),
+    open: T("Seats where nobody on your side is standing, but you have a following. A weak candidate can lose the deposit."),
+  }[tab];
+  return `<p class="note">${note}</p><table class="t desk">${out}</table>`;
+}
+function deskHTML(g) {
+  const camp = g.s.camp, me = g.s.player, rows = g.deskRows(me);
+  const count = { talks: (camp.talks || []).length, mine: 0, ally: 0, open: 0 };
+  for (const r of rows) count[r.kind]++;
+  const tabs = DESK_TABS.filter(([k]) => count[k]);
+  app.desk.tab ||= tabs[0]?.[0];
+  const partners = [...new Set(Object.values(camp.defaults).flat())].filter((q) => q !== me && q !== "BEBAS" && g.s.parties[q] && g.allied(me, q));
+  return `<div class="modal-head"><div><div class="kicker">${esc(dl(g))} · ${T(camp.type === "national" ? "General election" : "State elections")}</div><h2>${T("Nomination day: your candidates")}</h2></div></div>
+    <div class="modal-body">
+      <p>${T("The papers are filed this morning. Your coalition has drawn up a line-up for {party}; change any seat before you file.", { party: `<b>${esc(pfull(me))}</b>` })}</p>
+      ${partners.length ? `<div class="desk-partners">${T("Goodwill with your partners")}: ${partners.map((q) => `<span>${ptag(q, 14)} ${gwChip(g, me, q)}</span>`).join(" ")}</div>` : ""}
+      <div class="desk-sum" id="desk-sum">${deskSum(g)}</div>
+      <div class="tabs desk-tabs">${tabs.map(([k, n]) => `<button class="lens-btn" data-act="desk-tab" data-tab="${k}" aria-pressed="${app.desk.tab === k}">${T(n)} <span class="num muted">${count[k]}</span></button>`).join("")}</div>
+      <div id="desk-body">${deskTable(g)}</div></div>
+    <div class="modal-foot"><button class="btn" data-act="desk-reset">${T("Coalition line-up")}</button><button class="btn gold" data-act="close">${T("File nomination papers")}</button></div>`;
+}
 async function nominationDay(g, next) {
   monthBanner(T("Nomination day"));
   app.view.crossfade(700); app.lens = "contests"; renderLens(); app.view.invalidate();
   refresh();
   await wait(900);
-  modal(nominationHTML(g), { wide: true, onClose: next });
+  const filed = () => { g.closeNomination(g.s.player, app.desk?.choices || {}); app.desk = null; save(); refresh(); renderLens(); app.view.invalidate(); modal(nominationHTML(g), { wide: true, onClose: next }); };
+  if (g.s.camp?.desk && g.deskRows(g.s.player).length) { app.desk = { choices: {}, tab: null }; modal(deskHTML(g), { wide: true, onClose: filed }); }
+  else filed();
 }
 function weekHTML(g, r) {
   const me = g.s.player, camp = g.s.camp, last = r.week === R.CAMPAIGN.weeks;
@@ -1079,7 +1179,7 @@ function gameTourSteps() {
       title: T("The map"), body: T("Every parliament seat in the Peninsula, on its real boundaries, coloured by the party that holds it. This is <b>{seat}</b>, one of your seats. Tap any seat to look inside; drag and pinch to move around.", { seat: esc(hq ? g.seat(hq).name : "") }) },
     { never: () => !hq, skip: () => !hq, target: () => $("#seat-panel .mp-card"),
       enter: async () => { showHQ(); $("#seat-panel .ip-body")?.scrollTo({ top: 0 }); await pause(360); },
-      title: T("The seat and its MP"), body: T("Each seat is held by the candidate who really won it. <b>KAR</b> is charisma, <b>TAD</b> administration, <b>STR</b> strategy and <b>SET</b> loyalty: a disloyal MP may cross the floor.") },
+      title: T("The seat and its MP"), body: T("Each seat is held by the candidate who really won it. <b>CHA</b> is charisma, <b>ADM</b> administration, <b>STR</b> strategy and <b>LOY</b> loyalty: a disloyal MP may cross the floor.") },
     { never: () => !hq, skip: () => !hq, target: () => unionRect([...document.querySelectorAll("#seat-panel .sup-row")]),
       enter: async () => { showHQ(); document.querySelector("#seat-panel .sup-row")?.scrollIntoView({ block: "center", behavior: animOn() ? "smooth" : "auto" }); await pause(380); },
       title: T("Support"), body: T("The share of voters each party holds here today. It moves every month with turun padang, ceramah, events and the national mood. On polling day it becomes votes.") },
@@ -1229,6 +1329,15 @@ const acts = {
   target: () => enterTargeting(), "cancel-target": () => leaveTargeting(),
   "attack-from": (d) => openCampaign(d.from, app.sel),
   pick: (d) => { const p = app.pending; if (!p) return; const id = Number(d.id); p.chosen.has(id) ? p.chosen.delete(id) : p.chosen.add(id); const { from, to, chosen } = p; modal.onClose = null; openCampaign(from, to, [...chosen]); },
+  desk: (d) => {
+    if (!app.desk) return;
+    app.desk.choices[d.seat] = d.ch;
+    if (d.seat.startsWith("talk")) $("#desk-body").innerHTML = deskTable(app.game);
+    else document.querySelectorAll(`#desk-body tr[data-seat="${d.seat}"] [data-act="desk"]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.ch === d.ch));
+    $("#desk-sum").innerHTML = deskSum(app.game);
+  },
+  "desk-tab": (d) => { if (!app.desk) return; app.desk.tab = d.tab; document.querySelectorAll('[data-act="desk-tab"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === d.tab)); $("#desk-body").innerHTML = deskTable(app.game); },
+  "desk-reset": () => { if (!app.desk) return; app.desk.choices = {}; $("#desk-body").innerHTML = deskTable(app.game); $("#desk-sum").innerHTML = deskSum(app.game); },
   "campaign-go": async () => {
     const p = app.pending, g = app.game, v = app.view; if (!p || app.busy) return;
     const me = g.s.player, pair = [p.from, p.to];
@@ -1269,12 +1378,12 @@ document.addEventListener("click", (e) => {
   if (app.busy) { if (e.target.closest('[data-act="bt-skip"]')) skipTour(); else skipAnim(); return; }
   const el = e.target.closest("[data-act]");
   if (el) { if (el.disabled) return; const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
-  if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"]')) closeModal();
+  if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"], #desk-body')) closeModal();
 });
 document.addEventListener("keydown", (e) => {
   if (e.target.matches?.("input,textarea")) return;
   if (app.busy) { if (e.key === "Escape" && app.bt) { e.preventDefault(); skipTour(); } else if (["Escape", " ", "Enter"].includes(e.key)) { e.preventDefault(); skipAnim(); } return; }
-  if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
+  if (e.key === "Escape") { if (!$("#modal").hidden) { if (!$("#desk-body")) closeModal(); } else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
   else if ((e.key === "e" || e.key === "E") && app.game && $("#modal").hidden && !$("#screen").innerHTML) endMonth();
   else if ((e.key === "f" || e.key === "F") && fs.can && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
 });

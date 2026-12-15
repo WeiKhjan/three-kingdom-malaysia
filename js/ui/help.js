@@ -1,5 +1,5 @@
 // How-to-play text and the unit glyphs.
-import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI, CAMPAIGN, AID } from "../game/rules.js";
+import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI, CAMPAIGN, AID, DEPOSIT } from "../game/rules.js";
 import { t, unitName } from "../i18n.js";
 
 export const UNIT_ICON = {
@@ -59,11 +59,12 @@ export function helpHTML(party, year) {
     <h3>${t("Party machine")}</h3><ul>${group("core")}</ul>
     <p>${t("The women's and youth wings appear under each party's own names, from Kaum Ibu and Pemuda UMNO to Dewan Muslimat PAS, DAPSY and Angkatan Muda Keadilan. PACA are the polling and counting agents: they do not go turun padang, but on polling day they protect the vote of the party that holds the seat.")}</p>
     <h3>${t("Officers")}</h3>
-    <p>${t("Each seat's MP has four ratings worked out from the record: <b>KAR</b> karisma (vote share and terms served) drives turun padang, campaigns and ceramah; <b>TAD</b> pentadbiran raises income and cuts development costs; <b>STR</b> strategi reduces losses; <b>SET</b> kesetiaan is loyalty.")}</p>
+    <p>${t("Each seat's MP has four ratings worked out from the record: <b>CHA</b> charisma (vote share and terms served) drives turun padang, campaigns and ceramah; <b>ADM</b> administration raises income and cuts development costs; <b>STR</b> strategy reduces losses; <b>LOY</b> is loyalty.")}</p>
     <p>${t("Each party is led by its real leader of that election, who is its strongest officer while they hold a seat.")}</p>
     <h3>${t("Nomination day and the campaign")}</h3>
     <p>${t("The month before every general or state election is the official campaign. It opens on <b>nomination day</b> and runs for {n} weeks, one week per turn, until polling day.", { n: CAMPAIGN.weeks })}</p>
     <ul><li>${t("On nomination day each bloc names one candidate per seat; partners in a pact stand aside for each other. Each seat becomes a straight fight, three-cornered or multi-cornered, and a lone candidate wins unopposed on the spot.")}</li>
+    <li>${t("<b>Seat talks</b>: within a coalition or pact the sitting MP's party defends its seat; elsewhere the partner with the best chance of winning, counting the candidate it would name, carries the flag. On nomination eve partners propose seat swaps or ask for one of your seats. You may also step aside, claim a partner's seat (a fair claim is cheap, a greedy one costs dear, and a partner with little goodwill refuses), stand against an ally ({x} influence; the vote splits) or try an open seat. Every deal moves the goodwill between partners: it decides how loyally their voters follow each other, and a partner that is crossed or angry fields spoilers in your seats. Each candidate risks a deposit of RM{d}k below one-eighth of the vote.", { x: CAMPAIGN.clashInf, d: DEPOSIT })}</li>
     <li>${t("In the first week you may drop a sitting MP for a fresh face. The seat gains, but the dropped MP may stand as an independent and split your vote.")}</li>
     <li>${t("<b>Ceramah perdana</b>: a big rally in a seat you contest, once a week, that also lifts the neighbouring contests.")}</li>
     <li>${t("<b>Balik mengundi</b>: in the final week, buses bring outstation voters home to the close seats.")}</li>

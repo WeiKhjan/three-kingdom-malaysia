@@ -77,7 +77,14 @@ formed. Your first month starts after that.
 Every election after that is preceded by a **campaign month**. It opens on **nomination day**:
 each bloc names one candidate per seat (pact partners stand aside for each other), so every seat
 becomes a straight fight, a three-cornered or a multi-cornered contest, and a lone candidate wins
-unopposed. In the first week you may drop weak sitting MPs for fresh faces, at the risk of the old MP standing as an
+unopposed. The big coalitions contest nearly every seat, so walkovers are rare. Inside a coalition or pact the
+sitting MP's party defends its seat; elsewhere the partner with the best chance of winning, counting the candidate it
+would name, carries the flag. Before the papers are filed the **seat talks** open: partners propose swaps or ask for
+one of your seats, and you may step aside, claim a partner's seat (fair claims are cheap, greedy ones cost influence
+and goodwill, and a partner short of goodwill refuses), stand against an ally (the coalition vote splits), or try an
+open seat at the risk of the RM10k deposit. Every deal moves the **goodwill** between partners, which decides how
+loyally their voters follow each other; a partner that is crossed or angry fields spoilers in your seats.
+In the first week you may drop weak sitting MPs for fresh faces, at the risk of the old MP standing as an
 independent. Then come three weeks, one per turn, with a poll each week: hold a *ceramah perdana*
 (a big rally that also lifts nearby contests), react to events on the trail, and in the final week
 lay on *balik mengundi* buses to bring outstation voters home to the close seats. The top bar is

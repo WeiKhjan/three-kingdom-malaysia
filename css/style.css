@@ -636,3 +636,29 @@ table.bt-sum .from { font-size: 11px; font-weight: 400; }
 @media (max-width: 900px), (orientation: landscape) and (max-height: 520px) {
   body.touring #seat-panel { display: none !important; }
 }
+
+/* nomination desk */
+.desk-sum { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; padding: 8px 10px; margin: 8px 0 4px; background: rgba(13, 22, 38, .96); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.desk-sum b.num { font-size: 16px; color: var(--gold-bright); }
+.desk-sum b.num.bad, .desk-sum .bad { color: var(--bad); }
+table.t.desk td { vertical-align: middle; padding-top: 6px; padding-bottom: 6px; }
+table.t.desk tr.grp td { font: 600 11px var(--serif); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); padding-top: 12px; border-bottom: 1px solid var(--line); }
+table.t.desk .held { font-size: 12px; }
+.desk-info { font-size: 12px; color: var(--ink-dim); margin-top: 2px; line-height: 1.7; }
+.desk-seg { flex-wrap: wrap; justify-content: flex-end; }
+.desk-seg button { padding: 4px 9px; font-size: 13px; white-space: nowrap; }
+.desk-seg button.warn[aria-pressed="true"] { background: linear-gradient(180deg, rgba(140, 52, 40, .95), rgba(92, 32, 24, .95)); color: #ffd9c9; }
+@media (max-width: 900px) {
+  table.t.desk tr:not(.grp) { display: flex; flex-direction: column; gap: 5px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  table.t.desk tr:not(.grp) td { border: 0; padding: 0; text-align: left; }
+  .desk-seg { justify-content: flex-start; }
+}
+.gw { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25); white-space: nowrap; }
+.gw.good { border-color: rgba(120, 200, 120, .5); } .gw.bad { border-color: rgba(220, 90, 70, .6); }
+.gw.good b { color: #9be29b; } .gw.bad b { color: var(--bad); }
+.desk-partners { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; margin: 6px 0; }
+.desk-partners > span { display: inline-flex; gap: 4px; align-items: center; }
+.talk { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin: 8px 0; background: rgba(0, 0, 0, .18); }
+.talk.accept { border-color: rgba(120, 200, 120, .55); } .talk.decline { border-color: rgba(220, 90, 70, .45); opacity: .85; }
+.talk-q { font: 15px var(--serif); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.talk-a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 7px; }

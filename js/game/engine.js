@@ -1,7 +1,7 @@
 // Game engine: state, monthly turn, campaigns, elections and AI. No DOM, runs under Node for tests.
 import {
   UNITS, MAX_UNITS_PER_SEAT, DEV_MAX, devCost, COST, ELECTION_CYCLE, FLIP_MARGIN, recruitable, seatBaseIncome,
-  armyPower, tigerRoar, unitPower, MONTHS, DEV_EN, PARTY_BASE_INCOME, MANIFESTOS, PARTY_MANIFESTO, DEPOSIT, DEPOSIT_SHARE,
+  armyPower, tigerRoar, unitPower, partyFit, MONTHS, DEV_EN, PARTY_BASE_INCOME, MANIFESTOS, PARTY_MANIFESTO, DEPOSIT, DEPOSIT_SHARE,
   DIVISION_ORDERS, GROUND, DIVISION_RESERVE, JELAJAH_NEGERI, CAMPAIGN, AID, maxActionPoints,
 } from "./rules.js";
 
@@ -50,7 +50,7 @@ export class Game {
     const s = this.s, t = s.turn, half = ELECTION_CYCLE / 2;
     s.nextNat ??= (Math.floor(t / ELECTION_CYCLE) + 1) * ELECTION_CYCLE;
     s.nextState ??= Math.max(0, Math.floor((t - half) / ELECTION_CYCLE) + 1) * ELECTION_CYCLE + half;
-    s.rules ??= "classic"; s.prk ??= null; s.cool ??= {}; s.dissolved ??= false; s.camp ??= null;
+    s.rules ??= "classic"; s.prk ??= null; s.cool ??= {}; s.dissolved ??= false; s.camp ??= null; s.goodwill ??= {};
     for (const [p, P] of Object.entries(s.parties)) P.manifesto ??= PARTY_MANIFESTO[p] || "sara";
   }
   init({ player, difficulty = 1, seed = 12345, rules = "classic" }) {
@@ -62,7 +62,7 @@ export class Game {
       stateGov: {}, federal: null, log: [], uid: 1, won: null, lost: false, lastNational: null, attacks: {}, mood: {},
       // "classic": a seat falls as soon as turun padang leaves you far enough ahead. "real": seats change hands only at
       // elections, at by-elections and when an MP crosses the floor.
-      rules, nextNat: ELECTION_CYCLE, nextState: ELECTION_CYCLE / 2, dissolved: false, prk: null, cool: {},
+      rules, nextNat: ELECTION_CYCLE, nextState: ELECTION_CYCLE / 2, dissolved: false, prk: null, cool: {}, goodwill: {},
     });
     const rng = mulberry32(seed);
     for (const [p, meta] of Object.entries(sc.parties)) {
@@ -485,6 +485,7 @@ export class Game {
   aidStamp() { return `${this.s.turn}:${this.s.camp?.week || 0}`; }
 
   campaign(p, from, to, ids) {
+    if (this.s.camp?.desk) this.closeNomination();
     const src = this.st(from), dst = this.st(to), seat = this.seat(to);
     if (!this.adj[from].includes(to)) return { ok: false, msg: M("Not a neighbouring seat.") };
     if (this.allied(p, dst.owner)) return { ok: false, msg: M("That seat is held by you or an ally.") };
@@ -843,7 +844,8 @@ export class Game {
   changeOwner(c, party) {
     const s = this.s, st = this.st(c);
     delete s.used[st.mp];
-    st.mp = this.pickCandidate(party, c);
+    const named = s.camp?.cands?.[c]?.[party];
+    st.mp = named != null && s.used[named] === undefined ? named : this.pickCandidate(party, c);
     s.used[st.mp] = c;
     st.owner = party; st.ground = 0;
     st.units = st.units.filter((u) => {
@@ -881,32 +883,47 @@ export class Game {
     for (const st of this.states) { sw.state[st] = {}; for (const b of blocs) sw.state[st][b] = this.gauss() * 3 * scale; centre(sw.state[st]); }
     return sw;
   }
-  seatVote(c, noise = 3, swing = null) {
+  seatVote(c, noise = 3, swing = null, ballotList = null) {
     const st = this.st(c);
-    const blocs = {};
+    let blocs = {};
     for (const [p, v] of Object.entries(st.sup)) {
       if (v <= 0.2) continue;
       const b = p === "BEBAS" ? "BEBAS" : this.blocOf(p);
-      const e = (blocs[b] ||= { votes: 0, cand: null, top: -1, parts: [] });
+      const e = (blocs[b] ||= { bloc: b, votes: 0, cand: null, top: -1, parts: [] });
       e.parts.push([p, v]);
       if (p === st.owner) { e.cand = p; e.top = 1e9; } else if (v > e.top) { e.cand = p; e.top = v; }
     }
     for (const e of Object.values(blocs)) for (const [p, v] of e.parts) e.votes += p === e.cand ? v : v * 0.85;
     // after nomination day only the candidates on the ballot count: a stood-down ally's voters mostly follow the pact
-    const list = this.s.camp?.contests[c];
+    const list = ballotList || this.s.camp?.contests[c];
     if (list) {
-      if (list.length === 1) { const b = list[0] === "BEBAS" ? "BEBAS" : this.blocOf(list[0]); return [{ bloc: b, party: list[0], pct: 100, unopposed: true }]; }
+      const bl = (q) => (q === "BEBAS" ? "BEBAS" : this.blocOf(q));
+      if (list.length === 1) return [{ bloc: bl(list[0]), party: list[0], pct: 100, unopposed: true }];
+      const ballot = {}, gift = [];
       for (const [b, e] of Object.entries(blocs)) {
-        const nominee = list.find((q) => (q === "BEBAS" ? "BEBAS" : this.blocOf(q)) === b);
-        if (nominee) { e.cand = nominee; continue; }
-        const ally = Object.values(blocs).find((x) => x !== e && list.includes(x.cand) && this.allied(x.cand, e.cand));
-        if (ally) ally.votes += e.votes * CAMPAIGN.transfer;
-        delete blocs[b];
+        const cs = list.filter((q) => bl(q) === b);
+        // the side's vote follows the party that carries its flag: its own following in full, its partners' a little less
+        // and how well its flag suits the seat's communities, against the party whose following this mostly is
+        if (cs.length === 1) {
+          const q = cs[0], top = e.parts.reduce((m, x) => (x[1] > m[1] ? x : m), [q, -1])[0], seat = this.seat(c);
+          const fit = q === top ? 1 : clamp(1 + 0.6 * (partyFit(q, seat) - partyFit(top, seat)), 0.7, 1.15);
+          ballot[q] = { bloc: b, votes: e.parts.reduce((a, [x, v]) => a + (x === q ? v : v * 0.85), 0) * fit, cand: q };
+        }
+        else if (cs.length > 1) {
+          // partners on the same ballot: the coalition vote splits by each party's own following, and some of it stays at home
+          const own = cs.map((q) => Math.max(0.5, st.sup[q] || 0)), sum = own.reduce((a, x) => a + x, 0);
+          cs.forEach((q, i) => (ballot[q] = { bloc: b, votes: (e.votes * CAMPAIGN.clashKeep * own[i]) / sum, cand: q }));
+        } else gift.push(e);
       }
-      for (const q of list) if (!Object.values(blocs).some((e) => e.cand === q)) { const b = q === "BEBAS" ? "BEBAS" : this.blocOf(q); blocs[b] = { votes: Math.max(1, st.sup[q] || 1), cand: q, top: 0, parts: [] }; }
+      // a stood-down side's voters mostly follow a partner in the pact
+      for (const e of gift) { const q = e.cand && e.cand !== "BEBAS" && list.find((x) => ballot[x] && x !== "BEBAS" && this.allied(x, e.cand)); if (q) ballot[q].votes += e.votes * CAMPAIGN.transfer * this.transferFactor(q, e.cand); }
+      for (const q of list) if (!ballot[q]) ballot[q] = { bloc: bl(q), votes: Math.max(1, st.sup[q] || 1), cand: q };
+      blocs = ballot;
     }
     let total = 0;
-    for (const [b, e] of Object.entries(blocs)) {
+    for (const e of Object.values(blocs)) {
+      const b = e.bloc;
+      if (list && e.cand && e.cand !== "BEBAS" && e.cand !== st.owner) e.votes += (this.candKar(c, e.cand) - 50) * 0.06;   // the quality of a new candidate
       if (e.cand === st.owner) {
         e.votes += (this.stats(st.mp).kar - 50) * 0.06 + (st.ground || 0);
         e.votes += Math.min(2.5, armyPower(st.units.filter((u) => this.allied(u.p, st.owner)), this.seat(c), st.owner) / 260);
@@ -921,7 +938,7 @@ export class Game {
       e.votes = Math.max(0.1, e.votes);
       total += e.votes;
     }
-    const out = Object.entries(blocs).map(([b, e]) => ({ bloc: b, party: e.cand, pct: (e.votes * 100) / total })).sort((a, b) => b.pct - a.pct);
+    const out = Object.values(blocs).map((e) => ({ bloc: e.bloc, party: e.cand, pct: (e.votes * 100) / total })).sort((a, b) => b.pct - a.pct);
     return out;
   }
 
@@ -1196,6 +1213,8 @@ export class Game {
 
   // ------------------------------------------------------------ end of month
   endTurn() {
+    if (this.s.camp?.desk) this.closeNomination();
+    for (const k of Object.keys(this.s.goodwill)) this.s.goodwill[k] += (50 - this.s.goodwill[k]) * 0.04;
     const s = this.s;
     this.rng = mulberry32(s.seed + s.turn * 7919 + 13);
     const battles = [];
@@ -1230,42 +1249,240 @@ export class Game {
   }
 
   // ------------------------------------------------------------ the campaign period
-  // Nomination day opens the month before polling day. Each coalition puts up one candidate per
-  // seat where it has a following; pact partners stand down for each other; a seat with a single
-  // nomination is won unopposed. The month is then played as three campaign weeks.
+  // Nomination day opens the month before polling day. Each side puts up one candidate per seat
+  // where it has a following; the big coalitions contest nearly every seat. Within a coalition (and
+  // between pact partners) the seat goes to the sitting MP's party; otherwise to the partner with the
+  // best chance of winning it, counting the candidate it would name. A seat with a single nomination
+  // is won unopposed.
+  // Before the papers are filed the player negotiates (the nomination desk): partners propose swaps
+  // or demand seats, and the player may step aside, claim a partner's seat, stand against an ally or
+  // try an open seat. Every deal moves the goodwill between partners, which decides how loyally their
+  // voters follow each other and whether an angry partner fields spoilers. The month is then played
+  // as three campaign weeks.
   contests(c) { return this.s.camp?.contests[c] || []; }
-  nominate(c) {
+  // blocs with a big enough national following to contest almost everywhere
+  majorBlocs() {
+    const w = {}; let all = 0;
+    for (const c of this.codes) for (const [q, v] of Object.entries(this.st(c).sup)) { if (q === "BEBAS") continue; const b = this.blocOf(q); w[b] = (w[b] || 0) + v; all += v; }
+    return Object.keys(w).filter((b) => w[b] >= all * CAMPAIGN.majorShare);
+  }
+  // goodwill between two parties, 0 to 100; 50 is neutral
+  gwKey(p, q) { return p < q ? `${p}|${q}` : `${q}|${p}`; }
+  goodwill(p, q) { return this.s.goodwill?.[this.gwKey(p, q)] ?? 50; }
+  addGoodwill(p, q, d) { const k = this.gwKey(p, q); this.s.goodwill[k] = clamp((this.s.goodwill[k] ?? 50) + d, 0, 100); }
+  // how loyally a stood-down partner's voters follow the pact candidate
+  transferFactor(p, q) { return clamp(0.55 + this.goodwill(p, q) / 110, 0.55, 1.2); }
+  // the person a party would name in a seat: its local figure, else its strongest free name in the state
+  candidateFor(p, c, taken = null) {
+    const key = `${p}|${c}`;
+    if (!taken && this._cand?.has(key)) return this._cand.get(key);
+    const sc = this.sc, free = (i) => this.s.used[i] === undefined && !taken?.has(i);
+    let best = sc.seats[c].res.find((r) => r[1] === p && free(r[0]))?.[0] ?? null, bv = -1;
+    if (best === null) for (const code of this.stateSeats[this.seat(c).state]) for (const r of sc.seats[code].res) if (r[1] === p && free(r[0]) && r[3] > bv) { bv = r[3]; best = r[0]; }
+    if (!taken) (this._cand ||= new Map()).set(key, best);
+    return best;
+  }
+  // While the desk is open: who each party would actually name, one seat per person, its default seats first
+  previewCand(p, c) {
+    const camp = this.s.camp;
+    if (this._prev?.turn !== this.s.turn) this._prev = { turn: this.s.turn, maps: {} };
+    let map = this._prev.maps[p];
+    if (!map) {
+      const lists = camp.defaults || camp.contests, seats = Object.keys(lists), taken = new Set();
+      map = this._prev.maps[p] = {};
+      for (const x of [...seats.filter((x) => lists[x].includes(p)), ...seats.filter((x) => !lists[x].includes(p))]) {
+        if (this.st(x).owner === p) continue;
+        const i = this.candidateFor(p, x, taken); map[x] = i; if (i != null) taken.add(i);
+      }
+    }
+    return map[c] ?? null;
+  }
+  candKar(c, q) { const i = this.s.camp?.cands?.[c]?.[q] ?? (this.s.camp?.desk ? this.previewCand(q, c) : this.candidateFor(q, c)); return i == null ? 45 : this.stats(i).kar; }
+  // the chance that q wins c if it carries its side's flag, on today's support, the projected swing and its candidate
+  winChance(c, q, list) {
+    const ballot = list.filter((x) => x === "BEBAS" || x === q || !this.allied(x, q));
+    if (!ballot.includes(q)) ballot.push(q);
+    const res = this.seatVote(c, 0, this.s.camp?.proj || null, ballot);
+    if (res.length === 1) return res[0].party === q ? 1 : 0;
+    const mine = res.find((r) => r.party === q)?.pct ?? 0, best = Math.max(...res.filter((r) => r.party !== q).map((r) => r.pct));
+    return 1 / (1 + Math.exp(-(mine - best) / 4));
+  }
+  nominate(c, major = [], skip = null) {
     const st = this.st(c), side = {};
     for (const [q, v] of Object.entries(st.sup)) {
+      if (q === skip) continue;
       const b = q === "BEBAS" ? "BEBAS" : this.blocOf(q), e = (side[b] ||= { v: 0, cand: null, top: -1 });
       e.v += v;
       if (q === st.owner) { e.cand = q; e.top = 1e9; } else if (v > e.top) { e.cand = q; e.top = v; }
     }
-    let list = Object.entries(side).filter(([b, e]) => e.cand && (e.cand === st.owner || e.v >= (b === "BEBAS" ? CAMPAIGN.standBebas : CAMPAIGN.stand)))
-      .sort((a, b) => b[1].v - a[1].v).map(([, e]) => e.cand);
+    const need = (b) => (b === "BEBAS" ? CAMPAIGN.standBebas : major.includes(b) ? CAMPAIGN.standMajor : CAMPAIGN.stand);
+    // the sitting MP's side comes first, so that a pact never asks an incumbent to stand aside
+    const list = Object.entries(side).filter(([b, e]) => e.cand && (e.cand === st.owner || e.v >= need(b)))
+      .sort((a, b) => (b[1].cand === st.owner) - (a[1].cand === st.owner) || b[1].v - a[1].v).map(([, e]) => e.cand);
     const stood = [];
-    // partners in a pact agree on one candidate: the weaker side stands down
+    // partners in a pact agree on one candidate
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
       if (list[i] !== "BEBAS" && list[j] !== "BEBAS" && this.allied(list[i], list[j])) { stood.push(list[j]); list.splice(j, 1); j--; }
+    }
+    // on each side the incumbent's party defends the seat; otherwise the partner most likely to win it carries the flag
+    if (this.s.camp?.proj) for (let i = 0; i < list.length; i++) {
+      const cur = list[i];
+      if (cur === "BEBAS" || cur === st.owner) continue;
+      if (st.owner && st.owner !== skip && st.owner !== "BEBAS" && this.allied(st.owner, cur) && !list.includes(st.owner)) { list[i] = st.owner; continue; }
+      let best = cur, bw = -1;
+      for (const q of Object.keys(st.sup)) {
+        if (q === "BEBAS" || q === skip || (st.sup[q] || 0) < 1 || !this.s.parties[q] || !this.allied(q, cur) || (q !== cur && list.includes(q))) continue;
+        const w = this.winChance(c, q, list);
+        if (w > bw + 1e-9) { bw = w; best = q; }
+      }
+      list[i] = best;
     }
     return { list, stood };
   }
   startCampaign(type) {
     const s = this.s, poll = type === "national" ? s.nextNat : s.nextState;
     const seats = type === "national" ? this.codes : this.codes.filter((c) => !FT(this.seat(c).state));
-    const contests = {}, unopposed = {}, kinds = { straight: 0, three: 0, multi: 0, unopposed: 0 };
-    let pacts = 0;
-    for (const c of seats) {
-      const { list, stood } = this.nominate(c);
-      contests[c] = list; pacts += stood.length;
+    this._cand = new Map(); this._desk = null; this._prev = null;
+    s.camp = { type, poll, week: 1, contests: {}, unopposed: {}, kinds: {}, pacts: 0, rally: {}, buses: {}, dropped: [], events: [], drift: this.pollingSwing(),
+      desk: true, major: this.majorBlocs(), lineup: null, cands: {}, talks: [] };
+    s.camp.proj = this.electionSwing(1, 0);
+    for (const c of seats) { const { list, stood } = this.nominate(c, s.camp.major); s.camp.contests[c] = list; s.camp.pacts += stood.length; }
+    s.camp.defaults = JSON.parse(JSON.stringify(s.camp.contests));
+    s.camp.talks = this.talks(s.player);
+    this.tallyContests();
+    return { type, poll, desk: true };
+  }
+  tallyContests() {
+    const camp = this.s.camp, kinds = { straight: 0, three: 0, multi: 0, unopposed: 0 }, unopposed = {};
+    for (const [c, list] of Object.entries(camp.contests)) {
       if (list.length === 1) { unopposed[c] = list[0]; kinds.unopposed++; }
-      else kinds[list.length === 2 ? "straight" : list.length === 3 ? "three" : "multi"]++;
+      else if (list.length > 1) kinds[list.length === 2 ? "straight" : list.length === 3 ? "three" : "multi"]++;
     }
-    s.camp = { type, poll, week: 1, contests, unopposed, kinds, pacts, rally: {}, buses: {}, dropped: [], events: [], drift: this.pollingSwing() };
-    s.camp.polls = [this.poll()];
-    const v = { n: seats.length, u: kinds.unopposed };
-    this.log("election", type === "national" ? M("NOMINATION DAY: candidates are named in {n} parliamentary seats; {u} are won unopposed. Polling day is at the end of the month.", v) : M("NOMINATION DAY: candidates are named for the state elections; {u} seats are won unopposed. Polling day is at the end of the month.", v));
-    return { type, poll, kinds, pacts, seats: seats.length, unopposed };
+    camp.kinds = kinds; camp.unopposed = unopposed;
+  }
+  // Partners open talks on nomination eve: a swap of seats, or a demand for one of yours.
+  talks(p) {
+    const camp = this.s.camp, out = [], busy = new Set();   // a seat is on the table in one offer at most
+    if (!this.s.parties[p]) return out;
+    const odds = (c, q) => this.winChance(c, q, camp.contests[c]);
+    const mine = Object.keys(camp.contests).filter((c) => camp.contests[c].includes(p) && this.st(c).owner !== p);
+    const partners = [...new Set(Object.values(camp.contests).flat())].filter((q) => q !== p && q !== "BEBAS" && this.s.parties[q] && this.allied(p, q));
+    for (const q of partners) {
+      // the seat of yours the partner covets: one it could win, and not too precious to you
+      const want = mine.filter((c) => !busy.has(c)).map((c) => ({ c, wq: odds(c, q), wp: odds(c, p) }))
+        .filter((x) => x.wq >= 0.08).sort((a, b) => b.wq - b.wp * 0.5 - (a.wq - a.wp * 0.5))[0];
+      if (!want) continue;
+      // in exchange, the seat of its own that you would win best, as long as it values that one less
+      const give = Object.keys(camp.contests).filter((c) => camp.contests[c].includes(q) && this.st(c).owner !== q && !busy.has(c))
+        .map((c) => ({ c, wq: odds(c, q), wp: odds(c, p) })).filter((x) => x.wq < want.wq).sort((a, b) => b.wp - a.wp)[0];
+      const gw = this.goodwill(p, q);
+      if (give && gw >= 30) { out.push({ kind: "swap", q, take: want.c, give: give.c, wq: want.wq, wp: want.wp, gq: give.wq, gp: give.wp }); busy.add(want.c); busy.add(give.c); }
+      else if (want.wq >= want.wp - 0.03 || gw < 40) { out.push({ kind: "demand", q, take: want.c, wq: want.wq, wp: want.wp }); busy.add(want.c); }
+      if (out.length >= 4) break;
+    }
+    return out;
+  }
+  // what a partner asks for a seat it was given: a fair claim is cheap, a greedy one costs dear,
+  // and a partner with little goodwill left will not hear of it; nobody gives up a sitting MP's seat
+  claimTerms(p, c, q) {
+    const st = this.st(c), l = this.s.camp.defaults[c], wp = this.winChance(c, p, l), wq = this.winChance(c, q, l), K = CAMPAIGN.claim;
+    if (st.owner === q) return { ok: false, why: "incumbent", wp, wq };
+    const gap = wq - wp;
+    if (gap <= K.fairGap) return { ok: true, fair: true, inf: K.fairInf, gw: -K.fairGw, wp, wq };
+    if (this.goodwill(p, q) < K.minGw) return { ok: false, why: "goodwill", wp, wq };
+    return { ok: true, fair: false, inf: K.inf + Math.round(gap * 20), gw: -Math.min(20, K.gw + Math.round(gap * 30)), wp, wq };
+  }
+  // The player's side of nomination day: every seat where the party could file papers, with what it may do there.
+  //  mine: the coalition's candidate here is the party       → stand | down (leave it to a partner, or to no one)
+  //  ally: a partner is the candidate                        → leave | claim (on the partner's terms) | clash
+  //  open: nobody on the party's side stands                 → skip | stand
+  deskRows(p) {
+    const camp = this.s.camp; if (!camp?.defaults) return [];
+    if (this._desk?.p === p && this._desk.turn === this.s.turn) return this._desk.rows;
+    const rows = [];
+    for (const [c, list] of Object.entries(camp.defaults)) {
+      const st = this.st(c), mine = st.sup[p] || 0;
+      if (list.includes(p)) { rows.push({ c, kind: "mine", opts: ["stand", "down"], wp: this.winChance(c, p, list) }); continue; }
+      const ally = list.find((q) => q !== "BEBAS" && this.allied(p, q));
+      // a partner's seat: the coalition's voters mostly follow whoever carries the flag, so any of them can be asked for
+      if (ally) { const t = this.claimTerms(p, c, ally); rows.push({ c, kind: "ally", ally, terms: t, wp: t.wp, wq: t.wq, opts: t.ok ? ["leave", "claim", "clash"] : ["leave", "clash"] }); continue; }
+      if (mine >= CAMPAIGN.standOpen) rows.push({ c, kind: "open", opts: ["skip", "stand"], wp: this.winChance(c, p, list) });
+    }
+    this._desk = { p, turn: this.s.turn, rows };
+    return rows;
+  }
+  // Work out (and with apply, carry out) a set of nomination choices: talks, seats, influence and goodwill.
+  // choices: { [seat]: option, talk0: "accept" | "decline", ... }. What the party cannot afford is dropped, in seat order.
+  planNomination(p, choices = {}, apply = false) {
+    const camp = this.s.camp, P = this.s.parties[p], rows = this.deskRows(p), K = CAMPAIGN.talk;
+    const contests = apply ? camp.contests : JSON.parse(JSON.stringify(camp.contests));
+    let budget = P ? P.inf : 0;
+    const gw = {}, bump = (q, d) => (gw[q] = (gw[q] || 0) + d), touched = new Set();
+    const out = { down: [], claim: [], clash: [], open: [], swaps: [], conceded: [], refused: [], spoilers: [] };
+    const swap = (c, a, b) => (contests[c] = contests[c].map((x) => (x === a ? b : x)));
+    (camp.talks || []).forEach((o, i) => {
+      const yes = choices["talk" + i] === "accept";
+      if (o.kind === "swap") {
+        if (yes) { swap(o.take, p, o.q); swap(o.give, o.q, p); touched.add(o.take); touched.add(o.give); bump(o.q, K.swap); out.swaps.push(i); }
+        else bump(o.q, -K.decline);
+      } else if (yes) { swap(o.take, p, o.q); touched.add(o.take); bump(o.q, K.concede); out.conceded.push(o.take); }
+      else { bump(o.q, -K.refuse); out.refused.push(o.take); }
+    });
+    const against = {};
+    for (const r of rows) {
+      const ch = touched.has(r.c) ? null : choices[r.c];
+      if (!ch || ch === r.opts[0] || !r.opts.includes(ch)) continue;
+      if (ch === "down") {
+        const heir = this.nominate(r.c, camp.major, p).list.find((q) => q !== "BEBAS" && q !== p && this.allied(p, q));
+        contests[r.c] = contests[r.c].filter((q) => q !== p).concat(heir && !contests[r.c].includes(heir) ? [heir] : []);
+        if (heir) bump(heir, K.stepAside);
+        out.down.push(r.c);
+      } else if (ch === "claim") {
+        if (!r.terms.ok || budget < r.terms.inf) continue;
+        budget -= r.terms.inf; bump(r.ally, r.terms.gw); swap(r.c, r.ally, p); out.claim.push(r.c);
+      } else if (ch === "clash") {
+        if (budget < CAMPAIGN.clashInf) continue;
+        budget -= CAMPAIGN.clashInf; bump(r.ally, -CAMPAIGN.clashGw); contests[r.c].push(p); out.clash.push(r.c); against[r.ally] = (against[r.ally] || 0) + 1;
+      } else if (ch === "stand") { contests[r.c].push(p); out.open.push(r.c); }
+    }
+    // a partner that is crossed, or whose goodwill runs out, puts up spoilers in seats of yours where it has a following
+    for (const q of Object.keys(gw)) {
+      const after = this.goodwill(p, q) + gw[q], k = Math.min(3, (against[q] || 0) + (after < K.spoilAt ? 1 : 0));
+      if (!k) continue;
+      const seats = Object.keys(contests).filter((c) => contests[c].includes(p) && !contests[c].includes(q) && (this.st(c).sup[q] || 0) >= 2)
+        .sort((a, b) => (this.st(b).sup[q] || 0) - (this.st(a).sup[q] || 0)).slice(0, k);
+      for (const c of seats) contests[c].push(q);
+      if (seats.length) out.spoilers.push({ q, seats });
+    }
+    const n = Object.values(contests).filter((l) => l.includes(p)).length;
+    if (apply && P) { P.inf = budget; for (const [q, d] of Object.entries(gw)) this.addGoodwill(p, q, d); }
+    return { inf: (P ? P.inf : 0) - budget, n, gw, out };
+  }
+  deskCost(p, choices = {}) { return this.planNomination(p, choices, false); }
+  // File the papers: the player's choices are carried out and every side names its candidates.
+  closeNomination(p = this.s.player, choices = {}) {
+    const s = this.s, camp = s.camp;
+    if (!camp?.desk) return null;
+    const plan = s.parties[p] ? this.planNomination(p, choices, true) : { out: null };
+    camp.desk = false; camp.lineup = plan.out;
+    const taken = new Set();
+    for (const [c, list] of Object.entries(camp.contests)) {
+      camp.cands[c] = {};
+      for (const q of list) if (q !== "BEBAS" && q !== this.st(c).owner) { const i = this.candidateFor(q, c, taken); if (i != null) { taken.add(i); camp.cands[c][q] = i; } }
+    }
+    this._cand = new Map(); this._desk = null; this._prev = null;
+    this.tallyContests();
+    camp.polls = [this.poll()];
+    const v = { n: Object.keys(camp.contests).length, u: camp.kinds.unopposed };
+    this.log("election", camp.type === "national" ? M("NOMINATION DAY: candidates are named in {n} parliamentary seats; {u} are won unopposed. Polling day is at the end of the month.", v) : M("NOMINATION DAY: candidates are named for the state elections; {u} seats are won unopposed. Polling day is at the end of the month.", v));
+    const L = plan.out, nm = (cs) => cs.map((c) => this.seat(c).name).join(", ");
+    if (L) {
+      for (const i of L.swaps) { const o = camp.talks[i]; this.log("info", M("{party} and {ally} swap seats: {party} takes {give}, {ally} takes {take}.", { party: { p }, ally: { p: o.q }, give: this.seat(o.give).name, take: this.seat(o.take).name }), { seats: [o.give, o.take], parties: [p, o.q] }); }
+      for (const c of L.clash) { const q = this.deskRows(p).find((r) => r.c === c)?.ally; this.log("warn", M("{party} fields its own candidate against its partner {ally} in {seat}.", { party: { p }, ally: { p: q }, seat: this.seat(c).name }), { seats: [c], parties: [p, q] }); }
+      if (L.claim.length) this.log("info", M("{party} takes over {n} seats from its partners for this election.", { party: { p }, n: L.claim.length }), { parties: [p] });
+      for (const x of L.spoilers) this.log("warn", M("Angry at {party}, {ally} fields its own candidates against it in {seats}.", { party: { p }, ally: { p: x.q }, seats: nm(x.seats) }), { seats: x.seats, parties: [p, x.q] });
+    }
+    return { type: camp.type, poll: camp.poll, kinds: camp.kinds, pacts: camp.pacts, seats: Object.keys(camp.contests).length, unopposed: camp.unopposed, lineup: L };
   }
   // A seat-by-seat projection on today's support and the national mood, without the luck of the day.
   poll() {
@@ -1384,6 +1601,7 @@ export class Game {
     return out;
   }
   endWeek() {
+    if (this.s.camp?.desk) this.closeNomination();   // papers not filed by hand: the coalition's line-up stands
     const s = this.s, camp = s.camp;
     if (!camp || camp.week >= CAMPAIGN.weeks) return null;
     this.rng = mulberry32(s.seed + s.turn * 7919 + camp.week * 104729);

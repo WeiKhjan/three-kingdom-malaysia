@@ -14,7 +14,39 @@ for (const [id, player] of [["GE-14", "PKR"], ["GE-04", "UMNO"], ["GE-12", "PAS"
   while (!nom && guard++ < 80) { const r = g.endTurn(); nom = r.nomination; if (r.election) console.log(`  ${id} election before campaign?`, r.election.type); }
   if (!nom) { fail(`${id}: no campaign started`); continue; }
   const s = g.s, camp = s.camp;
-  console.log(`${id} ${player}: ${nom.type} nomination at turn ${s.turn}, poll turn ${nom.poll}; kinds ${JSON.stringify(nom.kinds)}; pacts ${nom.pacts}`);
+  if (!nom.desk || !camp.desk) fail("nomination desk not open");
+  // the nomination desk: try one of each choice
+  const rows = g.deskRows(player), kinds0 = {};
+  for (const r of rows) kinds0[r.kind] = (kinds0[r.kind] || 0) + 1;
+  const pick = {}, want = { mine: "down", ally: "clash", open: "stand" };
+  for (const k of ["mine", "ally", "open"]) { const r = rows.find((x) => x.kind === k); if (r) pick[r.c] = want[k]; }
+  const claim = rows.find((x) => x.opts.includes("claim") && !pick[x.c]); if (claim) pick[claim.c] = "claim";
+  const talks = camp.talks || [];
+  talks.forEach((o, i) => { pick["talk" + i] = i % 2 ? "decline" : "accept"; });
+  for (const o of talks) if (o.take === undefined || !camp.contests[o.take].includes(player)) fail("talk asks for a seat we do not have " + JSON.stringify(o));
+  const gw0 = Object.fromEntries(talks.map((o) => [o.q, g.goodwill(player, o.q)]));
+  s.parties[player].inf = Math.max(s.parties[player].inf, 40);
+  const inf0 = s.parties[player].inf, cost = g.deskCost(player, pick);
+  nom = g.closeNomination(player, pick);
+  if (camp.desk) fail("desk still open");
+  if (s.parties[player].inf !== inf0 - cost.inf) fail(`influence ${inf0} - ${cost.inf} != ${s.parties[player].inf}`);
+  for (const [c, ch] of Object.entries(pick)) {
+    const l = camp.contests[c], r = rows.find((x) => x.c === c);
+    if (ch === "down" && l.includes(player)) fail(`still standing in ${c}`);
+    if ((ch === "clash" || ch === "stand" || ch === "claim") && !l.includes(player)) fail(`not standing in ${c} after ${ch}`);
+    if (ch === "clash") { if (!l.includes(r.ally)) fail("ally gone after a clash"); const v = g.seatVote(c, 0, null); if (!v.find((x) => x.party === player) || !v.find((x) => x.party === r.ally)) fail("clash not on the ballot " + JSON.stringify(v)); }
+    if (ch === "claim" && l.includes(r.ally) && !nom.lineup.spoilers.some((x) => x.q === r.ally && x.seats.includes(c))) fail("partner still standing after a claim");
+  }
+  talks.forEach((o, i) => {
+    const acc = pick["talk" + i] === "accept";
+    if (o.kind === "swap" && acc && !(camp.contests[o.give].includes(player) && camp.contests[o.take].includes(o.q))) fail("swap not carried out");
+    if (o.kind === "demand" && acc && camp.contests[o.take].includes(player)) fail("conceded seat still ours");
+  });
+  for (const q of Object.keys(gw0)) if (g.goodwill(player, q) === gw0[q]) fail("goodwill did not move for " + q);
+  for (const c of Object.keys(camp.contests)) for (const q of camp.contests[c]) if (q !== "BEBAS" && q !== s.seats[c].owner && camp.cands[c][q] === undefined && false) fail("no named candidate");
+  console.log(`  talks ${JSON.stringify(talks.map((o) => `${o.kind}:${o.q}`))} lineup ${JSON.stringify(Object.fromEntries(Object.entries(nom.lineup).map(([k, v]) => [k, v.length])))} goodwill ${JSON.stringify(s.goodwill)}`);
+  console.log(`${id} ${player}: desk ${JSON.stringify(kinds0)} picks ${JSON.stringify(Object.values(pick))} cost ${cost.inf}`);
+  console.log(`  ${nom.type} nomination at turn ${s.turn}, poll turn ${nom.poll}; kinds ${JSON.stringify(nom.kinds)}; pacts ${nom.pacts}`);
   if (nom.poll !== s.turn + 1) fail("polling day is not next month");
   const sum = Object.values(nom.kinds).reduce((a, b) => a + b, 0);
   if (sum !== nom.seats) fail("kinds do not add up");

@@ -217,6 +217,15 @@ export const CAMPAIGN = {
   weeks: 3,
   stand: 5,          // a coalition fields a candidate where it holds at least this share of support
   standBebas: 4,     // an independent stands at this share
+  majorShare: 0.15,  // a coalition with this share of the national following contests nearly every seat...
+  standMajor: 1,     // ...anywhere it has at least this share
+  standOpen: 2,      // the player may file papers in a seat where the party has at least this share
+  // seat talks between partners on nomination eve (goodwill runs 0-100, 50 neutral)
+  claim: { fairGap: 0.05, fairInf: 3, fairGw: 3, inf: 8, gw: 6, minGw: 35 },   // a fair claim (your chance about as good) is cheap
+  clashInf: 5,       // influence lost by standing against an ally...
+  clashGw: 15,       // ...and goodwill
+  talk: { reach: 0.12, swap: 5, decline: 2, concede: 6, refuse: 5, stepAside: 4, spoilAt: 25 },
+  clashKeep: 0.92,   // share of a coalition's vote that still turns out when two partners split it
   transfer: 0.7,     // share of a stood-down ally's voters who follow the pact
   swing: 1.35, loss: 0.7, ceramah: 1.5,       // campaigning is worth more, and costs the jentera less
   rally: { ap: 2, cost: 60 },                 // ceramah perdana: the party leader's mega-rally, once a week
@@ -224,6 +233,19 @@ export const CAMPAIGN = {
   freshFace: 1.0,    // support a new candidate brings
 };
 export const maxActionPoints = (seats) => Math.min(15, 4 + Math.floor(seats / 8));
+// Which communities a party's flag draws (Malay, Chinese, Indian, Orang Asli, others), for deciding
+// which partner should carry a coalition's flag in a seat. Parties not listed appeal evenly.
+const MALAY = [1, 0.25, 0.45, 0.8, 0.6], CHINESE = [0.3, 1, 0.55, 0.45, 0.65], INDIAN = [0.35, 0.45, 1, 0.45, 0.6], MIXED = [0.75, 0.8, 0.85, 0.7, 0.8];
+const FIT = {
+  UMNO: MALAY, PAS: MALAY, BERSATU: MALAY, PEJUANG: MALAY, PUTRA: MALAY, BERJASA: MALAY, HAMIM: MALAY, S46: MALAY, AKIM: MALAY, IKATAN: MALAY, KIMMA: [0.5, 0.3, 0.6, 0.4, 0.6],
+  AMANAH: [0.95, 0.5, 0.6, 0.75, 0.65],
+  MCA: CHINESE, DAP: [0.45, 1, 0.8, 0.5, 0.8], GERAKAN: [0.45, 0.9, 0.7, 0.5, 0.7], SDP: CHINESE, PRM: [0.6, 0.85, 0.7, 0.6, 0.7],
+  MIC: INDIAN, IPF: INDIAN, MMSP: INDIAN, PPP: [0.35, 0.75, 0.9, 0.45, 0.65], MYPPP: [0.35, 0.75, 0.9, 0.45, 0.65],
+  PKR: MIXED, PKN: MIXED, MUDA: MIXED, PSM: [0.65, 0.7, 0.9, 0.85, 0.75], PSRM: MIXED, KITA: MIXED, PBM: MIXED, WARISAN: MIXED,
+};
+// how well a party's flag suits a seat's communities, 0 to 1
+export function partyFit(p, seat) { const w = FIT[p] || MIXED; let f = 0; for (let k = 0; k < 5; k++) f += (seat.demo[k] / 100) * w[k]; return f; }
+
 export const DEPOSIT = 10;          // RM10,000 lost by a candidate who polls under one-eighth of the vote
 export const DEPOSIT_SHARE = 12.5;
 
