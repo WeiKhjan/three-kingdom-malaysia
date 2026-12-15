@@ -265,7 +265,7 @@ class Sound {
   }
 }
 // the least time between two of the same effect
-const FX_GAP = { click: 0.05, tick: 0.035, pop: 0.06, page: 0.15 };
+const FX_GAP = { click: 0.05, tick: 0.035, pop: 0.06, page: 0.15, ev_flood: 1, ev_boom: 1, ev_scandal: 1, ev_highway: 1, ev_protest: 1 };
 const FX = {
   click(t) { this.tak(t, 0.08, this.fx); },
   page(t) { const g = this.gain(0, this.filter("bandpass", 1400, 0.8, this.fx)); this.env(g, t, 0.05, 0.1, 0.16); this.noise(t, 0.25, g, 1.4); },
@@ -299,6 +299,50 @@ const FX = {
   pop(t) {
     const g = this.gain(0, this.filter("lowpass", 1000, 0.7, this.fx)); this.env(g, t, 0.002, 0.3, 0.3); this.noise(t, 0.35, g, 0.7);
     for (let k = 0; k < 10; k++) { const s = t + rnd(0.15, 0.7), c = this.gain(0, this.filter("highpass", 4000, 0.7, this.fx)); this.env(c, s, 0.001, rnd(0.04, 0.1), 0.02); this.noise(s, 0.03, c); }
+  },
+  // monthly events, timed to their scenes (3.6 s at normal speed)
+  ev_flood(t, { speed = 1 } = {}) {
+    const D = 3.6 / speed, g = this.gain(0, this.filter("highpass", 900, 0.5, this.fx));
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.4); g.gain.setValueAtTime(0.16, t + D - 0.4); g.gain.linearRampToValueAtTime(0.0001, t + D + 0.6);
+    this.noise(t, D + 0.7, g, 1.3); this.noise(t, D + 0.7, this.gain(0.6, g), 0.9);
+    for (const at of [0.22, 0.68]) {
+      const s = t + at * D, crack = this.gain(0, this.filter("highpass", 1500, 0.7, this.fx)); this.env(crack, s, 0.002, 0.3, 0.12); this.noise(s, 0.15, crack);
+      const rum = this.gain(0, this.filter("lowpass", 160, 0.8, this.fx)); rum.gain.setValueAtTime(0.0001, s); rum.gain.linearRampToValueAtTime(0.75, s + 0.08); rum.gain.exponentialRampToValueAtTime(0.0001, s + 2.2); this.noise(s, 2.3, rum, 0.5);
+    }
+  },
+  ev_boom(t, { speed = 1 } = {}) {
+    const D = 3.6 / speed;
+    [0, 1, 2, 3, 5, 6, 7].forEach((k, i) => this.saron(t + 0.25 + i * 0.22 / speed, BASE * 2 * SL(k), 0.15, this.fx, 1.2));
+    for (let i = 0; i < 14; i++) {
+      const s = t + D * rnd(0.38, 0.95), f = rnd(2400, 3600), g = this.gain(0, this.fx);
+      this.env(g, s, 0.001, 0.07, 0.18); this.osc("triangle", f, s, 0.2, g); this.osc("sine", f * 1.52, s, 0.15, this.gain(0.5, g));
+    }
+  },
+  ev_scandal(t, { speed = 1 } = {}) {
+    const D = 3.6 / speed;
+    this.kettle(t, BASE * 0.5 * SL(1), 0.35, this.fx, 2.2); this.kettle(t + 0.05, BASE * 0.5 * SL(2) * 1.03, 0.25, this.fx, 2.2);
+    const whoosh = this.gain(0, this.filter("bandpass", 900, 0.9, this.fx)); this.env(whoosh, t, 0.4 * D / 3.6, 0.2, 0.3); this.noise(t, 1, whoosh, 1.2);
+    for (let i = 0; i < 9; i++) { const s = t + D * rnd(0.05, 0.95); for (const d of [0, 0.045]) { const c = this.gain(0, this.filter("bandpass", 3800, 1.2, this.fx)); this.env(c, s + d, 0.001, 0.12, 0.03); this.noise(s + d, 0.05, c); } }
+    const st = t + 0.53 * D; this.dum(st, 0.5, this.fx); const thud = this.gain(0, this.filter("lowpass", 1200, 0.7, this.fx)); this.env(thud, st, 0.001, 0.35, 0.1); this.noise(st, 0.12, thud);
+  },
+  ev_highway(t, { speed = 1 } = {}) {
+    const D = 3.6 / speed, cut = t + 0.34 * D;
+    for (const d of [0, 0.07]) { const c = this.gain(0, this.filter("highpass", 5000, 0.8, this.fx)); this.env(c, cut + d, 0.001, 0.22, 0.05); this.noise(cut + d, 0.06, c, 1.6); }
+    this.crowd(cut + 0.05, 2.4, 0.3, 1000); this.whistle(cut + 0.3, 0.07);
+    [0, 2, 3, 5].forEach((k, i) => this.saron(cut + 0.1 + i * 0.1, BASE * 2 * SL(k + 2), 0.18, this.fx, 1.2));
+    for (let i = 0; i < 4; i++) {
+      const s = t + (0.55 + i * 0.1) * D, g = this.gain(0, this.filter("bandpass", 500, 1, this.pan(i % 2 ? 0.5 : -0.5, this.fx)));
+      g.gain.setValueAtTime(0.0001, s); g.gain.linearRampToValueAtTime(0.22, s + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, s + 1); this.noise(s, 1.05, g, 0.7);
+    }
+  },
+  ev_protest(t, { speed = 1 } = {}) {
+    const D = 3.6 / speed, beat = 0.42 / speed;
+    this.crowd(t, D + 0.6, 0.2, 750);
+    for (let k = 0; t + k * beat < t + D; k++) {
+      const s = t + k * beat;
+      if (k % 2 === 0) this.dum(s, 0.35, this.fx); else this.tak(s, 0.2, this.fx);
+      if (k % 4 === 1 || k % 4 === 2) { const v = this.gain(0, this.filter("bandpass", 650, 2.2, this.fx)); this.env(v, s, 0.03, 0.4, 0.22); this.noise(s, 0.3, v, 0.8); }
+    }
   },
   stamp(t) { this.dum(t, 0.35, this.fx); const g = this.gain(0, this.filter("lowpass", 1400, 0.7, this.fx)); this.env(g, t, 0.001, 0.25, 0.08); this.noise(t, 0.1, g); },
 };

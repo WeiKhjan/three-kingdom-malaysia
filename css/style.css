@@ -662,3 +662,35 @@ table.t.desk .held { font-size: 12px; }
 .talk.accept { border-color: rgba(120, 200, 120, .55); } .talk.decline { border-color: rgba(220, 90, 70, .45); opacity: .85; }
 .talk-q { font: 15px var(--serif); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .talk-a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 7px; }
+
+/* support before and after a fight */
+.sup-chg { display: grid; gap: 7px; margin: 4px 0 8px; }
+.sc-row { display: grid; grid-template-columns: minmax(84px, 140px) 1fr 124px 48px; align-items: center; gap: 10px; font-size: 13px; padding: 3px 6px; border-radius: 6px; }
+.sc-row.att, .sc-row.def { background: rgba(236, 208, 142, .06); }
+.sc-row.moved .sc-num b { color: var(--gold-bright); }
+.sc-bar { position: relative; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.sc-bar i { position: absolute; top: 0; bottom: 0; left: 0; }
+.sc-bar .now { opacity: .75; border-radius: 5px 0 0 5px; }
+.sc-bar .gain { opacity: 1; box-shadow: 0 0 8px 1px rgba(255, 233, 168, .7) inset; animation: sc-glow 1.4s ease-in-out 3; }
+.sc-bar .lost { background: repeating-linear-gradient(135deg, rgba(255, 120, 100, .55) 0 3px, rgba(255, 120, 100, .15) 3px 6px); }
+.sc-num { white-space: nowrap; color: var(--ink-dim); text-align: right; }
+.sc-d { font-weight: 700; text-align: right; }
+@keyframes sc-glow { 50% { filter: brightness(1.5); } }
+@media (max-width: 600px) {
+  .sc-row { grid-template-columns: 1fr auto 42px; gap: 6px; }
+  .sc-row .sc-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+.sc-mini { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; font: 500 12px var(--sans); color: var(--ink-dim); }
+.sc-mini b.good { color: var(--good); } .sc-mini b.bad { color: var(--bad); }
+.bt-sum .sc-mini { justify-content: flex-end; margin-top: 2px; }
+/* today's support in a seat, on the nomination desk */
+.sup-line { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; margin: 4px 0 2px; font-size: 12px; color: var(--ink-dim); }
+.sup-bar { display: inline-flex; width: 150px; height: 8px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, .07); flex: none; }
+.sup-bar i { display: block; height: 100%; }
+.sup-chip { white-space: nowrap; }
+.sup-chip b { color: var(--ink); }
+.sup-chip.me { color: var(--gold-bright); font-weight: 600; padding: 0 5px; border-radius: 4px; background: rgba(236, 208, 142, .12); }
+.sup-chip.me b { color: var(--gold-bright); }
+.sup-chip.ally b { color: var(--ink); }
+.talk-sup { display: grid; gap: 2px; margin: 4px 0; font-size: 12px; }
+@media (max-width: 600px) { .sup-bar { width: 100%; } }

@@ -6,6 +6,7 @@ import { MapView, mix } from "./render/map.js";
 import { Terrain, Sparks } from "./render/gl.js";
 import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
 import { Stage } from "./render/stage.js";
+import { EventScene } from "./render/scene.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
@@ -118,7 +119,7 @@ const animOn = () => ANIM_SPEED[app.anim] > 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, animOn() ? ms / ANIM_SPEED[app.anim] : 0));
 function beginBusy() { app.busy = true; app.view.skipAll = false; document.body.classList.add("busy"); }
 function endBusy() { app.busy = false; app.view.skipAll = false; document.body.classList.remove("busy"); }
-function skipAnim() { app.view.skipFx(); app.stage?.finish(); app.bt?.next?.(); }
+function skipAnim() { app.view.skipFx(); app.stage?.finish(); app.scene?.finish(); app.bt?.next?.(); }
 function screenIn() {
   const el = $("#screen").firstElementChild;
   if (!el) return;
@@ -601,6 +602,27 @@ function aidFx(v, b) {
     ...(b.aidD || []).map((x) => marchFx(v, x.from, b.to, { color: partyColor(x.p), ink: partyInk(x.p), icons: x.types.map((t) => UNIT_ICON[t]), attack: false }))];
 }
 const aidSeats = (b) => [...(b.aidA || []), ...(b.aidD || [])].map((x) => x.from);
+// support in the seat before and after a fight: each party's bar, with what it gained lit up and what it lost struck out
+function supChange(g, b) {
+  if (!b.sup0 || !b.sup1) return "";
+  const all = [...new Set([...Object.keys(b.sup0), ...Object.keys(b.sup1)])];
+  const keep = all.sort((x, y) => (b.sup1[y] || 0) - (b.sup1[x] || 0)).filter((q, i) => i < 4 || q === b.attacker || q === b.defender);
+  const top = Math.max(50, ...keep.map((q) => Math.max(b.sup0[q] || 0, b.sup1[q] || 0)));
+  const w = (v) => `${(v * 100) / top}%`;
+  return `<div class="section">${T("Support in {seat}: before → after", { seat: esc(g.seat(b.to).name) })}</div><div class="sup-chg">${keep.map((q) => {
+    const a = b.sup0[q] || 0, z = b.sup1[q] || 0, d = Math.round((z - a) * 10) / 10, col = partyColor(q);
+    const seg = d > 0 ? `<i class="gain" style="left:${w(a)};width:${w(z - a)};background:${col}"></i>` : d < 0 ? `<i class="lost" style="left:${w(z)};width:${w(a - z)}"></i>` : "";
+    return `<div class="sc-row ${q === b.attacker ? "att" : q === b.defender ? "def" : ""} ${d ? "moved" : ""}">${ptag(q, 16)}
+      <span class="sc-bar"><i class="now" style="width:${w(Math.min(a, z))};background:${col}"></i>${seg}</span>
+      <span class="sc-num num">${a.toFixed(1)}% → <b>${z.toFixed(1)}%</b></span><span class="sc-d num ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}">${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d).toFixed(1)}</span></div>`;
+  }).join("")}</div>`;
+}
+// the same, in one line: attacker and defender, before → after
+function supMini(b) {
+  if (!b.sup0 || !b.sup1 || b.pujuk) return "";
+  return `<span class="sc-mini">${[b.attacker, b.defender].map((q) => { const a = b.sup0[q] || 0, z = b.sup1[q] || 0, d = z - a;
+    return `<span class="num">${logo(q, 13)} ${a.toFixed(1)}→<b class="${d > 0.05 ? "good" : d < -0.05 ? "bad" : ""}">${z.toFixed(1)}%</b></span>`; }).join(" ")}</span>`;
+}
 function battleHTML(g, b, title) {
   const seat = g.seat(b.to), me = g.s.player;
   if (b.pujuk) return `<div class="kv"><span>${esc(seat.name)}</span><b>${esc(say(b.msg))}</b></div>`;
@@ -612,6 +634,7 @@ function battleHTML(g, b, title) {
     <div class="result-line" style="${(b.attacker === me) === b.win ? "" : "color:var(--bad)"}">${headline}</div>
     ${aidLine(g, b.aidA, b.attacker)}${aidLine(g, b.aidD, b.defender)}
     <div class="kv"><span>${T("Swing in {seat}", { seat: esc(seat.name) })}</span><b class="num">${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</b></div>
+    ${supChange(g, b)}
     ${b.flipped ? `<div class="kv"><span>${T("How")}</span><b>${b.how === "defect" ? T("{name} crosses the floor", { name: esc(g.person(b.newMp).ballot) }) : T("By-election: {name} is the new MP", { name: esc(g.person(b.newMp).ballot) })}</b></div>` : ""}
     <div class="kv"><span>${T("Losses")}</span><b class="num">${T("attackers −{a} · defenders −{b} strength", { a: Math.round(b.lossA), b: Math.round(b.lossD) })}</b></div>`;
 }
@@ -839,7 +862,7 @@ const inFight = (g, b) => { const me = g.s.player; return !b.pujuk && (b.attacke
 const fromTag = (g, b) => (b.from ? ` <span class="muted from">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</span>` : "");
 function tourRes(g, b, done) {
   const me = g.s.player, bad = !b.pujuk && (b.defender === me ? b.win : b.attacker === me ? !b.win : false);
-  return `<div class="bc-res ${done ? "in" : ""} ${bad ? "bad" : ""}">${done ? `${battleResult(g, b)}${b.pujuk ? "" : ` <span class="num muted">· ${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</span>`}` : "&nbsp;"}</div>`;
+  return `<div class="bc-res ${done ? "in" : ""} ${bad ? "bad" : ""}">${done ? `${battleResult(g, b)}${b.pujuk ? "" : ` <span class="num muted">· ${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</span> ${supMini(b)}`}` : "&nbsp;"}</div>`;
 }
 function tourCap(g, b, kicker, stage) {
   const seat = esc(g.seat(b.to).name);
@@ -909,14 +932,41 @@ async function battleTour(battles, { kicker, home: goHome = true } = {}) {
   if (!out.skipped && goHome) await v.flyTo(home, 480);
   return out;
 }
-function skipTour() { if (app.bt) { app.bt.skip = true; app.bt.next?.(); } app.stage?.finish(); app.view.skipFx(); }
+function skipTour() { if (app.bt) { app.bt.skip = true; app.bt.next?.(); } app.stage?.finish(); app.scene?.finish(); app.view.skipFx(); }
+// ---- a monthly event plays out: the camera flies over the seats it touches, they light up, and a
+// small scene plays in the caption box (floods, a boom, a scandal, a new highway, protests)
+const EV_ICON = { flood: ["🌧️", "#8fc3ff"], boom: ["💰", "#ffd45e"], scandal: ["📰", "#ff9a80"], highway: ["🛣️", "#9be39b"], protest: ["✊", "#ffb36b"] };
+async function eventShow(g, ev) {
+  const v = app.view, cap = $("#battle-cap"), kind = EV_ICON[ev.kind] ? ev.kind : "flood", [icon, tint] = EV_ICON[kind];
+  const speed = ANIM_SPEED[app.anim] || 1, bt = app.bt = { skip: false, next: null };
+  const pause = (ms) => new Promise((done) => { bt.next = done; setTimeout(done, ms / speed); });
+  const where = ev.state ? stateName(ev.state) : ev.kind === "scandal" ? pname(ev.party) : T("Across the Peninsula");
+  cap.innerHTML = `<div class="bc-top"><span class="kicker">${icon} ${T("Event")} · ${esc(where)}</span><button class="btn small" data-act="bt-skip">${T("Skip")} ⏭</button></div>
+    <div class="bc-line"><b>${esc(say(ev.title))}</b></div><canvas class="bc-stage" aria-hidden="true"></canvas><div class="bc-res in ev-text">${esc(say(ev.text))}</div>`;
+  cap.hidden = false; cap.classList.add("has-stage"); replay(cap);
+  document.body.classList.add("touring"); syncPad();
+  const unpad = capPad(v, cap), seats = (ev.seats || []).filter((c) => g.st(c));
+  const logoImg = ev.party ? Object.assign(new Image(), { src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(partyLogoSVG(ev.party, 64)) }) : null;
+  const sc = app.scene = new EventScene(cap.querySelector(".bc-stage"));
+  let ended = Promise.resolve();
+  try { ended = sc.play({ kind, color: ev.party ? partyColor(ev.party) : null, ink: ev.party ? partyInk(ev.party) : null, logo: logoImg, speed, seed: g.s.turn * 131 + 7,
+    labels: { aid: T("AID"), news: T("PENINSULA DAILY"), headline: T("SCANDAL!"), stamp: T("LEAKED"), place: where, placard: T("LOWER PRICES") } }); } catch (e) { console.warn("event scene", e); }
+  sound.play("ev_" + kind, { speed });
+  if (seats.length) await v.spotlight(seats, 620);
+  if (!bt.skip) seats.filter((c) => v.onScreen(c, 0)).slice(0, 18).forEach((c, i) => setTimeout(() => { if (!bt.skip) seatFx(c, icon, tint); }, (i * 90) / speed));
+  if (!bt.skip) await Promise.race([ended, new Promise((done) => (bt.next = done))]);
+  if (!bt.skip) await pause(900);
+  sc.stop(); app.scene = null; unpad();
+  cap.hidden = true; cap.classList.remove("has-stage"); app.bt = null; v.skipAll = false;
+  document.body.classList.remove("touring"); syncPad();
+}
 // every fight of the turn in one table: shown when the tour was skipped, cut short or not played
 function battleSummaryHTML(g, battles, foot) {
   const me = g.s.player, rows = battles.filter((b) => b.to);
   return `<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Battles this month")}</h2></div></div>
     <div class="modal-body"><table class="t bt-sum"><tr><th>${T("Seat")}</th><th>${T("Rivals")}</th><th>${T("Result")}</th><th class="r">${T("Swing")}</th></tr>
     ${rows.map((b) => { const bad = !b.pujuk && (b.defender === me ? b.win : b.attacker === me ? !b.win : false), mine = b.defender === me || b.attacker === me;
-      return `<tr class="${mine ? "me" : ""}"><td><b>${esc(g.seat(b.to).name)}</b>${b.from ? `<div class="muted from">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</div>` : ""}</td><td>${b.pujuk ? ptag(b.attacker, 16) : `${ptag(b.attacker, 16)}${helpers(b.aidA)} <span class="muted">${T("vs")}</span> ${ptag(b.defender, 16)}${helpers(b.aidD)}`}</td><td class="${bad ? "bad" : b.flipped || b.pujuk ? "good" : ""}">${battleResult(g, b)}</td><td class="r num">${b.pujuk ? "" : b.swing.toFixed(1)}</td></tr>`; }).join("")}</table></div>
+      return `<tr class="${mine ? "me" : ""}"><td><b>${esc(g.seat(b.to).name)}</b>${b.from ? `<div class="muted from">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</div>` : ""}</td><td>${b.pujuk ? ptag(b.attacker, 16) : `${ptag(b.attacker, 16)}${helpers(b.aidA)} <span class="muted">${T("vs")}</span> ${ptag(b.defender, 16)}${helpers(b.aidD)}`}</td><td class="${bad ? "bad" : b.flipped || b.pujuk ? "good" : ""}">${battleResult(g, b)}</td><td class="r num">${b.pujuk ? "" : `${b.swing.toFixed(1)}<div>${supMini(b)}</div>`}</td></tr>`; }).join("")}</table></div>
     <div class="modal-foot"><button class="btn gold" data-act="close">${foot || T("Continue")}</button></div>`;
 }
 function divisionToast(d) {
@@ -1013,8 +1063,19 @@ function talkHTML(g, o, i) {
   const odds = [`${seat(o.take)}: ${T("you")} <b class="num">${pctW(o.wp)}</b> · ${esc(pname(o.q))} <b class="num">${pctW(o.wq)}</b> <span class="muted">(${candLine(g, o.take, o.q)})</span>`];
   if (o.kind === "swap") odds.push(`${seat(o.give)}: ${T("you")} <b class="num">${pctW(o.gp)}</b> · ${esc(pname(o.q))} <b class="num">${pctW(o.gq)}</b> <span class="muted">(${candLine(g, o.give, me)})</span>`);
   const K = R.CAMPAIGN.talk, yes = o.kind === "swap" ? K.swap : K.concede, no = o.kind === "swap" ? K.decline : K.refuse;
-  return `<div class="talk ${ans || ""}"><div class="talk-q">${text}</div><div class="desk-info">${T("Win chance")}: ${odds.join("<br>")}</div>
+  return `<div class="talk ${ans || ""}"><div class="talk-q">${text}</div>
+    <div class="talk-sup"><div><span class="muted">${esc(g.seat(o.take).name)}</span>${supLine(g, o.take, [o.q])}</div>${o.kind === "swap" ? `<div><span class="muted">${esc(g.seat(o.give).name)}</span>${supLine(g, o.give, [o.q])}</div>` : ""}</div>
+    <div class="desk-info">${T("Win chance")}: ${odds.join("<br>")}</div>
     <div class="talk-a"><div class="seg desk-seg"><button data-act="desk" data-seat="talk${i}" data-ch="accept" aria-pressed="${ans === "accept"}">${o.kind === "swap" ? T("Accept the swap") : T("Give up the seat")} <span class="good num">+${yes}</span></button><button data-act="desk" data-seat="talk${i}" data-ch="decline" aria-pressed="${ans === "decline"}" class="warn">${o.kind === "swap" ? T("Decline") : T("Refuse")} <span class="num">−${no}</span></button></div> ${gwChip(g, me, o.q)}</div></div>`;
+}
+// today's support in a seat: one stacked bar and the leading parties, the player's own (and a partner's) picked out
+function supLine(g, c, mark = []) {
+  const sup = Object.entries(g.st(c).sup).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]);
+  const tot = sup.reduce((a, [, v]) => a + v, 0) || 1, me = g.s.player;
+  const show = sup.filter(([q], i) => i < 3 || mark.includes(q));
+  if (!show.some(([q]) => q === me)) show.push([me, g.st(c).sup[me] || 0]);
+  return `<div class="sup-line"><span class="sup-bar">${sup.map(([q, v]) => `<i style="width:${(v * 100) / tot}%;background:${partyColor(q)}" title="${esc(pname(q))} ${v.toFixed(1)}%"></i>`).join("")}</span>
+    ${show.map(([q, v]) => `<span class="sup-chip ${q === me ? "me" : mark.includes(q) ? "ally" : ""}">${logo(q, 12)} ${esc(pname(q))} <b class="num">${v.toFixed(1)}%</b></span>`).join("")}</div>`;
 }
 function deskRowHTML(g, r, settled) {
   const me = g.s.player, st = g.st(r.c), ch = app.desk.choices[r.c] || r.opts[0];
@@ -1029,7 +1090,7 @@ function deskRowHTML(g, r, settled) {
   } else info = `${candLine(g, r.c, me)} · ${T("win chance")} <b class="num">${pctW(r.wp)}</b> · ${vs}`;
   const opts = settled.has(r.c) ? `<span class="muted">${T("Settled in the talks")}</span>`
     : `<div class="seg desk-seg">${r.opts.map((o) => `<button data-act="desk" data-seat="${r.c}" data-ch="${o}" aria-pressed="${ch === o}" class="${o === "clash" ? "warn" : ""}">${T(DESK_OPT[o])}</button>`).join("")}</div>`;
-  return `<tr data-seat="${r.c}"><td><b>${esc(g.seat(r.c).name)}</b>${st.owner ? ` <span class="muted held">${T("held by")} ${ptag(st.owner, 14)}</span>` : ""}<div class="desk-info">${info}</div></td><td class="r">${opts}</td></tr>`;
+  return `<tr data-seat="${r.c}"><td><b>${esc(g.seat(r.c).name)}</b>${st.owner ? ` <span class="muted held">${T("held by")} ${ptag(st.owner, 14)}</span>` : ""}${supLine(g, r.c, r.ally ? [r.ally] : [])}<div class="desk-info">${info}</div></td><td class="r">${opts}</td></tr>`;
 }
 function deskTable(g) {
   const tab = app.desk.tab;
@@ -1118,6 +1179,7 @@ async function endMonth() {
     renderTopbar(); renderNews();
     var bt = await battleTour(r.battles);
     if (r.battles.length) await wait(120);
+    if (r.event) await eventShow(g, r.event);
     endBusy();
     if (!r.election) { v.crossfade(320); v.release(); }
   }

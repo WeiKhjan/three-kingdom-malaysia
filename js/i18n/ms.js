@@ -962,4 +962,11 @@ export default {
   "On": "Hidup",
   "Music": "Muzik",
   "Sound effects": "Kesan bunyi",
+  "Across the Peninsula": "Seluruh Semenanjung",
+  "AID": "BANTUAN",
+  "PENINSULA DAILY": "HARIAN SEMENANJUNG",
+  "SCANDAL!": "SKANDAL!",
+  "LEAKED": "BOCOR",
+  "LOWER PRICES": "TURUNKAN HARGA",
+  "Support in {seat}: before → after": "Sokongan di {seat}: sebelum → selepas",
 };

@@ -135,6 +135,13 @@ that state's revenue, and the federal government brings the largest income and t
 
 Jentera march across the map, turun padang plays out as a clash, seats change colour from the centre
 outwards, and election night counts the seats one by one on a small map with a running tally.
+Monthly events play out too (js/render/scene.js): the camera flies over the seats an event
+touches, they light up with its icon, and a small scene plays: floods rising around kampung houses
+on stilts with a relief boat in the rain, oil palms and a climbing price chart raining coins for a
+commodity boom, the front page spinning in under camera flashes for a scandal, a ribbon cut and the
+traffic let through for a new highway, and crowds with placards for cost-of-living protests. Every
+turun padang report shows each party's support in the seat before and after, with the gain lit
+up and the loss struck through.
 Click, tap or press Space to skip any animation. The menu has **Animation: Full / Fast / Off**;
 it defaults to Off when the device asks for reduced motion.
 

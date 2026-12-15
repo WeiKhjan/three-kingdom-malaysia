@@ -506,7 +506,11 @@ export class Game {
     const lossA = clamp((win ? 14 + 40 * (1 - ratio) : 28 + 50 * (0.5 - ratio)) * (1 - tact), 6, 60) * (camp ? CAMPAIGN.loss : 1);
     const lossD = clamp(win ? 16 + 60 * (ratio - 0.5) : 8, 5, 55);
     const swing = (win ? 4 + 44 * (ratio - 0.5) : 1) * (camp ? CAMPAIGN.swing : 1);
+    // support in the seat just before and after the swing, for the report
+    const snap = () => Object.fromEntries(Object.entries(dst.sup).filter(([, v]) => v >= 0.5).map(([q, v]) => [q, Math.round(v * 10) / 10]));
+    const sup0 = snap();
     const moved = this.shift(to, p, swing * 0.75, defender) + this.shift(to, p, swing * 0.25);
+    const sup1 = snap();
     for (const u of pv.att) { u.moved = true; u.xp = (u.xp || 0) + (win ? 1 : 0.5); this.damage(from, u.id, lossA * (0.7 + this.rng() * 0.6)); }
     for (const u of pv.def) { if (!win) u.xp = (u.xp || 0) + 0.5; this.damage(to, u.id, lossD * (0.7 + this.rng() * 0.6)); }
     // allies who came to help share in the losses, at a discount, and are spent for this turn
@@ -516,7 +520,7 @@ export class Game {
     const key = [p, defender].sort().join("|");
     this.s.attacks[key] = this.s.turn;
     const rep = { ok: true, attacker: p, defender, from, to, A: Math.round(A), D: Math.round(D), ratio, win, swing: moved, lossA, lossD,
-      attTypes: pv.att.map((u) => u.type), defTypes: pv.def.map((u) => u.type), aidA: pv.aidA.groups, aidD: pv.aidD.groups, flipped: false, how: null };
+      attTypes: pv.att.map((u) => u.type), defTypes: pv.def.map((u) => u.type), aidA: pv.aidA.groups, aidD: pv.aidD.groups, flipped: false, how: null, sup0, sup1 };
     const real = this.s.rules === "real";
     // in the campaign period nothing changes hands before polling day
     if (!camp && win && this.lead(to, p) >= FLIP_MARGIN && (!real || (!this.antiHop() && this.loyalty(dst.mp) < 60))) {
@@ -1066,25 +1070,25 @@ export class Game {
     if (roll < 0.3) {
       const hit = seats.filter((c) => this.seat(c).cls !== "urban");
       for (const c of hit) { const st = this.st(c); if (st.dev[2] < 3) { const o = st.owner; const r = Object.keys(st.sup).filter((p) => p !== o && st.sup[p] > 3); if (r.length) this.shift(c, r[0], 2.2 - st.dev[2] * 0.5, o); } }
-      ev = { title: M("Monsoon floods in {state}", sv), text: M("Rural seats in {state} are under water. Where welfare is weak, voters blame the sitting MP.", sv), seats: hit };
+      ev = { kind: "flood", state, title: M("Monsoon floods in {state}", sv), text: M("Rural seats in {state} are under water. Where welfare is weak, voters blame the sitting MP.", sv), seats: hit };
     } else if (roll < 0.5) {
       for (const c of seats) if (this.seat(c).cls !== "urban") s.parties[this.st(c).owner].funds += 12;
-      ev = { title: M("Commodity boom in {state}", sv), text: M("Rubber and palm oil prices jump. Rural seats in {state} pay their holders a windfall of RM12k each.", sv), seats: seats.filter((c) => this.seat(c).cls !== "urban") };
+      ev = { kind: "boom", state, title: M("Commodity boom in {state}", sv), text: M("Rubber and palm oil prices jump. Rural seats in {state} pay their holders a windfall of RM12k each.", sv), seats: seats.filter((c) => this.seat(c).cls !== "urban") };
     } else if (roll < 0.7) {
       const big = Object.entries(this.seatCounts()).filter(([p]) => p !== "BEBAS").sort((a, b) => b[1] - a[1]).slice(0, 4);
       const p = big[Math.floor(this.rng() * big.length)][0];
       for (const c of this.seatsOf(p)) { const st = this.st(c); const r = Object.keys(st.sup).filter((q) => q !== p && st.sup[q] > 3); if (r.length) this.shift(c, r[Math.floor(this.rng() * r.length)], 1.3, p); }
       s.parties[p].inf = Math.max(0, s.parties[p].inf - 10);
-      ev = { title: M("Scandal rocks {party}", { party: { p } }), text: M("A leaked report embarrasses {party}. It loses support in every seat it holds.", { party: { p } }), parties: [p], seats: this.seatsOf(p) };
+      ev = { kind: "scandal", party: p, title: M("Scandal rocks {party}", { party: { p } }), text: M("A leaked report embarrasses {party}. It loses support in every seat it holds.", { party: { p } }), parties: [p], seats: this.seatsOf(p) };
     } else if (roll < 0.85) {
       const gov = this.govOf(state);
       if (gov?.lead) { for (const c of seats) if (this.st(c).owner === gov.lead) this.shift(c, gov.lead, 1.2); }
-      ev = { title: M("New highway opens in {state}", sv), text: M("The {party} state government cuts the ribbon; its MPs in {state} gain support.", { ...sv, party: { p: gov?.lead } }), seats };
+      ev = { kind: "highway", state, party: gov?.lead || null, title: M("New highway opens in {state}", sv), text: M("The {party} state government cuts the ribbon; its MPs in {state} gain support.", { ...sv, party: { p: gov?.lead } }), seats };
     } else {
       const urban = this.codes.filter((c) => this.seat(c).cls === "urban");
       const fed = s.federal.lead;
       for (const c of urban) if (this.st(c).owner === fed || s.federal.partners.includes(this.st(c).owner)) { const st = this.st(c); const r = Object.keys(st.sup).filter((q) => !this.allied(q, fed) && st.sup[q] > 3); if (r.length) this.shift(c, r[0], 1.4, st.owner); }
-      ev = { title: M("Cost of living protests"), text: M("Prices are rising in the cities. Urban voters turn on the parties of the federal government."), seats: urban };
+      ev = { kind: "protest", party: fed, title: M("Cost of living protests"), text: M("Prices are rising in the cities. Urban voters turn on the parties of the federal government."), seats: urban };
     }
     this.log("event", M("{title}. {text}", { title: ev.title, text: ev.text }), { seats: ev.seats });
     return ev;

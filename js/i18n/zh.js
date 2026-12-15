@@ -1058,4 +1058,11 @@ export default {
   "On": "开",
   "Music": "音乐",
   "Sound effects": "音效",
+  "Across the Peninsula": "全半岛",
+  "AID": "援助",
+  "PENINSULA DAILY": "半岛晨报",
+  "SCANDAL!": "丑闻！",
+  "LEAKED": "泄密",
+  "LOWER PRICES": "降物价",
+  "Support in {seat}: before → after": "{seat} 支持度：之前 → 之后",
 };

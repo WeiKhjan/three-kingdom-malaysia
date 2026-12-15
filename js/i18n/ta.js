@@ -1033,4 +1033,11 @@ export default {
   "On": "இயக்கு",
   "Music": "இசை",
   "Sound effects": "ஒலி விளைவுகள்",
+  "Across the Peninsula": "தீபகற்பம் முழுவதும்",
+  "AID": "நிவாரணம்",
+  "PENINSULA DAILY": "தீபகற்ப நாளிதழ்",
+  "SCANDAL!": "ஊழல்!",
+  "LEAKED": "கசிவு",
+  "LOWER PRICES": "விலையைக் குறை",
+  "Support in {seat}: before → after": "{seat} இல் ஆதரவு: முன் → பின்",
 };
