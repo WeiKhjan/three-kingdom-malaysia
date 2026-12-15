@@ -980,4 +980,12 @@ export default {
   "Display": "显示",
   "On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.": "在 iPhone 上，点“分享”，再选<b>添加到主屏幕</b>，就能全屏玩。",
   "Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.": "按 <b>F</b>，或使用标题画面、顶栏或选单里的全屏按钮，就能隐藏地图周围的浏览器界面。在 iPhone 上，请把游戏添加到主屏幕：之后打开就不会有浏览器栏。",
+  "Battle {i} of {n}": "第 {i} 场交锋（共 {n} 场）",
+  "Skip": "跳过",
+  "Battles this month": "本月交锋",
+  "Result": "结果",
+  "Swing": "转向",
+  "Allied support for {party}": "{party}的盟友支援",
+  "from {seat}": "来自 {seat}",
+  "<b>Allies help</b>: when a seat is attacked, partners in the same coalition or a pact that hold a bordering seat send up to {n} units to their side, attacking or defending. Each adds half its strength, takes half the losses and can help once a turn. Your own units do the same for your allies.": "<b>盟友支援</b>：某个议席受到攻击时，同一联盟或协议中、握有相邻议席的伙伴会派出最多 {n} 支队伍支援所属的一方，无论攻守。每支队伍贡献一半战力、承担一半损耗，每回合只能支援一次。你的队伍也会同样支援你的盟友。",
 };

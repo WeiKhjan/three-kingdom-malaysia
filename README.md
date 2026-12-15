@@ -108,7 +108,7 @@ Divisions never spend funds below RM150k, nor more than half of what is above it
 | --- | --- |
 | Develop | Raise a seat's Economy (income), Infrastructure (defence, faster recruiting) or Welfare (support for the sitting MP). |
 | Raise jentera | Recruit campaign machinery in a seat you hold. Which units are on offer depends on who lives there. |
-| Turun padang | March jentera into a neighbouring seat. Their strength against the defenders decides the swing in support. |
+| Turun padang | March jentera into a neighbouring seat. Their strength against the defenders decides the swing in support. Partners holding a bordering seat send up to 3 units to the side they are allied with, on attack and defence. |
 | Ceramah | A rally in a seat that is close, for a quick lift before polling day. |
 | Win over the MP | Persuade a rival MP to cross the floor (until the anti-hopping law). |
 | Pacts | Agree with another coalition not to fight each other and to govern together. |

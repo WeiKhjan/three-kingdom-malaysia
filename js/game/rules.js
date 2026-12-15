@@ -209,6 +209,10 @@ export const GROUND = { perMonth: 0.1, karBonus: 0.001, cap: 2 };   // groundwor
 export const DIVISION_RESERVE = 150;  // divisions never spend party funds below RM150k, nor more than half of what is above it in a month
 export const JELAJAH_NEGERI = { ap: 1, inf: 25, cooldown: 6 };
 // The campaign period: the month before polling day, from nomination day, played as three weeks.
+// Allied support: a partner (same bloc or a pact) with a seat bordering the fight sends its freshest
+// units to whichever side it is allied with. Each adds a share of its strength, takes a share of the
+// losses, and can help once a turn without using up its own move.
+export const AID = { share: 0.5, max: 3, minStr: 40, loss: 0.5 };
 export const CAMPAIGN = {
   weeks: 3,
   stand: 5,          // a coalition fields a candidate where it holds at least this share of support

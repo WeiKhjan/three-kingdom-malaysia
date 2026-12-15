@@ -120,6 +120,17 @@ export class MapView {
     this.userMoved = true;
     return this.flyTo({ k, x: (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / k, y: (b[1] + b[3]) / 2 + (this.pad.bottom - this.pad.top) / 2 / k }, ms);
   }
+  // Close in on a fight: always moves, fitting the seats into about half the free view, and zooms in
+  // only as far as a state-level close-up so small urban seats keep their neighbours around them.
+  spotlight(codes, ms = 520) {
+    const ss = codes.map((c) => this.geo?.shapes[c]).filter(Boolean);
+    if (!ss.length) return Promise.resolve();
+    const b = [Math.min(...ss.map((s) => s.bbox[0])), Math.min(...ss.map((s) => s.bbox[1])), Math.max(...ss.map((s) => s.bbox[2])), Math.max(...ss.map((s) => s.bbox[3]))];
+    const aw = Math.max(80, this.w - this.pad.left - this.pad.right), ah = Math.max(80, this.h - this.pad.top - this.pad.bottom);
+    const k = Math.max(this.minK * 1.6, Math.min(this.minK * 7, 0.5 * aw / Math.max(b[2] - b[0], 0.01), 0.5 * ah / Math.max(b[3] - b[1], 0.01)));
+    this.userMoved = true;
+    return this.flyTo({ k, x: (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / k, y: (b[1] + b[3]) / 2 + (this.pad.bottom - this.pad.top) / 2 / k }, ms);
+  }
   hold(codes) { for (const c of codes) if (!this.held.has(c) && this.geo?.shapes[c]) this.held.set(c, { fill: this.fill(c), label: this.label(c) }); }
   holdAll() { if (this.geo) this.hold(Object.keys(this.geo.shapes)); }
   release(codes) { if (codes) for (const c of codes) this.held.delete(c); else this.held.clear(); this.dirty = true; }

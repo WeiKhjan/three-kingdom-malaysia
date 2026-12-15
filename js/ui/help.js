@@ -1,5 +1,5 @@
 // How-to-play text and the unit glyphs.
-import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI, CAMPAIGN } from "../game/rules.js";
+import { UNITS, FLIP_MARGIN, TIGER, DIVISION_ORDERS, GROUND, JELAJAH_NEGERI, CAMPAIGN, AID } from "../game/rules.js";
 import { t, unitName } from "../i18n.js";
 
 export const UNIT_ICON = {
@@ -37,6 +37,7 @@ export function helpHTML(party, year) {
     <li>${t("<b>Raise jentera</b>: units depend on who lives in the seat and how they earn a living.")}</li>
     <li>${t("<b>Ceramah</b>: a rally that lifts your support in your own seat or a neighbour.")}</li>
     <li>${t("<b>March out</b>: move units to a friendly neighbour, or go <b>turun padang</b> in a rival's seat. Win, and support swings to you.")}</li>
+    <li>${t("<b>Allies help</b>: when a seat is attacked, partners in the same coalition or a pact that hold a bordering seat send up to {n} units to their side, attacking or defending. Each adds half its strength, takes half the losses and can help once a turn. Your own units do the same for your allies.", { n: AID.max })}</li>
     <li>${t("<b>Win over the MP</b>: tempt a rival MP to defect. From October 2022 the anti-hopping law makes this impossible.")}</li>
     <li>${t("<b>Pacts</b>: at party headquarters you can propose a pact, break one or leave your coalition.")}</li>
     <li>${t("<b>Jelajah nasional</b>: a national roadshow from party headquarters. It costs influence and lifts the national mood for your bloc, at the others' expense.")}</li>

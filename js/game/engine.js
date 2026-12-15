@@ -2,7 +2,7 @@
 import {
   UNITS, MAX_UNITS_PER_SEAT, DEV_MAX, devCost, COST, ELECTION_CYCLE, FLIP_MARGIN, recruitable, seatBaseIncome,
   armyPower, tigerRoar, unitPower, MONTHS, DEV_EN, PARTY_BASE_INCOME, MANIFESTOS, PARTY_MANIFESTO, DEPOSIT, DEPOSIT_SHARE,
-  DIVISION_ORDERS, GROUND, DIVISION_RESERVE, JELAJAH_NEGERI, CAMPAIGN, maxActionPoints,
+  DIVISION_ORDERS, GROUND, DIVISION_RESERVE, JELAJAH_NEGERI, CAMPAIGN, AID, maxActionPoints,
 } from "./rules.js";
 
 // Messages are stored as { k: English text with {placeholders}, v: values } and put into the player's
@@ -455,11 +455,34 @@ export class Game {
     const att = src.units.filter((u) => u.p === p && ids.includes(u.id) && !u.moved);
     const def = dst.units.filter((u) => this.allied(u.p, dst.owner));
     const leader = this.stats(src.mp), dleader = this.stats(dst.mp);
-    const A = armyPower(att, seat, p, { leader: src.owner === p ? leader : null, enemyRoar: tigerRoar(def) });
-    const D = armyPower(def, seat, dst.owner, { defending: true, leader: dleader, infra: dst.dev[1], enemyRoar: tigerRoar(att) }) + this.militia(to);
+    const aidA = this.aid(p, dst.owner, to, from), aidD = this.aid(dst.owner, p, to, null);
+    const A = armyPower(att, seat, p, { leader: src.owner === p ? leader : null, enemyRoar: tigerRoar(def) }) + aidA.power;
+    const D = armyPower(def, seat, dst.owner, { defending: true, leader: dleader, infra: dst.dev[1], enemyRoar: tigerRoar(att) }) + this.militia(to) + aidD.power;
     const ratio = A / (A + D || 1);
-    return { A, D, ratio, att, def, swing: ratio > 0.5 ? 4 + 44 * (ratio - 0.5) : 1 };
+    return { A, D, ratio, att, def, aidA, aidD, swing: ratio > 0.5 ? 4 + 44 * (ratio - 0.5) : 1 };
   }
+  // Partners of `side` holding a seat next to `to` (other than `skip`, the attacker's staging seat)
+  // send up to AID.max fresh units; never a party that is also allied with `foe`.
+  aid(side, foe, to, skip) {
+    const stamp = this.aidStamp(), seat = this.seat(to), cand = [];
+    if (side === "BEBAS" || !side) return { power: 0, units: [], groups: [] };
+    for (const n of this.adj[to] || []) {
+      if (n === skip) continue;
+      const st = this.st(n), q = st.owner;
+      if (!q || q === side || !this.allied(side, q) || this.allied(q, foe)) continue;
+      for (const u of st.units) if (u.p === q && !u.moved && u.str >= AID.minStr && u.aid !== stamp) cand.push({ u, n, q });
+    }
+    cand.sort((a, b) => b.u.str - a.u.str);
+    const units = cand.slice(0, AID.max), groups = [];
+    let power = 0;
+    for (const q of new Set(units.map((x) => x.q))) {
+      const mine = units.filter((x) => x.q === q);
+      power += armyPower(mine.map((x) => x.u), seat, q, {}) * AID.share;
+      for (const n of new Set(mine.map((x) => x.n))) groups.push({ p: q, from: n, types: mine.filter((x) => x.n === n).map((x) => x.u.type) });
+    }
+    return { power, units, groups };
+  }
+  aidStamp() { return `${this.s.turn}:${this.s.camp?.week || 0}`; }
 
   campaign(p, from, to, ids) {
     const src = this.st(from), dst = this.st(to), seat = this.seat(to);
@@ -485,10 +508,14 @@ export class Game {
     const moved = this.shift(to, p, swing * 0.75, defender) + this.shift(to, p, swing * 0.25);
     for (const u of pv.att) { u.moved = true; u.xp = (u.xp || 0) + (win ? 1 : 0.5); this.damage(from, u.id, lossA * (0.7 + this.rng() * 0.6)); }
     for (const u of pv.def) { if (!win) u.xp = (u.xp || 0) + 0.5; this.damage(to, u.id, lossD * (0.7 + this.rng() * 0.6)); }
+    // allies who came to help share in the losses, at a discount, and are spent for this turn
+    const stamp = this.aidStamp();
+    for (const { u, n } of pv.aidA.units) { u.aid = stamp; u.xp = (u.xp || 0) + 0.5; this.damage(n, u.id, lossA * AID.loss * (0.7 + this.rng() * 0.6)); }
+    for (const { u, n } of pv.aidD.units) { u.aid = stamp; u.xp = (u.xp || 0) + 0.5; this.damage(n, u.id, lossD * AID.loss * (0.7 + this.rng() * 0.6)); }
     const key = [p, defender].sort().join("|");
     this.s.attacks[key] = this.s.turn;
     const rep = { ok: true, attacker: p, defender, from, to, A: Math.round(A), D: Math.round(D), ratio, win, swing: moved, lossA, lossD,
-      attTypes: pv.att.map((u) => u.type), defTypes: pv.def.map((u) => u.type), flipped: false, how: null };
+      attTypes: pv.att.map((u) => u.type), defTypes: pv.def.map((u) => u.type), aidA: pv.aidA.groups, aidD: pv.aidD.groups, flipped: false, how: null };
     const real = this.s.rules === "real";
     // in the campaign period nothing changes hands before polling day
     if (!camp && win && this.lead(to, p) >= FLIP_MARGIN && (!real || (!this.antiHop() && this.loyalty(dst.mp) < 60))) {

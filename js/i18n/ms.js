@@ -884,4 +884,12 @@ export default {
   "Display": "Paparan",
   "On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.": "Di iPhone, ketik Kongsi dan kemudian <b>Tambah ke Skrin Utama</b> untuk bermain dalam skrin penuh.",
   "Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.": "Tekan <b>F</b>, atau guna butang skrin penuh di skrin utama permainan, di bar atas atau dalam menu, untuk menyembunyikan pelayar di sekeliling peta. Di iPhone, tambah permainan ke skrin utama telefon: ia kemudian dibuka tanpa bar pelayar.",
+  "Battle {i} of {n}": "Pertembungan {i} daripada {n}",
+  "Skip": "Langkau",
+  "Battles this month": "Pertembungan bulan ini",
+  "Result": "Keputusan",
+  "Swing": "Ayunan",
+  "Allied support for {party}": "Bantuan sekutu untuk {party}",
+  "from {seat}": "dari {seat}",
+  "<b>Allies help</b>: when a seat is attacked, partners in the same coalition or a pact that hold a bordering seat send up to {n} units to their side, attacking or defending. Each adds half its strength, takes half the losses and can help once a turn. Your own units do the same for your allies.": "<b>Sekutu membantu</b>: apabila sesebuah kerusi diserang, rakan dalam gabungan yang sama atau pakatan yang memegang kerusi bersempadan menghantar sehingga {n} unit ke pihak mereka, sama ada menyerang atau bertahan. Setiap unit menambah separuh kekuatannya, menanggung separuh kerugian dan boleh membantu sekali setiap giliran. Unit anda sendiri berbuat demikian untuk sekutu anda.",
 };

@@ -290,22 +290,6 @@ body { touch-action: manipulation; }
   .setup-head h1 { font-size: 24px; }
   .toast { bottom: 16px; max-width: calc(100vw - 24px); width: max-content; }
 }
-/* a phone on its side: one-line top bar, the seat panel back at the right */
-@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
-  :root { --topbar-h: 46px; }
-  #topbar { display: flex; gap: 8px; }
-  #topbar .spacer { display: block; }
-  .yields { overflow: visible; flex: none; }
-  .turn { white-space: nowrap; text-align: right; }
-  .turn .short, .turn br { display: none; }
-  .tb-buttons .btn { min-height: 34px; padding: 4px 8px; }
-  .info-panel, .info-panel.sheet-full { top: calc(var(--topbar-h) + 6px); left: auto; right: 6px; bottom: 6px; width: min(340px, 46vw); max-height: none; }
-  .info-panel.sheet-peek { bottom: auto; }
-  .lens-dock { right: auto; max-width: calc(100vw - min(340px, 46vw) - 18px); }
-  .modal { align-items: center; }
-  .en-grid { grid-template-columns: 34% 1fr !important; }
-  .en-map { height: 56dvh !important; }
-}
 
 /* ---------- motion ---------- */
 @keyframes fade-in { from { opacity: 0; } }
@@ -559,4 +543,96 @@ table.weak td { padding: 4px 6px; }
   .turn { grid-column: 1 / 3; grid-row: 2; text-align: left; }
   .turn .long { display: inline; } .turn .short { display: none; }
   .tb-buttons { grid-column: 3; grid-row: 2; justify-content: flex-end; }
+}
+
+/* allied support lines in previews and reports */
+.kv.aid b { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-weight: 500; }
+.kv.aid .aid-g { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+/* the battle tour caption: which fight, then how it went */
+.battle-cap { position: fixed; top: calc(var(--topbar-h) + 10px); left: 50%; transform: translateX(-50%); z-index: 46; min-width: 340px; max-width: min(560px, calc(100vw - 24px)); padding: 9px 14px 10px; border-color: var(--gold-bright); pointer-events: auto; }
+.battle-cap .bc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.battle-cap .bc-line { margin-top: 5px; font-family: var(--serif); font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.battle-cap .bc-res { margin-top: 5px; min-height: 20px; font: 600 15px var(--serif); color: var(--gold-bright); opacity: 0; }
+.battle-cap .bc-res.in { opacity: 1; animation: rise-in .25s ease both; }
+.battle-cap .bc-res.bad { color: var(--bad); }
+body:not(.busy) .battle-cap { display: none; }
+table.bt-sum td { vertical-align: middle; }
+table.bt-sum tr.me td { background: rgba(201,164,92,.08); }
+table.bt-sum td.bad { color: var(--bad); } table.bt-sum td.good { color: var(--gold-bright); }
+@media (max-width: 900px) {
+  .battle-cap { top: calc(var(--topbar-h) + 56px); min-width: 0; width: calc(100vw - 16px); padding: 7px 10px 8px; }
+  .battle-cap .bc-line, .battle-cap .bc-res { font-size: 14px; }
+}
+/* ---------- a phone on its side ----------
+   Any landscape screen under 520px tall, whatever its width (phones run from 640 to 950px wide
+   on their side): the desktop arrangement in miniature. One-line top bar, the seat panel docked at
+   the right, map lenses and the party legend along the bottom left, news behind its button. */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --topbar-h: 44px; --side-w: min(330px, 41vw); }
+  #topbar { display: flex; gap: 8px; padding: 0 8px; }
+  #topbar .spacer { display: block; }
+  .brand-text, .tb-party span.nm, .yield .lab { display: none; }
+  .tb-party { padding: 3px 4px; }
+  .yields { overflow: visible; flex: none; gap: 10px; }
+  .yields > :first-child { margin-left: 0; }
+  .yield .val { font-size: 14px; } .ap-pips i { width: 7px; height: 7px; }
+  .turn { white-space: nowrap; text-align: right; font-size: 12px; max-width: none; flex-shrink: 1; min-width: 0; }
+  .turn .long, .turn .short, .turn br { display: none; }
+  .camp-turn .short { display: inline; margin-left: 6px; }
+  .turn b { font-size: 14px; }
+  .tb-buttons { gap: 5px; }
+  .tb-buttons .btn { min-height: 32px; padding: 3px 9px; font-size: 12.5px; }
+  .only-m { display: inline-flex; } .hide-m { display: none !important; }
+  .news { display: none !important; }
+  /* seat panel: a column at the right, compact */
+  .info-panel, .info-panel.sheet-full, .info-panel.sheet-peek { top: calc(var(--topbar-h) + 6px); left: auto; right: 6px; bottom: 6px; width: var(--side-w); max-height: none; border-top-width: 1px; border-left-width: 4px; font-size: 13px; }
+  .info-panel.sheet-peek .ip-body, .info-panel.sheet-peek .ip-chips { display: flex; }
+  .info-panel.sheet-peek .ip-body { display: block; }
+  .sheet-grip { display: none !important; }
+  .ip-head { padding: 9px 12px 8px; } .ip-head h2 { font-size: 19px; } .ip-head .close { top: 8px; right: 8px; }
+  .ip-sub { font-size: 12px; } .ip-chips { margin-top: 5px; }
+  .ip-body { padding: 0 12px 12px; }
+  .mp-card { margin-top: 8px; padding: 8px; gap: 10px; }
+  .section { margin: 12px 0 6px; }
+  .info-panel .btn { min-height: 34px; }
+  body.targeting .info-panel { display: flex; }
+  /* lenses and legend: bottom left, one scrolling row each */
+  .lens-dock { top: auto; bottom: 6px; left: 6px; right: auto; max-width: calc(100vw - var(--side-w) - 24px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px; }
+  .lens-dock .lens-btn { flex: none; min-height: 30px; padding: 3px 10px; font-size: 12px; }
+  .legend { display: block; left: 6px; bottom: 50px; max-width: calc(100vw - var(--side-w) - 24px); padding: 4px 8px; }
+  .legend .legend-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: 11.5px; gap: 10px; }
+  .legend .legend-row::-webkit-scrollbar { display: none; }
+  .legend .legend-row span { flex: none; white-space: nowrap; }
+  .mode-banner { top: calc(var(--topbar-h) + 6px); left: 6px; right: calc(var(--side-w) + 18px); transform: none; justify-content: space-between; font-size: 12.5px; padding: 6px 10px; }
+  .battle-cap { top: calc(var(--topbar-h) + 6px); left: 6px; transform: none; width: auto; max-width: calc(100vw - var(--side-w) - 24px); padding: 6px 10px; }
+  .toast { bottom: 92px; max-width: calc(100vw - var(--side-w) - 40px); left: calc((100vw - var(--side-w) - 12px) / 2); }
+  .toast.update { top: auto; bottom: 92px; }
+  .modal { padding: 6px; align-items: center; }
+  .modal-card, .modal-card.wide { max-height: calc(100dvh - 12px); }
+  .en-grid { grid-template-columns: 34% 1fr !important; }
+  .en-map { height: 56dvh !important; }
+}
+/* room for the full screen button on all but the narrowest phones */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 780px) {
+  .tb-buttons .btn.fs-icon { display: inline-flex !important; padding: 3px 7px; }
+}
+
+/* battle stage: the little scene inside the battle caption when the player is in the fight */
+.battle-cap.has-stage { width: min(520px, calc(100vw - 24px)); }
+.battle-cap .bc-stage { display: block; width: 100%; height: 150px; margin-top: 7px; border-radius: 6px; border: 1px solid rgba(236, 208, 142, .35); background: #0b1428; }
+.battle-cap .bc-line .from { font-family: var(--sans, inherit); font-size: 13px; }
+.versus .side .from { font-size: 12px; margin-top: 2px; }
+table.bt-sum .from { font-size: 11px; font-weight: 400; }
+@media (max-width: 900px) {
+  .battle-cap.has-stage { width: calc(100vw - 16px); }
+  .battle-cap .bc-stage { height: 112px; margin-top: 5px; }
+  .battle-cap .bc-line .from { font-size: 12px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .battle-cap.has-stage { width: min(320px, 40vw); }
+  .battle-cap .bc-stage { height: 96px; }
+  .battle-cap .bc-line { font-size: 13px; }
+}
+@media (max-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  body.touring #seat-panel { display: none !important; }
 }

@@ -5,6 +5,7 @@ import * as R from "./game/rules.js";
 import { MapView, mix } from "./render/map.js";
 import { Terrain, Sparks } from "./render/gl.js";
 import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
+import { Stage } from "./render/stage.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
@@ -112,7 +113,7 @@ const animOn = () => ANIM_SPEED[app.anim] > 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, animOn() ? ms / ANIM_SPEED[app.anim] : 0));
 function beginBusy() { app.busy = true; app.view.skipAll = false; document.body.classList.add("busy"); }
 function endBusy() { app.busy = false; app.view.skipAll = false; document.body.classList.remove("busy"); }
-function skipAnim() { app.view.skipFx(); }
+function skipAnim() { app.view.skipFx(); app.stage?.finish(); app.bt?.next?.(); }
 function screenIn() {
   const el = $("#screen").firstElementChild;
   if (!el) return;
@@ -418,12 +419,16 @@ function selectSeat(code, focus = false) {
 }
 
 // Tell the map how much of the screen the HUD covers, so "centre on this seat" means the part you can see.
-const isPhone = () => window.innerWidth <= 900;
+// a phone on its side (any width): the same test as the stylesheet's landscape layout
+const isLandPhone = () => !!window.matchMedia?.("(orientation: landscape) and (max-height: 520px)").matches;
+const isPhone = () => window.innerWidth <= 900 || isLandPhone();
 function syncPad() {
   const v = app.view, el = $("#seat-panel"), open = app.game && !el.hidden && getComputedStyle(el).display !== "none";
-  const top = app.game ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 44) + (isPhone() ? 50 : 0) : 0;
+  const land = isLandPhone();
+  // portrait phones carry the lens strip under the top bar; on their side it sits at the bottom
+  const top = app.game ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 44) + (isPhone() && !land ? 50 : 0) : 0;
   const side = open && el.getBoundingClientRect().top < top + 30;      // docked at the right rather than a bottom sheet
-  v.pad = { left: 0, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 : 0 };
+  v.pad = { left: 0, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 : land && app.game ? 40 : 0 };
 }
 // one click, a whole state: the leadership's jelajah negeri
 function jnBtn(g, state) {
@@ -561,6 +566,7 @@ function openCampaign(from, to, ids) {
         <div class="side">${avatar(g, dst.mp, dst.owner, 64)}<div>${ptag(dst.owner)}</div><div class="pw num">${Math.round(pv.D)}</div><div class="unit-icons">${unitIcons(pv.def.map((u) => u.type))} <span title="${T("Local supporters")}">🏠</span></div></div></div>
       <div class="ratio"><i style="width:${pv.ratio * 100}%;background:${partyColor(me)}"></i><i style="flex:1;background:${partyColor(dst.owner)}"></i></div>
       <div class="result-line">${T("{odds} · about {n}%", { odds, n: Math.round(pv.ratio * 100) })}</div>
+      ${aidLine(g, pv.aidA.groups, me)}${aidLine(g, pv.aidD.groups, dst.owner)}
       <div class="kv"><span>${T("Expected swing if you win")}</span><b class="num">${T("{x} pts", { x: `+${pv.swing.toFixed(1)}` })}</b></div>
       <div class="kv"><span>${T("Your position in the seat now")}</span><b class="num">${T("{x} pts vs {party}", { x: `${lead >= 0 ? "+" : ""}${lead.toFixed(1)}`, party: esc(pname(dst.owner)) })}</b></div>
       ${g.s.rules === "real" || g.s.camp ? `<div class="kv"><span>${T("If you win")}</span><b>${T("support shifts now; the seat is decided at the ballot box")}</b></div>`
@@ -571,15 +577,27 @@ function openCampaign(from, to, ids) {
       <div class="section">${esc(seat.name)}</div>${demoBar(seat.demo)}</div>
     <div class="modal-foot"><button class="btn" data-act="close">${T("Call it off")}</button><button class="btn gold" data-act="campaign-go" ${pv.att.length ? "" : "disabled"}>${T(g.s.camp ? "Launch campaign" : "Go turun padang")}</button></div>`, { onClose: () => (app.pending = null) });
 }
+// allies who sent machinery from a bordering seat, for one side of a fight
+function aidLine(g, groups, party) {
+  if (!groups?.length) return "";
+  return `<div class="kv aid"><span>${T("Allied support for {party}", { party: esc(pname(party)) })}</span><b>${groups.map((x) => `<span class="aid-g">${ptag(x.p, 16)} <span class="muted">${T("from {seat}", { seat: esc(g.seat(x.from).name) })}</span> <span class="unit-icons">${unitIcons(x.types)}</span></span>`).join("")}</b></div>`;
+}
+// the allies' units march in alongside the main army (attackers) or into the seat (defenders)
+function aidFx(v, b) {
+  return [...(b.aidA || []).map((x) => marchFx(v, x.from, b.to, { color: partyColor(x.p), ink: partyInk(x.p), icons: x.types.map((t) => UNIT_ICON[t]), attack: true })),
+    ...(b.aidD || []).map((x) => marchFx(v, x.from, b.to, { color: partyColor(x.p), ink: partyInk(x.p), icons: x.types.map((t) => UNIT_ICON[t]), attack: false }))];
+}
+const aidSeats = (b) => [...(b.aidA || []), ...(b.aidD || [])].map((x) => x.from);
 function battleHTML(g, b, title) {
   const seat = g.seat(b.to), me = g.s.player;
   if (b.pujuk) return `<div class="kv"><span>${esc(seat.name)}</span><b>${esc(say(b.msg))}</b></div>`;
   const headline = b.flipped ? T("{seat} falls to {party}", { seat: esc(seat.name), party: esc(pname(b.attacker)) }) : b.win ? T(g.s.camp ? "{party} wins the campaign" : "{party} wins the ground", { party: esc(pname(b.attacker)) }) : T("{party} holds firm", { party: esc(pname(b.defender)) });
   return `${title ? `<div class="section">${title}</div>` : ""}
-    <div class="versus"><div class="side"><div>${ptag(b.attacker)}</div><div class="pw num">${b.A}</div><div class="unit-icons">${unitIcons(b.attTypes)}</div></div><div class="vs">${T("vs")}</div>
+    <div class="versus"><div class="side"><div>${ptag(b.attacker)}</div>${b.from ? `<div class="from muted">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</div>` : ""}<div class="pw num">${b.A}</div><div class="unit-icons">${unitIcons(b.attTypes)}</div></div><div class="vs">${T("vs")}</div>
       <div class="side"><div>${ptag(b.defender)}</div><div class="pw num">${b.D}</div><div class="unit-icons">${unitIcons(b.defTypes)} 🏠</div></div></div>
     <div class="ratio"><i style="width:${b.ratio * 100}%;background:${partyColor(b.attacker)}"></i><i style="flex:1;background:${partyColor(b.defender)}"></i></div>
     <div class="result-line" style="${(b.attacker === me) === b.win ? "" : "color:var(--bad)"}">${headline}</div>
+    ${aidLine(g, b.aidA, b.attacker)}${aidLine(g, b.aidD, b.defender)}
     <div class="kv"><span>${T("Swing in {seat}", { seat: esc(seat.name) })}</span><b class="num">${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</b></div>
     ${b.flipped ? `<div class="kv"><span>${T("How")}</span><b>${b.how === "defect" ? T("{name} crosses the floor", { name: esc(g.person(b.newMp).ballot) }) : T("By-election: {name} is the new MP", { name: esc(g.person(b.newMp).ballot) })}</b></div>` : ""}
     <div class="kv"><span>${T("Losses")}</span><b class="num">${T("attackers −{a} · defenders −{b} strength", { a: Math.round(b.lossA), b: Math.round(b.lossD) })}</b></div>`;
@@ -779,20 +797,101 @@ function electionNight(g, e, onClose) {
   modal.raf = requestAnimationFrame(tick);
 }
 // The month plays out on the map: rival columns march, clash, and seats change colour.
-async function playBattles(battles) {
-  const g = app.game, v = app.view, jobs = [];
-  let n = 0;
-  for (const b of battles) {
-    if (b.pujuk) { if (v.onScreen(b.to, 0)) jobs.push(v.addFx(flipFx(v, b.to, { delay: n++ * 150 }))); continue; }
-    if (!b.from || !(v.onScreen(b.from, 0) || v.onScreen(b.to, 0)) || n >= 12) continue;
-    const delay = n++ * 170;
-    jobs.push((async () => {
-      await v.addFx(marchFx(v, b.from, b.to, { color: partyColor(b.attacker), ink: partyInk(b.attacker), icons: b.attTypes.map((t) => UNIT_ICON[t]), attack: true, delay }));
+// ---- the battle tour: at the end of a turn the camera visits each fight in turn and shows how it
+// went. A tap or Space moves on to the next fight; Skip (or Esc) ends the tour and lists them all.
+const TOUR_MAX = 6;
+function tourPick(g, battles) {
+  const me = g.s.player, v = app.view;
+  const weight = (b) => (b.defender === me || b.attacker === me ? 1000 : 0) + (b.flipped || b.pujuk ? 500 : 0) + (g.allied(me, b.defender) || g.allied(me, b.attacker) ? 100 : 0) + (b.swing || 0);
+  const list = battles.filter((b) => b.to && v.geo?.shapes[b.to] && (b.pujuk || (b.from && v.geo.shapes[b.from]))).sort((a, b) => weight(b) - weight(a)).slice(0, TOUR_MAX);
+  // north to south, so the camera sweeps down the Peninsula instead of zigzagging
+  return list.sort((a, b) => v.geo.shapes[a.to].pt[1] - v.geo.shapes[b.to].pt[1]);
+}
+function battleResult(g, b) {
+  if (b.pujuk) return esc(say(b.msg));
+  const seat = esc(g.seat(b.to).name);
+  return b.flipped ? T("{seat} falls to {party}", { seat, party: esc(pname(b.attacker)) })
+    : b.win ? T(g.s.camp ? "{party} wins the campaign" : "{party} wins the ground", { party: esc(pname(b.attacker)) }) : T("{party} holds firm", { party: esc(pname(b.defender)) });
+}
+// "+ PKR" after a side that allies came to help
+const helpers = (groups) => { const ps = [...new Set((groups || []).map((x) => x.p))]; return ps.length ? ` <span class="muted">+</span> ${ps.map((p) => ptag(p, 14)).join(" ")}` : ""; };
+// is the player in this fight, on either side or as a helper?
+const inFight = (g, b) => { const me = g.s.player; return !b.pujuk && (b.attacker === me || b.defender === me || [...(b.aidA || []), ...(b.aidD || [])].some((x) => x.p === me)); };
+const fromTag = (g, b) => (b.from ? ` <span class="muted from">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</span>` : "");
+function tourRes(g, b, done) {
+  const me = g.s.player, bad = !b.pujuk && (b.defender === me ? b.win : b.attacker === me ? !b.win : false);
+  return `<div class="bc-res ${done ? "in" : ""} ${bad ? "bad" : ""}">${done ? `${battleResult(g, b)}${b.pujuk ? "" : ` <span class="num muted">· ${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</span>`}` : "&nbsp;"}</div>`;
+}
+function tourCap(g, b, kicker, stage) {
+  const seat = esc(g.seat(b.to).name);
+  return `<div class="bc-top"><span class="kicker">${kicker}</span><button class="btn small" data-act="bt-skip">${T("Skip")} ⏭</button></div>
+    <div class="bc-line">${b.pujuk ? `${ptag(b.attacker)} <span class="muted">→</span> <b>${seat}</b>` : `${ptag(b.attacker)}${helpers(b.aidA)}${fromTag(g, b)} <span class="muted">${T("vs")}</span> ${ptag(b.defender)}${helpers(b.aidD)} <span class="muted">·</span> <b>${seat}</b>`}</div>
+    ${stage ? `<canvas class="bc-stage" aria-hidden="true"></canvas>` : ""}${tourRes(g, b, false)}`;
+}
+// Keep the fight clear of the caption: the caption's box is added to the map's padding while it shows.
+function capPad(v, cap) {
+  const old = { ...v.pad }, r = cap.getBoundingClientRect();
+  if (isLandPhone()) v.pad.left = Math.max(v.pad.left, r.right + 6); else v.pad.top = Math.max(v.pad.top, r.bottom + 6);
+  return () => { v.pad = old; };
+}
+function stageFor(g, b, canvas) {
+  if (!canvas) return null;
+  const st = app.stage = new Stage(canvas), logo = (p) => { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(partyLogoSVG(p, 64)); return im; };
+  const side = (gr) => (gr || []).map((x) => ({ color: partyColor(x.p), ink: partyInk(x.p) }));
+  st.play({ colorA: partyColor(b.attacker), inkA: partyInk(b.attacker), colorB: partyColor(b.defender), inkB: partyInk(b.defender), logoA: logo(b.attacker), logoB: logo(b.defender),
+    typesA: (b.attTypes || []).map((t) => UNIT_ICON[t] || "•"), typesD: (b.defTypes || []).map((t) => UNIT_ICON[t] || "•"), aidA: side(b.aidA), aidD: side(b.aidD),
+    win: b.win, flipped: b.flipped, ratio: b.ratio, cls: g.seat(b.to).cls, seed: g.s.turn * 977 + [...b.to].reduce((a, c) => a * 31 + c.charCodeAt(0), 7), speed: ANIM_SPEED[app.anim] || 1 });
+  return st;
+}
+async function battleTour(battles, { kicker, home: goHome = true } = {}) {
+  const g = app.game, v = app.view, cap = $("#battle-cap");
+  const list = tourPick(g, battles);
+  const out = { skipped: false, shown: 0, total: battles.filter((b) => b.to).length };
+  if (!list.length) return out;
+  const home = { ...v.cam }, bt = app.bt = { skip: false, next: null };
+  // a pause that a tap cuts short
+  const pause = (ms) => new Promise((done) => { bt.next = done; setTimeout(done, ms / (ANIM_SPEED[app.anim] || 1)); });
+  // phones have no room for the seat panel and the fight at once: it steps aside while the tour plays
+  document.body.classList.add("touring"); syncPad();
+  for (const [i, b] of list.entries()) {
+    if (bt.skip) break;
+    v.skipAll = false;
+    const mine = inFight(g, b);
+    cap.innerHTML = tourCap(g, b, kicker || T("Battle {i} of {n}", { i: i + 1, n: list.length }), mine); cap.hidden = false; cap.classList.toggle("has-stage", mine); replay(cap);
+    const unpad = capPad(v, cap);
+    const stage = stageFor(g, b, cap.querySelector(".bc-stage"));
+    await v.spotlight(b.pujuk ? [b.to] : [b.from, b.to, ...aidSeats(b)], 560);
+    if (bt.skip) { unpad(); break; }
+    if (b.pujuk) await v.addFx(flipFx(v, b.to));
+    else {
+      await Promise.all([v.addFx(marchFx(v, b.from, b.to, { color: partyColor(b.attacker), ink: partyInk(b.attacker), icons: b.attTypes.map((t) => UNIT_ICON[t]), attack: true })), ...aidFx(v, b).map((fx) => v.addFx(fx)), stage?.decided]);
       await v.addFx(clashFx(v, b.to, { colorA: partyColor(b.attacker), colorB: partyColor(b.defender), win: b.win }));
       if (b.flipped) await v.addFx(flipFx(v, b.to)); else v.release([b.from, b.to]);
-    })());
+    }
+    out.shown++;
+    if (!bt.skip) {
+      cap.querySelector(".bc-res").outerHTML = tourRes(g, b, true);
+      v.skipAll = false;
+      await pause(stage ? 2000 : 1300);
+    }
+    stage?.stop(); app.stage = null; unpad();
   }
-  await Promise.all(jobs);
+  out.skipped = bt.skip;
+  app.stage?.stop(); app.stage = null;
+  cap.hidden = true; cap.classList.remove("has-stage"); app.bt = null; v.skipAll = false;
+  document.body.classList.remove("touring"); syncPad();
+  if (!out.skipped && goHome) await v.flyTo(home, 480);
+  return out;
+}
+function skipTour() { if (app.bt) { app.bt.skip = true; app.bt.next?.(); } app.stage?.finish(); app.view.skipFx(); }
+// every fight of the turn in one table: shown when the tour was skipped, cut short or not played
+function battleSummaryHTML(g, battles, foot) {
+  const me = g.s.player, rows = battles.filter((b) => b.to);
+  return `<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Battles this month")}</h2></div></div>
+    <div class="modal-body"><table class="t bt-sum"><tr><th>${T("Seat")}</th><th>${T("Rivals")}</th><th>${T("Result")}</th><th class="r">${T("Swing")}</th></tr>
+    ${rows.map((b) => { const bad = !b.pujuk && (b.defender === me ? b.win : b.attacker === me ? !b.win : false), mine = b.defender === me || b.attacker === me;
+      return `<tr class="${mine ? "me" : ""}"><td><b>${esc(g.seat(b.to).name)}</b>${b.from ? `<div class="muted from">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</div>` : ""}</td><td>${b.pujuk ? ptag(b.attacker, 16) : `${ptag(b.attacker, 16)}${helpers(b.aidA)} <span class="muted">${T("vs")}</span> ${ptag(b.defender, 16)}${helpers(b.aidD)}`}</td><td class="${bad ? "bad" : b.flipped || b.pujuk ? "good" : ""}">${battleResult(g, b)}</td><td class="r num">${b.pujuk ? "" : b.swing.toFixed(1)}</td></tr>`; }).join("")}</table></div>
+    <div class="modal-foot"><button class="btn gold" data-act="close">${foot || T("Continue")}</button></div>`;
 }
 function divisionToast(d) {
   const parts = [];
@@ -872,12 +971,14 @@ async function endWeek() {
     beginBusy();
     monthBanner(T("Campaign · week {w} of {n}", { w: r.week, n: R.CAMPAIGN.weeks }));
     renderTopbar(); renderNews();
-    await playBattles(r.battles);
+    var bt = await battleTour(r.battles);
     endBusy();
     v.crossfade(320); v.release();
   }
   refresh();
-  modal(weekHTML(g, r), { wide: true });
+  const week = () => modal(weekHTML(g, r), { wide: true });
+  if (r.battles.some((b) => b.to) && (!bt || bt.skipped || bt.shown < bt.total)) modal(battleSummaryHTML(g, r.battles), { wide: true, onClose: () => setTimeout(week, 0) });
+  else week();
 }
 async function endMonth() {
   const g = app.game;
@@ -892,12 +993,14 @@ async function endMonth() {
     beginBusy();
     monthBanner(dl(g));
     renderTopbar(); renderNews();
-    await playBattles(r.battles);
+    var bt = await battleTour(r.battles);
     if (r.battles.length) await wait(120);
     endBusy();
     if (!r.election) { v.crossfade(320); v.release(); }
   }
   const queue = [];
+  // the fights the player did not watch, all in one table
+  if (r.battles.some((b) => b.to) && (!bt || bt.skipped || bt.shown < bt.total)) queue.push(battleSummaryHTML(g, r.battles));
   const mine = r.battles.filter((b) => b.defender === me || (b.pujuk && g.s.log.slice(-30).some((l) => l.type === "flip" && l.seats?.[0] === b.to && l.parties?.includes(me))));
   const flips = r.battles.filter((b) => (b.flipped || b.pujuk) && !mine.includes(b));
   const by = r.byelection;
@@ -1136,10 +1239,7 @@ const acts = {
     closeModal(); renderTopbar();
     if (animOn()) {
       beginBusy();
-      await v.frame(pair);
-      await v.addFx(marchFx(v, p.from, p.to, { color: partyColor(me), ink: partyInk(me), icons: r.attTypes.map((t) => UNIT_ICON[t]), attack: true }));
-      await v.addFx(clashFx(v, p.to, { colorA: partyColor(me), colorB: partyColor(r.defender), win: r.win }));
-      if (r.flipped) await v.addFx(flipFx(v, p.to));
+      await battleTour([r], { kicker: T(g.s.camp ? "Campaign" : "Turun padang"), home: false });
       endBusy();
     }
     v.release(pair);
@@ -1166,14 +1266,14 @@ const acts = {
   end: () => endMonth(),
 };
 document.addEventListener("click", (e) => {
-  if (app.busy) { skipAnim(); return; }
+  if (app.busy) { if (e.target.closest('[data-act="bt-skip"]')) skipTour(); else skipAnim(); return; }
   const el = e.target.closest("[data-act]");
   if (el) { if (el.disabled) return; const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
   if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"]')) closeModal();
 });
 document.addEventListener("keydown", (e) => {
   if (e.target.matches?.("input,textarea")) return;
-  if (app.busy) { if (["Escape", " ", "Enter"].includes(e.key)) { e.preventDefault(); skipAnim(); } return; }
+  if (app.busy) { if (e.key === "Escape" && app.bt) { e.preventDefault(); skipTour(); } else if (["Escape", " ", "Enter"].includes(e.key)) { e.preventDefault(); skipAnim(); } return; }
   if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
   else if ((e.key === "e" || e.key === "E") && app.game && $("#modal").hidden && !$("#screen").innerHTML) endMonth();
   else if ((e.key === "f" || e.key === "F") && fs.can && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();

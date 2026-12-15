@@ -955,4 +955,12 @@ export default {
   "Display": "காட்சி",
   "On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.": "iPhone-இல் பகிர் என்பதைத் தொட்டு, பின் <b>முகப்புத் திரையில் சேர்</b> என்பதைத் தேர்ந்தால் முழுத் திரையில் விளையாடலாம்.",
   "Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.": "வரைபடத்தைச் சுற்றியுள்ள உலாவியை மறைக்க <b>F</b> விசையை அழுத்துங்கள், அல்லது தலைப்புத் திரை, மேல் பட்டை அல்லது பட்டியலில் உள்ள முழுத் திரைப் பொத்தானைப் பயன்படுத்துங்கள். iPhone-இல், விளையாட்டை முகப்புத் திரையில் சேர்த்தால் உலாவிப் பட்டை இல்லாமல் திறக்கும்.",
+  "Battle {i} of {n}": "மோதல் {i} / {n}",
+  "Skip": "தவிர்",
+  "Battles this month": "இம்மாத மோதல்கள்",
+  "Result": "முடிவு",
+  "Swing": "சாய்வு",
+  "Allied support for {party}": "{party}-க்கு நட்புக் கட்சி ஆதரவு",
+  "from {seat}": "{seat}-இலிருந்து",
+  "<b>Allies help</b>: when a seat is attacked, partners in the same coalition or a pact that hold a bordering seat send up to {n} units to their side, attacking or defending. Each adds half its strength, takes half the losses and can help once a turn. Your own units do the same for your allies.": "<b>நட்புக் கட்சிகள் உதவும்</b>: ஒரு தொகுதி தாக்கப்படும்போது, அதே கூட்டணியிலோ ஒப்பந்தத்திலோ உள்ள, அண்டைத் தொகுதியை வைத்திருக்கும் கூட்டாளிகள் தாக்குதலோ தற்காப்போ, தாங்கள் சார்ந்த பக்கத்திற்கு {n} அணிகள் வரை அனுப்புவர். ஒவ்வொன்றும் தன் வலிமையில் பாதியைச் சேர்க்கும், இழப்பில் பாதியை ஏற்கும், ஒரு சுற்றுக்கு ஒருமுறை மட்டுமே உதவும். உங்கள் அணிகளும் உங்கள் நட்புக் கட்சிகளுக்கு இதேபோல் உதவும்.",
 };
