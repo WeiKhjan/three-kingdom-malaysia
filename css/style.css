@@ -539,3 +539,24 @@ table.weak td { padding: 4px 6px; }
 /* "a new version is ready" sits above the ordinary toasts and stays until the player acts */
 .toast.update { bottom: 14px; display: flex; align-items: center; gap: 12px; width: max-content; z-index: 61; }
 @media (max-width: 720px) { .toast.update { bottom: auto; top: calc(var(--topbar-h, 56px) + 52px); max-width: calc(100vw - 24px); } }
+/* full screen toggle */
+.btn .fs-ic { vertical-align: -3px; margin-right: 7px; }
+.btn.fs-icon { padding-left: 9px; padding-right: 9px; }
+.btn.fs-icon .fs-ic { margin: 0; vertical-align: -3px; }
+/* laptops: the date keeps its room (short form) rather than being cut to "J…" by the buttons */
+@media (min-width: 901px) and (max-width: 1500px) {
+  .turn { max-width: none; flex-shrink: 0; }
+  .turn .long { display: none; } .turn .short { display: inline; }
+  .brand-text { display: none; }
+  .yields { gap: 12px; } .yield .lab { letter-spacing: .08em; }
+}
+/* small laptops and tablets on their side: two rows, as on phones but with the labels kept */
+@media (min-width: 901px) and (max-width: 1180px) {
+  :root { --topbar-h: 84px; }
+  #topbar { display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: auto auto; gap: 4px 12px; padding: 4px 12px; align-content: center; }
+  #topbar .spacer { display: none; }
+  .yields { grid-column: 3; justify-content: flex-end; }
+  .turn { grid-column: 1 / 3; grid-row: 2; text-align: left; }
+  .turn .long { display: inline; } .turn .short { display: none; }
+  .tb-buttons { grid-column: 3; grid-row: 2; justify-content: flex-end; }
+}

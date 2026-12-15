@@ -972,4 +972,12 @@ export default {
   "Saved for offline play: the game now works without internet.": "已存入本机：现在没有网络也能玩。",
   "Offline play": "离线游玩",
   "After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.": "第一次打开后，整个游戏就存在浏览器里，之后没有网络也能打开来玩，每一届大选、每一种语言都可以。在手机上选<b>添加到主屏幕</b>，就能像应用程序一样安装。有新版本时，会出现提示让你重新载入。",
+  "Full screen": "全屏",
+  "Exit full screen": "退出全屏",
+  "Full screen (F)": "全屏（F）",
+  "Exit full screen (F)": "退出全屏（F）",
+  "Full screen is not available in this browser.": "这个浏览器不支持全屏。",
+  "Display": "显示",
+  "On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.": "在 iPhone 上，点“分享”，再选<b>添加到主屏幕</b>，就能全屏玩。",
+  "Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.": "按 <b>F</b>，或使用标题画面、顶栏或选单里的全屏按钮，就能隐藏地图周围的浏览器界面。在 iPhone 上，请把游戏添加到主屏幕：之后打开就不会有浏览器栏。",
 };

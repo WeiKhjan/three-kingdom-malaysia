@@ -876,4 +876,12 @@ export default {
   "Saved for offline play: the game now works without internet.": "Disimpan untuk main luar talian: permainan kini boleh dimainkan tanpa internet.",
   "Offline play": "Main luar talian",
   "After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.": "Selepas lawatan pertama, seluruh permainan disimpan dalam pelayar, jadi ia boleh dibuka dan dimainkan tanpa internet, untuk setiap pilihan raya dan setiap bahasa. Di telefon, <b>Tambah ke Skrin Utama</b> memasangnya seperti aplikasi. Apabila versi baharu keluar, satu notis akan menawarkan muat semula.",
+  "Full screen": "Skrin penuh",
+  "Exit full screen": "Keluar skrin penuh",
+  "Full screen (F)": "Skrin penuh (F)",
+  "Exit full screen (F)": "Keluar skrin penuh (F)",
+  "Full screen is not available in this browser.": "Skrin penuh tidak disokong dalam pelayar ini.",
+  "Display": "Paparan",
+  "On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.": "Di iPhone, ketik Kongsi dan kemudian <b>Tambah ke Skrin Utama</b> untuk bermain dalam skrin penuh.",
+  "Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.": "Tekan <b>F</b>, atau guna butang skrin penuh di skrin utama permainan, di bar atas atau dalam menu, untuk menyembunyikan pelayar di sekeliling peta. Di iPhone, tambah permainan ke skrin utama telefon: ia kemudian dibuka tanpa bar pelayar.",
 };

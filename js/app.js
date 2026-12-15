@@ -211,6 +211,7 @@ function showTitle() {
       <button class="btn gold" data-act="new">${T("New game")}</button>
       ${hasSave() ? `<button class="btn" data-act="continue">${T("Continue")}</button>` : ""}
       <button class="btn" data-act="help">${T("How to play")}</button>
+      ${fs.can ? `<button class="btn" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${fsLabel()}</button>` : ""}
     </div>
     <div class="foot-note">${T("A civic-education project built on open data: election results and boundaries from the Malaysian Election Corpus (electiondata.my), electoral-roll composition from TindakMalaysia, household income from DOSM (data.gov.my). Portraits are cartoons, emblems are simplified redrawings, and everything after the opening month is fiction.")}</div>
   </div></div>`;
@@ -384,6 +385,7 @@ function renderTopbar() {
     </div><div class="spacer"></div>
     ${g.s.camp ? `<div class="turn camp-turn"><b>${esc(dl(g))}</b><br><span class="soon"><span class="long">${T("Campaign · week {w} of {n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span><span class="short">${T("Campaign · week {w}/{n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span></span></div>` : `<div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.called ? TN(ne.in, "Parliament dissolved: polling day in 1 month", "Parliament dissolved: polling day in {n} months") : ne.type === "national" ? TN(ne.in, "General election due in 1 month", "General election due in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.called ? T("Polling day in {n} mo", { n: ne.in }) : ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>`}
     <div class="tb-buttons"><button class="btn" data-act="auto" title="${T("Let your organising secretary spend the remaining action points on defence and development")}">${T("Delegate")}</button>
+      ${fs.can ? `<button class="btn hide-m fs-icon" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${FS_ICON(fs.on)}</button>` : ""}
       <button class="btn hide-m" data-act="help" title="${T("How to play")}">?</button>
       <button class="btn only-m" data-act="news-modal" title="${T("News")}">${T("News")}</button>
       ${g.s.camp ? `<button class="btn gold camp-end" data-act="end" title="${T("End the campaign week (E)")}">${g.s.camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")}</button>` : `<button class="btn gold" data-act="end" title="${T("End the month (E)")}">${T("End month")}</button>`}</div>`;
@@ -1035,8 +1037,43 @@ function setupTour(key, steps) {
   setTimeout(() => { if (!tour.active) tour.run(steps, { onEnd: () => tourMark(key) }); }, animOn() ? 450 : 0);
 }
 
+// ------------------------------------------------------------------ full screen
+const fs = {
+  can: !!(document.fullscreenEnabled || document.webkitFullscreenEnabled),
+  get on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+  // installed to the home screen: already without browser chrome
+  get app() { return !!(window.matchMedia?.("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone); },
+  ios: /iPhone|iPod/.test(navigator.userAgent),
+};
+const FS_ICON = (on) => `<svg class="fs-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${on
+  ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg>`;
+const fsLabel = () => `${FS_ICON(fs.on)}<span>${fs.on ? T("Exit full screen") : T("Full screen")}</span>`;
+async function toggleFullscreen() {
+  const el = document.documentElement;
+  try {
+    if (fs.on) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else await (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: "hide" });
+  } catch { toast(T("Full screen is not available in this browser."), true); }
+}
+function fsSync() {
+  document.body.classList.toggle("is-fullscreen", fs.on);
+  for (const b of document.querySelectorAll('[data-act="fullscreen"]')) {
+    b.setAttribute("aria-pressed", fs.on);
+    b.title = fs.on ? T("Exit full screen (F)") : T("Full screen (F)");
+    b.innerHTML = b.classList.contains("fs-icon") ? FS_ICON(fs.on) : fsLabel();
+  }
+}
+for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, fsSync);
+// the menu row: a toggle where the browser allows it, otherwise how to get the same on an iPhone
+function fsRow() {
+  if (fs.can) return `<div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Display")}</span><button class="btn" data-act="fullscreen" aria-pressed="${fs.on}">${fsLabel()}</button></div>`;
+  if (fs.ios && !fs.app) return `<div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Display")}</span><span class="muted">${T("On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.")}</span></div>`;
+  return "";
+}
+
 // ------------------------------------------------------------------ input
 const acts = {
+  fullscreen: () => toggleFullscreen(),
   new: () => showScenarios(), title: () => { closeModal(); showTitle(); }, continue: () => continueGame(),
   scenario: (d) => showParties(d.id), start: (d) => startGame(d.id, d.party),
   difficulty: (d) => { app.difficulty = Number(d.d); document.querySelectorAll('[data-act="difficulty"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d.d)); },
@@ -1048,7 +1085,8 @@ const acts = {
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Language")}</span>${langSeg()}</div>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Animation")}</span><div class="seg">${[["on", N("Full")], ["fast", N("Fast")], ["off", N("Off")]].map(([k, n]) => `<button data-act="anim" data-m="${k}" aria-pressed="${app.anim === k}">${T(n)}</button>`).join("")}</div>
       <span class="muted">${T("Tap the map or press Space to skip one that is playing.")}</span></div>
-      <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Graphics")}</span><div class="seg">${[["rich", N("Rich")], ["simple", N("Simple")]].map(([k, n]) => `<button data-act="gfx" data-m="${k}" aria-pressed="${app.gfx === k}">${T(n)}</button>`).join("")}</div></div></div>
+      <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Graphics")}</span><div class="seg">${[["rich", N("Rich")], ["simple", N("Simple")]].map(([k, n]) => `<button data-act="gfx" data-m="${k}" aria-pressed="${app.gfx === k}">${T(n)}</button>`).join("")}</div></div>
+      ${fsRow()}</div>
     <div class="modal-foot"><button class="btn" data-act="help">${T("How to play")}</button>${app.game ? `<button class="btn" data-act="tour">${T("Guided tour")}</button>` : ""}<button class="btn danger" data-act="title">${T("Quit to title")}</button><button class="btn gold" data-act="close">${T("Resume")}</button></div>`),
   lang: async (d) => {
     await setLang(d.l); applyStatic();
@@ -1134,10 +1172,11 @@ document.addEventListener("click", (e) => {
   if (e.target.id === "modal" && !e.target.querySelector('[data-act="campaign-go"]')) closeModal();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.target.matches("input,textarea")) return;
+  if (e.target.matches?.("input,textarea")) return;
   if (app.busy) { if (["Escape", " ", "Enter"].includes(e.key)) { e.preventDefault(); skipAnim(); } return; }
   if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else if (app.mode) leaveTargeting(); else if (app.sel) selectSeat(null); }
   else if ((e.key === "e" || e.key === "E") && app.game && $("#modal").hidden && !$("#screen").innerHTML) endMonth();
+  else if ((e.key === "f" || e.key === "F") && fs.can && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
 });
 async function moveUnits(from, to, ids) {
   const g = app.game, v = app.view, me = g.s.player;

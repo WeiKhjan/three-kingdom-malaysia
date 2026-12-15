@@ -71,6 +71,8 @@ export function helpHTML(party, year) {
     <p>${t("Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.")}</p>
     <h3>${t("Offline play")}</h3>
     <p>${t("After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.")}</p>
+    <h3>${t("Full screen")}</h3>
+    <p>${t("Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.")}</p>
     <h3>${t("Guided tour")}</h3>
     <p>${t("The tour starts by itself the first time you begin a game. Replay it from the menu at any time.")}</p>
     <h3>${t("Animation")}</h3>

@@ -947,4 +947,12 @@ export default {
   "Saved for offline play: the game now works without internet.": "இணையமின்றி விளையாடச் சேமிக்கப்பட்டது: இனி இணையம் இல்லாமலும் விளையாடலாம்.",
   "Offline play": "இணையமின்றி விளையாடுதல்",
   "After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.": "முதல் வருகைக்குப் பிறகு முழு விளையாட்டும் உலாவியிலேயே சேமிக்கப்படும்; அதனால் இணையம் இல்லாமலும் எல்லாத் தேர்தல்களையும் எல்லா மொழிகளிலும் திறந்து விளையாடலாம். கைப்பேசியில் <b>முகப்புத் திரையில் சேர்</b> என்பதைத் தொட்டால் ஒரு செயலி போல நிறுவலாம். புதிய பதிப்பு வந்ததும், மீண்டும் ஏற்றும்படி ஓர் அறிவிப்பு தோன்றும்.",
+  "Full screen": "முழுத் திரை",
+  "Exit full screen": "முழுத் திரையிலிருந்து வெளியேறு",
+  "Full screen (F)": "முழுத் திரை (F)",
+  "Exit full screen (F)": "முழுத் திரையிலிருந்து வெளியேறு (F)",
+  "Full screen is not available in this browser.": "இந்த உலாவியில் முழுத் திரை வசதி இல்லை.",
+  "Display": "காட்சி",
+  "On iPhone, tap Share and then <b>Add to Home Screen</b> to play full screen.": "iPhone-இல் பகிர் என்பதைத் தொட்டு, பின் <b>முகப்புத் திரையில் சேர்</b> என்பதைத் தேர்ந்தால் முழுத் திரையில் விளையாடலாம்.",
+  "Press <b>F</b>, or use the full screen button on the title screen, in the top bar or in the menu, to hide the browser around the map. On an iPhone, add the game to your home screen instead: it then opens without the browser bar.": "வரைபடத்தைச் சுற்றியுள்ள உலாவியை மறைக்க <b>F</b> விசையை அழுத்துங்கள், அல்லது தலைப்புத் திரை, மேல் பட்டை அல்லது பட்டியலில் உள்ள முழுத் திரைப் பொத்தானைப் பயன்படுத்துங்கள். iPhone-இல், விளையாட்டை முகப்புத் திரையில் சேர்த்தால் உலாவிப் பட்டை இல்லாமல் திறக்கும்.",
 };
