@@ -942,4 +942,9 @@ export default {
   "{party} and {other} leaders face off in a televised debate; {winner} is judged the winner.": "{party}, {other} தலைவர்கள் தொலைக்காட்சி விவாதத்தில் நேருக்கு நேர் மோதுகின்றனர்; {winner} வென்றதாகக் கருதப்படுகிறது.",
   "Cyber troopers flood social media for {party}.": "{party} கட்சிக்காக இணையப் படையினர் சமூக ஊடகங்களை நிரப்புகின்றனர்.",
   "Fence-sitters break late towards {party}.": "இறுதி நேரத்தில், முடிவெடுக்காமல் இருந்த வாக்காளர்கள் {party} பக்கம் சாய்கின்றனர்.",
+  "A new version of the game is ready.": "விளையாட்டின் புதிய பதிப்பு தயார்.",
+  "Reload": "மீண்டும் ஏற்று",
+  "Saved for offline play: the game now works without internet.": "இணையமின்றி விளையாடச் சேமிக்கப்பட்டது: இனி இணையம் இல்லாமலும் விளையாடலாம்.",
+  "Offline play": "இணையமின்றி விளையாடுதல்",
+  "After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.": "முதல் வருகைக்குப் பிறகு முழு விளையாட்டும் உலாவியிலேயே சேமிக்கப்படும்; அதனால் இணையம் இல்லாமலும் எல்லாத் தேர்தல்களையும் எல்லா மொழிகளிலும் திறந்து விளையாடலாம். கைப்பேசியில் <b>முகப்புத் திரையில் சேர்</b> என்பதைத் தொட்டால் ஒரு செயலி போல நிறுவலாம். புதிய பதிப்பு வந்ததும், மீண்டும் ஏற்றும்படி ஓர் அறிவிப்பு தோன்றும்.",
 };

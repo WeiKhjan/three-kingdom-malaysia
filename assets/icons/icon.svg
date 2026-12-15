@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#131e2a"/>
+  <circle cx="256" cy="256" r="200" fill="#120d06"/>
+  <circle cx="256" cy="256" r="190" fill="#c9a45c"/>
+  <circle cx="256" cy="256" r="158" fill="#152c4a"/>
+  <text x="256" y="322" font-family="'Noto Serif CJK SC','Noto Serif CJK JP','Songti SC',Georgia,serif" font-size="184" font-weight="700" text-anchor="middle" fill="#ecd08e">三</text>
+</svg>

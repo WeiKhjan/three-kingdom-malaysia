@@ -1211,4 +1211,32 @@ async function boot() {
   $("#loading").remove();
   showTitle();
 }
-boot().catch((e) => { console.error(e); $("#loading").textContent = T("Could not start: {error}", { error: e.message }); });
+// offline play: sw.js keeps the whole game in the browser; a new version waits until the player reloads
+function offline() {
+  if (!("serviceWorker" in navigator) || /[?&]sw=0/.test(location.search)) return;
+  const fresh = !navigator.serviceWorker.controller;
+  const offer = (w) => {
+    const el = $("#update");
+    el.innerHTML = `${esc(T("A new version of the game is ready."))} <button class="btn small gold" data-act="sw-reload">${esc(T("Reload"))}</button>`;
+    el.hidden = false; replay(el);
+    el.querySelector("button").onclick = () => {
+      if (app.game) save();
+      navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
+      w.postMessage("update");
+    };
+  };
+  const installed = (w) => {
+    if (navigator.serviceWorker.controller) offer(w);
+    else if (fresh) caches.keys().then((ks) => { if (ks.some((k) => /^tiga-negara-[0-9a-f]+$/.test(k))) toast(T("Saved for offline play: the game now works without internet.")); }).catch(() => {});
+  };
+  // an update may already be downloading, or waiting, by the time registration resolves
+  const watch = (w) => { if (!w) return; if (w.state === "installed") installed(w); else w.addEventListener("statechange", () => { if (w.state === "installed") installed(w); }); };
+  navigator.serviceWorker.register("sw.js").then((reg) => {
+    if (reg.waiting) watch(reg.waiting); else watch(reg.installing);
+    reg.addEventListener("updatefound", () => watch(reg.installing));
+    // look for a newer version now (browsers do not always check on load) and every hour in a long-running tab
+    if (navigator.serviceWorker.controller && navigator.onLine !== false) reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+  }).catch((e) => console.warn("offline play unavailable", e));
+}
+boot().then(offline).catch((e) => { console.error(e); $("#loading").textContent = T("Could not start: {error}", { error: e.message }); });

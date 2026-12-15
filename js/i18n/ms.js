@@ -871,4 +871,9 @@ export default {
   "<b>Ceramah perdana</b>: a big rally in a seat you contest, once a week, that also lifts the neighbouring contests.": "<b>Ceramah perdana</b>: himpunan besar di kerusi yang anda tandingi, sekali seminggu, yang turut menaikkan sokongan di kerusi jiran yang ditandingi.",
   "<b>Balik mengundi</b>: in the final week, buses bring outstation voters home to the close seats.": "<b>Balik mengundi</b>: pada minggu terakhir, bas membawa pulang pengundi luar kawasan ke kerusi-kerusi yang sengit.",
   "Campaigning is stronger than turun padang, but no seat changes hands until the votes are counted. A poll comes out every week, and events on the trail can move it.": "Berkempen lebih berkesan daripada turun padang, tetapi tiada kerusi bertukar tangan sehingga undi dikira. Tinjauan pendapat keluar setiap minggu, dan peristiwa sepanjang kempen boleh menggerakkannya.",
+  "A new version of the game is ready.": "Versi baharu permainan sudah sedia.",
+  "Reload": "Muat semula",
+  "Saved for offline play: the game now works without internet.": "Disimpan untuk main luar talian: permainan kini boleh dimainkan tanpa internet.",
+  "Offline play": "Main luar talian",
+  "After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.": "Selepas lawatan pertama, seluruh permainan disimpan dalam pelayar, jadi ia boleh dibuka dan dimainkan tanpa internet, untuk setiap pilihan raya dan setiap bahasa. Di telefon, <b>Tambah ke Skrin Utama</b> memasangnya seperti aplikasi. Apabila versi baharu keluar, satu notis akan menawarkan muat semula.",
 };

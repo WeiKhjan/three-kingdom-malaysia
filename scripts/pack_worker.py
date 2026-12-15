@@ -2,13 +2,15 @@
 import os, json, hashlib, sys
 site, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
-MIME = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8", "js": "text/javascript; charset=utf-8", "json": "application/json; charset=utf-8"}
+MIME = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8", "js": "text/javascript; charset=utf-8", "json": "application/json; charset=utf-8",
+        "webmanifest": "application/manifest+json; charset=utf-8", "svg": "image/svg+xml", "png": "image/png"}
+BINARY = {"png"}  # uploaded as data modules (an ArrayBuffer); everything else is a text module
 files, imports, table = [], [], []
 for root, _, names in os.walk(site):
     for n in sorted(names):
         full = os.path.join(root, n); rel = "/" + os.path.relpath(full, site).replace(os.sep, "/")
         data = open(full, "rb").read()
-        mod = f"f{len(files)}.txt"
+        mod = f"f{len(files)}." + ("bin" if n.rsplit(".", 1)[1] in BINARY else "txt")
         files.append((mod, full))
         imports.append(f'import m{len(files)-1} from "./{mod}";')
         etag = '"' + hashlib.sha1(data).hexdigest()[:16] + '"'
@@ -25,7 +27,7 @@ export default {
     const [body, type, etag] = f;
     const headers = {
       "Content-Type": type, ETag: etag,
-      "Cache-Control": path === "/index.html" ? "no-cache" : "public, max-age=300, must-revalidate",
+      "Cache-Control": path === "/index.html" || path === "/sw.js" ? "no-cache" : "public, max-age=300, must-revalidate",
       "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin",
     };
     if (request.headers.get("If-None-Match") === etag) return new Response(null, { status: 304, headers });
@@ -35,5 +37,6 @@ export default {
 '''
 open(os.path.join(out, "worker.js"), "w").write(worker)
 for mod, full in files:
-    open(os.path.join(out, mod), "w", encoding="utf-8").write(open(full, encoding="utf-8").read())
+    if mod.endswith(".bin"): open(os.path.join(out, mod), "wb").write(open(full, "rb").read())
+    else: open(os.path.join(out, mod), "w", encoding="utf-8").write(open(full, encoding="utf-8").read())
 print(len(files), "files")

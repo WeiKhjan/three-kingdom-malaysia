@@ -1,0 +1,16 @@
+{
+  "name": "Tiga Negara: Semenanjung",
+  "short_name": "Tiga Negara",
+  "description": "A Three Kingdoms-style strategy game on the real parliament seats of Peninsular Malaysia, 1955–2022.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131e2a",
+  "theme_color": "#131e2a",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

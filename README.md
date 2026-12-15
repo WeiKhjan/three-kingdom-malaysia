@@ -141,6 +141,16 @@ which is also what you get on a device without WebGL (js/render/gl.js).
 The game works on phones and tablets: the seat panel becomes a bottom sheet you can drag open,
 dialogs fill the screen and the top bar folds into two rows. Pinch to zoom, drag to pan.
 
+### Offline play
+
+The first visit stores the whole game in the browser (a service worker, `sw.js`, about 2.5 MB),
+so afterwards it opens and plays without internet: every election, every language, and saves on
+the device. It can be installed to a phone's home screen (`manifest.webmanifest`). Publishing a
+new version changes the stored copy as a whole; players see "A new version of the game is ready"
+with a Reload button. `scripts/stamp_sw.py` writes the version and file list into `sw.js` when
+`scripts/deploy_worker.sh` publishes; the unstamped file in the repository caches nothing, so local
+development always loads fresh files. `?sw=0` stops the page from registering it.
+
 ### Languages
 
 The game is in **Bahasa Melayu, English, 中文 and தமிழ்**. Pick one on the title screen or in the menu;

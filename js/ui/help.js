@@ -69,6 +69,8 @@ export function helpHTML(party, year) {
     <li>${t("Campaigning is stronger than turun padang, but no seat changes hands until the votes are counted. A poll comes out every week, and events on the trail can move it.")}</li></ul>
     <h3>${t("Election night")}</h3>
     <p>${t("Every game opens on the night of the election you chose: the real results come in seat by seat on a dark map, and you take over your party the month after.")}</p>
+    <h3>${t("Offline play")}</h3>
+    <p>${t("After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.")}</p>
     <h3>${t("Guided tour")}</h3>
     <p>${t("The tour starts by itself the first time you begin a game. Replay it from the menu at any time.")}</p>
     <h3>${t("Animation")}</h3>

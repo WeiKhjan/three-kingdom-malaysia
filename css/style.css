@@ -536,3 +536,6 @@ table.weak td { padding: 4px 6px; }
   .camp-stats { grid-template-columns: repeat(2, 1fr); }
   .poll-row { grid-template-columns: 92px 1fr 30px 34px; }
 }
+/* "a new version is ready" sits above the ordinary toasts and stays until the player acts */
+.toast.update { bottom: 14px; display: flex; align-items: center; gap: 12px; width: max-content; z-index: 61; }
+@media (max-width: 720px) { .toast.update { bottom: auto; top: calc(var(--topbar-h, 56px) + 52px); max-width: calc(100vw - 24px); } }

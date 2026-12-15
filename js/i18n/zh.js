@@ -967,4 +967,9 @@ export default {
   "<b>Ceramah perdana</b>: a big rally in a seat you contest, once a week, that also lifts the neighbouring contests.": "<b>大型讲座会</b>（Ceramah perdana）：每周一次，在你有角逐的议席举办的大型群众大会，也会带动邻近议席的选情。",
   "<b>Balik mengundi</b>: in the final week, buses bring outstation voters home to the close seats.": "<b>回乡投票</b>（Balik mengundi）：最后一周，用巴士载外地选民回到胶着议席投票。",
   "Campaigning is stronger than turun padang, but no seat changes hands until the votes are counted. A poll comes out every week, and events on the trail can move it.": "竞选拉票比平日落区更有力，但在点票之前，没有任何议席会易手。每周都会公布民调，竞选路上的事件也会左右民调。",
+  "A new version of the game is ready.": "游戏新版本已准备好。",
+  "Reload": "重新载入",
+  "Saved for offline play: the game now works without internet.": "已存入本机：现在没有网络也能玩。",
+  "Offline play": "离线游玩",
+  "After your first visit the whole game is kept in the browser, so it opens and plays without internet, every election and every language. On a phone, <b>Add to Home Screen</b> installs it like an app. When a new version comes out, a notice offers to reload.": "第一次打开后，整个游戏就存在浏览器里，之后没有网络也能打开来玩，每一届大选、每一种语言都可以。在手机上选<b>添加到主屏幕</b>，就能像应用程序一样安装。有新版本时，会出现提示让你重新载入。",
 };
