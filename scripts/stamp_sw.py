@@ -7,7 +7,8 @@ files = []
 for root, _, names in os.walk(site):
     for n in names:
         rel = os.path.relpath(os.path.join(root, n), site).replace(os.sep, "/")
-        if rel != "sw.js": files.append(rel)
+        # the share image is for link previews, not for playing
+        if rel not in ("sw.js", "assets/og.jpg"): files.append(rel)
 files.sort()
 h = hashlib.sha1()
 for f in files: h.update(f.encode()); h.update(open(os.path.join(site, f), "rb").read())
