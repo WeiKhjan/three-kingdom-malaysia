@@ -14,7 +14,7 @@ const add = (k, src = k, note = "") => { if (k && !keys.has(k)) keys.set(k, { sr
 const lit = String.raw`("(?:[^"\\]|\\.)*"|` + "`(?:[^`\\\\$]|\\\\.)*`)";
 const call = new RegExp(String.raw`\b(?:t|T|tn|TN|M|N)\(\s*(?:[\w.$|()\s]+,\s*)?` + lit + String.raw`(?:\s*,\s*` + lit + ")?", "g");
 const unq = (s) => (s[0] === '"' ? JSON.parse(s) : s.slice(1, -1).replace(/\\`/g, "`"));
-for (const f of ["js/app.js", "js/ui/help.js", "js/ui/tour.js", "js/game/engine.js"]) {
+for (const f of ["js/app.js", "js/ui/help.js", "js/ui/tour.js", "js/game/engine.js", "js/game/history.js", "js/game/issues.js"]) {
   const src = read(f);
   for (const m of src.matchAll(call)) { add(unq(m[1]), undefined, f); if (m[2] && /\b(?:tn|TN)\($/.test(m[0].slice(0, m[0].indexOf("(") + 1))) add(unq(m[2]), undefined, f); }
   // conditional keys: M(cond ? "a" : "b", ...)

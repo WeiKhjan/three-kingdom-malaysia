@@ -218,6 +218,39 @@ Mix the communities of a seat in one force and it earns the **muhibbah** bonus.
 
 The game has a built-in almanac (the `?` button) with the full rules and unit tables.
 
+## History mode and the issue of the day
+
+A new game asks one more question: **As it happened** (史实) or **Free play** (虚构).
+
+In *As it happened*:
+
+- **Real turning points arrive when their conditions hold in your game.** There are 36 of them, from Merdeka
+  to the 2023 state elections: the MCA crisis of 1959, 13 May, the Barisan Nasional, the Kelantan emergency,
+  Team A against Team B, Semangat 46, Reformasi, the Barisan Alternatif, Pakatan Rakyat, the Perak crisis,
+  Bersatu, Muafakat Nasional, the Sheraton Move, the anti-hopping law and more. Each card shows what really
+  happened, the conditions that are true in your game, and what it changes. The Sheraton Move, for example,
+  needs Bersatu leading the government with PKR beside it, no date fixed for the handover, Azmin Ali sitting
+  for PKR, and a majority available with UMNO and PAS. Fix the date, or make peace with Azmin, and it never
+  comes. When the party that decides is yours, you choose; one choice is always the course history took.
+  The History tab at party HQ lists what has happened, what was averted and what is still ahead.
+- **Flags travel only as far as they really do.** Each party has ground it can and cannot win: PAS fights at
+  a discount in Chinese-majority city seats and its support there has a ceiling, the DAP likewise in the
+  Malay countryside. The seat panel and the campaign preview show the ground as home, fair, hard or hostile.
+- **People remember.** Family ties, mentors, allies and rivals (js/game/relations.js, dated, so Mahathir and
+  Anwar are mentor and protégé in 1990, rivals in 2000 and allies in 2018) move MPs' loyalty, the odds of
+  wooing a defector and how a pact proposal is received.
+
+*Free play* switches all three off: no script, no old loyalties, any party can win anywhere.
+
+In both modes an **issue of the day** comes up every few months, 47 in all, each tied to its era: citizenship
+in the 1950s, the national language, the New Economic Policy, hudud, the UEC, fuel subsidies, the GST, ICERD,
+Jawi in the textbook, lottery shops. You pick one of three stands or say nothing. A stand moves support among
+the voters it speaks to (by community, by city, town or countryside) wherever your party has a following, and
+may cost or earn influence, funds and your partners' goodwill. Saying nothing costs a little everywhere.
+The other parties take their own stands, and you see whom each one sided with.
+
+The events and their rules are in js/game/history.js; the issues are in js/game/issues.js.
+
 ## What is real and what is not
 
 | Real | Estimated | Invented |
@@ -249,6 +282,8 @@ Plays every scenario for ten years with all parties under computer control and c
 game state stays consistent. `node tests/sim.mjs GE-12 240` plays one scenario for 240 months,
 and `RULES=classic node tests/sim.mjs` uses the Three Kingdoms rules. `node tests/campaign.mjs`
 plays four scenarios to their first campaign and checks nomination day, rallies, buses and the vote.
+`node tests/history.mjs` plays every scenario in history mode and prints the events that fired;
+`PLAYER=BERSATU ASK=alt node tests/history.mjs GE-14 60` takes the road history did not.
 
 ## Credits and licences
 

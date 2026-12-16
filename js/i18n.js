@@ -63,6 +63,7 @@ function val(x) {
   if ("u" in x) return unitName(x.u, x.w, x.y).main;
   if ("dev" in x) return devName(x.dev).main;
   if ("pm" in x) return tk(`${x.pm}.pm`, x.f);
+  if ("person" in x) return x.f;
   return String(x);
 }
 

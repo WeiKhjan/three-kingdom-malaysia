@@ -8,6 +8,8 @@ import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
 import { Stage } from "./render/stage.js";
 import { EventScene } from "./render/scene.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
+import { EVENT, TERRAIN_NAME, BOND_NAME, bondsOf } from "./game/history.js";
+import { ISSUE } from "./game/issues.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
 import { Tour } from "./ui/tour.js";
@@ -30,7 +32,7 @@ let avatarSVG = (p, o = {}) => {
 };
 let logoFiles = new Set();
 
-const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, rules: "real", preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
+const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, rules: "real", gmode: "history", preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
 window.__app = app;
 
 // ------------------------------------------------------------------ small render helpers
@@ -244,6 +246,9 @@ function showScenarios() {
 const rulesNote = (r = app.rules) => (r === "real"
   ? T("Seats change hands only at elections and by-elections, or when an MP crosses the floor. Turun padang wins you support for polling day.")
   : T("A seat falls at once when turun padang leaves you {n} points ahead, as a province falls to an army.", { n: R.FLIP_MARGIN }));
+const gmodeNote = (m = app.gmode) => (m === "history"
+  ? T("Real events arrive when their conditions are met, politicians keep their real loyalties and rivalries, and a party's flag travels only as far as it really does: PAS struggles in the cities, the DAP in the kampung.")
+  : T("No scripted history, no old loyalties, and any party can win anywhere."));
 function difficultyOf(g, p) {
   const n = g.seatsOf(p).length, total = g.codes.length;
   const fed = g.s.federal.lead === p || g.s.federal.partners.includes(p);
@@ -266,6 +271,8 @@ async function showParties(id) {
       <span class="muted">${sc.demoEstimated ? T("Community figures for this era are estimates.") : esc(T(sc.demoSource))}</span></div>
     <div class="setup-opts"><span class="kicker">${T("Rules")}</span><div class="seg">${[["real", N("Realistic")], ["classic", N("Three Kingdoms")]].map(([k, n]) => `<button data-act="rules" data-r="${k}" aria-pressed="${app.rules === k}">${T(n)}</button>`).join("")}</div>
       <span class="muted" id="rules-note">${rulesNote()}</span></div>
+    <div class="setup-opts"><span class="kicker">${T("History")}</span><div class="seg">${[["history", N("As it happened")], ["free", N("Free play")]].map(([k, n]) => `<button data-act="gmode" data-r="${k}" aria-pressed="${app.gmode === k}">${T(n)}</button>`).join("")}</div>
+      <span class="muted" id="gmode-note">${gmodeNote()}</span></div>
     <div class="party-grid">${parties.map(([p, m]) => {
       const ld = g.leaderOf(p), mp = ld.i, per = g.person(mp), d = difficultyOf(g, p);
       const bloc = g.blocOf(p), states = Object.entries(g.s.stateGov).filter(([, x]) => x.lead === p).map(([s]) => s);
@@ -320,7 +327,7 @@ async function historicNight(g, sc) {
 async function startGame(id, party) {
   const sc = await loadScenario(id), map = await loadMap(sc.delim);
   setNames(sc);
-  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, rules: app.rules, seed: (Date.now() % 2147483647) | 0 });
+  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, rules: app.rules, mode: app.gmode, seed: (Date.now() % 2147483647) | 0 });
   enterGame(map);
   const g = app.game, night = await historicNight(g, sc);
   // polling day: the map goes dark, and the count fills it in seat by seat
@@ -572,11 +579,11 @@ function renderSeat() {
   el.innerHTML = `<div class="ip-head"><button class="sheet-grip" data-act="sheet" aria-label="${T("Make the panel taller or shorter")}"></button><button class="icon-btn close" data-act="deselect" aria-label="${T("Close")}">✕</button>
       <div class="kicker">${T("Parliament")} · ${c} · ${esc(stateName(seat.state))}</div><h2>${esc(seat.name)}</h2>
       <div class="ip-sub">${ptag(st.owner, 18)} · ${own ? T("your seat") : ally ? T("ally") : T("rival")}</div>
-      <div class="ip-chips">${g.s.prk?.c === c ? `<span class="chip prk">${T("By-election: {date}", { date: esc(dl(g, g.s.prk.turn)) })}</span>` : ""}<span class="chip culaan-${sd.shade}" title="${T("Culaan: how the seat stands for your side today")}">${T(SHADE_NAME[sd.shade])}</span><span class="chip" title="${T("Parties polling above one-eighth of the vote here")}">${corners}</span><span class="chip">${T(R.CLS_NAME[seat.cls])}</span>${seat.tags.map((tg) => `<span class="chip" title="${esc(T(R.TAG_INFO[tg]?.note || ""))}">${esc(T(R.TAG_INFO[tg]?.name || tg))}</span>`).join("")}</div></div>
+      <div class="ip-chips">${g.hist() && !own ? `<span class="chip terrain-${g.terrain(me, c).grade}" title="${T("How well your party's flag travels among the voters of this seat")}">${T(TERRAIN_NAME[g.terrain(me, c).grade])}</span>` : ""}${g.s.prk?.c === c ? `<span class="chip prk">${T("By-election: {date}", { date: esc(dl(g, g.s.prk.turn)) })}</span>` : ""}<span class="chip culaan-${sd.shade}" title="${T("Culaan: how the seat stands for your side today")}">${T(SHADE_NAME[sd.shade])}</span><span class="chip" title="${T("Parties polling above one-eighth of the vote here")}">${corners}</span><span class="chip">${T(R.CLS_NAME[seat.cls])}</span>${seat.tags.map((tg) => `<span class="chip" title="${esc(T(R.TAG_INFO[tg]?.note || ""))}">${esc(T(R.TAG_INFO[tg]?.name || tg))}</span>`).join("")}</div></div>
     <div class="ip-body">
       <div class="mp-card">${avatar(g, st.mp, st.owner, 76)}<div class="who"><div class="kicker">${T("Member of Parliament")}</div><div class="name">${esc(mp.ballot)}</div>
         <div class="muted" style="font-size:12px">${mp.fictional ? T("Fictional candidate") : esc(mp.name)}${g.ageNow(mp) ? ` · ${g.ageNow(mp)}` : ""}${mp.wins ? ` · ${TN(mp.wins, "1 earlier term", "{n} earlier terms")}` : ""}</div>
-        ${statRow(T(STAT.kar), ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow(T(STAT.tad), ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow(T(STAT.str), ms.str, T("Strategi: fewer losses in the field"))}${statRow(T(STAT.set), Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}</div></div>
+        ${statRow(T(STAT.kar), ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow(T(STAT.tad), ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow(T(STAT.str), ms.str, T("Strategi: fewer losses in the field"))}${statRow(T(STAT.set), Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}${bondsHTML(g, mp)}</div></div>
       <div class="ip-actions">${actions}</div>
       <div class="section">${T("Support")}</div>
       ${sups.map(([p, v]) => `<div class="sup-row"><span class="party-tag">${logo(p, 16)}${esc(pname(p))}</span><div class="bar"><i style="width:${Math.min(100, v * 1.4)}%;background:${partyColor(p)}"></i></div><b class="num">${pct(v)}</b></div>`).join("")}
@@ -656,6 +663,7 @@ function openCampaign(from, to, ids) {
       ${aidLine(g, pv.aidA.groups, me)}${aidLine(g, pv.aidD.groups, dst.owner)}
       <div class="kv"><span>${T("Expected swing if you win")}</span><b class="num">${T("{x} pts", { x: `+${pv.swing.toFixed(1)}` })}</b></div>
       <div class="kv"><span>${T("Your position in the seat now")}</span><b class="num">${T("{x} pts vs {party}", { x: `${lead >= 0 ? "+" : ""}${lead.toFixed(1)}`, party: esc(pname(dst.owner)) })}</b></div>
+      ${g.hist() && pv.terrain.grade > 0 ? `<div class="kv"><span>${T("Ground")}</span><b class="terrain-${pv.terrain.grade}">${T(TERRAIN_NAME[pv.terrain.grade])} · ${T("your units fight at {x}%", { x: Math.round(pv.terrain.mult * 100) })}</b></div>` : ""}
       ${g.s.rules === "real" || g.s.camp ? `<div class="kv"><span>${T("If you win")}</span><b>${T("support shifts now; the seat is decided at the ballot box")}</b></div>`
         : `<div class="kv"><span>${T("Seat falls if you lead by")}</span><b class="num">${T("{x} pts", { x: R.FLIP_MARGIN })} ${pv.ratio > 0.5 && after >= R.FLIP_MARGIN ? `<span class="good">· ${T("within reach")}</span>` : ""}</b></div>`}
       <div class="kv"><span>${T("Muhibbah bonus")}</span><b>${mb ? `<span class="good">${T("+{n}% (every large community covered)", { n: Math.round(mb * 100) })}</span>` : `<span class="muted">${T("none")}</span>`}</b></div>
@@ -711,12 +719,20 @@ function battleHTML(g, b, title) {
     ${b.flipped ? `<div class="kv"><span>${T("How")}</span><b>${b.how === "defect" ? T("{name} crosses the floor", { name: esc(g.person(b.newMp).ballot) }) : T("By-election: {name} is the new MP", { name: esc(g.person(b.newMp).ballot) })}</b></div>` : ""}
     <div class="kv"><span>${T("Losses")}</span><b class="num">${T("attackers −{a} · defenders −{b} strength", { a: Math.round(b.lossA), b: Math.round(b.lossD) })}</b></div>`;
 }
+// history mode: the real ties between this politician and others who are in the game
+function bondsHTML(g, mp) {
+  if (!g.hist() || !mp?.id) return "";
+  const rows = bondsOf(mp.id, g.year()).map((b) => ({ ...b, i: g.pidx(b.id) })).filter((b) => b.i >= 0).slice(0, 4);
+  if (!rows.length) return "";
+  return `<div class="bonds">${rows.map((b) => `<span class="bond ${b.kind}" title="${esc(b.note)}">${T(BOND_NAME[b.kind])}: ${esc(g.person(b.i).name)}</span>`).join("")}</div>`;
+}
 function partyModal(tab = "overview") {
   const g = app.game, me = g.s.player, inc = g.income(me), counts = g.seatCounts();
   const bloc = g.blocOf(me);
-  const tabs = [["overview", N("Overview")], ["divisions", N("Divisions")], ["strategy", N("Manifesto & government")], ["parliament", N("Parliament & pacts")], ["mps", N("Your MPs")]];
+  const tabs = [["overview", N("Overview")], ["divisions", N("Divisions")], ["strategy", N("Manifesto & government")], ["parliament", N("Parliament & pacts")], ["mps", N("Your MPs")], ["history", N("History")]];
   let body = "";
-  if (tab === "overview") {
+  if (tab === "history") body = historyTab(g);
+  else if (tab === "overview") {
     const states = Object.entries(g.s.stateGov).map(([s, x]) => `<tr><td>${esc(stateName(s))}</td><td>${ptag(x.lead, 16)}</td><td class="muted">${x.partners.map((q) => esc(pname(q))).join(", ")}</td><td class="r">${g.stateSeats[s].filter((c) => g.st(c).owner === me).length} / ${g.stateSeats[s].length}</td></tr>`).join("");
     const ld = g.leaderOf(me);
     body = `${ld ? `<div class="leader" style="margin-bottom:10px">${avatar(g, ld.i, me, 46)}<span><b>${esc(g.person(ld.i).ballot)}</b><br><span class="muted">${esc(T(ld.title))} · ${ld.seat ? esc(g.seat(ld.seat).name) : T("not in Parliament")}</span></span></div>` : ""}
@@ -1237,10 +1253,85 @@ async function endWeek() {
   if (r.battles.some((b) => b.to) && (!bt || bt.skipped || bt.shown < bt.total)) modal(battleSummaryHTML(g, r.battles), { wide: true, onClose: () => setTimeout(week, 0) });
   else week();
 }
+// ------------------------------------------------------------ history mode and the issue of the day
+const ymLabel = ([y, m]) => dateLabel(m - 1, y);
+const needsHTML = (needs) => `<ul class="needs">${needs.map(([label, ok]) => `<li class="${ok ? "ok" : "no"}"><i>${ok ? "✓" : "✗"}</i>${esc(say(label))}</li>`).join("")}</ul>`;
+function historyCard(g, h, next) {
+  const e = EVENT[h.id]; if (!e) return next?.();
+  const averted = h.out === "averted";
+  if (!averted) sound.play("stamp");
+  modal(`<div class="modal-head hist-head"><div><div class="kicker">${T("History")} · ${esc(ymLabel(e.at))}</div><h2>${esc(T(e.title))}</h2></div></div>
+    <div class="modal-body help"><div class="hist-paper"><span class="kicker">${T("What happened")}</span><p>${esc(T(e.history))}</p></div>
+      <div class="section">${averted ? T("In your game: history turns another way") : T("In your game")}</div>
+      <p class="${averted ? "hist-alt" : ""}">${esc(say(h.text))}</p>
+      ${h.before && h.after && h.before.lead !== h.after.lead ? `<p class="result-line">${T("{party} now leads the federal government.", { party: esc(pname(h.after.lead)) })}</p>` : ""}
+      ${(h.parties || []).length ? `<div class="hist-parties">${h.parties.filter((p) => g.s.parties[p]).map((p) => `<span>${ptag(p, 18)} <b class="num">${h.after?.counts[p] || 0}</b>${h.before && (h.before.counts[p] || 0) !== (h.after.counts[p] || 0) ? ` <small class="${(h.after.counts[p] || 0) > (h.before.counts[p] || 0) ? "up" : "down"}">${(h.after.counts[p] || 0) > (h.before.counts[p] || 0) ? "+" : ""}${(h.after.counts[p] || 0) - (h.before.counts[p] || 0)}</small>` : ""}</span>`).join("")}</div>` : ""}</div>
+    <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`, { wide: true, onClose: next });
+}
+function decisionCard(g, id, next) {
+  const e = EVENT[id]; if (!e || g.s.pending?.id !== id) return next?.();
+  app.afterCard = next;
+  const list = g.eventChoices(e);
+  modal(`<div class="modal-head hist-head"><div><div class="kicker">${T("History")} · ${esc(ymLabel(e.at))} · ${T("Your decision")}</div><h2>${esc(T(e.title))}</h2></div></div>
+    <div class="modal-body help"><div class="hist-paper"><span class="kicker">${T("What happened")}</span><p>${esc(T(e.history))}</p></div>
+      <div class="section">${T("Why it is happening now")}</div>${needsHTML(e.needs(g))}
+      <div class="section">${T("What will you do?")}</div>
+      <div class="choices">${list.map((c) => `<button class="choice${c.hist ? " hist" : ""}" data-act="decide" data-c="${c.id}"><b>${esc(T(c.label))}</b><span>${esc(T(c.note))}</span></button>`).join("")}</div>
+      <p class="note">${T("Leave it unanswered and history takes its course next month.")}</p></div>`, { wide: true, onClose: next });
+}
+const ARROW = (v) => (v >= 2 ? "▲▲" : v > 0 ? "▲" : v <= -2 ? "▼▼" : "▼");
+function reactions(eff) {
+  const rows = [["m", N("Malay voters")], ["c", N("Chinese voters")], ["i", N("Indian voters")], ["oa", N("Orang Asli voters")], ["urban", N("The cities")], ["semi", N("The towns")], ["rural", N("The countryside")], ["all", N("Everyone")], ["base", N("Your own community")], ["rest", N("Other communities")]];
+  const out = rows.filter(([k]) => eff[k]).map(([k, n]) => `<span class="${eff[k] > 0 ? "up" : "down"}">${T(n)} ${ARROW(k === "oa" ? eff[k] / 3 : eff[k])}</span>`);
+  for (const [t, v] of Object.entries(eff.tag || {})) out.push(`<span class="${v > 0 ? "up" : "down"}">${T(R.TAG_INFO[t]?.name || t)} ${ARROW(v)}</span>`);
+  for (const [st, v] of Object.entries(eff.st || {})) out.push(`<span class="${v > 0 ? "up" : "down"}">${esc(stateName(st))} ${ARROW(v)}</span>`);
+  if (eff.inf) out.push(`<span class="${eff.inf > 0 ? "up" : "down"}">${T("Influence")} ${eff.inf > 0 ? "+" : "−"}${Math.abs(eff.inf)}</span>`);
+  if (eff.funds && app.game.governs(app.game.s.player)) out.push(`<span class="${eff.funds > 0 ? "up" : "down"}">${T("Funds")} ${eff.funds > 0 ? "+" : "−"}RM${Math.abs(eff.funds)}k</span>`);
+  return out.join("");
+}
+function issueCard(g, next) {
+  const cur = g.s.issue, q = cur && ISSUE[cur.id]; if (!q) return next?.();
+  app.afterCard = next;
+  const by = {}; for (const [p, c] of cur.others || []) (by[c] ||= []).push(p);
+  sound.play("note");
+  modal(`<div class="modal-head issue-head"><div><div class="kicker">${T("Issue of the day")} · ${esc(dl(g))}</div><h2>${esc(T(q.title))}</h2></div></div>
+    <div class="modal-body help"><p class="issue-text">${esc(T(q.text))}</p>
+      <div class="section">${T("Where does {party} stand?", { party: esc(pname(g.s.player)) })}</div>
+      <div class="choices">${q.choices.map((c) => `<button class="choice" data-act="stance" data-c="${c.id}"><b>${esc(T(c.label))}</b><span class="react">${reactions(c.eff)}</span>${by[c.id] ? `<span class="with">${by[c.id].map((p) => ptag(p, 15)).join(" ")}</span>` : ""}</button>`).join("")}
+        <button class="choice silent" data-act="stance" data-c=""><b>${T("Say nothing")}</b><span class="react"><span class="down">${T("Everyone")} ▼</span><span class="down">${T("Influence")} −6</span></span></button></div>
+      <p class="note">${T("A stand moves voters wherever your party has a following, and your partners notice whom you court. The other parties have already spoken.")}</p></div>`, { wide: true, onClose: next });
+}
+function stanceResult(g, r, next) {
+  const q = ISSUE[r.id]; if (!q) return next?.();
+  const ch = q.choices.find((c) => c.id === r.choice);
+  modal(`<div class="modal-head issue-head"><div><div class="kicker">${T("Issue of the day")}</div><h2>${esc(T(q.title))}</h2></div></div>
+    <div class="modal-body help"><p class="issue-text">${ch ? `“${esc(T(ch.label))}”` : T("You said nothing, and pleased nobody.")}</p>
+      <div class="kv"><span>${T("Support rose")}</span><b class="num up">${TN(r.up, "in 1 seat", "in {n} seats")}</b></div>
+      <div class="kv"><span>${T("Support fell")}</span><b class="num down">${TN(r.down, "in 1 seat", "in {n} seats")}</b></div>
+      ${r.gw.length ? `<div class="kv"><span>${T("Partners")}</span><b>${r.gw.map(([p, d]) => `${esc(pname(p))} <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</span>`).join(" · ")}</b></div>` : ""}</div>
+    <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`, { onClose: next });
+}
+function openDecision() {
+  const g = app.game; if (!g) return;
+  const done = () => refresh();
+  if (g.s.pending) decisionCard(g, g.s.pending.id, done); else if (g.s.issue) issueCard(g, done);
+}
+function historyTab(g) {
+  if (!g.hist()) return `<p class="note">${T("This game is free play: no scripted history. Start a new game with 'As it happened' to play through the real events.")}</p>`;
+  const rows = g.historyStatus();
+  const OUT = { fired: N("Happened"), averted: N("Averted"), lapsed: N("Never came to pass") };
+  return `<p class="note">${T("Real turning points arrive when the conditions that produced them hold in your game. Change the conditions and you change history.")}</p>
+    ${rows.map((x) => `<div class="hist-row ${x.done ? x.done.out : x.due ? "due" : "soon"}"><div class="hist-when">${esc(ymLabel(x.at))}</div><div><b>${esc(T(x.title))}</b>
+      ${x.done ? `<span class="chip">${T(OUT[x.done.out] || "Happened")}</span>` : x.pending ? `<button class="btn small gold" data-act="open-decision">${T("Decide")}</button>` : ""}
+      <div class="muted">${esc(T(x.history))}</div>${!x.done && x.needs ? needsHTML(x.needs) : ""}</div></div>`).join("") || `<p class="muted">${T("No more recorded events lie ahead in this era.")}</p>`}`;
+}
+
 async function endMonth() {
   const g = app.game;
   if (!g || modal.open || app.busy) return;
   if (g.s.camp && g.s.camp.week < R.CAMPAIGN.weeks) return endWeek();
+  if ((g.s.pending || g.s.issue) && !app.asked) { app.asked = true; return openDecision(); }      // one reminder; unanswered, history takes its course
+  app.asked = false;
   leaveTargeting();
   const me = g.s.player, v = app.view;
   if (animOn()) v.holdAll();
@@ -1272,6 +1363,9 @@ async function endMonth() {
       ${flips.length ? `<div class="section">${T("Elsewhere")}</div><div class="note">${flips.map((b) => T("{seat} falls to {party}", { seat: esc(g.seat(b.to).name), party: esc(pname(b.attacker)) })).join(" · ")}</div>` : ""}</div>
       <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`);
   }
+  for (const h of r.history || []) queue.push({ fn: (next) => (h.pending ? decisionCard(g, h.id, next) : historyCard(g, h, next)) });
+  if (r.stances?.missed) queue.push({ fn: (next) => stanceResult(g, r.stances.missed, next) });
+  if (r.stances?.id) queue.push({ fn: (next) => issueCard(g, next) });
   if (r.fall) {
     const f = r.fall;
     queue.push(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))} · Dewan Rakyat</div><h2>${f.reshuffle ? T("The government is rebuilt") : T("The government falls")}</h2></div></div><div class="modal-body help" style="text-align:center">
@@ -1293,7 +1387,7 @@ async function endMonth() {
       <p class="muted">${T("Victory in {y} years and {m} months. You may keep playing.", { y: Math.floor(g.s.turn / 12), m: g.s.turn % 12 })}</p></div><div class="modal-foot"><button class="btn gold" data-act="close">${T("Carry on governing")}</button></div>`);
   }
   if (g.s.lost) queue.push(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Wiped out")}</h2></div></div><div class="modal-body help"><p>${T("{party} no longer holds a single seat. The party fades into the footnotes of history.", { party: esc(pname(me)) })}</p></div><div class="modal-foot"><button class="btn gold" data-act="title">${T("Back to the title")}</button></div>`);
-  const next = () => { const h = queue.shift(); if (!h) { refresh(); if (r.divisions) divisionToast(r.divisions); return; } if (h.election) electionNight(g, h.election, next); else if (h.nomination) nominationDay(g, next); else modal(h, { wide: true, onClose: next }); };
+  const next = () => { const h = queue.shift(); if (!h) { refresh(); if (r.divisions) divisionToast(r.divisions); return; } if (h.fn) h.fn(next); else if (h.election) electionNight(g, h.election, next); else if (h.nomination) nominationDay(g, next); else modal(h, { wide: true, onClose: next }); };
   if (app.sel && !g.st(app.sel)) app.sel = null;
   refresh(); next();
 }
@@ -1547,6 +1641,10 @@ const acts = {
   "propose-pact": (d) => { const r = app.game.proposePact(app.game.s.player, d.party); toast(say(r.msg), !r.ok || !r.success); save(); refresh(); partyModal("parliament"); },
   "break-pact": (d) => { const r = app.game.breakPact(app.game.s.player, d.party); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("parliament"); },
   jelajah: () => { const r = app.game.jelajah(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("parliament"); },
+  gmode: (d) => { app.gmode = d.r; document.querySelectorAll('[data-act="gmode"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === d.r)); const n = $("#gmode-note"); if (n) n.textContent = gmodeNote(); },
+  decide: (d) => { const g = app.game, next = app.afterCard; const r = g.decide(d.c); save(); refresh(); if (r) historyCard(g, r, next); else { closeModal(); } },
+  stance: (d) => { const g = app.game, next = app.afterCard, id = g.s.issue?.id; const r = g.takeStance(d.c || null); save(); refresh(); if (r) stanceResult(g, r, next); else closeModal(); },
+  "open-decision": () => openDecision(),
   rules: (d) => { app.rules = d.r; document.querySelectorAll('[data-act="rules"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === d.r)); const n = $("#rules-note"); if (n) n.textContent = rulesNote(); },
   order: (d) => { const g = app.game; g.setOrder(g.s.player, d.state, d.id); save(); refresh(); partyModal("divisions"); },
   "jelajah-negeri": (d) => { const g = app.game, r = g.jelajahNegeri(g.s.player, d.state); if (report(r)) for (const c of g.stateSeats[d.state]) if (g.st(c).sup[g.s.player] >= 2) seatFx(c, "📣", "#9be29b"); },
