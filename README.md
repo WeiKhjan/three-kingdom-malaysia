@@ -251,6 +251,11 @@ The other parties take their own stands, and you see whom each one sided with.
 
 The events and their rules are in js/game/history.js; the issues are in js/game/issues.js.
 
+Every real politician has a **biography card** (列传), opened from the MP card: the real record of the general
+elections they stood in (data/careers.json, built by scripts/build_careers.py from the sixteen scenarios), the
+parties they led, their documented ties, and, for the better-known figures, a short written biography in four
+languages with a link to Wikipedia (data/bios.json).
+
 ## What is real and what is not
 
 | Real | Estimated | Invented |

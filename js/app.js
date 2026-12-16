@@ -9,6 +9,7 @@ import { Stage } from "./render/stage.js";
 import { EventScene } from "./render/scene.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { EVENT, TERRAIN_NAME, BOND_NAME, bondsOf } from "./game/history.js";
+import { REL } from "./game/relations.js";
 import { ISSUE } from "./game/issues.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
@@ -583,7 +584,7 @@ function renderSeat() {
     <div class="ip-body">
       <div class="mp-card">${avatar(g, st.mp, st.owner, 76)}<div class="who"><div class="kicker">${T("Member of Parliament")}</div><div class="name">${esc(mp.ballot)}</div>
         <div class="muted" style="font-size:12px">${mp.fictional ? T("Fictional candidate") : esc(mp.name)}${g.ageNow(mp) ? ` · ${g.ageNow(mp)}` : ""}${mp.wins ? ` · ${TN(mp.wins, "1 earlier term", "{n} earlier terms")}` : ""}</div>
-        ${statRow(T(STAT.kar), ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow(T(STAT.tad), ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow(T(STAT.str), ms.str, T("Strategi: fewer losses in the field"))}${statRow(T(STAT.set), Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}${bondsHTML(g, mp)}</div></div>
+        ${statRow(T(STAT.kar), ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow(T(STAT.tad), ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow(T(STAT.str), ms.str, T("Strategi: fewer losses in the field"))}${statRow(T(STAT.set), Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}${bondsHTML(g, mp)}${mp.fictional || !mp.id ? "" : `<button class="btn small bio-btn" data-act="bio" data-i="${st.mp}">${T("Biography")}</button>`}</div></div>
       <div class="ip-actions">${actions}</div>
       <div class="section">${T("Support")}</div>
       ${sups.map(([p, v]) => `<div class="sup-row"><span class="party-tag">${logo(p, 16)}${esc(pname(p))}</span><div class="bar"><i style="width:${Math.min(100, v * 1.4)}%;background:${partyColor(p)}"></i></div><b class="num">${pct(v)}</b></div>`).join("")}
@@ -725,6 +726,32 @@ function bondsHTML(g, mp) {
   const rows = bondsOf(mp.id, g.year()).map((b) => ({ ...b, i: g.pidx(b.id) })).filter((b) => b.i >= 0).slice(0, 4);
   if (!rows.length) return "";
   return `<div class="bonds">${rows.map((b) => `<span class="bond ${b.kind}" title="${esc(b.note)}">${T(BOND_NAME[b.kind])}: ${esc(g.person(b.i).name)}</span>`).join("")}</div>`;
+}
+// 列传: the written biography where one has been researched, and always the real election record.
+async function bioModal(i) {
+  const g = app.game, per = g.person(+i); if (!per || !per.id) return;
+  const [car, bios] = await Promise.all([loadJSON("data/careers.json").catch(() => null), loadJSON("data/bios.json").catch(() => ({}))]);
+  const b = (bios || {})[per.id] || {}, L = getLang();
+  const runs = car?.runs[per.id] || [], lead = car?.lead[per.id] || [];
+  const local = L === "zh" ? b.zh : L === "ta" ? b.ta : null;
+  const born = b.born || (per.age != null ? g.sc.year - per.age : null);
+  const life = b.died ? `${b.born || "?"} – ${b.died}` : born ? (b.born ? T("born {year}", { year: born }) : T("born about {year}", { year: born })) : "";
+  const text = b.bio ? (b.bio[L] || b.bio.en) : "";
+  const won = runs.filter((r) => r[5]).length;
+  const ledBy = {}; for (const [y, p] of lead) (ledBy[p] ||= []).push(y);
+  const ties = REL.filter((r) => r[0] === per.id || r[1] === per.id).map((r) => { const o = r[0] === per.id ? r[1] : r[0], oi = g.pidx(o); const nm = oi >= 0 ? g.person(oi).ballot : car?.names?.[o]; return nm ? `<span class="bond ${r[2]}">${T(BOND_NAME[r[2]])}: ${esc(nm)}${r[4] ? ` <span class="muted">${r[4]}–${r[5] || ""}</span>` : ""}</span>` : ""; }).join("");
+  modal(`<div class="modal-head"><div><div class="kicker">${T("Biography")}${life ? ` · ${esc(life)}` : ""}</div><h2>${esc(per.ballot)}${local ? ` <span class="bio-local">${esc(local)}</span>` : ""}</h2></div><button class="icon-btn close" data-act="close" aria-label="${T("Close")}">✕</button></div>
+    <div class="modal-body bio">
+      <div class="bio-top">${avatar(g, per.idx, runs.length ? runs[runs.length - 1][3] : "BEBAS", 84)}<div><div class="muted">${esc(per.name)}</div>
+        ${text ? `<p class="bio-text">${esc(text)}</p>` : `<p class="muted">${T("No written biography yet. The record below comes from the election results.")}</p>`}
+        ${b.wiki ? `<a class="bio-link" href="https://en.wikipedia.org/wiki/${encodeURIComponent(b.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">${T("Read more on Wikipedia")} ↗</a>` : ""}</div></div>
+      ${ties ? `<div class="section">${T("Family, allies and rivals")}</div><div class="bonds">${ties}</div>` : ""}
+      ${Object.keys(ledBy).length ? `<div class="section">${T("Party leader")}</div><div class="bio-led">${Object.entries(ledBy).map(([p, ys]) => `<span class="party-tag">${logo(p, 16)}${esc(pname(p))} <span class="muted">${ys.join(", ")}</span></span>`).join("")}</div>` : ""}
+      <div class="section">${T("Election record")}</div>
+      <div class="kv"><span>${T("General elections contested")}</span><b class="num">${runs.length}</b></div><div class="kv"><span>${T("Won")}</span><b class="num">${won}</b></div>
+      ${runs.map((r) => `<div class="bio-run ${r[5] ? "won" : ""}"><b class="num">${r[0]}</b>${logo(r[3], 18)}<span class="nm">${esc(car.seats[r[1]])} <span class="muted">${esc(stateName(car.states[r[2]]))} · ${esc(pname(r[3]))}</span></span><span class="num">${r[4] >= 100 ? T("unopposed") : r[4] + "%"}</span><span class="res">${r[5] ? "✓" : "✗"}</span></div>`).join("")}
+      <p class="note">${T("General elections for Parliament only; by-elections and state seats are not in the data. This is the real record: your game may turn out differently.")}</p>
+    </div>`);
 }
 function partyModal(tab = "overview") {
   const g = app.game, me = g.s.player, inc = g.income(me), counts = g.seatCounts();
@@ -1645,6 +1672,7 @@ const acts = {
   decide: (d) => { const g = app.game, next = app.afterCard; const r = g.decide(d.c); save(); refresh(); if (r) historyCard(g, r, next); else { closeModal(); } },
   stance: (d) => { const g = app.game, next = app.afterCard, id = g.s.issue?.id; const r = g.takeStance(d.c || null); save(); refresh(); if (r) stanceResult(g, r, next); else closeModal(); },
   "open-decision": () => openDecision(),
+  bio: (d) => bioModal(d.i),
   rules: (d) => { app.rules = d.r; document.querySelectorAll('[data-act="rules"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === d.r)); const n = $("#rules-note"); if (n) n.textContent = rulesNote(); },
   order: (d) => { const g = app.game; g.setOrder(g.s.player, d.state, d.id); save(); refresh(); partyModal("divisions"); },
   "jelajah-negeri": (d) => { const g = app.game, r = g.jelajahNegeri(g.s.player, d.state); if (report(r)) for (const c of g.stateSeats[d.state]) if (g.st(c).sup[g.s.player] >= 2) seatFx(c, "📣", "#9be29b"); },
