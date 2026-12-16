@@ -1,3 +1,45 @@
+6ZMJF	VCYZ9	kin	S. P. Seenivasagam	elder brother; co-founder of the PPP and his successor as party president
+17NS4	B9H3E	kin	Hussein Onn	son; third Prime Minister of Malaysia
+17NS4	HWAMS	kin	Hishammuddin Hussein	grandson
+17NS4	MRFRN	rival	Tunku Abdul Rahman	succeeded him as UMNO president in 1951; Onn's Parti Negara opposed the Tunku's Alliance in 1955 and 1959
+6W6HV	BBXZ3	ally	Ahmad Boestamam	fellow leader of the Parti Kebangsaan Melayu Malaya in the 1940s
+DV0Q1	MRFRN	ally	Tunku Abdul Rahman	close associate of the Tunku in the Alliance leadership
+DV0Q1	MG6TF	rival	V. Manickavasagam	his deputy, who replaced him as MIC president in 1973 after a party leadership dispute
+5T56W	B9H3E	kin	Hussein Onn	brother-in-law, his deputy and successor as Prime Minister
+5T56W	MRFRN	mentor	Tunku Abdul Rahman	served as the Tunku's deputy from 1957 and succeeded him in 1970
+5T56W	KGXG0	ally	Ismail Abdul Rahman	his Deputy Prime Minister, 1970-1973
+KGXG0	XSZPV	kin	Suleiman Abdul Rahman	brother; UMNO minister
+KGXG0	5T56W	ally	Abdul Razak Hussein	served as Razak's Deputy Prime Minister, 1970-1973
+CMVBA	5T56W	ally	Abdul Razak Hussein	his deputy from 1957 and successor as Prime Minister in 1970
+CMVBA	17NS4	rival	Onn Jaafar	succeeded Onn as UMNO president in 1951 and faced his Parti Negara in 1955 and 1959
+MMAV7	17NS4	rival	Onn Jaafar	lost Kuala Trengganu Selatan to Onn in 1959
+QYJWW	BBXZ3	ally	Ahmad Boestamam	partner in the Socialist Front, of which Boestamam's Parti Rakyat was the other main party
+SHFFP	CPJGD	ally	Goh Hock Guan	succeeded him as DAP secretary-general and as MP for Bungsar
+5SF6R	MRFRN	ally	Tunku Abdul Rahman	long-serving minister in the Tunku's cabinets
+VCYZ9	6ZMJF	kin	D. R. Seenivasagam	younger brother; PPP co-founder whom he succeeded as party president in 1969
+VCYZ9	ZX1HC	rival	Fan Yew Teng	DAP candidate who defeated him in Menglembu in 1974
+5MN5W	787RT	ally	Michael Chen Wing Sum	succeeded him as MCA deputy president in 1977 after opposing a move to replace him
+J5Y3D	R4SH4	kin	Syed Hamid Albar	son; later Minister of Foreign Affairs and of Home Affairs
+X0HJ7	Y3YXE	ally	Tan Chee Khoon	co-founder of Gerakan in 1968; Tan left the party in the early 1970s
+X0HJ7	F71J5	ally	Koh Tsu Koon	Gerakan colleague who succeeded him as Chief Minister of Penang in 1990
+X0HJ7	YQJ5S	rival	Lim Kit Siang	DAP leader who defeated him in the Padang Kota state seat in 1990
+Y3YXE	PFG2N	kin	Tan Kee Kwong	son; later MP for Segambut and Wangsa Maju
+Y3YXE	X0HJ7	ally	Lim Chong Eu	co-founder of Gerakan in 1968; Tan later left to form PEKEMAS
+Y3YXE	BBXZ3	ally	Ahmad Boestamam	Socialist Front colleague who later joined PEKEMAS
+N4G2Y	MRFRN	mentor	Tunku Abdul Rahman	served as the Tunku's secretary for two years from 1953 before leaving UMNO
+VDMZD	YZ4T9	kin	Mujahid Yusof Rawa	son; later a minister and AMANAH leader
+VDMZD	ZAT99	rival	Mahathir Mohamad	defeated Mahathir in Kota Star Selatan in 1969 and lost to him in Kubang Pasu in 1982
+BAHYV	3A1KH	rival	Chen Man Hin	DAP chairman whom he defeated in Seremban in 1982
+BAHYV	787RT	rival	Michael Chen Wing Sum	challenged him unsuccessfully for the MCA presidency in 1979
+K9BEM	E6BXW	rival	Senu Abdul Rahman	defeated the UMNO minister by 88 votes in Kubang Pasu Barat in 1969
+787RT	BAHYV	rival	Lee San Choon	challenged him unsuccessfully for the MCA presidency in 1979
+787RT	4Z06Q	rival	Chong Hon Nyan	whom he defeated for the MCA deputy presidency in 1977
+CPJGD	SHFFP	ally	Devan Nair	succeeded Nair as DAP secretary-general and as MP for Bungsar
+CPJGD	YQJ5S	ally	Lim Kit Siang	succeeded Goh as DAP secretary-general in 1969
+B9H3E	17NS4	kin	Onn Jaafar	father; founder and first president of UMNO
+B9H3E	HWAMS	kin	Hishammuddin Hussein	son; senior UMNO politician
+B9H3E	5T56W	kin	Abdul Razak Hussein	brother-in-law; served as Razak's deputy and succeeded him as Prime Minister in 1976
+B9H3E	ZAT99	ally	Mahathir Mohamad	his Deputy Prime Minister from 1976 and successor in 1981
 S2P87	RX6GS	rival	Tan Koon Swan	lost the Damansara seat to him in 1982
 PSEP4	FHC75	kin	Nik Mohamad Abduh Nik Abdul Aziz	son
 PSEP4	EQXRZ	kin	Tuan Ibrahim Tuan Man	nephew
