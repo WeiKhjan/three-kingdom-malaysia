@@ -79,6 +79,54 @@ HK14R	85FP1	rival	Michael Jeyakumar Devaraj	defeated him in Sungai Siput in 2008
 FT9NN	NBCDR	ally	Abdul Hadi Awang	his deputy, who succeeded him as PAS president in 2002
 FT9NN	PSEP4	ally	Nik Abdul Aziz Nik Mat	led PAS alongside him as the party's spiritual leader
 FT9NN	4XZBA	ally	Anwar Ibrahim	fellow ABIM leader in the 1970s; chaired the Gerak coalition formed after Anwar's dismissal in 1998
+WC8KA	PJJMW	ally	Tengku Razaleigh Hamzah	co-led the NGO Angkatan Amanah Merdeka from 2011
+8CBDQ	ZAT99	ally	Mahathir Mohamad	long-time confidant; served twice as his finance minister
+Q6H22	ZAT99	mentor	Mahathir Mohamad	was Mahathir's special assistant before entering Parliament
+14K6X	H9CSE	kin	Abdul Ghafar Baba	son
+GRJ4Q	YQJ5S	rival	Lim Kit Siang	lost to him in Gelang Patah in the 2013 general election
+YQJ5S	31SVK	kin	Lim Guan Eng	son; later DAP secretary-general and Chief Minister of Penang
+YQJ5S	KX9VT	ally	Karpal Singh	fellow DAP leader for four decades
+YQJ5S	ZAT99	rival	Mahathir Mohamad	long-time parliamentary opponent; allies in Pakatan Harapan from 2016
+YQJ5S	HJQ65	kin	Lim Hui Ying	daughter
+KX9VT	NV73R	kin	Gobind Singh Deo	son; DAP MP and federal minister
+KX9VT	S2C9M	kin	Ramkarpal Singh	son; succeeded him as MP for Bukit Gelugor
+KX9VT	YQJ5S	ally	Lim Kit Siang	fellow DAP leader for four decades
+KX9VT	4XZBA	ally	Anwar Ibrahim	acted as Anwar's defence counsel
+2P3FX	PJJMW	ally	Tengku Razaleigh Hamzah	sided with him in the 1987 UMNO split; deputy president of Semangat 46
+T2NWC	KHMCT	kin	Khairy Jamaluddin	son-in-law
+T2NWC	ZAT99	mentor	Mahathir Mohamad	chosen by Mahathir as successor in 2003; Mahathir later became a critic
+21FC5	K2TVS	rival	Siti Zaharah Sulaiman	lost the Wanita UMNO leadership to her in 1996 and regained it in 2000
+21FC5	468BS	rival	Shahrizat Abdul Jalil	lost the Wanita UMNO leadership to her in 2009
+4AC2Z	GAEXC	rival	Kerk Choo Ting	defeated him in Kepong in 1982
+KT701	2B34B	kin	Sheikh Ahmad Mohd Hashim	father; former Menteri Besar of Perlis
+KT701	PJJMW	ally	Tengku Razaleigh Hamzah	followed him into Semangat 46
+4XZBA	2EWWY	kin	Wan Azizah Wan Ismail	wife; PKR president and Deputy Prime Minister 2018-2020
+4XZBA	5TW3P	kin	Nurul Izzah Anwar	daughter; PKR leader and former MP
+4XZBA	ZAT99	rival	Mahathir Mohamad	protege and deputy until dismissed by Mahathir in 1998; uneasy allies in 2018
+GAEXC	8SRBC	ally	Lim Keng Yaik	his deputy president in Gerakan
+GAEXC	F71J5	ally	Koh Tsu Koon	fellow Chinese educationist who joined Gerakan in 1982
+GAEXC	4AC2Z	rival	Tan Seng Giaw	lost Kepong to him in 1982
+8SRBC	AE0MW	rival	Tan Siew Sin	expelled from MCA in 1973 after opposing Tan's leadership
+8SRBC	F71J5	mentor	Koh Tsu Koon	his successor as Gerakan president
+8SRBC	GAEXC	ally	Kerk Choo Ting	his deputy president in Gerakan
+K2TVS	21FC5	rival	Rafidah Aziz	defeated her for the Wanita UMNO leadership in 1996 and lost it to her in 2000
+WQYZ0	4XZBA	ally	Anwar Ibrahim	merged PRM with Anwar's Keadilan in 2003 and served as PKR deputy president
+WQYZ0	2EWWY	ally	Wan Azizah Wan Ismail	her deputy as PKR deputy president, 2003-2010
+RTSN4	ZDJWX	rival	Chong Eng	lost Bukit Mertajam to her in 1999
+876HJ	ZAT99	ally	Mahathir Mohamad	served as his minister for Islamic affairs and religious adviser
+PJJMW	ZAT99	rival	Mahathir Mohamad	narrowly lost the 1987 UMNO presidential election to him
+PJJMW	S09CJ	rival	Musa Hitam	lost the UMNO deputy presidency to him in 1981 and 1984; running mates against Mahathir in 1987
+PJJMW	2P3FX	ally	Rais Yatim	his deputy in Semangat 46
+A1MW6	5T56W	kin	Abdul Razak Hussein	father; second Prime Minister of Malaysia
+A1MW6	HWAMS	kin	Hishammuddin Hussein	cousin
+A1MW6	ZAT99	rival	Mahathir Mohamad	former mentor who led the opposition coalition that defeated him in 2018
+A1MW6	YGBJT	ally	Ahmad Zahid Hamidi	his deputy prime minister and successor as UMNO president
+1X0G4	CPXYT	rival	Ong Ka Ting	challenged him for the MCA presidency in 2005
+1X0G4	85THA	rival	Ong Tee Keat	lost the 2008 MCA presidential election to him
+1X0G4	65VJJ	rival	Ling Liong Sik	sided with Team B against Ling's leadership in the 2001 MCA crisis
+4ZPGD	YQJ5S	mentor	Lim Kit Siang	succeeded him as DAP secretary-general in 1999
+4ZPGD	31SVK	ally	Lim Guan Eng	his successor as DAP secretary-general in 2004
+DX3AH	65VJJ	ally	Ling Liong Sik	MCA secretary-general under Ling's presidency
 CPXYT	53TH5	kin	Ong Ka Chuan	elder brother, MCA secretary-general
 CPXYT	65VJJ	mentor	Ling Liong Sik	served as his political secretary 1986-1990 and succeeded him as MCA president in 2003
 CPXYT	JNRSD	rival	Chua Soi Lek	lost the 2010 MCA presidential election to him
