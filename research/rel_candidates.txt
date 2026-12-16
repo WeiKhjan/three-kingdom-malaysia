@@ -37,6 +37,25 @@ HK14R	85FP1	rival	Michael Jeyakumar Devaraj	defeated him in Sungai Siput in 2008
 FT9NN	NBCDR	ally	Abdul Hadi Awang	his deputy, who succeeded him as PAS president in 2002
 FT9NN	PSEP4	ally	Nik Abdul Aziz Nik Mat	led PAS alongside him as the party's spiritual leader
 FT9NN	4XZBA	ally	Anwar Ibrahim	fellow ABIM leader in the 1970s; chaired the Gerak coalition formed after Anwar's dismissal in 1998
+HYCN5	YQJ5S	mentor	Lim Kit Siang	was his political secretary 1990–1995
+HWAMS	B9H3E	kin	Hussein Onn	father
+HWAMS	17NS4	kin	Onn Jaafar	grandfather
+2EWWY	4XZBA	kin	Anwar Ibrahim	husband
+2EWWY	5TW3P	kin	Nurul Izzah Anwar	daughter
+03Y5R	KHMCT	kin	Khairy Jamaluddin	first cousin
+0TZ55	49P2V	kin	Shahrir Abdul Samad	elder brother, an UMNO minister
+0TZ55	QKYJV	rival	Abdul Aziz Shamsuddin	defeated him in Shah Alam in 2008
+85FP1	W6E0K	kin	Xavier Jayakumar	brother-in-law
+MP2KE	4XZBA	ally	Anwar Ibrahim	long-time PKR vice-president under Anwar's leadership from the Reformasi era
+QKYJV	ZAT99	mentor	Mahathir Mohamad	served as Mahathir's special officer and political secretary from 1975 to 1999
+QKYJV	0TZ55	rival	Khalid Abdul Samad	lost Shah Alam to him in 2008
+CQM8G	F71J5	rival	Koh Tsu Koon	defeated him in Batu Kawan in 2008
+EJDED	YW11T	kin	Ismail Kassim	younger brother, former MP for Arau
+XVQF2	PEF78	ally	Wee Ka Siong	his deputy president, who succeeded him as MCA president in 2018
+PKZ88	Q7726	ally	Mohamad Sabu	left PAS with him in 2015 and served as his deputy in Amanah
+XB7C2	YGBJT	rival	Ahmad Zahid Hamidi	UMNO vice-president during Zahid's presidency; the two led competing camps over the party's stance in 2021–2022
+QK8JQ	XWRAF	rival	G. Palanivel	his predecessor as MIC president; the two led opposing sides in the party's 2013–2015 leadership dispute
+PEF78	XVQF2	ally	Liow Tiong Lai	was his deputy president and succeeded him as MCA president in 2018
 GT99T	PVW4X	rival	Ahmad Said	was appointed Menteri Besar of Terengganu in 2008 in his place after a dispute over the post
 G6B66	4XZBA	ally	Anwar Ibrahim	left UMNO to join Anwar's party in 1999; long-serving PKR secretary-general
 G6B66	39C6H	rival	Azmin Ali	lost the 2014 PKR deputy presidency contest to him
