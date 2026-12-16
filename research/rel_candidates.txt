@@ -79,6 +79,43 @@ HK14R	85FP1	rival	Michael Jeyakumar Devaraj	defeated him in Sungai Siput in 2008
 FT9NN	NBCDR	ally	Abdul Hadi Awang	his deputy, who succeeded him as PAS president in 2002
 FT9NN	PSEP4	ally	Nik Abdul Aziz Nik Mat	led PAS alongside him as the party's spiritual leader
 FT9NN	4XZBA	ally	Anwar Ibrahim	fellow ABIM leader in the 1970s; chaired the Gerak coalition formed after Anwar's dismissal in 1998
+CPXYT	53TH5	kin	Ong Ka Chuan	elder brother, MCA secretary-general
+CPXYT	65VJJ	mentor	Ling Liong Sik	served as his political secretary 1986-1990 and succeeded him as MCA president in 2003
+CPXYT	JNRSD	rival	Chua Soi Lek	lost the 2010 MCA presidential election to him
+8RQSH	WQYZ0	ally	Syed Husin Ali	PRM president while Sanusi was secretary-general, 1989-2003
+20SC1	ZAT99	ally	Mahathir Mohamad	co-founded BERSATU with him in 2016; they split in 2020 when Muhyiddin became Prime Minister
+49P2V	0TZ55	kin	Khalid Abdul Samad	younger brother, Amanah leader and former Federal Territories minister
+49P2V	S09CJ	mentor	Musa Hitam	served as his political secretary in 1973
+49P2V	5VHT8	mentor	Mohamed Khaled Nordin	Khaled was his aide in the 1980s and succeeded him in Johor Bahru in 1990
+NBCDR	PSEP4	ally	Nik Abdul Aziz Nik Mat	led PAS alongside him as the party's spiritual leader until 2015
+NBCDR	Q7726	rival	Mohamad Sabu	his former deputy, who left PAS in 2015 to found Amanah
+Q7726	NBCDR	rival	Abdul Hadi Awang	served as his deputy in PAS until 2015, then left to found Amanah
+Q7726	R6GP7	rival	Nasharudin Mat Isa	defeated him for the PAS deputy presidency in 2011
+Q7726	31SVK	ally	Lim Guan Eng	fellow Operation Lalang detainee and later Pakatan Harapan cabinet colleague
+XWRAF	E3Z27	rival	S. Subramaniam	his deputy, who replaced him as MIC president after the 2015 leadership dispute
+85THA	JNRSD	rival	Chua Soi Lek	lost the MCA presidency to him in the 2010 party election
+85THA	5AP8V	mentor	Lee Kim Sai	served as his political secretary from 1986
+5VHT8	49P2V	mentor	Shahrir Abdul Samad	worked as his aide in the 1980s and followed him as Johor Bahru MP in 1990
+PFG2N	Y3YXE	kin	Tan Chee Khoon	son
+K46W1	PJJMW	ally	Tengku Razaleigh Hamzah	followed him into Semangat 46 after the 1987-88 UMNO split, returning to UMNO in 1991
+5D3QM	R6GP7	rival	Nasharudin Mat Isa	lost the Yan seat to him by 182 votes in 1999
+468BS	5TW3P	rival	Nurul Izzah Anwar	lost Lembah Pantai to her in 2008
+468BS	21FC5	rival	Rafidah Aziz	Shahrizat defeated her for the Wanita UMNO leadership in 2009
+R6GP7	Q7726	rival	Mohamad Sabu	lost the PAS deputy presidency to him in 2011
+99K1C	PZ9VZ	mentor	Lim Ah Lek	MCA deputy president who recommended her for the Senate in 1993
+5CRWB	1Z2T2	rival	Haron Din	defeated him in Arau in 2004
+HYQT0	T2NWC	ally	Abdullah Ahmad Badawi	appointed him minister for legal affairs in 2008 to pursue judicial reform
+JNRSD	18CNY	kin	Chua Tee Yong	son, who succeeded him as MP for Labis
+JNRSD	85THA	rival	Ong Tee Keat	defeated him for the MCA presidency in 2010
+JNRSD	CPXYT	rival	Ong Ka Ting	defeated him in the 2010 MCA presidential election
+JNRSD	XVQF2	rival	Liow Tiong Lai	his deputy, who succeeded him as MCA president in 2013
+31SVK	YQJ5S	kin	Lim Kit Siang	son
+31SVK	HJQ65	kin	Lim Hui Ying	sister, MP for Tanjong
+D621J	Q7726	ally	Mohamad Sabu	former PAS colleague whom he followed into Amanah, becoming a vice-president under him
+AFD88	WG22B	kin	Nga Kor Ming	cousin and long-time partner in the Perak DAP leadership
+AFD88	8SRBC	rival	Lim Keng Yaik	narrowly lost Beruas to him in 1990
+XCY7K	4XZBA	ally	Anwar Ibrahim	schoolmate at Malay College and close associate in ABIM and UMNO; detained with him under the ISA in 1998
+XCY7K	H9CSE	mentor	Abdul Ghafar Baba	served as his political secretary 1986-1991
 HYCN5	YQJ5S	mentor	Lim Kit Siang	was his political secretary 1990–1995
 HWAMS	B9H3E	kin	Hussein Onn	father
 HWAMS	17NS4	kin	Onn Jaafar	grandfather
