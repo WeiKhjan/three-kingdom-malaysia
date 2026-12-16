@@ -1,3 +1,42 @@
+S2P87	RX6GS	rival	Tan Koon Swan	lost the Damansara seat to him in 1982
+PSEP4	FHC75	kin	Nik Mohamad Abduh Nik Abdul Aziz	son
+PSEP4	EQXRZ	kin	Tuan Ibrahim Tuan Man	nephew
+S09CJ	PJJMW	rival	Tengku Razaleigh Hamzah	defeated him for the UMNO deputy presidency in 1981; later joined him in Team B in 1987
+S09CJ	ZAT99	ally	Mahathir Mohamad	his deputy prime minister 1981–1986; the partnership ended with Musa's resignation
+4Z06Q	AE0MW	ally	Tan Siew Sin	succeeded him as MCA's Member of Parliament in central Malacca in 1974
+WYTPP	RX6GS	rival	Tan Koon Swan	opponent in the 1983–85 MCA leadership crisis; Tan succeeded him as president
+WYTPP	798XS	ally	Mak Hon Kam	his deputy during the MCA leadership crisis
+H9CSE	4XZBA	rival	Anwar Ibrahim	challenged him for the UMNO deputy presidency in 1993 and succeeded him as deputy prime minister
+H9CSE	ZAT99	ally	Mahathir Mohamad	served as his deputy prime minister 1986–1993
+J4X80	W520B	kin	Nur Jazlan Mohamed	son, later Member of Parliament for Pulai
+Y6C2N	ZAT99	ally	Mahathir Mohamad	long-serving minister in his Cabinet; followed him into BERSATU in 2016
+D83RC	YQJ5S	ally	Lim Kit Siang	long-time DAP colleague and fellow national leader
+RX6GS	5AP8V	ally	Lee Kim Sai	leading supporter in the MCA crisis and his deputy president
+RX6GS	65VJJ	ally	Ling Liong Sik	member of his faction who succeeded him as MCA president in 1986
+RX6GS	S2P87	rival	V. David	defeated him in Damansara in 1982
+6ESM6	6Z9Q6	kin	Harun Idris	uncle
+6ESM6	4XZBA	rival	Anwar Ibrahim	lost the UMNO Youth leadership to him in 1982
+6ESM6	PJJMW	ally	Tengku Razaleigh Hamzah	secretary-general of his party Semangat 46
+ZAT99	Z1HZG	kin	Mukhriz Mahathir	son
+ZAT99	4XZBA	rival	Anwar Ibrahim	his deputy until dismissed in 1998; later an ally in Pakatan Harapan in 2018
+ZAT99	PJJMW	rival	Tengku Razaleigh Hamzah	narrowly defeated his challenge for the UMNO presidency in 1987
+ZAT99	S09CJ	ally	Musa Hitam	his first deputy prime minister, 1981–1986; the two later fell out
+3A1KH	YQJ5S	ally	Lim Kit Siang	led the DAP together for three decades as chairman and secretary-general
+65VJJ	RX6GS	ally	Tan Koon Swan	member of his faction in the MCA crisis; succeeded him as president in 1986
+65VJJ	PZ9VZ	rival	Lim Ah Lek	his deputy president and leader of the opposing 'Team B' in the 2001–2003 MCA dispute
+65VJJ	CPXYT	mentor	Ong Ka Ting	his former political secretary, who succeeded him as MCA president in 2003
+E3Z27	XWRAF	rival	G. Palanivel	lost the MIC deputy presidency to him in 2006 and again in 2009
+ZS8NF	4PQVN	kin	Mohamed Ghazali Jawi	father, also a Menteri Besar of Perak
+F71J5	X0HJ7	mentor	Lim Chong Eu	served as his political secretary and succeeded him as Chief Minister of Penang in 1990
+F71J5	YQJ5S	rival	Lim Kit Siang	lost the Tanjong seat to him in 1986
+0F8SF	5T56W	mentor	Abdul Razak Hussein	served as his special officer and political secretary
+5AP8V	65VJJ	ally	Ling Liong Sik	served as his deputy president in the MCA, 1986–1996
+5AP8V	RX6GS	ally	Tan Koon Swan	leading member of his faction in the 1983–85 MCA crisis
+HK14R	XWRAF	mentor	G. Palanivel	backed him for the deputy presidency in 2006; Palanivel succeeded him as MIC president in 2010
+HK14R	85FP1	rival	Michael Jeyakumar Devaraj	defeated him in Sungai Siput in 2008 after two earlier attempts
+FT9NN	NBCDR	ally	Abdul Hadi Awang	his deputy, who succeeded him as PAS president in 2002
+FT9NN	PSEP4	ally	Nik Abdul Aziz Nik Mat	led PAS alongside him as the party's spiritual leader
+FT9NN	4XZBA	ally	Anwar Ibrahim	fellow ABIM leader in the 1970s; chaired the Gerak coalition formed after Anwar's dismissal in 1998
 GT99T	PVW4X	rival	Ahmad Said	was appointed Menteri Besar of Terengganu in 2008 in his place after a dispute over the post
 G6B66	4XZBA	ally	Anwar Ibrahim	left UMNO to join Anwar's party in 1999; long-serving PKR secretary-general
 G6B66	39C6H	rival	Azmin Ali	lost the 2014 PKR deputy presidency contest to him

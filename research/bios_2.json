@@ -1,0 +1,954 @@
+[
+ {
+  "id": "Q8XXQ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuala_Selangor_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "S2P87",
+  "found": true,
+  "wiki_en": "V. David",
+  "name_zh": "大卫",
+  "name_ta": "வி. டேவிட்",
+  "born": 1932,
+  "died": 2005,
+  "bio": {
+   "en": "V. David (1932–2005) was a Malaysian trade unionist and opposition politician. He led the Transport Workers Union for decades and was secretary-general of the Malaysian Trades Union Congress until 1992. He sat in Parliament for Bungsar (1959), Dato Kramat (1969), Damansara (1978) and Puchong (1986–1995), moving from the Labour Party through Gerakan and Pekemas to the DAP, and was detained without trial several times.",
+   "ms": "V. David (1932–2005) ialah pemimpin kesatuan sekerja dan ahli politik pembangkang Malaysia. Beliau menerajui Kesatuan Pekerja-Pekerja Pengangkutan selama beberapa dekad dan menjadi setiausaha agung Kongres Kesatuan Sekerja Malaysia (MTUC) hingga 1992. Beliau menjadi Ahli Parlimen Bungsar (1959), Dato Kramat (1969), Damansara (1978) dan Puchong (1986–1995), berpindah daripada Parti Buruh kepada Gerakan, Pekemas dan akhirnya DAP, serta beberapa kali ditahan tanpa bicara.",
+   "zh": "V. 大卫（1932–2005）是马来西亚工运领袖和反对党政治人物。他领导运输工友联合会数十年，并出任马来西亚职工总会（MTUC）秘书长至1992年。他先后当选孟沙（1959年）、拿督克拉末（1969年）、白沙罗（1978年）和蒲种（1986–1995年）国会议员，先后属于劳工党、民政党、社会正义党和行动党，曾数度未经审讯被扣留。",
+   "ta": "வி. டேவிட் (1932–2005) மலேசியத் தொழிற்சங்கத் தலைவரும் எதிர்க்கட்சி அரசியல்வாதியும் ஆவார். போக்குவரத்துத் தொழிலாளர் சங்கத்தைப் பல பத்தாண்டுகள் வழிநடத்திய இவர், 1992 வரை மலேசியத் தொழிற்சங்கக் காங்கிரசின் (எம்டியுசி) தலைமைச் செயலாளராக இருந்தார். பங்சார் (1959), டத்தோ கிராமாட் (1969), டாமன்சாரா (1978), பூச்சோங் (1986–1995) ஆகிய தொகுதிகளின் நாடாளுமன்ற உறுப்பினராக இருந்தார்; தொழிலாளர் கட்சி, கெராக்கான், பெக்கெமாஸ் வழியாக ஜசெகவில் இணைந்தார். பலமுறை விசாரணையின்றித் தடுத்து வைக்கப்பட்டார்."
+  },
+  "rel": [
+   {
+    "with": "Tan Koon Swan",
+    "kind": "rival",
+    "note": "lost the Damansara seat to him in 1982"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/V._David"
+  ]
+ },
+ {
+  "id": "PSEP4",
+  "found": true,
+  "wiki_en": "Nik Abdul Aziz Nik Mat",
+  "name_zh": "聂阿兹",
+  "name_ta": null,
+  "born": 1931,
+  "died": 2015,
+  "bio": {
+   "en": "Nik Abdul Aziz Nik Mat (1931–2015) was a Muslim cleric and PAS leader born in Pulau Melaka, Kota Bharu, Kelantan, and educated at Deoband and Al-Azhar. He was Member of Parliament for Kelantan Hilir and Pengkalan Chepa from 1967 to 1986, then a state assemblyman. He served as Menteri Besar of Kelantan from 1990 to 2013 and as the party's spiritual leader (Mursyidul Am) from 1991 until his death.",
+   "ms": "Nik Abdul Aziz Nik Mat (1931–2015) ialah ulama dan pemimpin PAS yang dilahirkan di Pulau Melaka, Kota Bharu, Kelantan, serta berpendidikan di Deoband dan Al-Azhar. Beliau menjadi Ahli Parlimen Kelantan Hilir dan Pengkalan Chepa dari 1967 hingga 1986, kemudian Ahli Dewan Undangan Negeri. Beliau berkhidmat sebagai Menteri Besar Kelantan dari 1990 hingga 2013 dan Mursyidul Am PAS dari 1991 hingga akhir hayatnya.",
+   "zh": "聂阿兹（1931–2015）是伊斯兰宗教师和伊斯兰党领袖，生于吉兰丹哥打峇鲁的布劳马六甲村，曾在印度迪奥班德和埃及爱资哈尔大学深造。他于1967年至1986年出任吉兰丹希里尔和彭加兰哲巴国会议员，之后转任州议员。他在1990年至2013年担任吉兰丹州务大臣，并从1991年起出任伊斯兰党精神领袖直至逝世。",
+   "ta": "நிக் அப்துல் அசிஸ் நிக் மாட் (1931–2015) கிளந்தான், கோத்தா பாருவின் புலாவ் மலாக்காவில் பிறந்த இஸ்லாமிய சமய அறிஞரும் பாஸ் கட்சித் தலைவரும் ஆவார்; தியோபந்த், அல்-அசார் ஆகிய இடங்களில் கல்வி கற்றார். 1967 முதல் 1986 வரை கிளந்தான் ஹிலிர், பெங்காலான் செப்பா தொகுதிகளின் நாடாளுமன்ற உறுப்பினராகவும், பின்னர் சட்டமன்ற உறுப்பினராகவும் இருந்தார். 1990 முதல் 2013 வரை கிளந்தான் மந்திரி பெசாராகவும், 1991 முதல் இறக்கும் வரை பாஸ் கட்சியின் ஆன்மீகத் தலைவராகவும் பணியாற்றினார்."
+  },
+  "rel": [
+   {
+    "with": "Nik Mohamad Abduh Nik Abdul Aziz",
+    "kind": "kin",
+    "note": "son"
+   },
+   {
+    "with": "Tuan Ibrahim Tuan Man",
+    "kind": "kin",
+    "note": "nephew"
+   },
+   {
+    "with": "Fadzil Noor",
+    "kind": "ally",
+    "note": "led PAS together as spiritual leader and party president in the 1990s"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nik_Abdul_Aziz_Nik_Mat"
+  ]
+ },
+ {
+  "id": "J5K84",
+  "found": true,
+  "wiki_en": "Lee Lam Thye",
+  "name_zh": "李霖泰",
+  "name_ta": null,
+  "born": 1946,
+  "died": null,
+  "bio": {
+   "en": "Lee Lam Thye, born in 1946 in Ipoh, Perak, is a social activist and former DAP politician. He was a Selangor state assemblyman from 1969 and Member of Parliament for Kuala Lumpur Bandar (1974–1986) and Bukit Bintang (1986–1990). He left the party and electoral politics in 1990 and has since chaired bodies such as the National Institute of Occupational Safety and Health and served on the Human Rights Commission.",
+   "ms": "Lee Lam Thye, lahir pada 1946 di Ipoh, Perak, ialah aktivis sosial dan bekas ahli politik DAP. Beliau menjadi Ahli Dewan Undangan Negeri Selangor mulai 1969 serta Ahli Parlimen Kuala Lumpur Bandar (1974–1986) dan Bukit Bintang (1986–1990). Beliau meninggalkan parti dan politik pilihan raya pada 1990, dan sejak itu mempengerusikan badan seperti Institut Keselamatan dan Kesihatan Pekerjaan Negara (NIOSH) serta menganggotai Suruhanjaya Hak Asasi Manusia.",
+   "zh": "李霖泰1946年生于霹雳怡保，是社会活动家和前行动党政治人物。他自1969年起出任雪兰莪州议员，并先后担任吉隆坡市区（1974–1986年）和武吉免登（1986–1990年）国会议员。他在1990年退出该党和选举政治，此后担任国家职业安全与卫生机构（NIOSH）等组织的主席，并曾出任人权委员会委员。",
+   "ta": "லீ லாம் தாய் 1946இல் பேராக், ஈப்போவில் பிறந்த சமூக ஆர்வலரும் முன்னாள் ஜசெக அரசியல்வாதியும் ஆவார். 1969 முதல் சிலாங்கூர் சட்டமன்ற உறுப்பினராகவும், கோலாலம்பூர் பண்டார் (1974–1986), புக்கிட் பிந்தாங் (1986–1990) தொகுதிகளின் நாடாளுமன்ற உறுப்பினராகவும் இருந்தார். 1990இல் கட்சியிலிருந்தும் தேர்தல் அரசியலிலிருந்தும் விலகினார்; அதன் பின்னர் தேசியத் தொழில் பாதுகாப்பு, சுகாதாரக் கழகம் (நியோஷ்) போன்ற அமைப்புகளுக்குத் தலைமை தாங்கியதோடு மனித உரிமை ஆணையத்திலும் உறுப்பினராக இருந்தார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lee_Lam_Thye"
+  ]
+ },
+ {
+  "id": "S09CJ",
+  "found": true,
+  "wiki_en": "Musa Hitam",
+  "name_zh": "慕沙希淡",
+  "name_ta": null,
+  "born": 1934,
+  "died": null,
+  "bio": {
+   "en": "Musa Hitam, born in 1934 in Johor Bahru, is a retired UMNO politician educated at the University of Malaya and Sussex. A Johor Member of Parliament from 1968 to 1990, he was Minister of Primary Industries and then Education before winning the UMNO deputy presidency in 1981. He served as Deputy Prime Minister and Home Minister under Mahathir Mohamad from 1981 until resigning in 1986, and later chaired the Human Rights Commission (1999–2002).",
+   "ms": "Musa Hitam, lahir pada 1934 di Johor Bahru, ialah bekas ahli politik UMNO yang berpendidikan di Universiti Malaya dan Sussex. Sebagai Ahli Parlimen dari Johor antara 1968 dan 1990, beliau menjadi Menteri Perusahaan Utama dan kemudian Menteri Pelajaran sebelum memenangi jawatan Timbalan Presiden UMNO pada 1981. Beliau berkhidmat sebagai Timbalan Perdana Menteri dan Menteri Dalam Negeri di bawah Mahathir Mohamad dari 1981 hingga meletak jawatan pada 1986, dan kemudian mempengerusikan Suruhanjaya Hak Asasi Manusia (1999–2002).",
+   "zh": "慕沙希淡1934年生于新山，是已退休的巫统政治人物，毕业于马来亚大学和英国萨塞克斯大学。他在1968年至1990年间出任柔佛州的国会议员，先后担任原产业部长和教育部长，并于1981年当选巫统署理主席。他从1981年起在马哈迪政府中出任副首相兼内政部长，至1986年辞职，其后于1999年至2002年担任人权委员会主席。",
+   "ta": "மூசா ஹீத்தாம் 1934இல் ஜொகூர் பாருவில் பிறந்த, ஓய்வுபெற்ற அம்னோ அரசியல்வாதி ஆவார்; மலாயாப் பல்கலைக்கழகத்திலும் சசெக்ஸ் பல்கலைக்கழகத்திலும் கல்வி கற்றார். 1968 முதல் 1990 வரை ஜொகூரைச் சேர்ந்த நாடாளுமன்ற உறுப்பினராக இருந்த இவர், மூலத் தொழில் அமைச்சராகவும் பின்னர் கல்வி அமைச்சராகவும் பணியாற்றி, 1981இல் அம்னோ துணைத் தலைவர் பதவியை வென்றார். 1981 முதல் 1986இல் பதவி விலகும் வரை மகாதீர் முகமதுவின் கீழ் துணைப் பிரதமராகவும் உள்துறை அமைச்சராகவும் இருந்தார்; பின்னர் 1999–2002இல் மனித உரிமை ஆணையத்தின் தலைவராக இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Tengku Razaleigh Hamzah",
+    "kind": "rival",
+    "note": "defeated him for the UMNO deputy presidency in 1981; later joined him in Team B in 1987"
+   },
+   {
+    "with": "Mahathir Mohamad",
+    "kind": "ally",
+    "note": "his deputy prime minister 1981–1986; the partnership ended with Musa's resignation"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Musa_Hitam"
+  ]
+ },
+ {
+  "id": "J7A3N",
+  "found": true,
+  "wiki_en": "Aishah Ghani",
+  "name_zh": "艾莎加尼",
+  "name_ta": null,
+  "born": 1923,
+  "died": 2013,
+  "bio": {
+   "en": "Aishah Ghani (1923–2013) was an UMNO politician and former journalist born in Hulu Langat, Selangor, who studied in Padang Panjang and later in London. Appointed a senator in 1962, she led Wanita UMNO from 1972 to 1984 and was Minister of General Welfare, later Social Welfare, from 1973 to 1984. She represented Kuala Langat in Parliament from 1974 to 1986.",
+   "ms": "Aishah Ghani (1923–2013) ialah ahli politik UMNO dan bekas wartawan yang dilahirkan di Hulu Langat, Selangor, serta belajar di Padang Panjang dan kemudian di London. Dilantik sebagai senator pada 1962, beliau mengetuai Wanita UMNO dari 1972 hingga 1984 dan menjadi Menteri Kebajikan Am, kemudian Kebajikan Masyarakat, dari 1973 hingga 1984. Beliau mewakili Kuala Langat di Parlimen dari 1974 hingga 1986.",
+   "zh": "艾莎加尼（1923–2013）是巫统政治人物和前新闻工作者，生于雪兰莪乌鲁冷岳，曾在印尼巴东班让求学，后赴伦敦进修。她于1962年受委为上议员，1972年至1984年领导巫统妇女组，并在1973年至1984年出任福利部长。她在1974年至1986年担任瓜拉冷岳国会议员。",
+   "ta": "ஆயிஷா கனி (1923–2013) சிலாங்கூர், உலு லங்காட்டில் பிறந்த அம்னோ அரசியல்வாதியும் முன்னாள் பத்திரிகையாளரும் ஆவார்; பாடாங் பாஞ்சாங்கிலும் பின்னர் லண்டனிலும் கல்வி கற்றார். 1962இல் செனட்டராக நியமிக்கப்பட்ட இவர், 1972 முதல் 1984 வரை அம்னோ மகளிர் பிரிவுக்குத் தலைமை தாங்கினார்; 1973 முதல் 1984 வரை பொது நலன் (பின்னர் சமூக நலன்) அமைச்சராக இருந்தார். 1974 முதல் 1986 வரை கோலா லங்காட் நாடாளுமன்ற உறுப்பினராக இருந்தார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aishah_Ghani"
+  ]
+ },
+ {
+  "id": "8RQ6D",
+  "found": true,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1930,
+  "died": 1989,
+  "bio": {
+   "en": "Kamaruddin Mohd Isa (c. 1930–1989) was an UMNO politician from Perak. He served as the fifth Menteri Besar of Perak from 1969 to 1974 while state assemblyman for Larut. He then moved to federal politics, winning the Larut parliamentary seat for Barisan Nasional at the 1974, 1978 and 1982 general elections. Published lists differ by a year on his dates of birth and death.",
+   "ms": "Kamaruddin Mohd Isa (k. 1930–1989) ialah ahli politik UMNO dari Perak. Beliau berkhidmat sebagai Menteri Besar Perak kelima dari 1969 hingga 1974 semasa menjadi Ahli Dewan Undangan Negeri Larut. Beliau kemudian beralih ke politik persekutuan dan memenangi kerusi Parlimen Larut untuk Barisan Nasional dalam pilihan raya umum 1974, 1978 dan 1982. Senarai yang diterbitkan berbeza setahun tentang tahun lahir dan kematiannya.",
+   "zh": "Kamaruddin Mohd Isa（约1930–1989）是来自霹雳的巫统政治人物。他在担任拉律州议员期间，于1969年至1974年出任第五任霹雳州务大臣。其后他转战联邦政坛，在1974、1978和1982年大选中代表国阵赢得拉律国会议席。各种已出版名单对他的生卒年份有一年的出入。",
+   "ta": "கமாருடின் முகமது ஈசா (சுமார் 1930–1989) பேராக்கைச் சேர்ந்த அம்னோ அரசியல்வாதி ஆவார். லாருட் சட்டமன்ற உறுப்பினராக இருந்தபோது 1969 முதல் 1974 வரை பேராக்கின் ஐந்தாவது மந்திரி பெசாராகப் பணியாற்றினார். பின்னர் கூட்டரசு அரசியலுக்கு மாறி, 1974, 1978, 1982 பொதுத் தேர்தல்களில் தேசிய முன்னணி சார்பில் லாருட் நாடாளுமன்றத் தொகுதியை வென்றார். இவரது பிறப்பு, இறப்பு ஆண்டுகள் குறித்து வெளியிடப்பட்ட பட்டியல்களில் ஓர் ஆண்டு வேறுபாடு உள்ளது."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Menteri_Besar_of_Perak",
+   "https://www.bernama.com/en/news.php?id=1910600"
+  ]
+ },
+ {
+  "id": "JQ4G3",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Parit_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "4Z06Q",
+  "found": true,
+  "wiki_en": "Chong Hon Nyan",
+  "name_zh": "张汉源",
+  "name_ta": null,
+  "born": 1924,
+  "died": 2020,
+  "bio": {
+   "en": "Chong Hon Nyan (1924–2020) was an MCA politician born in Kuala Lumpur. He was Member of Parliament for Batu Berendam, Malacca, from 1974 to 1986, taking over the area formerly represented by Tan Siew Sin. He served in the federal Cabinet as Minister of Health from 1978 to 1982 and as Minister of Transport from 1983 to 1986. He died in 2020 aged 95.",
+   "ms": "Chong Hon Nyan (1924–2020) ialah ahli politik MCA yang dilahirkan di Kuala Lumpur. Beliau menjadi Ahli Parlimen Batu Berendam, Melaka, dari 1974 hingga 1986, mengambil alih kawasan yang sebelum itu diwakili Tan Siew Sin. Beliau menganggotai Kabinet persekutuan sebagai Menteri Kesihatan dari 1978 hingga 1982 dan Menteri Pengangkutan dari 1983 hingga 1986. Beliau meninggal dunia pada 2020 pada usia 95 tahun.",
+   "zh": "张汉源（1924–2020）是马华政治人物，生于吉隆坡。他在1974年至1986年出任马六甲峇都安南国会议员，接替陈修信原先代表的地区。他曾入阁，于1978年至1982年任卫生部长，1983年至1986年任交通部长。他于2020年逝世，享年95岁。",
+   "ta": "சோங் ஹோன் நியான் (1924–2020) கோலாலம்பூரில் பிறந்த மசீச அரசியல்வாதி ஆவார். 1974 முதல் 1986 வரை மலாக்கா, பத்து பெரெண்டாம் நாடாளுமன்ற உறுப்பினராக இருந்தார்; முன்பு டான் சியூ சின் பிரதிநிதித்த பகுதியை இவர் ஏற்றார். கூட்டரசு அமைச்சரவையில் 1978 முதல் 1982 வரை சுகாதார அமைச்சராகவும், 1983 முதல் 1986 வரை போக்குவரத்து அமைச்சராகவும் பணியாற்றினார். 2020இல் தமது 95ஆவது வயதில் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Tan Siew Sin",
+    "kind": "ally",
+    "note": "succeeded him as MCA's Member of Parliament in central Malacca in 1974"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chong_Hon_Nyan"
+  ]
+ },
+ {
+  "id": "WYTPP",
+  "found": true,
+  "wiki_en": "Neo Yee Pan",
+  "name_zh": "梁维泮",
+  "name_ta": null,
+  "born": 1938,
+  "died": 2020,
+  "bio": {
+   "en": "Neo Yee Pan (1938–2020) was an MCA politician born in Muar, Johor, which he represented in Parliament from 1974. He was the party's secretary-general from 1975 to 1979, a deputy minister from 1976, and Minister of Housing and Local Government from 1979 to 1985. As acting MCA president from 1983 he was at the centre of the party's leadership crisis, which ended when Tan Koon Swan won the presidency in 1985.",
+   "ms": "Neo Yee Pan (1938–2020) ialah ahli politik MCA yang dilahirkan di Muar, Johor, kawasan yang diwakilinya di Parlimen mulai 1974. Beliau menjadi setiausaha agung parti dari 1975 hingga 1979, timbalan menteri mulai 1976, dan Menteri Perumahan dan Kerajaan Tempatan dari 1979 hingga 1985. Sebagai pemangku presiden MCA mulai 1983, beliau berada di tengah-tengah krisis kepimpinan parti yang berakhir apabila Tan Koon Swan memenangi jawatan presiden pada 1985.",
+   "zh": "梁维泮（1938–2020）是马华政治人物，生于柔佛麻坡，并自1974年起出任麻坡国会议员。他在1975年至1979年担任马华总秘书，1976年起任副部长，1979年至1985年任房屋及地方政府部长。他自1983年起代理马华总会长，身处该党领导层危机的中心；这场危机在陈群川于1985年当选总会长后结束。",
+   "ta": "நியோ யீ பான் (1938–2020) ஜொகூர், மூவாரில் பிறந்த மசீச அரசியல்வாதி ஆவார்; 1974 முதல் அத்தொகுதியின் நாடாளுமன்ற உறுப்பினராக இருந்தார். 1975 முதல் 1979 வரை கட்சியின் தலைமைச் செயலாளராகவும், 1976 முதல் துணை அமைச்சராகவும், 1979 முதல் 1985 வரை வீடமைப்பு, ஊராட்சித் துறை அமைச்சராகவும் பணியாற்றினார். 1983 முதல் மசீச இடைக்காலத் தலைவராக இருந்த இவர், கட்சியின் தலைமைத்துவ நெருக்கடியின் மையத்தில் இருந்தார்; 1985இல் டான் கூன் சுவான் தலைவர் பதவியை வென்றதுடன் அந்நெருக்கடி முடிவுக்கு வந்தது."
+  },
+  "rel": [
+   {
+    "with": "Tan Koon Swan",
+    "kind": "rival",
+    "note": "opponent in the 1983–85 MCA leadership crisis; Tan succeeded him as president"
+   },
+   {
+    "with": "Mak Hon Kam",
+    "kind": "ally",
+    "note": "his deputy during the MCA leadership crisis"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Neo_Yee_Pan"
+  ]
+ },
+ {
+  "id": "H9CSE",
+  "found": true,
+  "wiki_en": "Ghafar Baba",
+  "name_zh": "嘉化峇峇",
+  "name_ta": null,
+  "born": 1925,
+  "died": 2006,
+  "bio": {
+   "en": "Abdul Ghafar Baba (1925–2006) was an UMNO politician born in Kuala Pilah, Negeri Sembilan, to a family from Malacca, and a teacher by training. He was Chief Minister of Malacca from 1959 to 1967, a federal minister in the 1970s and an UMNO vice-president from 1962 to 1987. He served as Deputy Prime Minister from 1986 to 1993, leaving office after Anwar Ibrahim challenged him for the UMNO deputy presidency.",
+   "ms": "Abdul Ghafar Baba (1925–2006) ialah ahli politik UMNO yang dilahirkan di Kuala Pilah, Negeri Sembilan, dalam keluarga dari Melaka, dan seorang guru terlatih. Beliau menjadi Ketua Menteri Melaka dari 1959 hingga 1967, menteri persekutuan pada 1970-an dan Naib Presiden UMNO dari 1962 hingga 1987. Beliau berkhidmat sebagai Timbalan Perdana Menteri dari 1986 hingga 1993, dan berundur selepas Anwar Ibrahim mencabarnya bagi jawatan Timbalan Presiden UMNO.",
+   "zh": "嘉化峇峇（1925–2006）是巫统政治人物，生于森美兰瓜拉庇劳，祖籍马六甲，教师出身。他在1959年至1967年出任马六甲首席部长，1970年代任联邦部长，并在1962年至1987年担任巫统副主席。他于1986年至1993年出任副首相，在安华挑战其巫统署理主席职位后卸任。",
+   "ta": "அப்துல் கபார் பாபா (1925–2006) நெகிரி செம்பிலான், கோலா பிலாவில் மலாக்காவைச் சேர்ந்த குடும்பத்தில் பிறந்த அம்னோ அரசியல்வாதி ஆவார்; பயிற்சி பெற்ற ஆசிரியர். 1959 முதல் 1967 வரை மலாக்கா முதலமைச்சராகவும், 1970களில் கூட்டரசு அமைச்சராகவும், 1962 முதல் 1987 வரை அம்னோ உதவித் தலைவராகவும் இருந்தார். 1986 முதல் 1993 வரை துணைப் பிரதமராகப் பணியாற்றினார்; அம்னோ துணைத் தலைவர் பதவிக்கு அன்வார் இப்ராகிம் போட்டியிட்டதைத் தொடர்ந்து பதவியிலிருந்து விலகினார்."
+  },
+  "rel": [
+   {
+    "with": "Anwar Ibrahim",
+    "kind": "rival",
+    "note": "challenged him for the UMNO deputy presidency in 1993 and succeeded him as deputy prime minister"
+   },
+   {
+    "with": "Mahathir Mohamad",
+    "kind": "ally",
+    "note": "served as his deputy prime minister 1986–1993"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ghafar_Baba"
+  ]
+ },
+ {
+  "id": "XMTTP",
+  "found": true,
+  "wiki_en": "Tengku Ahmad Rithauddeen Ismail",
+  "name_zh": "东姑阿末里道丁",
+  "name_ta": null,
+  "born": 1928,
+  "died": 2022,
+  "bio": {
+   "en": "Tengku Ahmad Rithauddeen Ismail (1928–2022) was a Kelantan prince, barrister and UMNO politician educated at the University of Nottingham. He was Member of Parliament for Kota Bharu from 1969 until his defeat in 1990. A long-serving Cabinet member, he was Foreign Minister twice (1975–1981 and 1984–1986) and also held the trade and industry, information and defence portfolios. He later chaired UMNO's disciplinary board.",
+   "ms": "Tengku Ahmad Rithauddeen Ismail (1928–2022) ialah kerabat diraja Kelantan, peguam dan ahli politik UMNO yang berpendidikan di Universiti Nottingham. Beliau menjadi Ahli Parlimen Kota Bharu dari 1969 hingga tewas pada 1990. Sebagai anggota Kabinet yang lama berkhidmat, beliau dua kali menjadi Menteri Luar Negeri (1975–1981 dan 1984–1986) serta memegang portfolio perdagangan dan perindustrian, penerangan dan pertahanan. Beliau kemudian mempengerusikan Lembaga Disiplin UMNO.",
+   "zh": "东姑阿末里道丁（1928–2022）是吉兰丹王室成员、律师和巫统政治人物，毕业于英国诺丁汉大学。他从1969年起出任哥打峇鲁国会议员，直至1990年落选。他长期担任内阁成员，两度出任外交部长（1975–1981年和1984–1986年），也曾掌管贸易及工业、新闻和国防部门。他后来出任巫统纪律委员会主席。",
+   "ta": "தெங்கு அகமது ரித்தாவுடீன் இஸ்மாயில் (1928–2022) கிளந்தான் அரச குடும்பத்தைச் சேர்ந்த வழக்கறிஞரும் அம்னோ அரசியல்வாதியும் ஆவார்; நாட்டிங்காம் பல்கலைக்கழகத்தில் கல்வி கற்றார். 1969 முதல் 1990இல் தோல்வியடையும் வரை கோத்தா பாரு நாடாளுமன்ற உறுப்பினராக இருந்தார். நீண்டகால அமைச்சரவை உறுப்பினரான இவர், இருமுறை வெளியுறவு அமைச்சராக (1975–1981, 1984–1986) இருந்ததோடு, வர்த்தக, தொழில்துறை, தகவல், தற்காப்பு அமைச்சுகளையும் வகித்தார். பின்னர் அம்னோ ஒழுங்கு நடவடிக்கை வாரியத்தின் தலைவராக இருந்தார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tengku_Ahmad_Rithauddeen_Ismail"
+  ]
+ },
+ {
+  "id": "4WK1G",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bachok_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "J4X80",
+  "found": true,
+  "wiki_en": "Mohamed Rahmat",
+  "name_zh": "莫哈末拉末",
+  "name_ta": null,
+  "born": 1938,
+  "died": 2010,
+  "bio": {
+   "en": "Mohamed Rahmat (1938–2010) was an UMNO politician born in Pulai, Johor Bahru, and educated at the University of Indonesia. He sat in Parliament from 1969 to 1999, mostly for Pulai. After several deputy ministerial posts he was Minister of Information from 1978 to 1982 and again from 1987 to 1999, with a term as ambassador to Indonesia in between. He was also secretary-general of UMNO (1988–1996) and of Barisan Nasional.",
+   "ms": "Mohamed Rahmat (1938–2010) ialah ahli politik UMNO yang dilahirkan di Pulai, Johor Bahru, dan berpendidikan di Universiti Indonesia. Beliau menjadi Ahli Parlimen dari 1969 hingga 1999, kebanyakannya bagi Pulai. Selepas beberapa jawatan timbalan menteri, beliau menjadi Menteri Penerangan dari 1978 hingga 1982 dan sekali lagi dari 1987 hingga 1999, diselangi tugas sebagai duta ke Indonesia. Beliau juga Setiausaha Agung UMNO (1988–1996) dan Barisan Nasional.",
+   "zh": "莫哈末拉末（1938–2010）是巫统政治人物，生于新山埔莱，毕业于印度尼西亚大学。他在1969年至1999年担任国会议员，大部分时间代表埔莱选区。在出任多个副部长职位后，他于1978年至1982年以及1987年至1999年两度担任新闻部长，其间曾出任驻印尼大使。他也曾任巫统总秘书（1988–1996年）和国阵总秘书。",
+   "ta": "முகமது ரஹ்மாட் (1938–2010) ஜொகூர் பாரு, பூலாயில் பிறந்த அம்னோ அரசியல்வாதி ஆவார்; இந்தோனேசியப் பல்கலைக்கழகத்தில் கல்வி கற்றார். 1969 முதல் 1999 வரை, பெரும்பாலும் பூலாய் தொகுதியின் நாடாளுமன்ற உறுப்பினராக இருந்தார். பல துணை அமைச்சர் பதவிகளுக்குப் பிறகு 1978 முதல் 1982 வரையிலும், மீண்டும் 1987 முதல் 1999 வரையிலும் தகவல் அமைச்சராக இருந்தார்; இடையில் இந்தோனேசியாவுக்கான தூதராகப் பணியாற்றினார். அம்னோவின் (1988–1996) தலைமைச் செயலாளராகவும் தேசிய முன்னணியின் தலைமைச் செயலாளராகவும் இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Nur Jazlan Mohamed",
+    "kind": "kin",
+    "note": "son, later Member of Parliament for Pulai"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mohamed_Rahmat"
+  ]
+ },
+ {
+  "id": "GFKSH",
+  "found": true,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1933,
+  "died": 2009,
+  "bio": {
+   "en": "Oo Gin Sun (c. 1933–2009) was a lawyer and MCA politician from Kedah. He was elected Member of Parliament for Alor Setar four times in succession, in 1974, 1978, 1982 and 1986, and served as a federal deputy minister in the trade and industry portfolio from 1983 to 1986. He died at his home in Alor Setar in April 2009, aged 76.",
+   "ms": "Oo Gin Sun (k. 1933–2009) ialah peguam dan ahli politik MCA dari Kedah. Beliau dipilih sebagai Ahli Parlimen Alor Setar empat kali berturut-turut, iaitu pada 1974, 1978, 1982 dan 1986, serta berkhidmat sebagai timbalan menteri persekutuan dalam portfolio perdagangan dan perindustrian dari 1983 hingga 1986. Beliau meninggal dunia di rumahnya di Alor Setar pada April 2009 pada usia 76 tahun.",
+   "zh": "Oo Gin Sun（约1933–2009）是来自吉打的律师和马华政治人物。他在1974、1978、1982和1986年连续四次当选亚罗士打国会议员，并于1983年至1986年出任联邦贸易及工业部门的副部长。他于2009年4月在亚罗士打寓所逝世，享年76岁。",
+   "ta": "ஊ கின் சுன் (சுமார் 1933–2009) கெடாவைச் சேர்ந்த வழக்கறிஞரும் மசீச அரசியல்வாதியும் ஆவார். 1974, 1978, 1982, 1986 ஆகிய ஆண்டுகளில் தொடர்ந்து நான்கு முறை அலோர் ஸ்டார் நாடாளுமன்ற உறுப்பினராகத் தேர்ந்தெடுக்கப்பட்டார்; 1983 முதல் 1986 வரை வர்த்தக, தொழில்துறைத் துறையில் கூட்டரசு துணை அமைச்சராகப் பணியாற்றினார். 2009 ஏப்ரலில் அலோர் ஸ்டாரில் உள்ள தமது இல்லத்தில் 76ஆவது வயதில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://www.thestar.com.my/news/nation/2009/04/29/former-deputy-minister-dies",
+   "https://en.wikipedia.org/wiki/Alor_Setar_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "Y6C2N",
+  "found": true,
+  "wiki_en": "Sanusi Junid",
+  "name_zh": "沙努西朱聂",
+  "name_ta": null,
+  "born": 1942,
+  "died": 2018,
+  "bio": {
+   "en": "Sanusi Junid (1942–2018) was an UMNO politician born in Yan, Kedah, who worked in banking before entering Parliament in 1974 for Jerai and later Jerlun-Langkawi. He was Minister of National and Rural Development (1981–1986) and Minister of Agriculture (1986–1995), and served as UMNO secretary-general and vice-president. He was Menteri Besar of Kedah from 1996 to 1999 and later president of the International Islamic University Malaysia.",
+   "ms": "Sanusi Junid (1942–2018) ialah ahli politik UMNO yang dilahirkan di Yan, Kedah, dan bekerja dalam bidang perbankan sebelum memasuki Parlimen pada 1974 bagi Jerai dan kemudian Jerlun-Langkawi. Beliau menjadi Menteri Pembangunan Negara dan Luar Bandar (1981–1986) dan Menteri Pertanian (1986–1995), serta pernah menjadi Setiausaha Agung dan Naib Presiden UMNO. Beliau menjadi Menteri Besar Kedah dari 1996 hingga 1999 dan kemudian Presiden Universiti Islam Antarabangsa Malaysia.",
+   "zh": "沙努西朱聂（1942–2018）是巫统政治人物，生于吉打铅县，从政前任职于银行界，1974年当选日莱国会议员，其后转任日伦—浮罗交怡国会议员。他曾任国家及乡村发展部长（1981–1986年）和农业部长（1986–1995年），并担任过巫统总秘书和副主席。他在1996年至1999年出任吉打州务大臣，后来担任马来西亚国际伊斯兰大学校长。",
+   "ta": "சனுசி ஜூனிட் (1942–2018) கெடா, யான் நகரில் பிறந்த அம்னோ அரசியல்வாதி ஆவார்; வங்கித் துறையில் பணியாற்றிய பின் 1974இல் ஜெராய் தொகுதியிலும் பின்னர் ஜெர்லுன்-லங்காவி தொகுதியிலும் நாடாளுமன்ற உறுப்பினரானார். தேசிய, கிராமப்புற மேம்பாட்டு அமைச்சராகவும் (1981–1986) வேளாண்மை அமைச்சராகவும் (1986–1995) இருந்தார்; அம்னோ தலைமைச் செயலாளராகவும் உதவித் தலைவராகவும் பணியாற்றினார். 1996 முதல் 1999 வரை கெடா மந்திரி பெசாராகவும், பின்னர் மலேசிய அனைத்துலக இஸ்லாமியப் பல்கலைக்கழகத்தின் தலைவராகவும் இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Mahathir Mohamad",
+    "kind": "ally",
+    "note": "long-serving minister in his Cabinet; followed him into BERSATU in 2016"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sanusi_Junid"
+  ]
+ },
+ {
+  "id": "Y5P2H",
+  "found": true,
+  "wiki_en": null,
+  "name_zh": "吴清德",
+  "name_ta": null,
+  "born": 1943,
+  "died": 2019,
+  "bio": {
+   "en": "Goh Cheng Teik (c. 1943–2019) was a Gerakan politician from Penang. He was Member of Parliament for Nibong Tebal for five terms, from 1974 to 1990 and again from 1995 to 1999. He held federal deputy ministerial posts, including in the works and transport portfolio from 1976 to 1978 and in the Prime Minister's Department from 1981 to 1983. He died in March 2019 aged 76.",
+   "ms": "Goh Cheng Teik (k. 1943–2019) ialah ahli politik Gerakan dari Pulau Pinang. Beliau menjadi Ahli Parlimen Nibong Tebal selama lima penggal, dari 1974 hingga 1990 dan sekali lagi dari 1995 hingga 1999. Beliau memegang jawatan timbalan menteri persekutuan, termasuk dalam portfolio kerja raya dan pengangkutan dari 1976 hingga 1978 dan di Jabatan Perdana Menteri dari 1981 hingga 1983. Beliau meninggal dunia pada Mac 2019 pada usia 76 tahun.",
+   "zh": "吴清德（约1943–2019）是来自槟城的民政党政治人物。他担任高渊国会议员共五届，即1974年至1990年以及1995年至1999年。他曾出任联邦副部长，包括1976年至1978年在工程及交通部门，以及1981年至1983年在首相署任职。他于2019年3月逝世，享年76岁。",
+   "ta": "கோ செங் தெய்க் (சுமார் 1943–2019) பினாங்கைச் சேர்ந்த கெராக்கான் அரசியல்வாதி ஆவார். 1974 முதல் 1990 வரையிலும் மீண்டும் 1995 முதல் 1999 வரையிலும் ஐந்து தவணைகள் நிபோங் திபால் நாடாளுமன்ற உறுப்பினராக இருந்தார். 1976 முதல் 1978 வரை பொதுப்பணி, போக்குவரத்துத் துறையிலும், 1981 முதல் 1983 வரை பிரதமர் துறையிலும் உட்பட, கூட்டரசு துணை அமைச்சர் பதவிகளை வகித்தார். 2019 மார்ச்சில் 76ஆவது வயதில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://www.thestar.com.my/news/nation/2019/03/19/gerakan-stalwart-and-veteran-politician-goh-dies-at-age-76",
+   "https://en.wikipedia.org/wiki/Deputy_Minister_in_the_Prime_Minister%27s_Department",
+   "https://en.wikipedia.org/wiki/Deputy_Minister_of_Works_(Malaysia)"
+  ]
+ },
+ {
+  "id": "Z9SDW",
+  "found": true,
+  "wiki_en": "Paul Leong Khee Seong",
+  "name_zh": "梁棋祥",
+  "name_ta": null,
+  "born": 1939,
+  "died": null,
+  "bio": {
+   "en": "Paul Leong Khee Seong, born in 1939 in Ipoh, Perak, is a chemical engineer from a tin-mining family and a former Gerakan politician. Originally an MCA member, he joined Gerakan and was Member of Parliament for Taiping from 1974 to 1990. He was Deputy Minister of Primary Industries from 1974 and Minister of Primary Industries from 1978 to 1986, and has been chancellor of HELP University since 2012.",
+   "ms": "Paul Leong Khee Seong, lahir pada 1939 di Ipoh, Perak, ialah jurutera kimia daripada keluarga pelombong bijih timah dan bekas ahli politik Gerakan. Asalnya ahli MCA, beliau menyertai Gerakan dan menjadi Ahli Parlimen Taiping dari 1974 hingga 1990. Beliau menjadi Timbalan Menteri Perusahaan Utama mulai 1974 dan Menteri Perusahaan Utama dari 1978 hingga 1986, serta Canselor Universiti HELP sejak 2012.",
+   "zh": "梁棋祥1939年生于霹雳怡保，出身锡矿业家庭，是化学工程师和前民政党政治人物。他原为马华党员，后加入民政党，并在1974年至1990年出任太平国会议员。他自1974年起任原产业部副部长，1978年至1986年任原产业部长，2012年起担任精英大学（HELP University）校监。",
+   "ta": "பால் லியோங் கீ சியோங் 1939இல் பேராக், ஈப்போவில் ஈயச் சுரங்கத் தொழில் குடும்பத்தில் பிறந்த வேதிப் பொறியாளரும் முன்னாள் கெராக்கான் அரசியல்வாதியும் ஆவார். முதலில் மசீச உறுப்பினராக இருந்த இவர், கெராக்கானில் இணைந்து 1974 முதல் 1990 வரை தைப்பிங் நாடாளுமன்ற உறுப்பினராக இருந்தார். 1974 முதல் மூலத் தொழில் துணை அமைச்சராகவும், 1978 முதல் 1986 வரை மூலத் தொழில் அமைச்சராகவும் பணியாற்றினார்; 2012 முதல் ஹெல்ப் பல்கலைக்கழகத்தின் வேந்தராக உள்ளார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Paul_Leong_Khee_Seong"
+  ]
+ },
+ {
+  "id": "D83RC",
+  "found": true,
+  "wiki_en": null,
+  "name_zh": "陈庆佳",
+  "name_ta": null,
+  "born": 1940,
+  "died": 2011,
+  "bio": {
+   "en": "Chian Heng Kai (c. 1940–2011) was a DAP politician who joined the party in its first years. He won the Batu Gajah parliamentary seat in Perak in 1974 and retained it in 1978 while held under the Internal Security Act, and later represented Bukit Mertajam, Penang, from 1986 to 1995. He served the party as national vice-chairman, organising secretary and publicity secretary. He died in Muar in May 2011 aged 71.",
+   "ms": "Chian Heng Kai (k. 1940–2011) ialah ahli politik DAP yang menyertai parti itu pada tahun-tahun awalnya. Beliau memenangi kerusi Parlimen Batu Gajah di Perak pada 1974 dan mengekalkannya pada 1978 ketika ditahan di bawah Akta Keselamatan Dalam Negeri, dan kemudian mewakili Bukit Mertajam, Pulau Pinang, dari 1986 hingga 1995. Beliau berkhidmat kepada parti sebagai naib pengerusi kebangsaan, setiausaha organisasi dan setiausaha publisiti. Beliau meninggal dunia di Muar pada Mei 2011 pada usia 71 tahun.",
+   "zh": "陈庆佳（约1940–2011）是行动党政治人物，在该党创立初期入党。他于1974年赢得霹雳华都牙也国会议席，并在1978年于内安法令扣留期间成功蝉联，其后在1986年至1995年出任槟城大山脚国会议员。他曾任行动党全国副主席、组织秘书和宣传秘书。他于2011年5月在麻坡逝世，享年71岁。",
+   "ta": "சியான் ஹெங் காய் (சுமார் 1940–2011) கட்சியின் தொடக்க ஆண்டுகளிலேயே இணைந்த ஜசெக அரசியல்வாதி ஆவார். 1974இல் பேராக்கின் பத்து காஜா நாடாளுமன்றத் தொகுதியை வென்ற இவர், 1978இல் உள்நாட்டுப் பாதுகாப்புச் சட்டத்தின் கீழ் தடுத்து வைக்கப்பட்டிருந்தபோதே அதைத் தக்கவைத்தார்; பின்னர் 1986 முதல் 1995 வரை பினாங்கு, புக்கிட் மெர்தாஜாம் தொகுதியைப் பிரதிநிதித்தார். கட்சியின் தேசிய உதவித் தலைவர், அமைப்புச் செயலாளர், பிரசாரச் செயலாளர் ஆகிய பொறுப்புகளை வகித்தார். 2011 மே மாதம் மூவாரில் 71ஆவது வயதில் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Lim Kit Siang",
+    "kind": "ally",
+    "note": "long-time DAP colleague and fellow national leader"
+   }
+  ],
+  "sources": [
+   "https://dapmalaysia.org/english/2011/may11/bul/bul4577.htm",
+   "https://blog.limkitsiang.com/2011/05/16/former-dap-mp-chian-heng-kai-dies/"
+  ]
+ },
+ {
+  "id": "KTHVA",
+  "found": true,
+  "wiki_en": "K. Pathmanaban",
+  "name_zh": null,
+  "name_ta": "கு. பத்மநாபன்",
+  "born": 1937,
+  "died": 2001,
+  "bio": {
+   "en": "K. Pathmanaban (1937–2001) was an MIC politician born on Bukit Bertam Estate, Linggi, Negeri Sembilan. An economics graduate with a Harvard master's degree, he was a civil servant in the Economic Planning Unit before winning Telok Kemang in 1974, a seat he held for four terms. He was a deputy minister for labour, health and human resources between 1976 and 1990 and an MIC vice-president from 1979 to 1991.",
+   "ms": "K. Pathmanaban (1937–2001) ialah ahli politik MIC yang dilahirkan di Ladang Bukit Bertam, Linggi, Negeri Sembilan. Seorang graduan ekonomi dengan ijazah sarjana dari Harvard, beliau berkhidmat sebagai penjawat awam di Unit Perancang Ekonomi sebelum memenangi Telok Kemang pada 1974, kerusi yang disandangnya selama empat penggal. Beliau menjadi timbalan menteri buruh, kesihatan dan sumber manusia antara 1976 dan 1990 serta Naib Presiden MIC dari 1979 hingga 1991.",
+   "zh": "K. Pathmanaban（1937–2001）是国大党政治人物，生于森美兰宁宜的武吉柏淡园丘。他是经济系毕业生，拥有哈佛大学硕士学位，曾在经济策划单位担任公务员，1974年赢得直落甘望国会议席并连任四届。他在1976年至1990年间先后出任劳工、卫生和人力资源部副部长，并于1979年至1991年担任国大党副主席。",
+   "ta": "கு. பத்மநாபன் (1937–2001) நெகிரி செம்பிலான், லிங்கியில் உள்ள புக்கிட் பெர்த்தாம் தோட்டத்தில் பிறந்த மஇகா அரசியல்வாதி ஆவார். பொருளாதாரப் பட்டதாரியான இவர் ஹார்வர்டில் முதுநிலைப் பட்டம் பெற்றவர்; பொருளாதாரத் திட்டமிடல் பிரிவில் அரசு அதிகாரியாகப் பணியாற்றிய பின் 1974இல் தெலுக் கெமாங் தொகுதியை வென்று நான்கு தவணைகள் அதன் நாடாளுமன்ற உறுப்பினராக இருந்தார். 1976 முதல் 1990 வரை தொழிலாளர், சுகாதார, மனிதவளத் துணை அமைச்சராகவும், 1979 முதல் 1991 வரை மஇகா உதவித் தலைவராகவும் இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Samy Vellu",
+    "kind": "ally",
+    "note": "served as MIC vice-president under his presidency, 1979–1991"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/K._Pathmanaban"
+  ]
+ },
+ {
+  "id": "RX6GS",
+  "found": true,
+  "wiki_en": "Tan Koon Swan",
+  "name_zh": "陈群川",
+  "name_ta": null,
+  "born": 1940,
+  "died": null,
+  "bio": {
+   "en": "Tan Koon Swan, born in 1940 in Puchong, Selangor, is a businessman and former MCA politician who rose from clerk to general manager of Genting Highlands and head of the party's investment arm Multi-Purpose Holdings. He was Member of Parliament for Raub, Damansara and Gopeng between 1978 and 1987 and became MCA president in November 1985 after a long leadership crisis. He resigned after a Singapore court convicted him in 1986 over the Pan-Electric collapse and sentenced him to two years in prison.",
+   "ms": "Tan Koon Swan, lahir pada 1940 di Puchong, Selangor, ialah ahli perniagaan dan bekas ahli politik MCA yang bermula sebagai kerani sebelum menjadi pengurus besar Genting Highlands dan ketua cabang pelaburan parti, Multi-Purpose Holdings. Beliau menjadi Ahli Parlimen Raub, Damansara dan Gopeng antara 1978 dan 1987, dan menjadi Presiden MCA pada November 1985 selepas krisis kepimpinan yang panjang. Beliau meletak jawatan selepas mahkamah Singapura mensabitkannya pada 1986 berhubung kejatuhan Pan-Electric dan menjatuhkan hukuman penjara dua tahun.",
+   "zh": "陈群川1940年生于雪兰莪蒲种，是商人和前马华政治人物，从书记做起，后来出任云顶高原总经理，并掌管马华的投资臂膀马化控股。他在1978年至1987年间先后担任劳勿、白沙罗和务边国会议员，并在长期的党争后于1985年11月出任马华总会长。1986年新加坡法院就新泛电事件判他有罪并判处两年监禁，他随后辞职。",
+   "ta": "டான் கூன் சுவான் 1940இல் சிலாங்கூர், பூச்சோங்கில் பிறந்த தொழிலதிபரும் முன்னாள் மசீச அரசியல்வாதியும் ஆவார்; எழுத்தராகத் தொடங்கி கெந்திங் ஹைலண்ட்ஸ் பொது மேலாளராகவும் கட்சியின் முதலீட்டுப் பிரிவான மல்டி-பர்பஸ் ஹோல்டிங்ஸின் தலைவராகவும் உயர்ந்தார். 1978 முதல் 1987 வரை ரவுப், டாமன்சாரா, கோப்பெங் தொகுதிகளின் நாடாளுமன்ற உறுப்பினராக இருந்தார்; நீண்ட தலைமைத்துவ நெருக்கடிக்குப் பிறகு 1985 நவம்பரில் மசீச தலைவரானார். பான்-எலக்ட்ரிக் நிறுவன வீழ்ச்சி தொடர்பில் 1986இல் சிங்கப்பூர் நீதிமன்றம் இவரைக் குற்றவாளி எனத் தீர்ப்பளித்து இரண்டு ஆண்டுச் சிறைத் தண்டனை விதித்ததைத் தொடர்ந்து பதவி விலகினார்."
+  },
+  "rel": [
+   {
+    "with": "Neo Yee Pan",
+    "kind": "rival",
+    "note": "opponent in the 1983–85 MCA leadership crisis"
+   },
+   {
+    "with": "Lee Kim Sai",
+    "kind": "ally",
+    "note": "leading supporter in the MCA crisis and his deputy president"
+   },
+   {
+    "with": "Ling Liong Sik",
+    "kind": "ally",
+    "note": "member of his faction who succeeded him as MCA president in 1986"
+   },
+   {
+    "with": "V. David",
+    "kind": "rival",
+    "note": "defeated him in Damansara in 1982"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tan_Koon_Swan"
+  ]
+ },
+ {
+  "id": "6ESM6",
+  "found": true,
+  "wiki_en": "Suhaimi Kamaruddin",
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": {
+   "en": "Suhaimi Kamaruddin is a lawyer and politician from Selangor, educated at the Malay College Kuala Kangsar and the University of Birmingham. He was UMNO's Member of Parliament for Sepang from 1974 to 1986 and a Deputy Minister of Education. He led UMNO Youth from 1977 until 1982, when he narrowly lost the post to Anwar Ibrahim. He later became secretary-general of Semangat 46, contesting Sepang unsuccessfully in 1990 and 1995, and rejoined UMNO when that party dissolved.",
+   "ms": "Suhaimi Kamaruddin ialah peguam dan ahli politik dari Selangor yang berpendidikan di Kolej Melayu Kuala Kangsar dan Universiti Birmingham. Beliau menjadi Ahli Parlimen UMNO bagi Sepang dari 1974 hingga 1986 dan pernah menjadi Timbalan Menteri Pelajaran. Beliau mengetuai Pemuda UMNO dari 1977 hingga 1982, apabila beliau tewas tipis kepada Anwar Ibrahim. Beliau kemudian menjadi Setiausaha Agung Semangat 46, bertanding di Sepang tetapi tewas pada 1990 dan 1995, dan kembali menyertai UMNO apabila parti itu dibubarkan.",
+   "zh": "Suhaimi Kamaruddin是来自雪兰莪的律师和政治人物，曾就读于江沙马来学院和英国伯明翰大学。他在1974年至1986年出任巫统的雪邦国会议员，并曾任教育部副部长。他自1977年起领导巫青团，至1982年以微差败给安华。其后他出任四六精神党总秘书，1990年和1995年在雪邦竞选失利，并在该党解散后重返巫统。",
+   "ta": "சுஹைமி கமாருடின் சிலாங்கூரைச் சேர்ந்த வழக்கறிஞரும் அரசியல்வாதியும் ஆவார்; கோலா கங்சார் மலாய்க் கல்லூரியிலும் பர்மிங்காம் பல்கலைக்கழகத்திலும் கல்வி கற்றார். 1974 முதல் 1986 வரை செப்பாங் தொகுதியின் அம்னோ நாடாளுமன்ற உறுப்பினராகவும், கல்வித் துணை அமைச்சராகவும் இருந்தார். 1977 முதல் அம்னோ இளைஞர் பிரிவுக்குத் தலைமை தாங்கிய இவர், 1982இல் அன்வார் இப்ராகிமிடம் குறுகிய வாக்கு வித்தியாசத்தில் அப்பதவியை இழந்தார். பின்னர் செமாங்காட் 46 கட்சியின் தலைமைச் செயலாளரானார்; 1990, 1995இல் செப்பாங்கில் போட்டியிட்டுத் தோல்வியடைந்தார்; அக்கட்சி கலைக்கப்பட்டபோது மீண்டும் அம்னோவில் இணைந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Harun Idris",
+    "kind": "kin",
+    "note": "uncle"
+   },
+   {
+    "with": "Anwar Ibrahim",
+    "kind": "rival",
+    "note": "lost the UMNO Youth leadership to him in 1982"
+   },
+   {
+    "with": "Tengku Razaleigh Hamzah",
+    "kind": "ally",
+    "note": "secretary-general of his party Semangat 46"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Suhaimi_Kamaruddin",
+   "https://en.wikipedia.org/wiki/UMNO_Youth"
+  ]
+ },
+ {
+  "id": "22VCD",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pasir_Puteh_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "3GJSG",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sabak_Bernam_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "ZAT99",
+  "found": true,
+  "wiki_en": "Mahathir Mohamad",
+  "name_zh": "马哈迪",
+  "name_ta": "மகாதீர் முகமது",
+  "born": 1925,
+  "died": null,
+  "bio": {
+   "en": "Mahathir Mohamad, born in 1925 in Alor Setar, Kedah, is a physician who became Malaysia's longest-serving prime minister. First elected to Parliament in 1964, he lost his seat in 1969, returned in 1974 and rose through the education and trade ministries to become deputy prime minister in 1976. He led UMNO and the government from 1981 to 2003, then returned as prime minister from 2018 to 2020 as chairman of BERSATU within Pakatan Harapan. He later founded PEJUANG and lost his Langkawi seat in 2022.",
+   "ms": "Mahathir Mohamad, lahir pada 1925 di Alor Setar, Kedah, ialah doktor perubatan yang menjadi Perdana Menteri Malaysia paling lama berkhidmat. Pertama kali dipilih ke Parlimen pada 1964, beliau kehilangan kerusinya pada 1969, kembali pada 1974 dan meningkat melalui kementerian pelajaran dan perdagangan hingga menjadi Timbalan Perdana Menteri pada 1976. Beliau menerajui UMNO dan kerajaan dari 1981 hingga 2003, kemudian kembali sebagai Perdana Menteri dari 2018 hingga 2020 selaku Pengerusi BERSATU dalam Pakatan Harapan. Beliau kemudian menubuhkan PEJUANG dan kehilangan kerusi Langkawi pada 2022.",
+   "zh": "马哈迪1925年生于吉打亚罗士打，医生出身，是马来西亚任期最长的首相。他在1964年首次当选国会议员，1969年落选，1974年重返国会，先后掌管教育部和贸工部，并于1976年出任副首相。他从1981年至2003年领导巫统和政府，其后以土著团结党主席身份在希盟执政时于2018年至2020年再度出任首相。他后来创立祖国斗士党，并在2022年失去浮罗交怡议席。",
+   "ta": "மகாதீர் முகமது 1925இல் கெடா, அலோர் ஸ்டாரில் பிறந்த மருத்துவர்; மலேசியாவில் மிக நீண்ட காலம் பிரதமராகப் பணியாற்றியவர். 1964இல் முதன்முறையாக நாடாளுமன்றத்துக்குத் தேர்ந்தெடுக்கப்பட்ட இவர், 1969இல் தொகுதியை இழந்து, 1974இல் மீண்டும் வென்று, கல்வி, வர்த்தக அமைச்சுகள் வழியாக உயர்ந்து 1976இல் துணைப் பிரதமரானார். 1981 முதல் 2003 வரை அம்னோவுக்கும் அரசாங்கத்துக்கும் தலைமை தாங்கினார்; பின்னர் பக்காத்தான் ஹராப்பான் கூட்டணியில் பெர்சத்து கட்சியின் தலைவராக 2018 முதல் 2020 வரை மீண்டும் பிரதமராக இருந்தார். பின்னர் பெஜுவாங் கட்சியைத் தொடங்கிய இவர், 2022இல் லங்காவி தொகுதியை இழந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Mukhriz Mahathir",
+    "kind": "kin",
+    "note": "son"
+   },
+   {
+    "with": "Anwar Ibrahim",
+    "kind": "rival",
+    "note": "his deputy until dismissed in 1998; later an ally in Pakatan Harapan in 2018"
+   },
+   {
+    "with": "Tengku Razaleigh Hamzah",
+    "kind": "rival",
+    "note": "narrowly defeated his challenge for the UMNO presidency in 1987"
+   },
+   {
+    "with": "Musa Hitam",
+    "kind": "ally",
+    "note": "his first deputy prime minister, 1981–1986; the two later fell out"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mahathir_Mohamad"
+  ]
+ },
+ {
+  "id": "3A1KH",
+  "found": true,
+  "wiki_en": "Chen Man Hin",
+  "name_zh": "曾敏兴",
+  "name_ta": null,
+  "born": 1924,
+  "died": 2022,
+  "bio": {
+   "en": "Chen Man Hin (1924–2022) was a physician and founding chairman of the DAP. Born in China, he came to Malaya as a youth, qualified in medicine in Singapore in 1952 and opened a clinic in Seremban. He was the party's national chairman from 1966 to 1999 and then its life adviser. He sat in the Negeri Sembilan assembly for Rahang from 1965 to 1982 and represented Seremban in Parliament for most of the period from 1969 to 1990.",
+   "ms": "Chen Man Hin (1924–2022) ialah doktor perubatan dan pengerusi pengasas DAP. Dilahirkan di China, beliau datang ke Tanah Melayu semasa muda, memperoleh kelayakan perubatan di Singapura pada 1952 dan membuka klinik di Seremban. Beliau menjadi pengerusi kebangsaan parti dari 1966 hingga 1999 dan kemudian penasihat seumur hidup. Beliau menjadi Ahli Dewan Undangan Negeri Sembilan bagi Rahang dari 1965 hingga 1982 dan mewakili Seremban di Parlimen bagi sebahagian besar tempoh 1969 hingga 1990.",
+   "zh": "曾敏兴（1924–2022）是医生和行动党创党主席。他生于中国，年少时南来马来亚，1952年在新加坡取得医学资格，后在芙蓉开设诊所。他在1966年至1999年担任行动党全国主席，其后出任终身顾问。他于1965年至1982年担任森美兰拉杭州议员，并在1969年至1990年间的大部分时间出任芙蓉国会议员。",
+   "ta": "சென் மான் ஹின் (1924–2022) மருத்துவரும் ஜசெகவின் நிறுவனத் தலைவரும் ஆவார். சீனாவில் பிறந்த இவர் இளமையில் மலாயாவுக்கு வந்து, 1952இல் சிங்கப்பூரில் மருத்துவத் தகுதி பெற்று, சிரம்பானில் மருத்துவமனை திறந்தார். 1966 முதல் 1999 வரை கட்சியின் தேசியத் தலைவராகவும் பின்னர் வாழ்நாள் ஆலோசகராகவும் இருந்தார். 1965 முதல் 1982 வரை நெகிரி செம்பிலான் சட்டமன்றத்தில் ராஹாங் தொகுதி உறுப்பினராகவும், 1969 முதல் 1990 வரையிலான காலத்தின் பெரும்பகுதியில் சிரம்பான் நாடாளுமன்ற உறுப்பினராகவும் இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Lim Kit Siang",
+    "kind": "ally",
+    "note": "led the DAP together for three decades as chairman and secretary-general"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chen_Man_Hin"
+  ]
+ },
+ {
+  "id": "65VJJ",
+  "found": true,
+  "wiki_en": "Ling Liong Sik",
+  "name_zh": "林良实",
+  "name_ta": null,
+  "born": 1943,
+  "died": 2026,
+  "bio": {
+   "en": "Ling Liong Sik (1943–2026) was a physician and MCA leader born in Kuala Kangsar, Perak. After practising medicine in Butterworth he sat in Parliament from 1974 to 2004, first for Mata Kuching and then for Labis. He was MCA president and Minister of Transport from 1986 to 2003, the party's longest-serving president, and briefly acting prime minister in February 1988. He was later chancellor of Universiti Tunku Abdul Rahman.",
+   "ms": "Ling Liong Sik (1943–2026) ialah doktor perubatan dan pemimpin MCA yang dilahirkan di Kuala Kangsar, Perak. Selepas berkhidmat sebagai doktor di Butterworth, beliau menjadi Ahli Parlimen dari 1974 hingga 2004, mula-mula bagi Mata Kuching dan kemudian Labis. Beliau menjadi Presiden MCA dan Menteri Pengangkutan dari 1986 hingga 2003, presiden parti yang paling lama berkhidmat, serta memangku jawatan Perdana Menteri secara ringkas pada Februari 1988. Beliau kemudian menjadi Canselor Universiti Tunku Abdul Rahman.",
+   "zh": "林良实（1943–2026）是医生和马华领袖，生于霹雳江沙。他曾在北海行医，1974年至2004年担任国会议员，先代表马打古晶，后代表拉美士。他在1986年至2003年出任马华总会长兼交通部长，是任期最长的马华总会长，并曾于1988年2月短暂代理首相职务。他后来出任拉曼大学校监。",
+   "ta": "லிங் லியோங் சிக் (1943–2026) பேராக், கோலா கங்சாரில் பிறந்த மருத்துவரும் மசீச தலைவரும் ஆவார். பட்டர்வொர்த்தில் மருத்துவராகப் பணியாற்றிய பின், 1974 முதல் 2004 வரை முதலில் மாத்தா கூச்சிங், பின்னர் லாபிஸ் தொகுதியின் நாடாளுமன்ற உறுப்பினராக இருந்தார். 1986 முதல் 2003 வரை மசீச தலைவராகவும் போக்குவரத்து அமைச்சராகவும் இருந்தார்; கட்சியில் மிக நீண்ட காலம் தலைவராக இருந்தவர் இவரே. 1988 பிப்ரவரியில் சிறிது காலம் இடைக்காலப் பிரதமராகவும் இருந்தார். பின்னர் துங்கு அப்துல் ரஹ்மான் பல்கலைக்கழகத்தின் வேந்தராக இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Tan Koon Swan",
+    "kind": "ally",
+    "note": "member of his faction in the MCA crisis; succeeded him as president in 1986"
+   },
+   {
+    "with": "Lim Ah Lek",
+    "kind": "rival",
+    "note": "his deputy president and leader of the opposing 'Team B' in the 2001–2003 MCA dispute"
+   },
+   {
+    "with": "Ong Ka Ting",
+    "kind": "mentor",
+    "note": "his former political secretary, who succeeded him as MCA president in 2003"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ling_Liong_Sik"
+  ]
+ },
+ {
+  "id": "E3Z27",
+  "found": true,
+  "wiki_en": "Subramaniam Sinniah",
+  "name_zh": "苏巴马廉",
+  "name_ta": "சி. சுப்ரமணியம்",
+  "born": 1944,
+  "died": 2022,
+  "bio": {
+   "en": "S. Subramaniam (Subramaniam Sinniah, 1944–2022) was an MIC politician who was the party's deputy president for 27 years, from 1979 to 2006. He was Member of Parliament for Damansara from 1974 to 1978 and for Segamat, Johor, for four terms between 1982 and 2004. He held parliamentary secretary and deputy ministerial posts, the last as Deputy Minister of Domestic Trade and Consumer Affairs (1995–2004), and was known for his long rivalry with party president Samy Vellu.",
+   "ms": "S. Subramaniam (Subramaniam Sinniah, 1944–2022) ialah ahli politik MIC yang menjadi timbalan presiden parti selama 27 tahun, dari 1979 hingga 2006. Beliau menjadi Ahli Parlimen Damansara dari 1974 hingga 1978 dan Segamat, Johor, selama empat penggal antara 1982 dan 2004. Beliau memegang jawatan setiausaha parlimen dan timbalan menteri, yang terakhir sebagai Timbalan Menteri Perdagangan Dalam Negeri dan Hal Ehwal Pengguna (1995–2004), dan dikenali kerana persaingan panjangnya dengan presiden parti, Samy Vellu.",
+   "zh": "苏巴马廉（Subramaniam Sinniah，1944–2022）是国大党政治人物，从1979年至2006年担任该党署理主席长达27年。他在1974年至1978年出任白沙罗国会议员，并在1982年至2004年间四度当选柔佛昔加末国会议员。他曾任政务次长和副部长，最后的职位是国内贸易及消费人事务部副部长（1995–2004年），并以与党主席三美威鲁的长期竞争而为人所知。",
+   "ta": "சி. சுப்ரமணியம் (சுப்ரமணியம் சின்னையா, 1944–2022) மஇகா அரசியல்வாதி ஆவார்; 1979 முதல் 2006 வரை 27 ஆண்டுகள் கட்சியின் துணைத் தலைவராக இருந்தார். 1974 முதல் 1978 வரை டாமன்சாரா நாடாளுமன்ற உறுப்பினராகவும், 1982 முதல் 2004 வரையிலான காலத்தில் நான்கு தவணைகள் ஜொகூர், சிகாமட் நாடாளுமன்ற உறுப்பினராகவும் இருந்தார். நாடாளுமன்றச் செயலாளர், துணை அமைச்சர் பதவிகளை வகித்தார்; இறுதியாக உள்நாட்டு வர்த்தக, பயனீட்டாளர் விவகாரத் துணை அமைச்சராக (1995–2004) இருந்தார். கட்சித் தலைவர் சாமிவேலுவுடனான நீண்டகாலப் போட்டிக்காக அறியப்பட்டவர்."
+  },
+  "rel": [
+   {
+    "with": "Samy Vellu",
+    "kind": "rival",
+    "note": "long-running rivalry within the MIC leadership; lost the 1977 deputy presidency contest to him by 26 votes"
+   },
+   {
+    "with": "G. Palanivel",
+    "kind": "rival",
+    "note": "lost the MIC deputy presidency to him in 2006 and again in 2009"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Subramaniam_Sinniah"
+  ]
+ },
+ {
+  "id": "8Y7GZ",
+  "found": true,
+  "wiki_en": "Alias Ali",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1939,
+  "died": 2014,
+  "bio": {
+   "en": "Alias Md Ali (c. 1939–2014) was a journalist and UMNO politician born in Kuala Berang, Terengganu. He began at Berita Harian in 1957, became chief news editor of Utusan Melayu and later a senior editor at the national news agency Bernama, which he left in 1978 to enter politics. He was Member of Parliament for Hulu Terengganu from 1978 to 1995 and Deputy Minister of Primary Industries from 1987 to 1990, and later chaired Agro Bank.",
+   "ms": "Alias Md Ali (k. 1939–2014) ialah wartawan dan ahli politik UMNO yang dilahirkan di Kuala Berang, Terengganu. Beliau bermula di Berita Harian pada 1957, menjadi ketua pengarang berita Utusan Melayu dan kemudian pengarang kanan di agensi berita nasional Bernama, yang ditinggalkannya pada 1978 untuk menceburi politik. Beliau menjadi Ahli Parlimen Hulu Terengganu dari 1978 hingga 1995 dan Timbalan Menteri Perusahaan Utama dari 1987 hingga 1990, dan kemudian mempengerusikan Agro Bank.",
+   "zh": "Alias Md Ali（约1939–2014）是新闻工作者和巫统政治人物，生于登嘉楼瓜拉伯浪。他于1957年在《每日新闻》（Berita Harian）入行，后任《马来前锋报》新闻主编，再出任国家新闻社马新社的高级编辑，1978年离职从政。他在1978年至1995年担任乌鲁登嘉楼国会议员，1987年至1990年任原产业部副部长，后来出任农业银行主席。",
+   "ta": "அலியாஸ் முகமது அலி (சுமார் 1939–2014) திரெங்கானு, கோலா பெராங்கில் பிறந்த பத்திரிகையாளரும் அம்னோ அரசியல்வாதியும் ஆவார். 1957இல் பெரித்தா ஹரியானில் பணியைத் தொடங்கிய இவர், உத்துசான் மலாயுவின் தலைமைச் செய்தி ஆசிரியராகவும் பின்னர் தேசியச் செய்தி நிறுவனமான பெர்னாமாவில் மூத்த ஆசிரியராகவும் இருந்தார்; 1978இல் அரசியலில் நுழைய அப்பணியிலிருந்து விலகினார். 1978 முதல் 1995 வரை உலு திரெங்கானு நாடாளுமன்ற உறுப்பினராகவும், 1987 முதல் 1990 வரை மூலத் தொழில் துணை அமைச்சராகவும் இருந்தார்; பின்னர் அக்ரோ வங்கியின் தலைவராக இருந்தார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Alias_Ali"
+  ]
+ },
+ {
+  "id": "FSKNH",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dungun_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/List_of_parliamentary_secretaries_of_Malaysia"
+  ]
+ },
+ {
+  "id": "K79QT",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kemaman_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "ZS8NF",
+  "found": true,
+  "wiki_en": "Tajol Rosli Mohd Ghazali",
+  "name_zh": "达祖罗斯里",
+  "name_ta": null,
+  "born": 1946,
+  "died": null,
+  "bio": {
+   "en": "Tajol Rosli Mohd Ghazali, born in 1946 in Lenggong, Perak, is an UMNO politician and commerce graduate of the University of Melbourne. He was Member of Parliament for Gerik from 1978 to 1999 and held deputy ministerial posts in rural development, energy and housing between 1985 and 1999. He served as the ninth Menteri Besar of Perak from 1999 until Barisan Nasional lost the state in 2008. His father, Mohamed Ghazali Jawi, also held that office.",
+   "ms": "Tajol Rosli Mohd Ghazali, lahir pada 1946 di Lenggong, Perak, ialah ahli politik UMNO dan graduan perdagangan Universiti Melbourne. Beliau menjadi Ahli Parlimen Gerik dari 1978 hingga 1999 dan memegang jawatan timbalan menteri dalam bidang pembangunan luar bandar, tenaga dan perumahan antara 1985 dan 1999. Beliau berkhidmat sebagai Menteri Besar Perak kesembilan dari 1999 hingga Barisan Nasional kehilangan negeri itu pada 2008. Bapanya, Mohamed Ghazali Jawi, juga pernah memegang jawatan tersebut.",
+   "zh": "达祖罗斯里1946年生于霹雳玲珑，是巫统政治人物，毕业于墨尔本大学商科。他在1978年至1999年出任宜力国会议员，并于1985年至1999年间先后担任乡村发展、能源和房屋部门的副部长。他从1999年起出任第九任霹雳州务大臣，直至国阵在2008年失去该州政权。他的父亲莫哈末加扎里也曾担任此职。",
+   "ta": "தாஜோல் ரோஸ்லி முகமது கசாலி 1946இல் பேராக், லெங்கோங்கில் பிறந்த அம்னோ அரசியல்வாதி ஆவார்; மெல்பர்ன் பல்கலைக்கழகத்தில் வணிகவியல் பட்டம் பெற்றவர். 1978 முதல் 1999 வரை கெரிக் நாடாளுமன்ற உறுப்பினராக இருந்தார்; 1985 முதல் 1999 வரை கிராமப்புற மேம்பாடு, எரிசக்தி, வீடமைப்புத் துறைகளில் துணை அமைச்சர் பதவிகளை வகித்தார். 1999 முதல், 2008இல் தேசிய முன்னணி அம்மாநிலத்தை இழக்கும் வரை, பேராக்கின் ஒன்பதாவது மந்திரி பெசாராகப் பணியாற்றினார். இவரது தந்தை முகமது கசாலி ஜாவியும் அப்பதவியை வகித்தவர்."
+  },
+  "rel": [
+   {
+    "with": "Mohamed Ghazali Jawi",
+    "kind": "kin",
+    "note": "father, also a Menteri Besar of Perak"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tajol_Rosli_Mohd_Ghazali",
+   "https://en.wikipedia.org/wiki/Menteri_Besar_of_Perak"
+  ]
+ },
+ {
+  "id": "QRD5A",
+  "found": true,
+  "wiki_en": "Abu Hassan Omar",
+  "name_zh": "阿布哈山奥马",
+  "name_ta": null,
+  "born": 1940,
+  "died": 2018,
+  "bio": {
+   "en": "Abu Hassan Omar (1940–2018) was an UMNO politician born in Bukit Belimbing, Kuala Selangor, and educated at the Malay College Kuala Kangsar and the University of Hull. A civil servant until 1978, he was Member of Parliament for Kuala Selangor from 1978 to 1997. He held several Cabinet posts, notably Minister of Foreign Affairs (1987–1992) and Minister of Domestic Trade and Consumer Affairs (1992–1997), and was Menteri Besar of Selangor from 1997 to 2000.",
+   "ms": "Abu Hassan Omar (1940–2018) ialah ahli politik UMNO yang dilahirkan di Bukit Belimbing, Kuala Selangor, dan berpendidikan di Kolej Melayu Kuala Kangsar serta Universiti Hull. Seorang penjawat awam hingga 1978, beliau menjadi Ahli Parlimen Kuala Selangor dari 1978 hingga 1997. Beliau memegang beberapa jawatan Kabinet, terutamanya Menteri Luar Negeri (1987–1992) dan Menteri Perdagangan Dalam Negeri dan Hal Ehwal Pengguna (1992–1997), serta menjadi Menteri Besar Selangor dari 1997 hingga 2000.",
+   "zh": "阿布哈山奥马（1940–2018）是巫统政治人物，生于瓜拉雪兰莪的武吉柏林敏，曾就读于江沙马来学院和英国赫尔大学。他在1978年之前是公务员，1978年至1997年出任瓜拉雪兰莪国会议员。他曾担任多个内阁职位，主要包括外交部长（1987–1992年）和国内贸易及消费人事务部长（1992–1997年），并于1997年至2000年出任雪兰莪州务大臣。",
+   "ta": "அபு ஹசான் ஓமார் (1940–2018) கோலா சிலாங்கூர், புக்கிட் பெலிம்பிங்கில் பிறந்த அம்னோ அரசியல்வாதி ஆவார்; கோலா கங்சார் மலாய்க் கல்லூரியிலும் ஹல் பல்கலைக்கழகத்திலும் கல்வி கற்றார். 1978 வரை அரசு அதிகாரியாக இருந்த இவர், 1978 முதல் 1997 வரை கோலா சிலாங்கூர் நாடாளுமன்ற உறுப்பினராக இருந்தார். பல அமைச்சரவைப் பதவிகளை வகித்தார்; குறிப்பாக வெளியுறவு அமைச்சராகவும் (1987–1992) உள்நாட்டு வர்த்தக, பயனீட்டாளர் விவகார அமைச்சராகவும் (1992–1997) இருந்தார். 1997 முதல் 2000 வரை சிலாங்கூர் மந்திரி பெசாராகப் பணியாற்றினார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abu_Hassan_Omar"
+  ]
+ },
+ {
+  "id": "F71J5",
+  "found": true,
+  "wiki_en": "Koh Tsu Koon",
+  "name_zh": "许子根",
+  "name_ta": null,
+  "born": 1949,
+  "died": null,
+  "bio": {
+   "en": "Koh Tsu Koon, born in 1949 in Penang, is a Gerakan politician and former academic who studied at Princeton and the University of Chicago and taught at Universiti Sains Malaysia. He was Member of Parliament for Tanjong from 1982 to 1986 and an aide to Lim Chong Eu before serving as Chief Minister of Penang from 1990 to 2008. He led Gerakan from 2007 to 2013 and was a senator and Minister in the Prime Minister's Department from 2009 to 2013.",
+   "ms": "Koh Tsu Koon, lahir pada 1949 di Pulau Pinang, ialah ahli politik Gerakan dan bekas ahli akademik yang belajar di Princeton dan Universiti Chicago serta mengajar di Universiti Sains Malaysia. Beliau menjadi Ahli Parlimen Tanjong dari 1982 hingga 1986 dan pembantu Lim Chong Eu sebelum berkhidmat sebagai Ketua Menteri Pulau Pinang dari 1990 hingga 2008. Beliau menerajui Gerakan dari 2007 hingga 2013 serta menjadi senator dan Menteri di Jabatan Perdana Menteri dari 2009 hingga 2013.",
+   "zh": "许子根1949年生于槟城，是民政党政治人物和前学者，曾在普林斯顿大学和芝加哥大学深造，并在马来西亚理科大学任教。他在1982年至1986年出任丹绒国会议员，后来担任林苍佑的助手，并于1990年至2008年出任槟城首席部长。他在2007年至2013年领导民政党，并于2009年至2013年担任上议员和首相署部长。",
+   "ta": "கோ சூ கூன் 1949இல் பினாங்கில் பிறந்த கெராக்கான் அரசியல்வாதியும் முன்னாள் கல்வியாளரும் ஆவார்; பிரின்ஸ்டன், சிகாகோ பல்கலைக்கழகங்களில் கல்வி கற்று, மலேசிய அறிவியல் பல்கலைக்கழகத்தில் கற்பித்தார். 1982 முதல் 1986 வரை தஞ்சோங் நாடாளுமன்ற உறுப்பினராகவும், லிம் சோங் யூவின் உதவியாளராகவும் இருந்த பின், 1990 முதல் 2008 வரை பினாங்கு முதலமைச்சராகப் பணியாற்றினார். 2007 முதல் 2013 வரை கெராக்கான் கட்சிக்குத் தலைமை தாங்கினார்; 2009 முதல் 2013 வரை செனட்டராகவும் பிரதமர் துறை அமைச்சராகவும் இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Lim Chong Eu",
+    "kind": "mentor",
+    "note": "served as his political secretary and succeeded him as Chief Minister of Penang in 1990"
+   },
+   {
+    "with": "Lim Kit Siang",
+    "kind": "rival",
+    "note": "lost the Tanjong seat to him in 1986"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Koh_Tsu_Koon"
+  ]
+ },
+ {
+  "id": "0F8SF",
+  "found": true,
+  "wiki_en": "Abdullah Ahmad",
+  "name_zh": "阿都拉阿末",
+  "name_ta": null,
+  "born": 1933,
+  "died": 2016,
+  "bio": {
+   "en": "Abdullah Ahmad (1930s–2016), known as Dollah Kok Lanas, was a journalist and UMNO politician born in Machang, Kelantan; sources give his birth year as 1933 or 1937. Political secretary to Prime Minister Abdul Razak Hussein, he won Machang in 1974 and became a deputy minister in the Prime Minister's Department. He was detained under the Internal Security Act from 1976 to 1981, returned as Member of Parliament for Kok Lanas (1986–1990), and was later Malaysia's special envoy to the United Nations and group editor-in-chief of the New Straits Times.",
+   "ms": "Abdullah Ahmad (1930-an–2016), dikenali sebagai Dollah Kok Lanas, ialah wartawan dan ahli politik UMNO yang dilahirkan di Machang, Kelantan; sumber memberikan tahun lahirnya sebagai 1933 atau 1937. Sebagai setiausaha politik Perdana Menteri Abdul Razak Hussein, beliau memenangi Machang pada 1974 dan menjadi timbalan menteri di Jabatan Perdana Menteri. Beliau ditahan di bawah Akta Keselamatan Dalam Negeri dari 1976 hingga 1981, kembali sebagai Ahli Parlimen Kok Lanas (1986–1990), dan kemudian menjadi wakil khas Malaysia ke Pertubuhan Bangsa-Bangsa Bersatu serta ketua pengarang kumpulan New Straits Times.",
+   "zh": "阿都拉阿末（1930年代–2016），人称“多拉哥拉纳斯”，是新闻工作者和巫统政治人物，生于吉兰丹马樟；各方资料所载的出生年份有1933年和1937年两说。他曾任首相阿都拉萨的政治秘书，1974年赢得马樟国会议席并出任首相署副部长。他在1976年至1981年被援引内安法令扣留，1986年至1990年重返国会担任哥拉纳斯国会议员，后来出任马来西亚驻联合国特使和《新海峡时报》集团总编辑。",
+   "ta": "அப்துல்லா அகமது (1930கள்–2016), “டொல்லா கோக் லானாஸ்” என அறியப்பட்டவர், கிளந்தான், மாச்சாங்கில் பிறந்த பத்திரிகையாளரும் அம்னோ அரசியல்வாதியும் ஆவார்; இவரது பிறந்த ஆண்டு 1933 என்றும் 1937 என்றும் ஆதாரங்கள் வேறுபடுகின்றன. பிரதமர் அப்துல் ரசாக் ஹுசேனின் அரசியல் செயலாளராக இருந்த இவர், 1974இல் மாச்சாங் தொகுதியை வென்று பிரதமர் துறைத் துணை அமைச்சரானார். 1976 முதல் 1981 வரை உள்நாட்டுப் பாதுகாப்புச் சட்டத்தின் கீழ் தடுத்து வைக்கப்பட்டார்; பின்னர் கோக் லானாஸ் நாடாளுமன்ற உறுப்பினராக (1986–1990) திரும்பினார். பிற்காலத்தில் ஐக்கிய நாடுகள் சபைக்கான மலேசியாவின் சிறப்புத் தூதராகவும் நியூ ஸ்ட்ரெய்ட்ஸ் டைம்ஸ் குழுமத் தலைமை ஆசிரியராகவும் இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Abdul Razak Hussein",
+    "kind": "mentor",
+    "note": "served as his special officer and political secretary"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abdullah_Ahmad",
+   "https://www.nst.com.my/amp/news/nation/2016/06/151481/abdullah-man-many-roles"
+  ]
+ },
+ {
+  "id": "5AP8V",
+  "found": true,
+  "wiki_en": "Lee Kim Sai",
+  "name_zh": "李金狮",
+  "name_ta": null,
+  "born": 1937,
+  "died": 2019,
+  "bio": {
+   "en": "Lee Kim Sai (1937–2019) was an MCA politician born in Selangor and raised in Jinjang, Kuala Lumpur, who worked as a Chinese school teacher and headmaster. He was a Selangor assemblyman for Rawang from 1974 and Member of Parliament for Ulu Selangor (1982–1986) and Hulu Langat (1986–1995). He led MCA Youth, was the party's deputy president from 1986 to 1996, and served as Minister of Labour, of Housing and Local Government, and of Health between 1985 and 1995.",
+   "ms": "Lee Kim Sai (1937–2019) ialah ahli politik MCA yang dilahirkan di Selangor dan dibesarkan di Jinjang, Kuala Lumpur, serta pernah menjadi guru dan guru besar sekolah Cina. Beliau menjadi Ahli Dewan Undangan Negeri Selangor bagi Rawang mulai 1974 serta Ahli Parlimen Ulu Selangor (1982–1986) dan Hulu Langat (1986–1995). Beliau mengetuai Pemuda MCA, menjadi timbalan presiden parti dari 1986 hingga 1996, dan berkhidmat sebagai Menteri Buruh, Menteri Perumahan dan Kerajaan Tempatan, serta Menteri Kesihatan antara 1985 dan 1995.",
+   "zh": "李金狮（1937–2019）是马华政治人物，生于雪兰莪，在吉隆坡增江长大，曾任华校教师和校长。他自1974年起出任雪兰莪万挠州议员，并先后担任乌鲁雪兰莪（1982–1986年）和乌鲁冷岳（1986–1995年）国会议员。他曾领导马青，1986年至1996年任马华署理总会长，并在1985年至1995年间先后出任劳工部长、房屋及地方政府部长和卫生部长。",
+   "ta": "லீ கிம் சாய் (1937–2019) சிலாங்கூரில் பிறந்து கோலாலம்பூர், ஜின்ஜாங்கில் வளர்ந்த மசீச அரசியல்வாதி ஆவார்; சீனப் பள்ளி ஆசிரியராகவும் தலைமையாசிரியராகவும் பணியாற்றினார். 1974 முதல் ரவாங் தொகுதியின் சிலாங்கூர் சட்டமன்ற உறுப்பினராகவும், உலு சிலாங்கூர் (1982–1986), உலு லங்காட் (1986–1995) தொகுதிகளின் நாடாளுமன்ற உறுப்பினராகவும் இருந்தார். மசீச இளைஞர் பிரிவுக்குத் தலைமை தாங்கிய இவர், 1986 முதல் 1996 வரை கட்சியின் துணைத் தலைவராக இருந்தார்; 1985 முதல் 1995 வரை தொழிலாளர், வீடமைப்பு ஊராட்சி, சுகாதார அமைச்சர் பதவிகளை வகித்தார்."
+  },
+  "rel": [
+   {
+    "with": "Ling Liong Sik",
+    "kind": "ally",
+    "note": "served as his deputy president in the MCA, 1986–1996"
+   },
+   {
+    "with": "Tan Koon Swan",
+    "kind": "ally",
+    "note": "leading member of his faction in the 1983–85 MCA crisis"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lee_Kim_Sai"
+  ]
+ },
+ {
+  "id": "ZPVST",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kota_Setar_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "HK14R",
+  "found": true,
+  "wiki_en": "Samy Vellu",
+  "name_zh": "三美威鲁",
+  "name_ta": "ச. சாமிவேலு",
+  "born": 1936,
+  "died": 2022,
+  "bio": {
+   "en": "S. Samy Vellu (1936–2022) was an architect and the longest-serving president of the MIC, born in Kluang, Johor. He was Member of Parliament for Sungai Siput, Perak, from 1974 until his defeat in 2008 and led the party from 1979 to 2010. He sat in the Cabinet for almost three decades, as Minister of Works (1979–1989 and 1995–2008) and Minister of Energy, Telecommunications and Posts (1989–1995), and was later a special envoy to India and South Asia.",
+   "ms": "S. Samy Vellu (1936–2022) ialah arkitek dan presiden MIC yang paling lama berkhidmat, dilahirkan di Kluang, Johor. Beliau menjadi Ahli Parlimen Sungai Siput, Perak, dari 1974 hingga tewas pada 2008 dan menerajui parti dari 1979 hingga 2010. Beliau menganggotai Kabinet selama hampir tiga dekad, sebagai Menteri Kerja Raya (1979–1989 dan 1995–2008) dan Menteri Tenaga, Telekom dan Pos (1989–1995), dan kemudian menjadi duta khas ke India dan Asia Selatan.",
+   "zh": "三美威鲁（1936–2022）是建筑师，也是任期最长的国大党主席，生于柔佛居銮。他从1974年起出任霹雳和丰国会议员，直至2008年落选，并在1979年至2010年领导国大党。他在内阁任职近三十年，先后担任工程部长（1979–1989年和1995–2008年）和能源、电讯及邮政部长（1989–1995年），后来出任印度及南亚事务特使。",
+   "ta": "ச. சாமிவேலு (1936–2022) ஜொகூர், குளுவாங்கில் பிறந்த கட்டடக் கலைஞரும், மஇகாவின் மிக நீண்டகாலத் தலைவரும் ஆவார். 1974 முதல் 2008இல் தோல்வியடையும் வரை பேராக், சுங்கை சிப்புட் நாடாளுமன்ற உறுப்பினராக இருந்தார்; 1979 முதல் 2010 வரை கட்சிக்குத் தலைமை தாங்கினார். ஏறத்தாழ மூன்று பத்தாண்டுகள் அமைச்சரவையில் இடம்பெற்ற இவர், பொதுப்பணி அமைச்சராகவும் (1979–1989, 1995–2008) எரிசக்தி, தொலைத்தொடர்பு, அஞ்சல் அமைச்சராகவும் (1989–1995) பணியாற்றினார்; பின்னர் இந்தியா, தெற்காசியாவுக்கான சிறப்புத் தூதராக இருந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Subramaniam Sinniah",
+    "kind": "rival",
+    "note": "his deputy president and long-time rival within the MIC"
+   },
+   {
+    "with": "G. Palanivel",
+    "kind": "mentor",
+    "note": "backed him for the deputy presidency in 2006; Palanivel succeeded him as MIC president in 2010"
+   },
+   {
+    "with": "Michael Jeyakumar Devaraj",
+    "kind": "rival",
+    "note": "defeated him in Sungai Siput in 2008 after two earlier attempts"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Samy_Vellu"
+  ]
+ },
+ {
+  "id": "FT9NN",
+  "found": true,
+  "wiki_en": "Fadzil Noor",
+  "name_zh": "法兹诺",
+  "name_ta": null,
+  "born": 1937,
+  "died": 2002,
+  "bio": {
+   "en": "Fadzil Noor (1937–2002) was a religious teacher and PAS leader born in Alor Setar, Kedah. A graduate of Al-Azhar University, he lectured at Universiti Teknologi Malaysia and was a leader of the Islamic youth movement ABIM in the 1970s. He became PAS deputy president in the early 1980s and was party president from 1989 until his death. Elected Member of Parliament for Pendang in 1999, he served as Leader of the Opposition from 1999 to 2002.",
+   "ms": "Fadzil Noor (1937–2002) ialah guru agama dan pemimpin PAS yang dilahirkan di Alor Setar, Kedah. Seorang graduan Universiti Al-Azhar, beliau menjadi pensyarah di Universiti Teknologi Malaysia dan pemimpin Angkatan Belia Islam Malaysia (ABIM) pada 1970-an. Beliau menjadi Timbalan Presiden PAS pada awal 1980-an dan Presiden parti dari 1989 hingga akhir hayatnya. Dipilih sebagai Ahli Parlimen Pendang pada 1999, beliau berkhidmat sebagai Ketua Pembangkang dari 1999 hingga 2002.",
+   "zh": "法兹诺（1937–2002）是宗教师和伊斯兰党领袖，生于吉打亚罗士打。他毕业于爱资哈尔大学，曾在马来西亚工艺大学任讲师，并在1970年代担任马来西亚伊斯兰青年运动（ABIM）的领导人。他在1980年代初出任伊斯兰党署理主席，1989年起担任党主席直至逝世。他在1999年当选本同国会议员，并于1999年至2002年出任国会反对党领袖。",
+   "ta": "பட்சில் நூர் (1937–2002) கெடா, அலோர் ஸ்டாரில் பிறந்த சமய ஆசிரியரும் பாஸ் கட்சித் தலைவரும் ஆவார். அல்-அசார் பல்கலைக்கழகப் பட்டதாரியான இவர், மலேசியத் தொழில்நுட்பப் பல்கலைக்கழகத்தில் விரிவுரையாளராகவும், 1970களில் இஸ்லாமிய இளைஞர் இயக்கமான அபிம் அமைப்பின் தலைவர்களில் ஒருவராகவும் இருந்தார். 1980களின் தொடக்கத்தில் பாஸ் துணைத் தலைவரான இவர், 1989 முதல் இறக்கும் வரை கட்சித் தலைவராக இருந்தார். 1999இல் பெண்டாங் நாடாளுமன்ற உறுப்பினராகத் தேர்ந்தெடுக்கப்பட்டு, 1999 முதல் 2002 வரை எதிர்க்கட்சித் தலைவராகப் பணியாற்றினார்."
+  },
+  "rel": [
+   {
+    "with": "Abdul Hadi Awang",
+    "kind": "ally",
+    "note": "his deputy, who succeeded him as PAS president in 2002"
+   },
+   {
+    "with": "Nik Abdul Aziz Nik Mat",
+    "kind": "ally",
+    "note": "led PAS alongside him as the party's spiritual leader"
+   },
+   {
+    "with": "Anwar Ibrahim",
+    "kind": "ally",
+    "note": "fellow ABIM leader in the 1970s; chaired the Gerak coalition formed after Anwar's dismissal in 1998"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fadzil_Noor"
+  ]
+ }
+]
