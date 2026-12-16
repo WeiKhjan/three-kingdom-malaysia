@@ -74,3 +74,27 @@ EZTZ6	39C6H	ally	Azmin Ali	close PKR ally; left the party with him in February 2
 5TW3P	4XZBA	kin	Anwar Ibrahim	eldest daughter
 5TW3P	2EWWY	kin	Wan Azizah Wan Ismail	daughter; succeeded her as MP for Permatang Pauh in 2018
 5TW3P	YAVVC	rival	Rafizi Ramli	defeated him for the PKR deputy presidency in 2025
+KHMCT	T2NWC	kin	Abdullah Ahmad Badawi	son-in-law; served in his office as deputy principal private secretary
+KHMCT	03Y5R	kin	Shaziman Abu Mansor	first cousin
+FHC75	PSEP4	kin	Nik Abdul Aziz Nik Mat	son
+FHC75	EQXRZ	kin	Tuan Ibrahim Tuan Man	first cousin
+9T3DY	T2NWC	ally	Abdullah Ahmad Badawi	succeeded him as Kepala Batas MP and UMNO division chief
+9324Z	4XZBA	mentor	Anwar Ibrahim	served as Anwar's political secretary
+8SS82	ZAT99	mentor	Mahathir Mohamad	served in Mahathir's 2018–2020 cabinet and stayed aligned with him when BERSATU split in 2020
+FKRS8	KGXG0	kin	Ismail Abdul Rahman	eldest son
+FKRS8	YGBJT	rival	Ahmad Zahid Hamidi	challenged him as an independent in Bagan Datuk in 2022
+YAVVC	4XZBA	ally	Anwar Ibrahim	senior PKR strategist under Anwar and Minister of Economy in his cabinet, 2022–2025
+YAVVC	5TW3P	rival	Nurul Izzah Anwar	lost the PKR deputy presidency to her in 2025
+YAVVC	39C6H	rival	Azmin Ali	lost the 2018 PKR deputy presidential contest to him
+XGQPM	SY7KF	ally	Maszlee Malik	special adviser to him as Education Minister in 2018
+S2C9M	KX9VT	kin	Karpal Singh	son; succeeded him as Bukit Gelugor MP in 2014
+S2C9M	NV73R	kin	Gobind Singh Deo	brother
+QR2X5	Z1HZG	mentor	Mukhriz Mahathir	served as his senior special officer when Mukhriz was Menteri Besar of Kedah
+QR2X5	4XZBA	rival	Anwar Ibrahim	lost the Tambun seat to him in 2022
+391B8	FVP91	rival	Amirudin Shari	defeated him for the PKR Youth leadership in 2014
+391B8	YAVVC	ally	Rafizi Ramli	both resigned from the cabinet in mid-2025 after the PKR party election
+SY7KF	6E476	rival	Hasni Mohammad	lost Simpang Renggam to him in 2022
+SY7KF	XGQPM	ally	Wan Saiful Wan Jan	his special adviser at the Education Ministry in 2018
+FVP91	39C6H	mentor	Azmin Ali	former mentor; succeeded him as Selangor Menteri Besar in 2018 and defeated him in Gombak in 2022
+P455C	YGBJT	ally	Ahmad Zahid Hamidi	his deputy as UMNO deputy president since 2018; acted as party president during Zahid's leave in 2018–2019
+YNVXC	4XZBA	ally	Anwar Ibrahim	succeeded him as Port Dickson MP in 2022; PKR vice-president under him
