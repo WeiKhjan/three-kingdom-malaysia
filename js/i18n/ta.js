@@ -1572,4 +1572,10 @@ export default {
   "General elections contested": "போட்டியிட்ட பொதுத் தேர்தல்கள்",
   "Won": "வெற்றி",
   "General elections for Parliament only; by-elections and state seats are not in the data. This is the real record: your game may turn out differently.": "நாடாளுமன்றப் பொதுத் தேர்தல்கள் மட்டும்; இடைத்தேர்தல்களும் மாநிலத் தொகுதிகளும் தரவில் இல்லை. இது உண்மையான பதிவு: உங்கள் ஆட்டம் வேறுவிதமாக அமையலாம்.",
+  "By-election result, {date}": "இடைத்தேர்தல் முடிவு, {date}",
+  "General election result, {date}": "பொதுத் தேர்தல் முடிவு, {date}",
+  "Majority": "பெரும்பான்மை",
+  "Choose a seat, on the map or in the list, to see its count.": "வாக்கு எண்ணிக்கையைப் பார்க்க வரைபடத்திலோ பட்டியலிலோ ஒரு தொகுதியைத் தேர்ந்தெடுங்கள்.",
+  "Every seat": "எல்லாத் தொகுதிகளும்",
+  "Not declared yet.": "இன்னும் அறிவிக்கப்படவில்லை.",
 };

@@ -166,3 +166,17 @@ export function drawMiniMap(canvas, geo, colourOf, flash, now = performance.now(
   ctx.strokeStyle = "rgba(245,232,190,.7)"; ctx.lineWidth = 1 / k; ctx.stroke(geo.coastPath);
   return busy;
 }
+
+// which seat of the small map lies under a pointer
+export function miniMapHit(canvas, geo, clientX, clientY) {
+  const r = canvas.getBoundingClientRect(), w = r.width, h = r.height;
+  if (!w || !h) return null;
+  const [x0, y0, x1, y1] = geo.bounds;
+  const k = Math.min((w - 10) / (x1 - x0), (h - 10) / (y1 - y0));
+  const x = (clientX - r.left - w / 2) / k + (x0 + x1) / 2, y = (clientY - r.top - h / 2) / k + (y0 + y1) / 2;
+  const ctx = canvas.getContext("2d"); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  let hit = null;
+  for (const s of Object.values(geo.shapes)) if (ctx.isPointInPath(s.path, x, y)) { hit = s.code; break; }
+  ctx.restore();
+  return hit;
+}

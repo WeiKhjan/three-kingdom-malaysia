@@ -1501,4 +1501,10 @@ export default {
   "General elections contested": "Pilihan raya umum ditandingi",
   "Won": "Menang",
   "General elections for Parliament only; by-elections and state seats are not in the data. This is the real record: your game may turn out differently.": "Pilihan raya umum Parlimen sahaja; pilihan raya kecil dan kerusi negeri tiada dalam data. Ini rekod sebenar: permainan anda mungkin berakhir berbeza.",
+  "By-election result, {date}": "Keputusan pilihan raya kecil, {date}",
+  "General election result, {date}": "Keputusan pilihan raya umum, {date}",
+  "Majority": "Majoriti",
+  "Choose a seat, on the map or in the list, to see its count.": "Pilih satu kerusi, di peta atau dalam senarai, untuk melihat kiraan undinya.",
+  "Every seat": "Semua kerusi",
+  "Not declared yet.": "Belum diumumkan.",
 };

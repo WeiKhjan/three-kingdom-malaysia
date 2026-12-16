@@ -305,3 +305,9 @@ contents of `data/` may be shared and adapted for **non-commercial** use only, w
 and under the same licence. This project is not affiliated with any political party, the
 Election Commission, or the game series that inspired it. Party names and the names of
 politicians are used to describe the public electoral record.
+
+## Election results and the desktop layout
+
+On election night, click any seat on the count map (or in the "Every seat" list) to see its result: each candidate, votes, share and majority. Votes are an estimate from the seat's electorate and turnout. The seat panel keeps the latest general election or by-election result.
+
+Screens wider than 1180px use a dashboard layout: a left column with the House, state governments and news, a taller top bar, and a wider seat panel.

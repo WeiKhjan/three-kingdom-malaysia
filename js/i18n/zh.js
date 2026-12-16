@@ -1597,4 +1597,10 @@ export default {
   "General elections contested": "参加大选次数",
   "Won": "胜选",
   "General elections for Parliament only; by-elections and state seats are not in the data. This is the real record: your game may turn out differently.": "仅含国会大选；补选和州议席不在数据内。这是真实记录：你的局可能走向不同。",
+  "By-election result, {date}": "补选成绩，{date}",
+  "General election result, {date}": "大选成绩，{date}",
+  "Majority": "多数票",
+  "Choose a seat, on the map or in the list, to see its count.": "在地图或列表中点选一个选区，查看开票成绩。",
+  "Every seat": "全部选区",
+  "Not declared yet.": "尚未开票。",
 };

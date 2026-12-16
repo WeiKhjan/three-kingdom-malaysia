@@ -852,3 +852,80 @@ b.terrain-2 { color: #ffd9a0; } b.terrain-3 { color: #ffc2b5; }
 .bio-led { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
 .bio-run { display: grid; grid-template-columns: 44px 22px 1fr auto 18px; gap: 8px; align-items: center; padding: 5px 0; font-size: 13px; border-bottom: 1px dotted rgba(201,164,92,.18); }
 .bio-run .res { color: #e58a7a; text-align: center; } .bio-run.won .res { color: #8fd694; } .bio-run.won .nm { color: var(--gold-bright); }
+
+/* ---------- a seat's count: on election night and in the seat panel */
+.res-row .res-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: -1px; }
+.res-row .res-bar i { display: block; height: 100%; border-radius: 2px; }
+.en-seat { margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(201,164,92,.35); border-radius: 6px; background: rgba(0,0,0,.22); font-size: 13px; }
+.sr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.sr-head b { font: 600 15px var(--serif); color: var(--gold-bright); }
+.badge.gain { background: var(--gold); color: #1a1208; border-color: var(--gold); } .badge.gain .from { font-weight: 500; }
+.en-map { cursor: pointer; }
+.en-ticker > div[data-act] { cursor: pointer; }
+.en-all { margin-top: 12px; }
+.en-all summary { cursor: pointer; }
+.en-state { margin: 10px 0 2px; font: 12px var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.en-row { display: grid; grid-template-columns: 46px 1fr auto 42px 36px 46px; gap: 8px; align-items: center; width: 100%; padding: 5px 4px; background: none; border: 0; border-bottom: 1px dotted rgba(201,164,92,.18); color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.en-row:hover { background: rgba(201,164,92,.1); }
+.en-row .num { text-align: right; } .en-row .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-row .g { font: 700 10px var(--serif); letter-spacing: .1em; color: #1a1208; background: var(--gold); border-radius: 3px; padding: 1px 4px; text-align: center; }
+.en-row b:empty { visibility: hidden; }
+@media (max-width: 600px) { .en-row { grid-template-columns: 1fr auto 38px 46px; } .en-row .c, .en-row .num.muted { display: none; } }
+
+/* ---------- wide screens: the phone's calm layout with the room put to use.
+   Big readable figures in the top bar, a standing summary column on the left (the House, the states, the news),
+   round map buttons beside it, and the seat panel on the right. */
+.dash { display: none; }
+@media (min-width: 1181px) and (min-height: 521px) {
+  :root { --topbar-h: 64px; }
+  #topbar { gap: 18px; padding: 0 16px; }
+  .brand-emblem { width: 34px; height: 34px; font-size: 19px; }
+  .tb-party { padding: 5px 16px 5px 6px; border-radius: 22px; font-size: 16px; }
+  .yields { gap: 26px; }
+  .yield { display: grid; grid-template-columns: auto auto; column-gap: 6px; row-gap: 1px; align-items: baseline; justify-content: start; }
+  .yield .lab { grid-column: 1 / -1; font-size: 11px; letter-spacing: .12em; }
+  .yield .val { font-size: 20px; line-height: 1.1; color: #fff; }
+  .yield .sub { font-size: 13px; }
+  .yield .ap-pips { grid-column: 1 / -1; height: 22px; gap: 4px; } .ap-pips i { width: 11px; height: 11px; }
+  .turn { font-size: 13.5px; } .turn b { font-size: 18px; }
+  .tb-buttons { gap: 8px; } .tb-buttons .btn { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  .tb-buttons .btn.gold { min-height: 42px; padding: 0 22px; font-size: 15px; }
+
+  .news { left: 12px; top: calc(var(--topbar-h) + 12px); bottom: 12px; width: 316px; max-height: none; border-radius: 10px; }
+  .news.collapsed { bottom: auto; }
+  .dash { display: block; padding: 4px 14px 0; }
+  .dash-card { padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+  .dash-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; font: 13px var(--serif); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .dash-title .muted { font: 11.5px var(--sans, inherit); letter-spacing: 0; text-transform: none; }
+  .dash .en-bar { margin: 0 0 8px; }
+  .dash-sides { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-dim); margin-bottom: 8px; }
+  .dash-sides b { color: var(--ink); font-size: 14px; margin-left: 3px; }
+  .dot.gov { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-bright); margin-right: 5px; vertical-align: 1px; }
+  .dash-parties, .dash-states { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; font-size: 13px; }
+  .dash-parties > span, .dash-states > span { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 2px 0; }
+  .dash-parties .nm, .dash-states .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dash-parties .gov .nm::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); margin-left: 5px; vertical-align: 2px; }
+  .dash-parties .me { color: var(--gold-bright); font-weight: 600; }
+  .dash-states { font-size: 12.5px; } .dash-states .logo { width: 16px; }
+  .news-head { padding: 11px 14px 8px; font-size: 13px; border-bottom: 0; }
+  .news-list { padding: 0 14px 10px; flex: 1; }
+  .news-item { font-size: 13px; padding: 7px 0; }
+
+  .info-panel { width: 400px; top: calc(var(--topbar-h) + 12px); right: 12px; bottom: 12px; border-radius: 10px; }
+  .lens-dock { left: 340px; bottom: 12px; border-radius: 10px; max-width: calc(100vw - 770px); }
+  .lens-btn { min-height: 34px; padding: 0 13px; font-size: 13.5px; }
+  .legend { left: 340px; bottom: 64px; max-width: 360px; border-radius: 10px; font-size: 12.5px; }
+  body:has(.lens-btn[data-id="control"][aria-pressed="true"]) .legend { display: none; }   /* the House card already lists the parties */
+  .mapctl { display: flex; left: 340px; top: calc(var(--topbar-h) + 12px); }
+}
+
+/* narrower laptops: keep the whole top bar on screen */
+@media (min-width: 1181px) and (max-width: 1420px) and (min-height: 521px) {
+  #topbar { gap: 10px; padding: 0 10px; }
+  .tb-buttons { gap: 5px; } .tb-buttons .btn { padding: 0 10px; } .tb-buttons .btn.gold { padding: 0 14px; }
+  .info-panel { width: 372px; }
+  .tb-buttons, .yields, .tb-party, .brand { flex: none; } .yields { gap: 16px; }
+  .turn { min-width: 0; flex-shrink: 1; overflow: hidden; } .turn .soon { white-space: nowrap; }
+  .yield .val { font-size: 18px; }
+}
+@media (min-width: 1181px) and (min-height: 521px) { .info-panel .btn { white-space: normal; height: auto; line-height: 1.25; } }

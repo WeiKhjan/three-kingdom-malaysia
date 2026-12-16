@@ -4,7 +4,7 @@ import { Game } from "./game/engine.js";
 import * as R from "./game/rules.js";
 import { MapView, mix } from "./render/map.js";
 import { Terrain, Sparks } from "./render/gl.js";
-import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap } from "./render/fx.js";
+import { marchFx, clashFx, flipFx, pulseFx, drawMiniMap, miniMapHit } from "./render/fx.js";
 import { Stage } from "./render/stage.js";
 import { EventScene } from "./render/scene.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
@@ -457,7 +457,20 @@ function renderNews() {
   const g = app.game, el = $("#news");
   el.classList.toggle("collapsed", !app.newsOpen);
   const items = g.s.log.slice(-40).reverse();
-  el.innerHTML = `<div class="news-head" data-act="news"><span>${T("Berita · News")}</span><span>${app.newsOpen ? "▾" : "▸"}</span></div>
+  // wide screens carry a standing summary above the news: the House, and who runs each state
+  const counts = g.seatCounts(), me = g.s.player, total = g.codes.length, maj = Math.floor(total / 2) + 1;
+  const govSet = new Set(g.s.federal ? g.govParties() : []);
+  const ps = Object.keys(counts).filter((p) => counts[p] > 0).sort((a, b) => govSet.has(b) - govSet.has(a) || counts[b] - counts[a]);
+  const govN = ps.filter((p) => govSet.has(p)).reduce((a, p) => a + counts[p], 0);
+  const dash = `<div class="dash">
+    <div class="dash-card"><div class="dash-title"><span>${T("Parliament")}</span><span class="muted">${T("{n} seats for a majority", { n: maj })}</span></div>
+      <div class="en-bar"><div class="stack">${ps.map((p) => `<i style="width:${(counts[p] * 100) / total}%;background:${partyColor(p)}" title="${esc(pname(p))} ${counts[p]}"></i>`).join("")}</div><span class="en-maj" style="left:${(maj * 100) / total}%"></span></div>
+      <div class="dash-sides"><span><i class="dot gov"></i>${T("Government")} <b class="num">${govN}</b></span><span>${T("Opposition")} <b class="num">${total - govN}</b></span></div>
+      <div class="dash-parties">${ps.map((p) => `<span class="${p === me ? "me" : ""} ${govSet.has(p) ? "gov" : ""}">${logo(p, 16)}<span class="nm">${esc(pname(p))}</span><b class="num">${counts[p]}</b></span>`).join("")}</div></div>
+    <div class="dash-card"><div class="dash-title"><span>${T("State governments")}</span></div>
+      <div class="dash-states">${Object.entries(g.s.stateGov).map(([st, x]) => `<span title="${x.lead ? esc(pname(x.lead)) : ""}">${x.lead ? logo(x.lead, 16) : ""}<span class="nm">${esc(stateName(st))}</span><b class="num ${g.stateSeats[st].some((c) => g.st(c).owner === me) ? "" : "muted"}">${g.stateSeats[st].filter((c) => g.st(c).owner === me).length}<span class="muted">/${g.stateSeats[st].length}</span></b></span>`).join("")}</div></div>
+  </div>`;
+  el.innerHTML = `${dash}<div class="news-head" data-act="news"><span>${T("Berita · News")}</span><span>${app.newsOpen ? "▾" : "▸"}</span></div>
     <div class="news-list">${items.map((it) => `<div class="news-item ${it.type}" ${it.seats?.length === 1 ? `data-act="goto" data-seat="${it.seats[0]}"` : ""}><span class="when">${esc(dl(g, it.t))}</span>${esc(say(it.text))}</div>`).join("")}</div>`;
 }
 function renderLens() {
@@ -523,7 +536,8 @@ function syncPad() {
   const bb = $("#bottombar"), bar = app.game && !bb.hidden && getComputedStyle(bb).display !== "none" ? bb.offsetHeight : 0;
   const top = app.game ? ($("#topbar").offsetHeight || 44) + (isPhone() && !land ? 34 : 0) : 0;
   const side = open && el.getBoundingClientRect().top < top + 30;      // docked at the right rather than a bottom sheet
-  v.pad = { left: 0, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 + bar : land && app.game ? 40 : bar };
+  const nw = $("#news"), dashW = app.game && !nw.hidden && window.innerWidth > 1180 && !isPhone() ? nw.offsetWidth + 10 : 0;   // the summary column on wide screens
+  v.pad = { left: dashW, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 + bar : land && app.game ? 40 : bar };
 }
 // one click, a whole state: the leadership's jelajah negeri
 function jnBtn(g, state) {
@@ -606,6 +620,7 @@ function renderSeat() {
       <div class="kv"><span>${esc(stateName(seat.state))}</span><b>${gov?.lead ? ptag(gov.lead, 16) : "—"}</b></div>
       ${gov?.partners?.length ? `<div class="note">${T("with {parties}", { parties: gov.partners.map((x) => esc(pname(x))).join(", ") })}</div>` : ""}
       ${inGov ? `<div class="note">${seat.tags.includes("capital") ? T("Government allocation (peruntukan): development here is 15% cheaper, and civil servants can be rallied.") : T("Government allocation (peruntukan): development here is 15% cheaper.")}</div>` : `<div class="note">${T("No government allocation: you are in opposition here, so development costs full price.")}</div>`}
+      ${st.last ? `<div class="section">${st.last.kind === "by" ? T("By-election result, {date}", { date: esc(dl(g, st.last.t)) }) : T("General election result, {date}", { date: esc(dl(g, st.last.t)) })}</div>${seatResultHTML(g, c, st.last, false)}` : ""}
       <details><summary class="section">${T("Result in {year}", { year: g.sc.year })}</summary>${res}
         <div class="note" style="margin-top:6px">${seat.turnout ? `${T("Turnout {n}%.", { n: seat.turnout })} ` : ""}${T("Source: Malaysian Election Corpus.")}</div></details>
     </div>`;
@@ -853,8 +868,23 @@ function electionHTML(g, e) {
     <div class="stack" style="height:16px;margin-top:12px">${parties.map((p) => `<i style="width:${((e.after[p] || 0) * 100) / e.total}%;background:${partyColor(p)}" title="${esc(pname(p))} ${e.after[p] || 0}"></i>`).join("")}</div>
     <p class="note">${govLine(e, me)}</p>
     <table class="t"><tr><th>${T("Party")}</th><th class="r hide-m">${T("Before")}</th><th class="r">${T("Now")}</th><th class="r">${T("Change")}</th><th></th></tr>${parties.map((p) => { const d = (e.after[p] || 0) - (e.before[p] || 0); return `<tr class="${p === me ? "me" : ""}"><td>${ptag(p, 18)}</td><td class="r num hide-m">${e.before[p] || 0}</td><td class="r num"><b>${e.after[p] || 0}</b></td><td class="r num ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}">${d > 0 ? "+" : ""}${d}</td><td>${p === e.gov.lead ? `<span class="badge">${T("leads government")}</span>` : govSet.has(p) ? `<span class="badge">${T("in government")}</span>` : ""}</td></tr>`; }).join("")}</table>
-    ${changesHTML(g, e, me)}</div>
+    ${changesHTML(g, e, me)}${seatListHTML(g, e)}</div>
     <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`;
+}
+// One seat's count as declared: every candidate, votes on the seat's usual turnout, and the majority.
+function seatResultHTML(g, c, last, head = true) {
+  const seat = g.seat(c), res = last.res, w = res[0], cast = (seat.electors * (seat.turnout || 75)) / 100;
+  const gain = w.p !== last.from, top = Math.max(...res.map((r) => r.v), 1);
+  const rows = res.map((r, k) => `<div class="res-row ${k === 0 ? "won" : ""}">${logo(r.p, 20)}<span class="nm">${r.i != null && g.person(r.i) ? `${esc(g.person(r.i).ballot)} ` : ""}<span class="muted">${esc(pname(r.p))}</span></span><span class="num">${r.u ? T("unopposed") : `${fmt(Math.round((cast * r.v) / 100))} · ${r.v.toFixed(1)}%`}</span><div class="res-bar"><i style="width:${(r.v * 100) / top}%;background:${partyColor(r.p)}"></i></div></div>`).join("");
+  const maj = res[1] ? `<div class="kv"><span>${T("Majority")}</span><b class="num">${fmt(Math.round((cast * (w.v - res[1].v)) / 100))} · ${(w.v - res[1].v).toFixed(1)}</b></div>` : "";
+  return `${head ? `<div class="sr-head"><div><b>${esc(seat.name)}</b> <span class="muted">${c} · ${esc(stateName(seat.state))}</span></div>${gain ? `<span class="badge gain">${T("GAIN")} <span class="from">${T("from {party}", { party: esc(pname(last.from)) })}</span></span>` : `<span class="badge">${T("hold")}</span>`}</div>` : ""}${rows}${maj}`;
+}
+// every seat of a general election, state by state; a row opens the count
+function seatListHTML(g, e) {
+  if (!e.results?.[0]?.res) return "";
+  const by = {}; for (const r of e.results) (by[g.seat(r.c).state] ||= []).push(r);
+  return `<div id="en-seat" class="en-seat"><span class="muted">${T("Choose a seat, on the map or in the list, to see its count.")}</span></div>
+    <details class="en-all"><summary class="section">${T("Every seat")}</summary>${Object.keys(by).sort().map((st) => `<div class="en-state">${esc(stateName(st))}</div>${by[st].sort((a, b) => a.c.localeCompare(b.c)).map((r) => `<button class="en-row ${r.party !== r.from ? "gain" : ""}" data-act="en-seat" data-c="${r.c}"><span class="c muted">${r.c}</span><span class="n">${esc(g.seat(r.c).name)}</span>${ptag(r.party, 15)}<span class="num">${r.pct.toFixed(0)}%</span><span class="num muted">+${r.margin.toFixed(0)}</span>${r.party !== r.from ? `<b class="g">${T("GAIN")}</b>` : "<b></b>"}</button>`).join("")}`).join("")}</details>`;
 }
 // Election night: seats are declared one at a time, safest first, on a small map of the peninsula.
 function electionNight(g, e, onClose) {
@@ -879,7 +909,8 @@ function electionNight(g, e, onClose) {
        <div class="en-bar"><div class="stack" id="en-stack">${parties.map((p) => `<i data-p="${esc(p)}" style="width:0;background:${partyColor(p)}" title="${esc(pname(p))}"></i>`).join("")}</div><span class="en-maj" style="left:${(majority * 100) / total}%"></span></div>
        <div class="en-majlab">${T("{n} seats for a majority", { n: majority })}</div>
        <table class="t en-table"><tr><th>${T("Party")}</th><th class="r hide-m">${T("Before")}</th><th class="r">${T("Now")}</th><th class="r">${T("Change")}</th><th></th></tr>${parties.map((p) => `<tr data-p="${esc(p)}" class="${p === me ? "me" : ""}"><td>${ptag(p, 18)}</td><td class="r num hide-m">${e.before[p] || 0}</td><td class="r num"><b class="now">0</b></td><td class="r num chg muted">·</td><td class="tag"></td></tr>`).join("")}</table>
-       <div class="en-ticker" id="en-ticker"></div>`
+       <div class="en-ticker" id="en-ticker"></div>
+       <div id="en-seat" class="en-seat"><span class="muted">${T("Choose a seat, on the map or in the list, to see its count.")}</span></div>`
     : `<table class="t en-table"><tr><th>${T("State")}</th><th>${T("New government")}</th><th>${T("Seats won")}</th></tr>${steps.map((r, i) => `<tr data-i="${i}" class="pending ${r.gov.lead === me ? "me" : ""}"><td>${esc(stateName(r.state))}</td><td>${ptag(r.gov.lead, 18)}${withPartners(r.gov.partners)}${r.changed ? `<br><span class="badge">${T("changed from {party}", { party: esc(pname(r.prevLead)) })}</span>` : ""}</td>
         <td>${Object.entries(r.counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="chip">${logo(p, 14)} ${n}</span>`).join(" ")}</td></tr>`).join("")}</table>`;
   modal(`<div class="modal-head"><div><div class="kicker">${esc(edate(g, e))} · ${national ? T("General election") : T("State elections")}</div><h2 id="en-title">${national ? T("Election night") : T("The states decide")}</h2></div></div>
@@ -887,6 +918,11 @@ function electionNight(g, e, onClose) {
       <div id="en-final" class="en-final" hidden></div></div>
     <div class="modal-foot"><button class="btn" data-act="en-skip" id="en-skip">${T("Skip to the result")}</button><button class="btn gold" data-act="close" id="en-continue" hidden>${T("Continue")}</button></div>`, { wide: true, onClose: () => { modal.finish = null; sound.release(); if (!finished) { finished = true; done(); } onClose?.(); } });
   const cv = $("#en-map");
+  if (national) cv.addEventListener("click", (ev) => {
+    const c = miniMapHit(cv, geo, ev.clientX, ev.clientY); if (!c) return;
+    $("#en-seat").innerHTML = colour.has(c) && g.st(c).last ? seatResultHTML(g, c, g.st(c).last) : `<div class="sr-head"><div><b>${esc(g.seat(c).name)}</b> <span class="muted">${c} · ${esc(stateName(g.seat(c).state))}</span></div></div><span class="muted">${T("Not declared yet.")}</span>`;
+    flash.set(c, performance.now()); paint();
+  });
   const paint = () => drawMiniMap(cv, geo, (c) => colour.get(c) || BLANK, flash);
   let i = 0, finished = false, nextAt = performance.now() + 500 / speed;
   const declare = (k, quiet) => {
@@ -903,7 +939,7 @@ function electionNight(g, e, onClose) {
       const seg = document.querySelector(`#en-stack i[data-p="${CSS.escape(r.party)}"]`); if (seg) seg.style.width = `${(counts[r.party] * 100) / total}%`;
       $("#en-n").textContent = k + 1;
       const tk2 = $("#en-ticker");
-      tk2.insertAdjacentHTML("afterbegin", `<div class="${gain ? "gain" : ""}">${gain ? `<b>${T("GAIN")}</b> ` : ""}${esc(g.seat(r.c).name)} — ${logo(r.party, 14)} ${esc(pname(r.party))}${gain ? ` <span class="muted">${T("from {party}", { party: esc(pname(r.from)) })}</span>` : ` <span class="muted">${T("hold")}</span>`} <span class="muted num">${r.pct.toFixed(0)}%</span></div>`);
+      tk2.insertAdjacentHTML("afterbegin", `<div class="${gain ? "gain" : ""}" data-act="en-seat" data-c="${r.c}">${gain ? `<b>${T("GAIN")}</b> ` : ""}${esc(g.seat(r.c).name)} — ${logo(r.party, 14)} ${esc(pname(r.party))}${gain ? ` <span class="muted">${T("from {party}", { party: esc(pname(r.from)) })}</span>` : ` <span class="muted">${T("hold")}</span>`} <span class="muted num">${r.pct.toFixed(0)}%</span></div>`);
       while (tk2.children.length > 5) tk2.lastChild.remove();
     } else {
       const r = steps[k];
@@ -927,7 +963,7 @@ function electionNight(g, e, onClose) {
       }
       $("#en-ticker").hidden = true;
       $("#en-title").textContent = T("{party} forms the government", { party: pname(e.gov.lead) });
-      $("#en-final").innerHTML = `<p class="note">${govLine(e, me)}</p>${changesHTML(g, e, me)}`;
+      $("#en-final").innerHTML = `<p class="note">${govLine(e, me)}</p>${changesHTML(g, e, me)}${seatListHTML(g, e).replace(/<div id="en-seat"[^]*?<\/div>\s*/, "")}`;
     } else {
       document.querySelectorAll(".en-table tr.pending").forEach((r) => r.classList.remove("pending"));
       $("#en-title").textContent = T("State elections");
@@ -1604,6 +1640,7 @@ const acts = {
   gfx: (d) => { setGfx(d.m); document.querySelectorAll('[data-act="gfx"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === app.gfx)); },
   anim: (d) => { setAnim(d.m); document.querySelectorAll('[data-act="anim"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === d.m)); },
   "en-skip": () => modal.finish?.(),
+  "en-seat": (d) => { const g = app.game, el = $("#en-seat"), last = g.st(d.c)?.last; if (!el || !last) return; el.innerHTML = seatResultHTML(g, d.c, last); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); },
   party: () => partyModal(), "party-tab": (d) => partyModal(d.tab),
   news: () => { app.newsOpen = !app.newsOpen; renderNews(); },
   "news-modal": () => { const g = app.game; modal(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Berita · News")}</h2></div><button class="icon-btn" data-act="close">✕</button></div>

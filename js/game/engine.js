@@ -855,6 +855,13 @@ export class Game {
     this.log("event", M("The seat of {seat} has fallen vacant. A by-election will be held in two months.", { seat: this.seat(c).name }), { seats: [c] });
     return { c, turn: s.prk.turn };
   }
+  // the count as declared, kept on the seat so it can be looked up afterwards
+  record(c, res, from, kind) {
+    const cands = this.s.camp?.cands?.[c] || {}, st = this.st(c);
+    const rows = res.map((r) => { const o = { p: r.party, v: Math.round(r.pct * 10) / 10 }; const i = cands[r.party] ?? (r.party === from ? st.mp : null); if (i != null) o.i = i; if (r.unopposed) o.u = 1; return o; });
+    st.last = { t: this.s.turn, kind, from, res: rows };
+    return rows;
+  }
   resolveByElection() {
     const s = this.s;
     if (!s.prk || s.turn < s.prk.turn) return null;
@@ -863,6 +870,7 @@ export class Game {
     const swing = { nat: {}, state: {} };
     for (const [b, m] of Object.entries(s.mood)) swing.nat[b] = m * 0.9;
     const res = this.seatVote(c, 5, swing), w = res[0];
+    this.record(c, res, old, "by");
     for (const r of res) { const d = r.pct - Object.entries(st.sup).filter(([q]) => (q === "BEBAS" ? "BEBAS" : this.blocOf(q)) === r.bloc).reduce((a, [, v]) => a + v, 0); if (d > 0.5) this.shift(c, r.party, d * 0.6); }
     if (w.party !== old) this.changeOwner(c, w.party);
     else { const prev = st.mp; st.mp = this.pickCandidate(old, c); delete s.used[prev]; s.used[st.mp] = c; }   // the seat was vacated: a new face
@@ -1012,7 +1020,7 @@ export class Game {
       // the result becomes the new baseline of support in the seat
       for (const r of res) { if (r.unopposed) continue; const d = r.pct - Object.entries(st.sup).filter(([p]) => (p === "BEBAS" ? "BEBAS" : this.blocOf(p)) === r.bloc).reduce((a, [, v]) => a + v, 0); if (d > 0.5) this.shift(c, r.party, d * 0.6); }
       const w = res[0];
-      results.push({ c, party: w.party, from: st.owner, pct: w.pct, margin: w.pct - (res[1]?.pct || 0) });
+      results.push({ c, party: w.party, from: st.owner, pct: w.pct, margin: w.pct - (res[1]?.pct || 0), res: this.record(c, res, st.owner, "ge") });
       for (const r of res) votes[r.party] = (votes[r.party] || 0) + r.pct * this.seat(c).electors / 100;
       // a candidate who polls under one-eighth of the vote forfeits the deposit
       for (const r of res.slice(1)) if (r.party && r.party !== "BEBAS" && r.pct >= 2 && r.pct < DEPOSIT_SHARE) deposits[r.party] = (deposits[r.party] || 0) + 1;
