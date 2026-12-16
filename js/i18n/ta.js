@@ -1040,4 +1040,9 @@ export default {
   "LEAKED": "கசிவு",
   "LOWER PRICES": "விலையைக் குறை",
   "Support in {seat}: before → after": "{seat} இல் ஆதரவு: முன் → பின்",
+  "HQ": "தலைமையகம்",
+  "Zoom in": "பெரிதாக்கு",
+  "Zoom out": "சிறிதாக்கு",
+  "Whole map": "முழு வரைபடம்",
+  "Next seat with units ready": "தயாரான அணிகள் உள்ள அடுத்த தொகுதி",
 };

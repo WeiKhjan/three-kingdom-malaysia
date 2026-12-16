@@ -71,6 +71,7 @@ function modal(html, { wide = false, onClose = null } = {}) {
   modal.open = true;
   modal.onClose = onClose;
   card.scrollTop = 0;
+  card.querySelector('.tabs [aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
   if (fresh) { replay(m); replay(card); sound.play("page"); }
 }
 function closeModal() {
@@ -362,7 +363,7 @@ function enterGame(map) {
   hud(true); refresh();
   if (animOn()) { const c = document.createElement("div"); c.className = "curtain"; document.body.appendChild(c); c.addEventListener("animationend", () => c.remove()); setTimeout(() => c.remove(), 1500); }
 }
-function hud(on) { for (const id of ["#topbar", "#news", "#lens-dock", "#legend"]) $(id).hidden = !on; if (!on) { $("#seat-panel").hidden = true; $("#mode-banner").hidden = true; } }
+function hud(on) { for (const id of ["#topbar", "#news", "#lens-dock", "#legend", "#bottombar", "#mapctl"]) $(id).hidden = !on; if (!on) document.body.classList.remove("lens-open"); if (!on) { $("#seat-panel").hidden = true; $("#mode-banner").hidden = true; } }
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(app.game.s)); } catch { /* storage full or blocked */ } }
 async function continueGame() {
   try {
@@ -390,25 +391,59 @@ function renderTopbar() {
   const max = g.maxAP(p), proj = g.projected(p);
   $("#topbar").innerHTML = `<button class="brand" data-act="menu" title="${T("Menu")}"><span class="brand-emblem">三</span><span class="brand-text">Tiga Negara</span></button>
     <button class="tb-party" data-act="party" title="${T("Party headquarters")}">${logo(p, 26)}<span class="nm">${esc(pname(p))}</span></button>
-    <div class="yields">
+    <div class="yields" data-act="yields">
       <span class="yield" title="${T("Party funds. Monthly: seats {a}, state governments {b}, federal government {c}, jentera {d}, upkeep −{e}", { a: rm(inc.seats + inc.base), b: rm(inc.state), c: rm(inc.federal), d: rm(inc.units), e: rm(inc.upkeep) })}"><span class="lab">${T("Funds")}</span><span class="val" data-roll="funds" data-fmt="rm" data-v="${Math.round(P.funds)}">${rm(P.funds)}</span><span class="sub ${inc.net >= 0 ? "good" : "bad"}">${inc.net >= 0 ? "+" : "−"}${fmt(Math.abs(inc.net))}</span></span>
       <span class="yield" title="${T("Influence: spent on winning over MPs and on pacts")}"><span class="lab">${T("Influence")}</span><span class="val" data-roll="inf" data-v="${Math.round(P.inf)}">${fmt(P.inf)}</span></span>
       <span class="yield seats-yield" title="${T("Seats held in the Peninsula")}"><span class="lab">${T("Seats")}</span><span class="val" data-roll="seats" data-v="${counts[p] || 0}">${counts[p] || 0}</span><span class="sub muted">/ ${g.codes.length}</span></span>
-      <span class="yield" title="${T("Action points left this month")}"><span class="lab">${T("Actions")}</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? (i >= (app.nums.ap ?? 99) ? "gain" : "") : i < (app.nums.ap ?? 0) ? "off spent" : "off"}"></i>`).join("")}</span></span>
+      <span class="yield ap-yield" title="${T("Action points left this month")}"><span class="lab">${T("Actions")}</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? (i >= (app.nums.ap ?? 99) ? "gain" : "") : i < (app.nums.ap ?? 0) ? "off spent" : "off"}"></i>`).join("")}</span></span>
       <span class="yield hide-m" title="${T("Culaan: the seats you would win if the rakyat voted today")}"><span class="lab">${T("Culaan")}</span><span class="val" data-roll="proj" data-v="${proj}">${proj}</span></span>
     </div><div class="spacer"></div>
     ${g.s.camp ? `<div class="turn camp-turn"><b>${esc(dl(g))}</b><br><span class="soon"><span class="long">${T("Campaign · week {w} of {n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span><span class="short">${T("Campaign · week {w}/{n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span></span></div>` : `<div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.called ? TN(ne.in, "Parliament dissolved: polling day in 1 month", "Parliament dissolved: polling day in {n} months") : ne.type === "national" ? TN(ne.in, "General election due in 1 month", "General election due in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.called ? T("Polling day in {n} mo", { n: ne.in }) : ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>`}
+    <span class="turn-ap" title="${T("Action points left this month")}"><span class="lab">${T("Actions")}</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? "" : "off"}"></i>`).join("")}</span></span>
     <div class="tb-buttons"><button class="btn" data-act="auto" title="${T("Let your organising secretary spend the remaining action points on defence and development")}">${T("Delegate")}</button>
       ${fs.can ? `<button class="btn hide-m fs-icon" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${FS_ICON(fs.on)}</button>` : ""}
       ${sndBtn("hide-m fs-icon snd-icon")}
       <button class="btn hide-m" data-act="help" title="${T("How to play")}">?</button>
       <button class="btn only-m" data-act="news-modal" title="${T("News")}">${T("News")}</button>
       ${g.s.camp ? `<button class="btn gold camp-end" data-act="end" title="${T("End the campaign week (E)")}">${g.s.camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")}</button>` : `<button class="btn gold" data-act="end" title="${T("End the month (E)")}">${T("End month")}</button>`}</div>`;
+  renderBottombar();
   document.body.classList.toggle("campaign", !!g.s.camp);
   const date = dl(g);
   if (app.nums.date !== undefined && app.nums.date !== date) $("#topbar .turn b")?.classList.add("tick");
   app.nums.date = date; app.nums.ap = P.ap;
   rollNumbers();
+}
+// ---- phones held upright: the main buttons sit at the bottom, in reach of a thumb
+const BB_ICON = {
+  hq: '<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M3 20h18"/>',
+  map: '<path d="M12 3 3 8l9 5 9-5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>',
+  news: '<path d="M5 5h11v14H6a2 2 0 0 1-2-2V5zM16 9h3v8a2 2 0 0 1-2 2M8 9h5M8 12.5h5M8 16h3"/>',
+  auto: '<path d="M9 4h6v3H9zM7 5.5H5.5V20h13V5.5H17M8.5 13.5l2.5 2.5 4.5-5"/>',
+  end: '<path d="M6 5l8 7-8 7zM17 5v14"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  next: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+};
+const bbIcon = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${BB_ICON[k]}</svg>`;
+function renderBottombar() {
+  const g = app.game, camp = g.s.camp, me = g.s.player, P = g.s.parties[me];
+  const lens = LENSES.find((l) => l.id === app.lens) || LENSES[1];
+  const end = camp ? (camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")) : T("End month");
+  $("#bottombar").innerHTML = `<button class="bb-btn" data-act="party">${bbIcon("hq")}<span>${T("HQ")}</span></button>
+    <button class="bb-btn" data-act="lens-menu" aria-expanded="${document.body.classList.contains("lens-open")}">${bbIcon("map")}<span>${T(lens.name)}</span></button>
+    <button class="bb-btn" data-act="news-modal">${bbIcon("news")}<span>${T("News")}</span></button>
+    <button class="bb-btn" data-act="auto">${bbIcon("auto")}<span>${T("Delegate")}</span></button>
+    <button class="bb-btn end ${camp ? "camp-end" : ""}" data-act="end">${bbIcon("end")}<span>${end}</span>${P.ap > 0 ? `<i class="bb-ap num" title="${T("Action points left this month")}">${P.ap}</i>` : ""}</button>`;
+  if (!$("#mapctl").innerHTML) $("#mapctl").innerHTML = `<button data-act="zoom-in" aria-label="${T("Zoom in")}">${bbIcon("plus")}</button><button data-act="zoom-out" aria-label="${T("Zoom out")}">${bbIcon("minus")}</button>
+    <button data-act="zoom-home" aria-label="${T("Whole map")}">${bbIcon("fit")}</button><button data-act="next-ready" aria-label="${T("Next seat with units ready")}">${bbIcon("next")}</button>`;
+}
+// the next seat of yours with jentera that have not acted, nearest the front first
+function nextReady() {
+  const g = app.game, me = g.s.player;
+  const list = g.seatsOf(me).filter((c) => g.st(c).units.some((u) => u.p === me && !u.moved))
+    .sort((a, b) => (g.hostileNeighbours(me, b).length > 0) - (g.hostileNeighbours(me, a).length > 0) || a.localeCompare(b));
+  if (!list.length) return toast(T("No units ready to march."), true);
+  selectSeat(list[(list.indexOf(app.sel) + 1) % list.length], true);
 }
 function renderNews() {
   const g = app.game, el = $("#news");
@@ -421,6 +456,43 @@ function renderLens() {
   if (app.lens === "contests" && !app.game?.s.camp) app.lens = "control";
   $("#lens-dock").innerHTML = LENSES.filter((l) => !l.camp || app.game?.s.camp).map((l) => `<button class="lens-btn" data-act="lens" data-id="${l.id}" aria-pressed="${app.lens === l.id}">${T(l.name)}</button>`).join("");
   $("#legend").innerHTML = `<div class="legend-row">${legendHTML(app.game)}</div>`;
+  if (app.game && $("#bottombar").innerHTML) renderBottombar();
+}
+// the seat sheet on a phone: half the screen, all of it, or just its title
+function setSheet(state) {
+  const el = $("#seat-panel");
+  app.sheet = state;
+  el.classList.toggle("sheet-full", state === "full"); el.classList.toggle("sheet-peek", state === "peek");
+  setTimeout(syncPad, 280);
+}
+// ...and it follows the finger: swipe its heading up for more, down for less, down again to put it away
+function bindSheet() {
+  const el = $("#seat-panel");
+  let y0 = null, dy = 0, id = null;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || !isPhone() || isLandPhone() || !e.target.closest(".ip-head") || e.target.closest(".close")) return;
+    y0 = e.clientY; dy = 0; id = e.pointerId;
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (y0 === null || e.pointerId !== id) return;
+    dy = e.clientY - y0;
+    if (Math.abs(dy) > 6) { el.style.transition = "none"; el.style.transform = `translateY(${Math.max(dy, dy * 0.15)}px)`; }
+  });
+  const end = (e) => {
+    if (y0 === null || e.pointerId !== id) return;
+    y0 = null; el.style.transition = ""; el.style.transform = "";
+    if (e.type === "pointercancel" || Math.abs(dy) < 28) return;
+    app.sheetDragged = performance.now();
+    if (dy < 0) setSheet(app.sheet === "peek" ? "half" : "full");
+    else if (app.sheet === "full") setSheet("half");
+    else selectSeat(null);
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+// the map-view chooser on phones: a card of big buttons over the bottom bar
+function lensMenu(open) {
+  document.body.classList.toggle("lens-open", !!open);
+  $('#bottombar [data-act="lens-menu"]')?.setAttribute("aria-expanded", !!open);
 }
 function selectSeat(code, focus = false) {
   const changed = code !== app.sel, wasOpen = !$("#seat-panel").hidden;
@@ -440,9 +512,10 @@ function syncPad() {
   const v = app.view, el = $("#seat-panel"), open = app.game && !el.hidden && getComputedStyle(el).display !== "none";
   const land = isLandPhone();
   // portrait phones carry the lens strip under the top bar; on their side it sits at the bottom
-  const top = app.game ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 44) + (isPhone() && !land ? 50 : 0) : 0;
+  const bb = $("#bottombar"), bar = app.game && !bb.hidden && getComputedStyle(bb).display !== "none" ? bb.offsetHeight : 0;
+  const top = app.game ? ($("#topbar").offsetHeight || 44) + (isPhone() && !land ? 34 : 0) : 0;
   const side = open && el.getBoundingClientRect().top < top + 30;      // docked at the right rather than a bottom sheet
-  v.pad = { left: 0, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 : land && app.game ? 40 : 0 };
+  v.pad = { left: 0, top, right: open && side ? el.offsetWidth + 10 : 0, bottom: open && !side ? el.offsetHeight + 8 + bar : land && app.game ? 40 : bar };
 }
 // one click, a whole state: the leadership's jelajah negeri
 function jnBtn(g, state) {
@@ -504,7 +577,7 @@ function renderSeat() {
       <div class="mp-card">${avatar(g, st.mp, st.owner, 76)}<div class="who"><div class="kicker">${T("Member of Parliament")}</div><div class="name">${esc(mp.ballot)}</div>
         <div class="muted" style="font-size:12px">${mp.fictional ? T("Fictional candidate") : esc(mp.name)}${g.ageNow(mp) ? ` · ${g.ageNow(mp)}` : ""}${mp.wins ? ` · ${TN(mp.wins, "1 earlier term", "{n} earlier terms")}` : ""}</div>
         ${statRow(T(STAT.kar), ms.kar, T("Karisma: turun padang, campaigning and ceramah"))}${statRow(T(STAT.tad), ms.pen, T("Pentadbiran: income and cheaper development"))}${statRow(T(STAT.str), ms.str, T("Strategi: fewer losses in the field"))}${statRow(T(STAT.set), Math.round(g.loyalty(st.mp)), T("Kesetiaan: loyalty to the party"))}</div></div>
-      ${actions}
+      <div class="ip-actions">${actions}</div>
       <div class="section">${T("Support")}</div>
       ${sups.map(([p, v]) => `<div class="sup-row"><span class="party-tag">${logo(p, 16)}${esc(pname(p))}</span><div class="bar"><i style="width:${Math.min(100, v * 1.4)}%;background:${partyColor(p)}"></i></div><b class="num">${pct(v)}</b></div>`).join("")}
       ${jnBtn(g, seat.state)}
@@ -1227,6 +1300,8 @@ async function endMonth() {
 
 // ------------------------------------------------------------------ onboarding: the guided tour
 const TOUR_KEY = "tiga-negara-tour-v1";
+// the first of these that is actually on screen (phones and desktops keep some controls in different places)
+const shown = (...sels) => sels.map((q) => $(q)).find((el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden") || null;
 const tourSeen = (k) => { try { return !!JSON.parse(localStorage.getItem(TOUR_KEY) || "{}")[k]; } catch { return true; } };
 const tourMark = (k) => { try { const o = JSON.parse(localStorage.getItem(TOUR_KEY) || "{}"); o[k] = true; localStorage.setItem(TOUR_KEY, JSON.stringify(o)); } catch { /* storage blocked */ } };
 const tour = new Tour({ isBusy: () => app.busy, still: () => !animOn() });
@@ -1268,7 +1343,7 @@ function gameTourSteps() {
     { never: () => !hq, skip: () => !hq, target: () => unionRect([...document.querySelectorAll("#seat-panel .sup-row")]),
       enter: async () => { showHQ(); document.querySelector("#seat-panel .sup-row")?.scrollIntoView({ block: "center", behavior: animOn() ? "smooth" : "auto" }); await pause(380); },
       title: T("Support"), body: T("The share of voters each party holds here today. It moves every month with turun padang, ceramah, events and the national mood. On polling day it becomes votes.") },
-    { target: () => $("#topbar .yields"),
+    { target: () => unionRect([$("#topbar .yields"), shown("#topbar .turn-ap")].filter(Boolean).map((el) => el.getBoundingClientRect())),
       title: T("Your resources"), body: T("<b>Funds</b> pay for everything. <b>Influence</b> buys pacts and defections. <b>Actions</b> are your own orders this month; they refill every month, and you get more as the party grows. <b>Culaan</b> counts the seats you would win today.") },
     { never: () => !hq, skip: () => !hq, target: () => $("#seat-panel .division-line"),
       enter: async () => { showHQ(); $("#seat-panel .division-line")?.scrollIntoView({ block: "center", behavior: animOn() ? "smooth" : "auto" }); await pause(380); },
@@ -1302,14 +1377,14 @@ function gameTourSteps() {
     { sub: true, skip: () => !modal.open, tap: true,
       target: () => $("#modal:not([hidden]) .modal-card"), wait: () => !modal.open, doIt: () => closeModal(), doLabel: T("Close"),
       title: T("The turun padang report"), body: T("How much support swung, and what each side lost. Close it to carry on.") },
-    { target: () => $("#lens-dock"),
+    { target: () => shown("#lens-dock", '#bottombar [data-act="lens-menu"]'),
       enter: async () => { if (app.lens !== "culaan") acts.lens({ id: "culaan" }); await pause(380); }, leave: () => { if (app.lens !== "control") acts.lens({ id: "control" }); },
       title: T("Lenses"), body: T("Lenses repaint the map. <b>Culaan</b> is the canvass: <i>putih</i> seats are safe, <i>kelabu</i> are in play, <i>hitam</i> are out of reach. Others show your support, communities, development and state governments.") },
     { target: () => $("#topbar .tb-party"),
       title: T("Party headquarters"), body: T("Your divisions' standing orders, the manifesto, pacts and coalition partners and, once you lead the government, the power to dissolve Parliament.") },
     { target: () => $("#topbar .turn"),
       title: T("The calendar"), body: T("One round is one month. State elections come at mid-term, and the general election is due within five years. Elections and by-elections are when seats change hands.") },
-    { target: () => $("#topbar .tb-buttons"),
+    { target: () => shown("#topbar .tb-buttons", "#bottombar"),
       title: T("End the month"), body: T("<b>Delegate</b> hands your leftover actions to the organising secretary. When you are done, <b>End month</b>: rivals make their moves, your divisions do their work and the news arrives.") },
     { outro: true, wide: true, art: tourArt(), title: T("Ready"), doneLabel: T("Play"),
       body: `<p>${T("Win by leading the federal government. Hold your seats, win the <i>kelabu</i> ones, and choose your moment.")}</p><p class="muted">${T("The <b>?</b> button has the full rules, and the menu can replay this tour.")}</p>` },
@@ -1411,8 +1486,12 @@ const acts = {
   news: () => { app.newsOpen = !app.newsOpen; renderNews(); },
   "news-modal": () => { const g = app.game; modal(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Berita · News")}</h2></div><button class="icon-btn" data-act="close">✕</button></div>
     <div class="modal-body"><div class="news-list" style="padding:6px 0">${g.s.log.slice(-60).reverse().map((it) => `<div class="news-item ${it.type}" ${it.seats?.length === 1 ? `data-act="goto" data-seat="${it.seats[0]}"` : ""}><span class="when">${esc(dl(g, it.t))}</span>${esc(say(it.text))}</div>`).join("")}</div></div>`); },
-  sheet: () => { const el = $("#seat-panel"); app.sheet = app.sheet === "full" ? "half" : app.sheet === "peek" ? "half" : "full"; el.classList.toggle("sheet-full", app.sheet === "full"); el.classList.remove("sheet-peek"); setTimeout(syncPad, 280); },
-  lens: (d) => { if (app.lens === d.id) return; app.view.crossfade(340); app.lens = d.id; renderLens(); app.view.invalidate(); },
+  sheet: () => { if (performance.now() - (app.sheetDragged || 0) > 400) setSheet(app.sheet === "full" ? "half" : "full"); },
+  lens: (d) => { lensMenu(false); if (app.lens === d.id) return; app.view.crossfade(340); app.lens = d.id; renderLens(); app.view.invalidate(); },
+  "lens-menu": () => lensMenu(!document.body.classList.contains("lens-open")),
+  "zoom-in": () => app.view.zoomBy(1.7), "zoom-out": () => app.view.zoomBy(1 / 1.7), "zoom-home": () => { syncPad(); app.view.home(); },
+  "next-ready": () => nextReady(),
+  yields: () => { if (isPhone()) partyModal(); },
   goto: (d) => { closeModal(); selectSeat(d.seat, true); },
   deselect: () => selectSeat(null),
   unit: (d) => { const id = Number(d.id); app.selUnits.has(id) ? app.selUnits.delete(id) : app.selUnits.add(id); renderSeat(); },
@@ -1521,7 +1600,9 @@ function onMapSelect(code) {
     if (kind === "move") moveUnits(from, code, ids); else openCampaign(from, code, ids);
     return;
   }
+  if (document.body.classList.contains("lens-open")) { lensMenu(false); if (!code) return; }
   selectSeat(code);
+  if (code && isPhone()) app.view.reveal(code);
 }
 function onMapHover(code, x, y) {
   const tip = $("#tooltip"), g = app.game || app.preview?.g;
@@ -1560,6 +1641,7 @@ async function boot() {
   setGfx(gfx || "rich");
   if (/[?&]debug=1/.test(location.search)) { window.__app = app; window.__sound = sound; }
   sound.init(); sound.setMood("calm");
+  bindSheet();
   new MutationObserver(screenIn).observe($("#screen"), { childList: true });
   // a living backdrop for the title screen: the most recent election
   const last = app.index.scenarios[app.index.scenarios.length - 1];

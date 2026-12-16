@@ -152,8 +152,14 @@ sparks, seats that change hands burst into confetti in the new colour, and elect
 fireworks in the winners' colours. **Simple** turns all of this off and draws the flat 2D map,
 which is also what you get on a device without WebGL (js/render/gl.js).
 
-The game works on phones and tablets: the seat panel becomes a bottom sheet you can drag open,
-dialogs fill the screen and the top bar folds into two rows. Pinch to zoom, drag to pan.
+The game works on phones and tablets. On a phone held upright the main buttons sit in a bar at
+the bottom, within reach of a thumb (party HQ, map views, news, delegate, end month); the top bar
+is a read-out of funds, influence, seats and actions; and round buttons at the side zoom the map,
+show the whole Peninsula and jump to the next seat with units ready. The seat panel is a sheet
+above the bar with the orders first: swipe its heading up for more, down to put it away. Tap a
+seat and the map moves it clear of the sheet. Pinch to zoom (two fingers also pan), double-tap to
+zoom in, drag to pan. Every control is at least 38 pixels high. A phone on its side gets the
+desktop layout in miniature.
 
 ### Music and sound
 

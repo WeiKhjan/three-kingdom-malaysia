@@ -98,6 +98,33 @@ export class MapView {
     this.userMoved = true;
     if (animate) this.flyTo(to, 420); else { Object.assign(this.cam, to); this.tween = null; this.dirty = true; }
   }
+  // zoom by a factor about a point on screen (the middle of the free view by default), with a short glide
+  zoomBy(f, px = (this.pad.left + this.w - this.pad.right) / 2, py = (this.pad.top + this.h - this.pad.bottom) / 2, ms = 220) {
+    const [wx, wy] = this.toWorld(px, py);
+    const k = Math.max(this.minK || 10, Math.min((this.minK || 10) * 40, this.cam.k * f));
+    this.userMoved = true;
+    return this.flyTo({ k, x: wx - (px - this.w / 2) / k, y: wy - (py - this.h / 2) / k }, ms);
+  }
+  // the whole Peninsula, in the part of the screen the HUD leaves free
+  home(ms = 420) {
+    if (!this.geo || !this.w) return Promise.resolve();
+    const [x0, y0, x1, y1] = this.geo.bounds;
+    const aw = this.w - this.pad.left - this.pad.right - 40, ah = this.h - this.pad.top - this.pad.bottom - 40;
+    const k = Math.max(this.minK || 0, Math.min(aw / (x1 - x0), ah / (y1 - y0)));
+    return this.flyTo({ k, x: (x0 + x1) / 2 - (this.pad.left + aw / 2 + 20 - this.w / 2) / k, y: (y0 + y1) / 2 - (this.pad.top + ah / 2 + 20 - this.h / 2) / k }, ms);
+  }
+  // A tapped seat on a small screen: bring it clear of the panels, and close in when it is too small for a finger.
+  reveal(code, minPx = 46) {
+    const s = this.geo?.shapes[code];
+    if (!s) return;
+    const b = s.bbox, size = Math.max(b[2] - b[0], b[3] - b[1], 0.005) * this.cam.k;
+    const [cx, cy] = this.toScreen((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), m = 34;
+    const inside = cx > this.pad.left + m && cx < this.w - this.pad.right - m && cy > this.pad.top + m && cy < this.h - this.pad.bottom - m;
+    if (inside && size >= minPx) return;
+    const k = size < minPx ? Math.min((this.minK || 10) * 40, this.cam.k * Math.min(4, (minPx * 1.5) / size)) : this.cam.k;
+    this.userMoved = true;
+    this.flyTo({ k, x: (b[0] + b[2]) / 2 + (this.pad.right - this.pad.left) / 2 / k, y: (b[1] + b[3]) / 2 + (this.pad.bottom - this.pad.top) / 2 / k }, 320);
+  }
   // ---- animation helpers
   flyTo(to, ms = 500) {
     if (!this.speed || this.skipAll) { Object.assign(this.cam, to); this.tween = null; this.dirty = true; return Promise.resolve(); }
@@ -167,14 +194,14 @@ export class MapView {
   bind() {
     const c = this.canvas;
     const pts = new Map();
-    let drag = null, moved = 0, pinch = 0;
+    let drag = null, moved = 0, pinch = 0, pinchMid = null, lastTap = null;
     const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     c.addEventListener("pointerdown", (e) => {
       c.setPointerCapture(e.pointerId);
       if (this.tween) { const t = this.tween; this.tween = null; t.done(); }
       pts.set(e.pointerId, pos(e));
       drag = pos(e); moved = 0;
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); pinchMid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; moved = 99; }
     });
     c.addEventListener("pointermove", (e) => {
       const p = pos(e);
@@ -182,15 +209,20 @@ export class MapView {
         const prev = pts.get(e.pointerId);
         pts.set(e.pointerId, p);
         if (pts.size === 2) {
+          // two fingers: pinch to zoom, and the map follows the point between them
           const [a, b] = [...pts.values()];
-          const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-          if (pinch) this.zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch);
-          pinch = d; moved = 99;
-        } else {
-          this.cam.x -= (p[0] - prev[0]) / this.cam.k; this.cam.y -= (p[1] - prev[1]) / this.cam.k;
+          const d = Math.hypot(a[0] - b[0], a[1] - b[1]), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          if (pinch) this.zoomAt(mid[0], mid[1], d / pinch);
+          if (pinchMid) { this.cam.x -= (mid[0] - pinchMid[0]) / this.cam.k; this.cam.y -= (mid[1] - pinchMid[1]) / this.cam.k; this.dirty = true; }
+          pinch = d; pinchMid = mid; moved = 99;
+        } else if (pts.size === 1) {
+          const slop = e.pointerType === "mouse" ? 4 : 14;
           moved += Math.abs(p[0] - prev[0]) + Math.abs(p[1] - prev[1]);
-          if (moved > 4) { c.classList.add("dragging"); this.userMoved = true; }
-          this.dirty = true;
+          // under a finger the map stays put until the touch is clearly a drag, so a tap never nudges it
+          if (moved > slop) {
+            this.cam.x -= (p[0] - prev[0]) / this.cam.k; this.cam.y -= (p[1] - prev[1]) / this.cam.k;
+            c.classList.add("dragging"); this.userMoved = true; this.dirty = true;
+          }
         }
         return;
       }
@@ -202,8 +234,16 @@ export class MapView {
       const had = pts.has(e.pointerId);
       pts.delete(e.pointerId);
       c.classList.remove("dragging");
-      if (pts.size < 2) pinch = 0;
-      if (had && moved <= 4 && e.type === "pointerup") { const p = pos(e); this.onSelect(this.seatAt(p[0], p[1])); }
+      if (pts.size < 2) { pinch = 0; pinchMid = null; }
+      // a finger is never as still as a mouse: allow it some travel before a tap becomes a drag
+      const slop = e.pointerType === "mouse" ? 4 : 14;
+      if (had && moved <= slop && e.type === "pointerup" && !pts.size) {
+        const p = pos(e), now = performance.now();
+        // a second tap in the same place zooms in
+        if (e.pointerType !== "mouse" && lastTap && now - lastTap.t < 320 && Math.hypot(p[0] - lastTap.p[0], p[1] - lastTap.p[1]) < 36) { lastTap = null; this.zoomBy(2, p[0], p[1]); return; }
+        lastTap = { t: now, p };
+        this.onSelect(this.seatAt(p[0], p[1]));
+      }
     };
     c.addEventListener("pointerup", up);
     c.addEventListener("pointercancel", up);

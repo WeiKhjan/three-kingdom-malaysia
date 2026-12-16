@@ -969,4 +969,9 @@ export default {
   "LEAKED": "BOCOR",
   "LOWER PRICES": "TURUNKAN HARGA",
   "Support in {seat}: before → after": "Sokongan di {seat}: sebelum → selepas",
+  "HQ": "Ibu pejabat",
+  "Zoom in": "Zum masuk",
+  "Zoom out": "Zum keluar",
+  "Whole map": "Seluruh peta",
+  "Next seat with units ready": "Kerusi seterusnya dengan jentera sedia",
 };

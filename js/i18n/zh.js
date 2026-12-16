@@ -1065,4 +1065,9 @@ export default {
   "LEAKED": "泄密",
   "LOWER PRICES": "降物价",
   "Support in {seat}: before → after": "{seat} 支持度：之前 → 之后",
+  "HQ": "党总部",
+  "Zoom in": "放大",
+  "Zoom out": "缩小",
+  "Whole map": "全图",
+  "Next seat with units ready": "下一个有待命队伍的选区",
 };
