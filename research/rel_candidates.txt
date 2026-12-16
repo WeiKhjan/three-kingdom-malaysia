@@ -1,0 +1,37 @@
+GT99T	PVW4X	rival	Ahmad Said	was appointed Menteri Besar of Terengganu in 2008 in his place after a dispute over the post
+G6B66	4XZBA	ally	Anwar Ibrahim	left UMNO to join Anwar's party in 1999; long-serving PKR secretary-general
+G6B66	39C6H	rival	Azmin Ali	lost the 2014 PKR deputy presidency contest to him
+G6B66	YAVVC	rival	Rafizi Ramli	lost the 2022 PKR deputy presidency contest to him
+WPY3K	Q7726	ally	Mohamad Sabu	left PAS with him in 2015 to found AMANAH
+YZTTD	Q7726	ally	Mohamad Sabu	left PAS with him in 2015 to found AMANAH
+YZ4T9	Q7726	ally	Mohamad Sabu	left PAS with him in 2015 to found AMANAH
+6ET7A	4XZBA	ally	Anwar Ibrahim	PKR youth chief under him and his senior political secretary 2022–2025
+6ET7A	YGBJT	rival	Ahmad Zahid Hamidi	lost Bagan Datuk to him by 348 votes in 2022
+049AK	31SVK	ally	Lim Guan Eng	political secretary to him as Minister of Finance, 2018–2020
+G3YAH	39C6H	rival	Azmin Ali	succeeded him as Menteri Besar of Selangor in 2014
+G3YAH	4XZBA	ally	Anwar Ibrahim	joined PKR and served as its treasurer-general before his expulsion in 2014
+PC2BK	5SF6R	kin	Khir Johari	son
+PC2BK	31SVK	mentor	Lim Guan Eng	served as his political secretary from 2011
+Z1HZG	ZAT99	kin	Mahathir Mohamad	son; co-founded BERSATU and PEJUANG with him
+S9K65	4XZBA	rival	Anwar Ibrahim	Leader of the Opposition during Anwar's premiership
+WG22B	AFD88	kin	Ngeh Koo Ham	cousin; fellow Perak DAP leader
+84ETM	4XZBA	ally	Anwar Ibrahim	joined PKR at Anwar's encouragement; party treasurer-general
+NV73R	KX9VT	kin	Karpal Singh	son
+NV73R	S2C9M	kin	Ramkarpal Singh	younger brother
+VVDYK	31SVK	ally	Lim Guan Eng	succeeded him as DAP secretary-general in 2022
+R3DTE	YGBJT	ally	Ahmad Zahid Hamidi	UMNO secretary-general under his presidency, 2020–2023
+865P5	PSEP4	mentor	Nik Abdul Aziz Nik Mat	served in his Kelantan state executive council, 2004–2013
+EQXRZ	PSEP4	kin	Nik Abdul Aziz Nik Mat	nephew (Nik Aziz was his maternal uncle)
+EQXRZ	FHC75	kin	Nik Mohamad Abduh Nik Abdul Aziz	first cousin
+EQXRZ	NBCDR	ally	Abdul Hadi Awang	PAS deputy president under his presidency since 2015
+G5AAS	PEF78	rival	Wee Ka Siong	lost Ayer Hitam to him by 303 votes in 2018
+G5AAS	YQJ5S	ally	Lim Kit Siang	succeeded him as MP for Iskandar Puteri in 2022 and wrote a biography of him
+Q00F7	39C6H	ally	Azmin Ali	left PKR with him in February 2020 and joined BERSATU
+Q00F7	S9K65	ally	Hamzah Zainudin	joined his Parti Wawasan Negara in 2026
+39C6H	4XZBA	rival	Anwar Ibrahim	long-time associate and PKR deputy president under him; broke with him in 2020
+39C6H	EZTZ6	ally	Zuraida Kamaruddin	left PKR together in February 2020
+39C6H	FVP91	rival	Amirudin Shari	lost Gombak to him in 2022
+EZTZ6	39C6H	ally	Azmin Ali	close PKR ally; left the party with him in February 2020
+5TW3P	4XZBA	kin	Anwar Ibrahim	eldest daughter
+5TW3P	2EWWY	kin	Wan Azizah Wan Ismail	daughter; succeeded her as MP for Permatang Pauh in 2018
+5TW3P	YAVVC	rival	Rafizi Ramli	defeated him for the PKR deputy presidency in 2025

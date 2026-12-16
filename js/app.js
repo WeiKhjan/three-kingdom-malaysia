@@ -730,13 +730,14 @@ function bondsHTML(g, mp) {
 // 列传: the written biography where one has been researched, and always the real election record.
 async function bioModal(i) {
   const g = app.game, per = g.person(+i); if (!per || !per.id) return;
-  const [car, bios] = await Promise.all([loadJSON("data/careers.json").catch(() => null), loadJSON("data/bios.json").catch(() => ({}))]);
-  const b = (bios || {})[per.id] || {}, L = getLang();
+  const L = getLang();
+  const [car, bios, texts] = await Promise.all([loadJSON("data/careers.json").catch(() => null), loadJSON("data/bios.json").catch(() => ({})), loadJSON(`data/bios-${L}.json`).catch(() => ({}))]);
+  const b = (bios || {})[per.id] || {};
   const runs = car?.runs[per.id] || [], lead = car?.lead[per.id] || [];
   const local = L === "zh" ? b.zh : L === "ta" ? b.ta : null;
   const born = b.born || (per.age != null ? g.sc.year - per.age : null);
   const life = b.died ? `${b.born || "?"} – ${b.died}` : born ? (b.born ? T("born {year}", { year: born }) : T("born about {year}", { year: born })) : "";
-  const text = b.bio ? (b.bio[L] || b.bio.en) : "";
+  const text = (texts || {})[per.id] || "";
   const won = runs.filter((r) => r[5]).length;
   const ledBy = {}; for (const [y, p] of lead) (ledBy[p] ||= []).push(y);
   const ties = REL.filter((r) => r[0] === per.id || r[1] === per.id).map((r) => { const o = r[0] === per.id ? r[1] : r[0], oi = g.pidx(o); const nm = oi >= 0 ? g.person(oi).ballot : car?.names?.[o]; return nm ? `<span class="bond ${r[2]}">${T(BOND_NAME[r[2]])}: ${esc(nm)}${r[4] ? ` <span class="muted">${r[4]}–${r[5] || ""}</span>` : ""}</span>` : ""; }).join("");
