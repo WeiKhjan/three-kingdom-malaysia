@@ -743,6 +743,8 @@ function bondsHTML(g, mp) {
   return `<div class="bonds">${rows.map((b) => `<span class="bond ${b.kind}" title="${esc(b.note)}">${T(BOND_NAME[b.kind])}: ${esc(g.person(b.i).name)}</span>`).join("")}</div>`;
 }
 // 列传: the written biography where one has been researched, and always the real election record.
+// "Title" is English Wikipedia; "ms:Title" / "zh:Title" are the Malay and Chinese editions
+const wikiURL = (w) => { const m = /^(ms|zh):(.*)$/.exec(w); return `https://${m ? m[1] : "en"}.wikipedia.org/wiki/${encodeURIComponent((m ? m[2] : w).replace(/ /g, "_"))}`; };
 async function bioModal(i) {
   const g = app.game, per = g.person(+i); if (!per || !per.id) return;
   const L = getLang();
@@ -760,7 +762,7 @@ async function bioModal(i) {
     <div class="modal-body bio">
       <div class="bio-top">${avatar(g, per.idx, runs.length ? runs[runs.length - 1][3] : "BEBAS", 84)}<div><div class="muted">${esc(per.name)}</div>
         ${text ? `<p class="bio-text">${esc(text)}</p>` : `<p class="muted">${T("No written biography yet. The record below comes from the election results.")}</p>`}
-        ${b.wiki ? `<a class="bio-link" href="https://en.wikipedia.org/wiki/${encodeURIComponent(b.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">${T("Read more on Wikipedia")} ↗</a>` : ""}</div></div>
+        ${b.wiki ? `<a class="bio-link" href="${wikiURL(b.wiki)}" target="_blank" rel="noopener">${T("Read more on Wikipedia")} ↗</a>` : ""}</div></div>
       ${ties ? `<div class="section">${T("Family, allies and rivals")}</div><div class="bonds">${ties}</div>` : ""}
       ${Object.keys(ledBy).length ? `<div class="section">${T("Party leader")}</div><div class="bio-led">${Object.entries(ledBy).map(([p, ys]) => `<span class="party-tag">${logo(p, 16)}${esc(pname(p))} <span class="muted">${ys.join(", ")}</span></span>`).join("")}</div>` : ""}
       <div class="section">${T("Election record")}</div>

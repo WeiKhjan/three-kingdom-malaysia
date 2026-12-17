@@ -17,6 +17,7 @@ for f in sorted(glob.glob(os.path.join(root, "research/bios_*.json"))):
         row = {"bio": {k: v.strip() for k, v in e["bio"].items() if k in ("en", "ms", "zh", "ta") and v}}
         for k, src in (("zh", "name_zh"), ("ta", "name_ta"), ("born", "born"), ("died", "died"), ("wiki", "wiki_en")):
             if e.get(src): row[k] = e[src]
+        if not row.get("wiki") and re.match(r"^(ms|zh):", e.get("wiki") or ""): row["wiki"] = e["wiki"]   # second pass: "ms:Title"
         out[e["id"]] = row
         for r in e.get("rel") or []:
             other = names.get(norm(r.get("with", "")))
