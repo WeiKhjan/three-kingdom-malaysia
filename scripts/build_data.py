@@ -473,6 +473,7 @@ def main():
             return "urban" if dens >= 9 else "semi" if dens >= 1.6 else "rural"
 
         # --- people & results
+        SEX_FIX = {"EGBQK": "F"}   # source error: Lo' Lo' Mohd Ghazali
         people, pidx = [], {}
         seats = {}
         party_meta = {}
@@ -483,7 +484,7 @@ def main():
                 if r.candidate_uid not in pidx:
                     pidx[r.candidate_uid] = len(people)
                     eth = {"Malay": "M", "Chinese": "C", "Indian": "I", "Orang Asli": "A"}.get(r.ethnicity, "O")
-                    people.append([r.candidate_uid, r.name_on_ballot if isinstance(r.name_on_ballot, str) else r.name, r.name, r.sex, eth,
+                    people.append([r.candidate_uid, r.name_on_ballot if isinstance(r.name_on_ballot, str) else r.name, r.name, SEX_FIX.get(r.candidate_uid, r.sex), eth,
                                    int(r.age) if r.age and r.age > 0 else None,
                                    wins_before[e].get(r.candidate_uid, 0), runs_before[e].get(r.candidate_uid, 0)])
                 pm = party_meta.setdefault(r.party, {"uid": r.party_uid, "coal": Counter(), "won": 0, "ran": 0, "votes": 0})

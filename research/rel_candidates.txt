@@ -40,6 +40,70 @@ B9H3E	17NS4	kin	Onn Jaafar	father; founder and first president of UMNO
 B9H3E	HWAMS	kin	Hishammuddin Hussein	son; senior UMNO politician
 B9H3E	5T56W	kin	Abdul Razak Hussein	brother-in-law; served as Razak's deputy and succeeded him as Prime Minister in 1976
 B9H3E	ZAT99	ally	Mahathir Mohamad	his Deputy Prime Minister from 1976 and successor in 1981
+C304R	N0Q71	kin	P. Patto	daughter
+NXKZD	Q7726	ally	Mohamad Sabu	fellow founder of AMANAH after the 2015 PAS split
+3MC8H	ZAT99	ally	Mahathir Mohamad	founding secretary-general of Mahathir's PEJUANG
+HRWXQ	XVQF2	rival	Liow Tiong Lai	lost to him in Bentong in 2013, defeated him in 2018
+2XB94	E3Z27	rival	S. Subramaniam	defeated the MIC president in Segamat in 2018
+ERYXY	4XZBA	ally	Anwar Ibrahim	his political secretary from 2022
+ZTADJ	CG274	kin	Wan Mohammad Khair-il Anuar Wan Ahmad	widow; succeeded him as MP for Kuala Kangsar
+PH7HA	P4G0N	rival	Hasan Malek	unseated him in Kuala Pilah in 2018
+B3BZ0	4XZBA	ally	Anwar Ibrahim	vacated Port Dickson in 2018 for Anwar's return to parliament
+M6YT8	1F8Q6	rival	Wee Jeck Seng	defeated him in Tanjung Piai in 2018; Wee regained the seat in the 2019 by-election
+5WXTG	CNHBE	kin	Abdul Rahman Talib	son
+FNV36	ZAT99	ally	Mahathir Mohamad	succeeded him as MP for Kubang Pasu in 2004
+FNV36	3MC8H	rival	Amiruddin Hamzah	lost Kubang Pasu to him in 2018
+P4G0N	PH7HA	rival	Eddin Syazlee Shith	lost Kuala Pilah to him in 2018
+C5D0D	8SS82	rival	Syed Saddiq Syed Abdul Rahman	lost Muar to him in 2018
+W520B	J4X80	kin	Mohamed Rahmat	son
+W520B	PKZ88	rival	Salahuddin Ayub	lost Pulai to him in 2018
+53TH5	CPXYT	kin	Ong Ka Ting	younger brother
+Y4ABV	Q7XBW	ally	Goh Leong San	fellow Malacca DAP leader; both left DAP in 2017
+18CNY	JNRSD	kin	Chua Soi Lek	son; succeeded him as MP for Labis
+BHEWS	XX3RW	ally	Yeo Bee Yin	stood aside for her in Bakri in 2018
+3H9CR	SY7KF	rival	Maszlee Malik	lost Simpang Renggam to him in 2018
+5WY42	0EJSB	kin	Gooi Hock Seng	son
+5WY42	TGE8E	rival	Chor Chee Heung	unseated him in Alor Setar in 2013
+QGGJ7	WC8KA	kin	Abdul Kadir Sheikh Fadzir	younger brother
+QGGJ7	G6B66	rival	Saifuddin Nasution Ismail	lost Kulim-Bandar Baharu to him in 2018
+QH6JB	ZAT99	rival	Mahathir Mohamad	defeated him in Langkawi in 2018
+YCJPX	Z1HZG	rival	Mukhriz Mahathir	defeated him in Jerlun in 2018
+ZHQ77	KKPD6	rival	Che Uda Che Nik	unseated him in Sik in 2013
+YCXVR	4XZBA	ally	Anwar Ibrahim	appointed him PKR vice-president in 2010 and was represented by him as counsel
+MGXQ9	31SVK	ally	Lim Guan Eng	served as his political secretary
+CG274	ZTADJ	kin	Mastura Mohd Yazid	wife; succeeded him as MP for Kuala Kangsar in 2016
+YBHVG	ETAMM	rival	Lee Chee Leong	defeated him in Kampar in 2013
+C2A4M	3CF2A	rival	Kong Cho Ha	defeated him in Lumut in 2013
+PRS94	Y7DH6	rival	Mah Siew Keong	defeated him in Teluk Intan in 2013; won the 2014 by-election after his death
+GM3J8	YZTTD	rival	Dzulkefly Ahmad	defeated him in Kuala Selangor in 2018
+0JCHY	03KAF	rival	Mohd Puad Zarkashi	defeated him in Batu Pahat in 2013
+3CF2A	JNRSD	ally	Chua Soi Lek	ran with him in the 2010 MCA election
+3CF2A	XVQF2	rival	Liow Tiong Lai	defeated him for MCA deputy president in 2010
+TDBCN	391B8	rival	Nik Nazmi Nik Ahmad	defeated him in Setiawangsa in 2018
+9AZ1M	7NNK5	rival	Mashitah Ibrahim	defeated him in Baling in 2004
+SYXA1	Q7726	ally	Mohamad Sabu	gave up Pendang to him as PAS candidate in 2013
+CD9KG	PSEP4	ally	Nik Abdul Aziz Nik Mat	served as his deputy menteri besar, 1990–2004
+B2NNA	WG22B	rival	Nga Kor Ming	defeated her in Taiping in 2013
+DTPEW	4XZBA	rival	Anwar Ibrahim	publicly criticised him before leaving PKR in 2011
+R65TY	EJDED	kin	Shahidan Kassim	elder brother
+2F81S	8NMXR	rival	Mahdzir Khalid	defeated him in Padang Terap in 2013
+CRA8M	W414Y	rival	Jamil Khir Baharom	defeated him in Jerai in 2013
+WQZ8J	QGG8N	rival	Annuar Musa	defeated him in Ketereh in 2008; lost the seat back to him in 2013
+2EJ1N	ZAT99	mentor	Mahathir Mohamad	served as his special economic adviser during the 1997–98 crisis
+4GXJG	31SVK	rival	Lim Guan Eng	left PKR in 2010 after publicly criticising him
+4QERF	31SVK	rival	Lim Guan Eng	public disputes led to his 2010 exit from PKR
+8KJKT	31SVK	ally	Lim Guan Eng	served in his Penang state executive council 2008–2018
+5CDQG	G5AAS	rival	Liew Chin Tong	defeated him in Bukit Bendera in 2008
+EHQE9	NBCDR	rival	Abdul Hadi Awang	contested Marang against him four times, winning in 1986 and 2004
+4HYDX	S9K65	rival	Hamzah Zainudin	opposed his candidacy for the Larut UMNO branch leadership
+GQWE5	4ZPGD	rival	Kerk Kim Hock	unseated the DAP secretary-general in Kota Melaka in 2004
+JF7X0	QGG8N	rival	Annuar Musa	defeated him in Peringat in 1999
+N0Q71	YQJ5S	mentor	Lim Kit Siang	served as Lim's political secretary from 1973
+8QPB0	9XW09	ally	Wee Choo Keong	co-founded the Malaysian Democratic Party with him in 1998
+8QPB0	HYCN5	rival	Teresa Kok	defeated him in Seputeh in 1999
+PZ9VZ	65VJJ	ally	Ling Liong Sik	served as MCA deputy president under Ling; both stepped back in 2004
+RRCFX	4XZBA	mentor	Anwar Ibrahim	served as Anwar's political secretary from 1983; stayed in UMNO after Anwar's 1998 sacking
+RRCFX	2EWWY	rival	Wan Azizah Wan Ismail	defeated him in Permatang Pauh in 1999
 S2P87	RX6GS	rival	Tan Koon Swan	lost the Damansara seat to him in 1982
 PSEP4	FHC75	kin	Nik Mohamad Abduh Nik Abdul Aziz	son
 PSEP4	EQXRZ	kin	Tuan Ibrahim Tuan Man	nephew
@@ -244,3 +308,40 @@ SY7KF	XGQPM	ally	Wan Saiful Wan Jan	his special adviser at the Education Ministr
 FVP91	39C6H	mentor	Azmin Ali	former mentor; succeeded him as Selangor Menteri Besar in 2018 and defeated him in Gombak in 2022
 P455C	YGBJT	ally	Ahmad Zahid Hamidi	his deputy as UMNO deputy president since 2018; acted as party president during Zahid's leave in 2018–2019
 YNVXC	4XZBA	ally	Anwar Ibrahim	succeeded him as Port Dickson MP in 2022; PKR vice-president under him
+1F8Q6	CPXYT	mentor	Ong Ka Ting	served as his political secretary
+BBKPY	8H5R5	mentor	M. Kulasegaran	served as his political secretary
+QYKSJ	KX9VT	mentor	Karpal Singh	did his pupillage at Karpal Singh's law firm and worked on his campaign
+48NTJ	MP2KE	rival	Chua Tian Chang	replaced him as Batu candidate in 2018; defeated him for the Batu PKR division chief post in 2022
+APZK6	YNVXC	rival	Aminuddin Harun	led UMNO's withdrawal of support from his state government in 2026
+RSE80	YAVVC	ally	Rafizi Ramli	co-founded the whistleblower NGO NOW with him
+MX9SH	2EWWY	mentor	Wan Azizah Wan Ismail	served as her political secretary
+402M7	HWAMS	rival	Hishammuddin Hussein	lost to him in Sembrong in 2013 and 2018
+3XMVW	Z1HZG	rival	Mukhriz Mahathir	lost Ayer Hitam (2013) and Jerlun (2018) to him
+WBYB5	XWRM1	rival	Abdul Azeez Abdul Rahim	lost Baling to him in 2018, won the seat in 2022
+AYHMJ	ZAT99	rival	Mahathir Mohamad	defeated him in Langkawi in 2022
+ASD1Z	8NMXR	rival	Mahdzir Khalid	unseated him in Padang Terap in 2022
+5248R	2FJX2	kin	Johari Abdul	son; succeeded him as MP for Sungai Petani
+BXGDA	G6B66	rival	Saifuddin Nasution Ismail	unseated him in Kulim-Bandar Baharu in 2022
+ZAVFH	NBCDR	mentor	Abdul Hadi Awang	his political secretary from 2018
+1KR6B	8SS82	mentor	Syed Saddiq	served as his special tasks officer when Syed Saddiq was youth and sports minister (2018–2020)
+RH66G	5TW3P	rival	Nurul Izzah Anwar	defeated her in Permatang Pauh in 2022
+3VYX1	4XZBA	ally	Anwar Ibrahim	appointed by him as Minister of Education in 2022
+HJQ65	YQJ5S	kin	Lim Kit Siang	father
+HJQ65	31SVK	kin	Lim Guan Eng	elder brother
+TQ01H	4R4RK	rival	Asyraf Wajdi Dusuki	defeated him in Gerik in 2022
+GD7TJ	QR2X5	mentor	Ahmad Faizal Azumu	served as his political secretary
+CZWKJ	WG22B	mentor	Nga Kor Ming	served as his political secretary
+AP9WM	JSX3Q	rival	Zambry Abdul Kadir	lost to him in the Pangkor state seat in 2018
+GCHTE	CQ93N	rival	Fuziah Salleh	defeated her in Kuantan in 2022
+AMK13	YQJ5S	mentor	Lim Kit Siang	served as his political secretary from 2018
+KRVWF	KHMCT	rival	Khairy Jamaluddin	defeated him in Sungai Buloh in 2022
+TM811	0TZ55	ally	Khalid Abdul Samad	served as his political secretary (2018–2020) and succeeded him as MP for Shah Alam
+4TJ7C	B0KMY	ally	Adham Baba	succeeded him as UMNO's MP for Tenggara in 2022
+2FJX2	4XZBA	ally	Anwar Ibrahim	long-time PKR colleague; became Speaker under his government in 2022
+W5CVM	Q7726	ally	Mohamad Sabu	fellow PAS progressive who co-founded AMANAH in 2015
+G5N62	4XZBA	mentor	Anwar Ibrahim	was his political secretary; later left PKR for BERSATU in 2020
+G5N62	31SVK	ally	Lim Guan Eng	served as his Deputy Chief Minister I in Penang (2009–2013)
+CMH35	EJDED	ally	Shahidan Kassim	served in his Perlis state executive council (1999–2006)
+A97GP	1KR6B	rival	Wan Ahmad Fayhsal Wan Ahmad Kamal	lost Machang to him in 2022
+N7Z08	YGBJT	ally	Ahmad Zahid Hamidi	became his religious adviser in 2023 after joining UMNO
+N7Z08	MHYJP	rival	Alias Razak	lost Kuala Nerus to him in 2022

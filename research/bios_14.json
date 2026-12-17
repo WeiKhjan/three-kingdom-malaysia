@@ -1,0 +1,957 @@
+[
+ {
+  "id": "TEQCX",
+  "found": true,
+  "wiki_en": "Hasan Mohamed Ali",
+  "name_zh": "哈山莫哈末阿里",
+  "name_ta": null,
+  "born": 1947,
+  "died": null,
+  "bio": {
+   "en": "Hasan Mohamed Ali was born in 1947 in Klang, Selangor, and earned a PhD from the University of Wisconsin–Madison before nearly two decades in the civil service. A PAS vice-president from 2001, he won the Parit Buntar parliamentary seat in 1999 but lost it in 2004. He later led PAS in Selangor and served in the Pakatan Rakyat state executive council from 2008 until PAS expelled him in January 2012.",
+   "ms": "Hasan Mohamed Ali dilahirkan pada 1947 di Klang, Selangor, dan memperoleh PhD dari University of Wisconsin–Madison sebelum berkhidmat hampir dua dekad dalam perkhidmatan awam. Naib Presiden PAS dari 2001, beliau memenangi kerusi Parlimen Parit Buntar pada 1999 tetapi tewas pada 2004. Beliau kemudian mengetuai PAS Selangor dan menganggotai Majlis Mesyuarat Kerajaan Negeri Pakatan Rakyat dari 2008 sehingga dipecat oleh PAS pada Januari 2012.",
+   "zh": "哈山莫哈末阿里1947年生于雪兰莪巴生，获美国威斯康星大学麦迪逊分校博士学位，曾在公共服务领域任职近二十年。他自2001年起任伊斯兰党副主席，1999年赢得巴里文打国会议席，2004年落败。他后来领导伊斯兰党雪兰莪州联委会，2008年起出任民联州政府行政议员，直至2012年1月被伊斯兰党开除。",
+   "ta": "ஹசான் முகமட் அலி 1947-இல் சிலாங்கூர், கிள்ளானில் பிறந்தார்; அமெரிக்காவின் விஸ்கான்சின்–மெடிசன் பல்கலைக்கழகத்தில் முனைவர் பட்டம் பெற்று, ஏறக்குறைய இருபது ஆண்டுகள் அரசுப் பணியில் இருந்தார். 2001 முதல் பாஸ் உதவித் தலைவராக இருந்த அவர், 1999-இல் பாரிட் புந்தார் நாடாளுமன்றத் தொகுதியில் வென்று 2004-இல் தோல்வியடைந்தார். பின்னர் சிலாங்கூர் பாஸ் தலைவராகவும், 2008 முதல் பக்காத்தான் ராக்யாட் மாநில ஆட்சிக்குழு உறுப்பினராகவும் இருந்தார்; 2012 ஜனவரியில் பாஸ் அவரை நீக்கியது."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hasan_Mohamed_Ali"
+  ]
+ },
+ {
+  "id": "F0VTK",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": "汤华昌",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Lim Kit Siang",
+    "kind": "rival",
+    "note": "defeated him in Ipoh Timor in 2004"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ipoh_Timor_(federal_constituency)",
+   "https://www.malaymail.com/news/malaysia/2013/09/25/ousted-thong-takes-mca-to-task/531329",
+   "https://www.thestar.com.my/news/nation/2004/03/30/exipoh-timor-mp-to-fulfil--pledges"
+  ]
+ },
+ {
+  "id": "3K089",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Parit_(federal_constituency)",
+   "https://www.malaysiakini.com/news/18883"
+  ]
+ },
+ {
+  "id": "5VWZ3",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/1996_Lipis_by-election",
+   "https://en.wikipedia.org/wiki/Lipis_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "H707B",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_10th_Malaysian_Parliament",
+   "https://en.wikipedia.org/wiki/Sabak_Bernam_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "JDVWR",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuala_Selangor_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "H8CH5",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": 2000,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/2000_Telok_Kemang_by-election",
+   "https://en.wikipedia.org/wiki/Telok_Kemang_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "SHTY3",
+  "found": true,
+  "wiki_en": "Abu Zahar Ithnin",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1937,
+  "died": 2013,
+  "bio": {
+   "en": "Abu Zahar Ithnin was born in 1937 in Merlimau, Melaka, and trained as a teacher before entering UMNO politics. He was Speaker of the Melaka State Assembly from 1986 to 1994 and Chief Minister of Melaka from 1997 to 1999. He then won the Jasin parliamentary seat in 1999 and served as parliamentary secretary in the Home Affairs Ministry until 2004. He died in 2013; his daughter Dira Abu Zahar also entered politics.",
+   "ms": "Abu Zahar Ithnin dilahirkan pada 1937 di Merlimau, Melaka, dan dilatih sebagai guru sebelum menceburi politik UMNO. Beliau ialah Speaker Dewan Undangan Negeri Melaka dari 1986 hingga 1994 dan Ketua Menteri Melaka dari 1997 hingga 1999. Beliau kemudian memenangi kerusi Parlimen Jasin pada 1999 dan menjadi Setiausaha Parlimen Kementerian Dalam Negeri hingga 2004. Beliau meninggal dunia pada 2013; anaknya Dira Abu Zahar turut menceburi politik.",
+   "zh": "Abu Zahar Ithnin于1937年生于马六甲马接，受训为教师后投身巫统政治。他于1986年至1994年任马六甲州议会议长，1997年至1999年任马六甲首席部长。1999年他赢得野新国会议席，并至2004年任内政部政务次长。他于2013年逝世；其女Dira Abu Zahar亦从政。",
+   "ta": "அபு சஹார் இத்னின் 1937-இல் மலாக்கா, மெர்லிமாவில் பிறந்தார்; ஆசிரியராகப் பயிற்சி பெற்ற பின் அம்னோ அரசியலில் நுழைந்தார். 1986 முதல் 1994 வரை மலாக்கா சட்டமன்ற சபாநாயகராகவும், 1997 முதல் 1999 வரை மலாக்கா முதலமைச்சராகவும் இருந்தார். பின்னர் 1999-இல் ஜாசின் நாடாளுமன்றத் தொகுதியை வென்று 2004 வரை உள்துறை அமைச்சின் நாடாளுமன்றச் செயலாளராகப் பணியாற்றினார். அவர் 2013-இல் காலமானார்; அவரது மகள் டிரா அபு சஹாரும் அரசியலில் ஈடுபட்டுள்ளார்."
+  },
+  "rel": [
+   {
+    "with": "Dira Abu Zahar",
+    "kind": "kin",
+    "note": "daughter"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abu_Zahar_Ithnin"
+  ]
+ },
+ {
+  "id": "PYZA8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": 2014,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Muar_(federal_constituency)",
+   "https://www.thestar.com.my/news/community/2010/07/26/number-of-babies-born-out-of-wedlock-worrying",
+   "https://de-awani-web-portal-stg.eco.astro.com.my/berita-malaysia/former-johor-exco-dr-robia-kosai-dies-36498"
+  ]
+ },
+ {
+  "id": "XTBET",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Batu_Pahat_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "QYYB9",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1938,
+  "died": 2017,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tebrau_(federal_constituency)",
+   "https://nst.com.my/amp/news/nation/2017/07/257216/former-johor-state-assembly-speaker-mohd-ali-hassan-dies-79"
+  ]
+ },
+ {
+  "id": "YNVKT",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pulai_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Nur_Jazlan_Mohamed"
+  ]
+ },
+ {
+  "id": "N0Q71",
+  "found": true,
+  "wiki_en": "P. Patto",
+  "name_zh": null,
+  "name_ta": "பட்டோ பெருமாள்",
+  "born": 1946,
+  "died": 1995,
+  "bio": {
+   "en": "P. Patto was born in 1946 in Bagan Serai, Perak, and worked as a teacher before joining the DAP in 1971, where he became political secretary to Lim Kit Siang, deputy secretary-general and editor of The Rocket. He was MP for Menglembu (1978), Ipoh (1986) and Bagan (1995), and also a Perak state assemblyman. He was detained under the Internal Security Act in 1978 and in Operation Lalang in 1987. He died in 1995; his daughter Kasthuri Patto later became an MP.",
+   "ms": "P. Patto dilahirkan pada 1946 di Bagan Serai, Perak, dan bekerja sebagai guru sebelum menyertai DAP pada 1971, di mana beliau menjadi setiausaha politik Lim Kit Siang, timbalan setiausaha agung dan editor The Rocket. Beliau ialah Ahli Parlimen Menglembu (1978), Ipoh (1986) dan Bagan (1995), serta ADUN Perak. Beliau ditahan di bawah Akta Keselamatan Dalam Negeri pada 1978 dan dalam Operasi Lalang pada 1987. Beliau meninggal dunia pada 1995; anaknya Kasthuri Patto kemudian menjadi Ahli Parlimen.",
+   "zh": "P. Patto于1946年生于霹雳巴登色海，曾任教师，1971年加入行动党，历任林吉祥政治秘书、党副秘书长及《火箭报》主编。他曾当选万里望（1978年）、怡保（1986年）及北海（1995年）国会议员，亦曾任霹雳州议员。他于1978年依内安法令被扣留，1987年又在茅草行动中被扣留。他于1995年逝世；其女卡斯杜丽后来亦当选国会议员。",
+   "ta": "பி. பட்டோ 1946-இல் பேராக், பாகான் செராயில் பிறந்தார்; ஆசிரியராகப் பணியாற்றிய பின் 1971-இல் ஜசெக-வில் சேர்ந்து லிம் கிட் சியாங்கின் அரசியல் செயலாளர், துணைப் பொதுச் செயலாளர், 'தி ராக்கெட்' ஆசிரியர் ஆகிய பொறுப்புகளை வகித்தார். மெங்லெம்பு (1978), ஈப்போ (1986), பாகான் (1995) தொகுதிகளின் நாடாளுமன்ற உறுப்பினராகவும் பேராக் சட்டமன்ற உறுப்பினராகவும் இருந்தார். 1978-இல் உள்நாட்டுப் பாதுகாப்புச் சட்டத்தின் கீழும், 1987-இல் ஓப்பராசி லாலாங்கிலும் தடுத்து வைக்கப்பட்டார். 1995-இல் காலமானார்; அவரது மகள் கஸ்தூரி பட்டோ பின்னர் நாடாளுமன்ற உறுப்பினரானார்."
+  },
+  "rel": [
+   {
+    "with": "Kasthuri Patto",
+    "kind": "kin",
+    "note": "daughter"
+   },
+   {
+    "with": "Lim Kit Siang",
+    "kind": "mentor",
+    "note": "served as Lim's political secretary from 1973"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/P._Patto"
+  ]
+ },
+ {
+  "id": "8QPB0",
+  "found": true,
+  "wiki_en": "Liew Ah Kim",
+  "name_zh": "廖金华",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": {
+   "en": "Liew Ah Kim is a Malaysian Chinese politician who joined the DAP in 1966. He was Selangor assemblyman for Kajang from 1978 to 1982 and MP for Seputeh in Kuala Lumpur from 1986 to 1999. In 1998 he left the DAP to co-found the Malaysian Democratic Party with Wee Choo Keong, and lost Seputeh to Teresa Kok in 1999. He rejoined the DAP in 2002 and unsuccessfully contested Kampar in 2004.",
+   "ms": "Liew Ah Kim ialah ahli politik Cina Malaysia yang menyertai DAP pada 1966. Beliau ialah ADUN Kajang, Selangor dari 1978 hingga 1982 dan Ahli Parlimen Seputeh di Kuala Lumpur dari 1986 hingga 1999. Pada 1998 beliau meninggalkan DAP untuk mengasaskan Parti Demokratik Malaysia bersama Wee Choo Keong, dan tewas di Seputeh kepada Teresa Kok pada 1999. Beliau kembali ke DAP pada 2002 dan gagal di Kampar pada 2004.",
+   "zh": "廖金华是马来西亚华裔政治人物，1966年加入行动党。他于1978年至1982年任雪兰莪加影州议员，1986年至1999年任吉隆坡泗岩沫国会议员。1998年他退出行动党，与黄朝强共同创立马来西亚民主党，1999年在泗岩沫败给郭素沁。他于2002年重返行动党，2004年竞选金宝国会议席失利。",
+   "ta": "லியூ ஆ கிம் 1966-இல் ஜசெக-வில் இணைந்த மலேசிய சீன அரசியல்வாதி. 1978 முதல் 1982 வரை சிலாங்கூர், காஜாங் சட்டமன்ற உறுப்பினராகவும், 1986 முதல் 1999 வரை கோலாலம்பூர் செபுத்தே நாடாளுமன்ற உறுப்பினராகவும் இருந்தார். 1998-இல் ஜசெக-விலிருந்து விலகி வீ சூ கியோங்குடன் இணைந்து மலேசிய ஜனநாயகக் கட்சியை நிறுவினார்; 1999-இல் செபுத்தேவில் தெரெசா கோக்கிடம் தோற்றார். 2002-இல் மீண்டும் ஜசெக-வில் சேர்ந்து 2004-இல் கம்பாரில் போட்டியிட்டுத் தோல்வியடைந்தார்."
+  },
+  "rel": [
+   {
+    "with": "Wee Choo Keong",
+    "kind": "ally",
+    "note": "co-founded the Malaysian Democratic Party with him in 1998"
+   },
+   {
+    "with": "Teresa Kok",
+    "kind": "rival",
+    "note": "defeated him in Seputeh in 1999"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Liew_Ah_Kim"
+  ]
+ },
+ {
+  "id": "RVFN8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Padang_Terap_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "XYF60",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Baling_(federal_constituency)",
+   "https://www.malaysiakini.com/news/10708"
+  ]
+ },
+ {
+  "id": "GTM53",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Larut_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "M7M78",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": "王添庆",
+  "name_ta": null,
+  "born": null,
+  "died": 1997,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Teluk_Intan_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "1YCGC",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": "邓育桓",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Raub_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "B1ZBM",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tampin_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "PF4XT",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tebrau_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_9th_Malaysian_Parliament"
+  ]
+ },
+ {
+  "id": "Q2R65",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Mahfuz Omar",
+    "kind": "rival",
+    "note": "defeated him in Pokok Sena in 1999"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kota_Setar_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Pokok_Sena_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "JG8RD",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sungai_Petani_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "SBMWZ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Padang_Serai_(federal_constituency)",
+   "https://www.thestar.com.my/news/nation/2013/04/18/ge13-wanita-mca-vicechairman-hopes-to-carry-on-tradition-in-padang-serai"
+  ]
+ },
+ {
+  "id": "WSAZ8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Kamarudin Jaffar",
+    "kind": "rival",
+    "note": "defeated him in Tumpat in 1995"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tumpat_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "AG38C",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1953,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kota_Bharu_(federal_constituency)",
+   "https://klbar.org.my/memoriam/datuk-hajjah-ilani-binti-dato-haji-isahak/"
+  ]
+ },
+ {
+  "id": "9AYR2",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1946,
+  "died": 2003,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bachok_(federal_constituency)",
+   "https://www.thestar.com.my/news/nation/2003/02/14/exbachok-mp-buniyamin-dies",
+   "https://www.malaysiakini.com/news/14434"
+  ]
+ },
+ {
+  "id": "5XKTM",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tanah_Merah_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "CRZZ6",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuala_Krai_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "VPKAK",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Setiu_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "7NP69",
+  "found": true,
+  "wiki_en": "Abdul Rahman Sulaiman",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1946,
+  "died": 2022,
+  "bio": {
+   "en": "Abdul Rahman Sulaiman was born in 1946 in Parit Buntar, Perak, and worked as a journalist before entering politics with UMNO. He represented Parit Buntar in the Dewan Rakyat for Barisan Nasional in the 1990s. He later chaired the national news agency Bernama from 2010 to 2016 and received the title Tan Sri in 2016. He died in Kuala Lumpur in January 2022.",
+   "ms": "Abdul Rahman Sulaiman dilahirkan pada 1946 di Parit Buntar, Perak, dan bekerja sebagai wartawan sebelum menceburi politik bersama UMNO. Beliau mewakili Parit Buntar di Dewan Rakyat bagi Barisan Nasional pada 1990-an. Beliau kemudian menjadi Pengerusi agensi berita nasional Bernama dari 2010 hingga 2016 dan dianugerahi gelaran Tan Sri pada 2016. Beliau meninggal dunia di Kuala Lumpur pada Januari 2022.",
+   "zh": "Abdul Rahman Sulaiman于1946年生于霹雳巴里文打，曾任记者，后加入巫统从政。他在1990年代代表国阵任巴里文打国会议员。他后来于2010年至2016年出任国家新闻社马新社主席，2016年获丹斯里衔。他于2022年1月在吉隆坡逝世。",
+   "ta": "அப்துல் ரஹ்மான் சுலைமான் 1946-இல் பேராக், பாரிட் புந்தாரில் பிறந்தார்; பத்திரிகையாளராகப் பணியாற்றிய பின் அம்னோவுடன் அரசியலில் நுழைந்தார். 1990-களில் தேசிய முன்னணி சார்பில் மக்களவையில் பாரிட் புந்தாரைப் பிரதிநிதித்தார். பின்னர் 2010 முதல் 2016 வரை தேசியச் செய்தி நிறுவனமான பெர்னாமாவின் தலைவராக இருந்து, 2016-இல் 'டான் ஸ்ரீ' விருது பெற்றார். 2022 ஜனவரியில் கோலாலம்பூரில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abdul_Rahman_Sulaiman"
+  ]
+ },
+ {
+  "id": "NX8TJ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bagan_Serai_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "N3FH3",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_9th_Malaysian_Parliament",
+   "https://en.wikipedia.org/wiki/Ethnic_Indians_in_the_Cabinet_of_Malaysia"
+  ]
+ },
+ {
+  "id": "PZ9VZ",
+  "found": true,
+  "wiki_en": "Lim Ah Lek",
+  "name_zh": "林亚礼",
+  "name_ta": null,
+  "born": 1942,
+  "died": null,
+  "bio": {
+   "en": "Lim Ah Lek, born in 1942, is an MCA politician from Pahang who was elected the party's deputy president in 1986. After serving in the Pahang State Assembly, he won the Bentong parliamentary seat in a 1989 by-election and held it until 1999. He was Minister of Human Resources (earlier styled Labour) in Mahathir Mohamad's cabinet from 1990 to 1999, and stepped back from MCA politics together with Ling Liong Sik in 2004.",
+   "ms": "Lim Ah Lek, dilahirkan pada 1942, ialah ahli politik MCA dari Pahang yang dipilih sebagai Timbalan Presiden parti pada 1986. Selepas berkhidmat dalam Dewan Undangan Negeri Pahang, beliau memenangi kerusi Parlimen Bentong dalam pilihan raya kecil 1989 dan memegangnya hingga 1999. Beliau ialah Menteri Sumber Manusia (sebelumnya Menteri Buruh) dalam kabinet Mahathir Mohamad dari 1990 hingga 1999, dan berundur daripada politik MCA bersama Ling Liong Sik pada 2004.",
+   "zh": "林亚礼生于1942年，是来自彭亨的马华政治人物，1986年当选马华署理总会长。他曾任彭亨州议员，1989年在文冬补选中赢得国会议席，任职至1999年。1990年至1999年他在马哈迪内阁出任人力资源部长（前称劳工部长），2004年与林良实一同淡出马华政坛。",
+   "ta": "1942-இல் பிறந்த லிம் ஆ லெக், பகாங்கைச் சேர்ந்த ம.சீ.ச அரசியல்வாதி; 1986-இல் கட்சியின் துணைத் தலைவராகத் தேர்ந்தெடுக்கப்பட்டார். பகாங் சட்டமன்ற உறுப்பினராக இருந்த பின், 1989 இடைத்தேர்தலில் பெந்தோங் நாடாளுமன்றத் தொகுதியை வென்று 1999 வரை வகித்தார். 1990 முதல் 1999 வரை மகாதீர் முகமதுவின் அமைச்சரவையில் மனிதவள அமைச்சராக (முன்பு தொழிலாளர் அமைச்சர்) இருந்தார்; 2004-இல் லிங் லியோங் சிக்குடன் சேர்ந்து ம.சீ.ச அரசியலிலிருந்து விலகினார்."
+  },
+  "rel": [
+   {
+    "with": "Ling Liong Sik",
+    "kind": "ally",
+    "note": "served as MCA deputy president under Ling; both stepped back in 2004"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lim_Ah_Lek"
+  ]
+ },
+ {
+  "id": "Q1C5X",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sabak_Bernam_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "XRZ50",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kapar_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Subang_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "MKA9C",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": "黄思华",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rasah_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "W4BPN",
+  "found": true,
+  "wiki_en": "Md Isa Sabu",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1946,
+  "died": null,
+  "bio": {
+   "en": "Md Isa Sabu was born in 1946 in Kangar, Perlis, and studied at Universiti Sains Malaysia. An UMNO politician, he represented the Bintong state seat for several terms from 1986 and was MP for Kangar from 1995 to 1999. He served as Menteri Besar of Perlis from 2008 to 2013, succeeding Shahidan Kassim, and retired from electoral politics at the 2013 election.",
+   "ms": "Md Isa Sabu dilahirkan pada 1946 di Kangar, Perlis, dan belajar di Universiti Sains Malaysia. Ahli politik UMNO ini mewakili kerusi DUN Bintong beberapa penggal sejak 1986 dan menjadi Ahli Parlimen Kangar dari 1995 hingga 1999. Beliau berkhidmat sebagai Menteri Besar Perlis dari 2008 hingga 2013, menggantikan Shahidan Kassim, dan tidak lagi bertanding pada pilihan raya 2013.",
+   "zh": "Md Isa Sabu于1946年生于玻璃市加央，毕业于马来西亚理科大学。这位巫统政治人物自1986年起多届出任宾东州议员，1995年至1999年任加央国会议员。他于2008年至2013年接替沙希淡出任玻璃市州务大臣，并在2013年大选时退出选举政治。",
+   "ta": "எம்.டி. இசா சாபு 1946-இல் பெர்லிஸ், கங்காரில் பிறந்து மலேசிய அறிவியல் பல்கலைக்கழகத்தில் பயின்றார். அம்னோ அரசியல்வாதியான அவர் 1986 முதல் பல தவணைகள் பிந்தோங் சட்டமன்றத் தொகுதியைப் பிரதிநிதித்ததோடு, 1995 முதல் 1999 வரை கங்கார் நாடாளுமன்ற உறுப்பினராகவும் இருந்தார். ஷஹிடான் காசிமைத் தொடர்ந்து 2008 முதல் 2013 வரை பெர்லிஸ் மந்திரி பெசாராகப் பணியாற்றி, 2013 தேர்தலில் போட்டியிடாமல் ஓய்வு பெற்றார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Md_Isa_Sabu"
+  ]
+ },
+ {
+  "id": "YD8DF",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": 1998,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/1998_Arau_by-election",
+   "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_9th_Malaysian_Parliament"
+  ]
+ },
+ {
+  "id": "W84JJ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jerlun_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "5YMP1",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuala_Kedah_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_9th_Malaysian_Parliament"
+  ]
+ },
+ {
+  "id": "B3PGQ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Ibrahim Ali (politician)",
+    "kind": "rival",
+    "note": "defeated him in Pasir Mas in 1995"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pasir_Mas_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "ZNTYD",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pasir_Puteh_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "33H0P",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Machang_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "M7ZC3",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuala_Nerus_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Mohd_Abdul_Wahid_Endut"
+  ]
+ },
+ {
+  "id": "R8786",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuala_Terengganu_(federal_constituency)",
+   "https://repositori.parlimen.gov.my/bitstream/123456789/4562/6/DR-15061995.pdf"
+  ]
+ },
+ {
+  "id": "4RFAA",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hulu_Terengganu_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "QNNEC",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dungun_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "V3BGN",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kemaman_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Abd_Rahman_Yusof"
+  ]
+ },
+ {
+  "id": "RRCFX",
+  "found": true,
+  "wiki_en": "Ibrahim Saad",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1946,
+  "died": 2024,
+  "bio": {
+   "en": "Ibrahim Saad was born in 1946 in Penang and lectured at Universiti Sains Malaysia before becoming Anwar Ibrahim's political secretary in 1983. An UMNO leader, he was Deputy Chief Minister of Penang from 1990 to 1995, MP for Tasek Gelugor from 1995 to 1999, and a deputy minister. He stayed in UMNO after Anwar's 1998 sacking and lost Permatang Pauh to Wan Azizah Wan Ismail in 1999. He later headed UniKL, served as ambassador to the Philippines, and died in 2024.",
+   "ms": "Ibrahim Saad dilahirkan pada 1946 di Pulau Pinang dan menjadi pensyarah di Universiti Sains Malaysia sebelum menjadi setiausaha politik Anwar Ibrahim pada 1983. Pemimpin UMNO ini ialah Timbalan Ketua Menteri Pulau Pinang dari 1990 hingga 1995, Ahli Parlimen Tasek Gelugor dari 1995 hingga 1999, dan timbalan menteri. Beliau kekal dalam UMNO selepas Anwar dipecat pada 1998 dan tewas di Permatang Pauh kepada Wan Azizah Wan Ismail pada 1999. Beliau kemudian menerajui UniKL, menjadi duta ke Filipina, dan meninggal dunia pada 2024.",
+   "zh": "Ibrahim Saad于1946年生于槟城，曾任马来西亚理科大学讲师，1983年出任安华的政治秘书。这位巫统领袖于1990年至1995年任槟城副首席部长，1995年至1999年任打昔加罗国会议员，并曾任副部长。1998年安华被革职后他留在巫统，1999年在峇东埔败给旺阿兹莎。他后来出掌吉隆坡大学，并任驻菲律宾大使，于2024年逝世。",
+   "ta": "இப்ராஹிம் சாட் 1946-இல் பினாங்கில் பிறந்தார்; மலேசிய அறிவியல் பல்கலைக்கழகத்தில் விரிவுரையாளராக இருந்த பின் 1983-இல் அன்வார் இப்ராஹிமின் அரசியல் செயலாளரானார். அம்னோ தலைவரான அவர் 1990 முதல் 1995 வரை பினாங்கு துணை முதலமைச்சராகவும், 1995 முதல் 1999 வரை தாசேக் கெலுகோர் நாடாளுமன்ற உறுப்பினராகவும், துணை அமைச்சராகவும் இருந்தார். 1998-இல் அன்வார் நீக்கப்பட்ட பின்னரும் அம்னோவில் நீடித்த அவர், 1999-இல் பெர்மாத்தாங் பாவில் வான் அசிசா வான் இஸ்மாயிலிடம் தோற்றார். பின்னர் யூனிகேஎல் தலைவராகவும் பிலிப்பைன்ஸுக்கான தூதராகவும் பணியாற்றி, 2024-இல் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Anwar Ibrahim",
+    "kind": "mentor",
+    "note": "served as Anwar's political secretary from 1983; stayed in UMNO after Anwar's 1998 sacking"
+   },
+   {
+    "with": "Wan Azizah Wan Ismail",
+    "kind": "rival",
+    "note": "defeated him in Permatang Pauh in 1999"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ibrahim_Saad"
+  ]
+ },
+ {
+  "id": "K360M",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_9th_Malaysian_Parliament",
+   "https://www.freemalaysiatoday.com/category/nation/2018/07/20/ex-balik-pulau-mp-named-new-mavcom-executive-chairman",
+   "https://www.freemalaysiatoday.com/category/highlight/2024/05/13/mahb-appoints-nungsari-ahmad-radhi-non-executive-chairman",
+   "https://www.thestar.com.my/news/nation/2020/04/04/nungsari-ahmad-resigns-as-khazanah-research-institute-chairman"
+  ]
+ },
+ {
+  "id": "EGPJW",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": "郑光祖",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Kerk Kim Hock",
+    "kind": "rival",
+    "note": "defeated him narrowly in Ipoh Timor in 1995"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ipoh_Timor_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "RSRSQ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": "杨智华",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Fong Po Kuan",
+    "kind": "rival",
+    "note": "defeated him in Batu Gajah in 1999"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Batu_Gajah_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "32V0J",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Parit_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "QMZE8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lumut_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Kong_Cho_Ha"
+  ]
+ },
+ {
+  "id": "KYP5M",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": 1995,
+  "bio": null,
+  "rel": [
+   {
+    "with": "Ahmad Shabery Cheek",
+    "kind": "rival",
+    "note": "defeated him in Lipis in 1995"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/1996_Lipis_by-election",
+   "https://en.wikipedia.org/wiki/Lipis_(federal_constituency)"
+  ]
+ },
+ {
+  "id": "FMSY7",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jerantut_(federal_constituency)",
+   "https://en.wikipedia.org/wiki/Tengku_Azlan_Sultan_Abu_Bakar"
+  ]
+ }
+]
