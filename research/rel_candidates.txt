@@ -374,3 +374,24 @@ CMH35	EJDED	ally	Shahidan Kassim	served in his Perlis state executive council (1
 A97GP	1KR6B	rival	Wan Ahmad Fayhsal Wan Ahmad Kamal	lost Machang to him in 2022
 N7Z08	YGBJT	ally	Ahmad Zahid Hamidi	became his religious adviser in 2023 after joining UMNO
 N7Z08	MHYJP	rival	Alias Razak	lost Kuala Nerus to him in 2022
+ZGNRP	K46W1	rival	Ibrahim Ali	defeated him in Pasir Mas in 1999 and 2004
+F27H9	PSEP4	kin	Nik Abdul Aziz Nik Mat	co-parent-in-law (his daughter married Nik Aziz's son Nik Mohamad Abduh)
+QXXFW	4XZBA	mentor	Anwar Ibrahim	was his political secretary at the Education Ministry, 1986-1990
+9YJ9Z	ZAT99	ally	Mahathir Mohamad	appointed by him as Bersatu secretary-general in 2020; followed him to Pejuang
+1YCSY	ZAFE0	rival	Mustafa Ali	defeated him in Dungun in 2004
+EFNQF	J4X80	mentor	Mohamed Rahmat	was his senior private secretary at the Information Ministry, 1991-1998
+SWV9N	J7A3N	kin	Aishah Ghani	son
+F0GNR	S09CJ	mentor	Musa Hitam	was his press secretary and then political secretary, 1982-1986
+40RAS	KD577	rival	Tengku Putera Tengku Awang	lost Hulu Terengganu to him in 2004
+AG38C	PJJMW	ally	Tengku Razaleigh Hamzah	followed him into Semangat 46
+32V0J	0PFZJ	kin	Ramli Ngah Talib	cousin
+CBXK8	PJJMW	ally	Tengku Razaleigh Hamzah	followed him into Semangat 46
+EYS73	3A1KH	rival	Chen Man Hin	won Seremban from him in 1990
+ES963	4R4RK	kin	Asyraf Wajdi Dusuki	son
+HF88V	PJJMW	ally	Tengku Razaleigh Hamzah	followed him from UMNO into Semangat 46
+4JKTX	4XZBA	kin	Anwar Ibrahim	son
+4JKTX	5TW3P	kin	Nurul Izzah Anwar	granddaughter
+XEMSJ	BBK3T	kin	Tengku Zaid Tengku Ahmad	brother; PAS MP for Pasir Mas from 1974
+XEMSJ	PJJMW	ally	Tengku Razaleigh Hamzah	led Semangat 46's women's wing under him
+TQA04	V3PBY	kin	Abdullah Fadzil Che Wan	son
+CJ3AT	4PQVN	rival	Mohamed Ghazali Jawi	lost an UMNO vote to him during the 1959 Perak leadership crisis
