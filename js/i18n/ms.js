@@ -1512,4 +1512,5 @@ export default {
   "Months per turn. Polling day and nomination day still fall in their own month.": "Bilangan bulan bagi setiap pusingan. Hari penamaan calon dan hari mengundi tetap jatuh pada bulannya sendiri.",
   "1 month": "1 bulan",
   "{n} months": "{n} bulan",
+  "Support in {seat}": "Sokongan di {seat}",
 };

@@ -1583,4 +1583,5 @@ export default {
   "Months per turn. Polling day and nomination day still fall in their own month.": "ஒரு சுற்றுக்கான மாதங்கள். வேட்புமனு நாளும் வாக்குப்பதிவு நாளும் அவற்றுக்குரிய மாதத்திலேயே வரும்.",
   "1 month": "1 மாதம்",
   "{n} months": "{n} மாதங்கள்",
+  "Support in {seat}": "{seat} தொகுதியில் ஆதரவு",
 };

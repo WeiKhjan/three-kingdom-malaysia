@@ -1018,9 +1018,47 @@ const helpers = (groups) => { const ps = [...new Set((groups || []).map((x) => x
 // is the player in this fight, on either side or as a helper?
 const inFight = (g, b) => { const me = g.s.player; return !b.pujuk && (b.attacker === me || b.defender === me || [...(b.aidA || []), ...(b.aidD || [])].some((x) => x.p === me)); };
 const fromTag = (g, b) => (b.from ? ` <span class="muted from">${T("from {seat}", { seat: esc(g.seat(b.from).name) })}</span>` : "");
-function tourRes(g, b, done) {
+function tourRes(g, b, done, card = false) {
   const me = g.s.player, bad = !b.pujuk && (b.defender === me ? b.win : b.attacker === me ? !b.win : false);
-  return `<div class="bc-res ${done ? "in" : ""} ${bad ? "bad" : ""}">${done ? `${battleResult(g, b)}${b.pujuk ? "" : ` <span class="num muted">· ${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</span> ${supMini(b)}`}` : "&nbsp;"}</div>`;
+  return `<div class="bc-res ${done ? "in" : ""} ${bad ? "bad" : ""}">${done ? `${battleResult(g, b)}${b.pujuk ? "" : ` <span class="num muted">· ${T("{x} pts to {party}", { x: b.swing.toFixed(1), party: esc(pname(b.attacker)) })}</span>${card ? "" : ` ${supMini(b)}`}`}` : "&nbsp;"}</div>`;
+}
+// The turun padang result card: each party's support in the seat before and after, the numbers rolling
+// from one to the other and the bars growing or shrinking. Sits under the caption; a tap moves on.
+function resPopHTML(g, b) {
+  const ps = [...new Set([...Object.keys(b.sup1), ...Object.keys(b.sup0)])].sort((x, y) => (b.sup1[y] || 0) - (b.sup1[x] || 0)).slice(0, 4);
+  const me = g.s.player, bad = b.defender === me ? b.win : b.attacker === me ? !b.win : false;
+  return `<div class="rp-head"><span class="kicker">${T("Support in {seat}", { seat: esc(g.seat(b.to).name) })}</span>
+      <div class="rp-title ${bad ? "bad" : ""}">${battleResult(g, b)}</div></div>
+    ${ps.map((q) => { const a = b.sup0[q] || 0, z = b.sup1[q] || 0, d = z - a;
+      return `<div class="rp-row ${q === me ? "me" : ""}" data-a="${a}" data-z="${z}" style="--c:${partyColor(q)}">
+        ${logo(q, 34)}<div class="rp-mid"><div class="rp-name">${esc(pname(q))}</div><div class="rp-bar"><i style="width:${a}%"></i></div></div>
+        <div class="rp-val"><b class="num rp-num">${a.toFixed(1)}%</b><span class="rp-d num ${d > 0.05 ? "good" : d < -0.05 ? "bad" : ""}">${Math.abs(d) < 0.05 ? "±0" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1)}</span></div></div>`; }).join("")}`;
+}
+function resPop(g, b, cap) {
+  if (b.pujuk || !b.sup0 || !b.sup1) return null;
+  const el = document.createElement("div");
+  el.className = "panel res-pop"; el.setAttribute("role", "status"); el.innerHTML = resPopHTML(g, b);
+  document.body.appendChild(el);
+  // under the caption; beside it when there is no room below (a phone on its side)
+  const r = cap.getBoundingClientRect(), h = el.offsetHeight;
+  if (r.bottom + 10 + h < innerHeight - 8) { el.style.top = `${r.bottom + 10}px`; el.style.left = `${r.left + r.width / 2}px`; el.style.width = `${Math.max(r.width, 300)}px`; }
+  else { el.classList.add("side"); el.style.top = `${r.top}px`; el.style.left = `${Math.min(r.right + 10, innerWidth - el.offsetWidth - 8)}px`; }
+  el.addEventListener("click", () => app.bt?.next?.());
+  const speed = ANIM_SPEED[app.anim] || 1, dur = 1100 / speed, rows = [...el.querySelectorAll(".rp-row")];
+  const run = () => {
+    sound.play("note");
+    rows.forEach((row) => { row.querySelector(".rp-bar i").style.width = `${row.dataset.z}%`; row.classList.add("go"); });
+    const t0 = performance.now();
+    const step = (now) => {
+      if (!el.isConnected) return;
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      for (const row of rows) { const a = +row.dataset.a, z = +row.dataset.z; row.querySelector(".rp-num").textContent = `${(a + (z - a) * e).toFixed(1)}%`; }
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (animOn()) { el.style.setProperty("--rp-dur", `${dur}ms`); setTimeout(run, 280 / speed); } else rows.forEach((row) => { row.querySelector(".rp-bar i").style.width = `${row.dataset.z}%`; row.querySelector(".rp-num").textContent = `${(+row.dataset.z).toFixed(1)}%`; row.classList.add("go"); });
+  return () => { el.classList.add("out"); setTimeout(() => el.remove(), 200); };
 }
 function tourCap(g, b, kicker, stage) {
   const seat = esc(g.seat(b.to).name);
@@ -1076,9 +1114,11 @@ async function battleTour(battles, { kicker, home: goHome = true } = {}) {
     }
     out.shown++;
     if (!bt.skip) {
-      cap.querySelector(".bc-res").outerHTML = tourRes(g, b, true);
+      const hide = resPop(g, b, cap);
+      cap.querySelector(".bc-res").outerHTML = tourRes(g, b, true, !!hide);
       v.skipAll = false;
-      await pause(stage ? 2000 : 1300);
+      await pause(hide ? 3000 : stage ? 2000 : 1300);
+      hide?.();
     }
     stage?.stop(); app.stage = null; unpad();
   }
