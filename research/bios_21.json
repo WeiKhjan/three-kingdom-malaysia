@@ -1,0 +1,620 @@
+[
+ {
+  "id": "PTFHH",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "7YXWY",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "ETA1G",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "27N3Q",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "93189",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "12VR8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "DMTNX",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "H2GR6",
+  "found": true,
+  "wiki_en": "Karam Singh Veriah",
+  "name_zh": null,
+  "name_ta": "கரம் சிங் வெரியா",
+  "born": 1936,
+  "died": 1994,
+  "bio": {
+   "en": "Karam Singh Veriah (1936–1994) was born in Seremban and trained as a lawyer. A vice-president of Parti Ra'ayat in the Socialist Front, he won the Damansara parliamentary seat and the Serdang state seat in 1959 at the age of 23, holding both until 1964. He was detained under the Internal Security Act in 1967 after leading a march of dismissed estate workers, and died in New Delhi in 1994.",
+   "ms": "Karam Singh Veriah (1936–1994) dilahirkan di Seremban dan merupakan seorang peguam. Sebagai naib presiden Parti Ra'ayat dalam Barisan Sosialis, beliau memenangi kerusi Parlimen Damansara dan kerusi negeri Serdang pada 1959 ketika berusia 23 tahun, dan memegang kedua-duanya hingga 1964. Beliau ditahan di bawah Akta Keselamatan Dalam Negeri pada 1967 selepas mengetuai perarakan pekerja ladang yang dibuang kerja, dan meninggal dunia di New Delhi pada 1994.",
+   "zh": "Karam Singh Veriah（1936–1994）生于芙蓉，是一名律师。他曾任社会主义阵线成员人民党的署理主席，1959年以23岁之龄赢得国会白沙罗选区及州议会沙登选区，两席均任至1964年。1967年他因带领被解雇的园丘工人游行而被依内安法令扣留，1994年在新德里逝世。",
+   "ta": "கரம் சிங் வெரியா (1936–1994) சிரம்பானில் பிறந்த ஒரு வழக்கறிஞர். சோசலிச முன்னணியில் இடம்பெற்ற பார்ட்டி ராக்யாட்டின் உதவித் தலைவராக இருந்த அவர், 1959இல் தமது 23ஆவது வயதில் டாமன்சாரா நாடாளுமன்றத் தொகுதியையும் செர்டாங் சட்டமன்றத் தொகுதியையும் வென்று 1964 வரை இரண்டையும் வகித்தார். வேலை நீக்கம் செய்யப்பட்ட தோட்டத் தொழிலாளர்களின் ஊர்வலத்துக்குத் தலைமை தாங்கியதால் 1967இல் உள்நாட்டுப் பாதுகாப்புச் சட்டத்தின் கீழ் தடுத்து வைக்கப்பட்டார். அவர் 1994இல் புதுடில்லியில் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Ahmad Boestamam",
+    "kind": "ally",
+    "note": "Parti Ra'ayat leader under whom he served as party vice-president"
+   },
+   {
+    "with": "Lee Eng Teh",
+    "kind": "rival",
+    "note": "defeated him in Damansara in 1959"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Karam_Singh_Veriah"
+  ]
+ },
+ {
+  "id": "92B85",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "T6SKJ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "MFGTB",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "XKSNQ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "ZWPCH",
+  "found": true,
+  "wiki_en": "Zainon Munshi Sulaiman",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1903,
+  "died": 1989,
+  "bio": {
+   "en": "Zainon Munshi Sulaiman (1903–1989), widely known as Ibu Zain, was born in Malacca and worked as a teacher and supervisor of Malay girls' schools in Johor, also founding the women teachers' magazine Bulan Melayu. A founding member of UMNO, she led its women's wing Kaum Ibu from 1950 and sat in Parliament for Pontian Selatan from 1959 to 1964. She is remembered as a pioneer of women's education and political participation, and died in Johor Bahru in 1989.",
+   "ms": "Zainon Munshi Sulaiman (1903–1989), yang terkenal sebagai Ibu Zain, dilahirkan di Melaka dan bertugas sebagai guru serta penyelia sekolah perempuan Melayu di Johor, selain mengasaskan majalah guru wanita Bulan Melayu. Sebagai ahli pengasas UMNO, beliau mengetuai sayap wanitanya, Kaum Ibu, mulai 1950 dan menjadi Ahli Parlimen Pontian Selatan dari 1959 hingga 1964. Beliau dikenang sebagai perintis pendidikan dan penglibatan politik wanita, dan meninggal dunia di Johor Bahru pada 1989.",
+   "zh": "Zainon Munshi Sulaiman（1903–1989），人称“Ibu Zain”，生于马六甲，曾在柔佛担任教师及马来女校督学，并创办女教师刊物《Bulan Melayu》。她是巫统创党党员，1950年起领导巫统妇女组织“Kaum Ibu”，1959年至1964年任笨珍南区国会议员。她被视为推动妇女教育与参政的先驱，1989年在新山逝世。",
+   "ta": "இபு சைன் என்று பரவலாக அறியப்பட்ட சைனோன் முன்ஷி சுலைமான் (1903–1989) மலாக்காவில் பிறந்தார்; ஜொகூரில் ஆசிரியராகவும் மலாய்ப் பெண்கள் பள்ளிகளின் மேற்பார்வையாளராகவும் பணியாற்றியதோடு, பெண் ஆசிரியர்களுக்கான 'புலான் மெலாயு' இதழையும் தொடங்கினார். அம்னோவின் தோற்றுநர்களில் ஒருவரான அவர், 1950 முதல் அதன் மகளிர் பிரிவான காவும் இபுவுக்குத் தலைமை தாங்கினார்; 1959 முதல் 1964 வரை பொந்தியான் செலாத்தான் நாடாளுமன்ற உறுப்பினராக இருந்தார். பெண் கல்விக்கும் பெண்களின் அரசியல் பங்கேற்புக்கும் முன்னோடியாக நினைவுகூரப்படும் அவர், 1989இல் ஜொகூர் பாருவில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Zainon_Munshi_Sulaiman"
+  ]
+ },
+ {
+  "id": "DKENN",
+  "found": true,
+  "wiki_en": "Mohamad Noah Omar",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1897,
+  "died": 1991,
+  "bio": {
+   "en": "Mohamed Noah Omar (1897–1991) was born in Muar, Johor, and was a founding member of UMNO and a leader of Malay opposition to the Malayan Union. Elected for Johore Bahru Timor in 1959, he served as the first Speaker of the Dewan Rakyat from 1959 to 1964 and later as President of the Dewan Negara from 1969 to 1970. He was the father-in-law of prime ministers Abdul Razak Hussein and Hussein Onn, and died in Kuala Lumpur in 1991.",
+   "ms": "Mohamed Noah Omar (1897–1991) dilahirkan di Muar, Johor, dan merupakan ahli pengasas UMNO serta salah seorang pemimpin penentangan orang Melayu terhadap Malayan Union. Dipilih bagi Johore Bahru Timor pada 1959, beliau menjadi Yang Dipertua Dewan Rakyat yang pertama dari 1959 hingga 1964 dan kemudian Yang Dipertua Dewan Negara dari 1969 hingga 1970. Beliau ialah bapa mentua kepada Perdana Menteri Abdul Razak Hussein dan Hussein Onn, dan meninggal dunia di Kuala Lumpur pada 1991.",
+   "zh": "Mohamed Noah Omar（1897–1991）生于柔佛麻坡，是巫统创党党员，也是马来人反对马来亚联邦计划的领袖之一。他于1959年当选新山东区国会议员，1959年至1964年出任首任下议院议长，其后于1969年至1970年任上议院主席。他是首相敦拉萨与胡先翁的岳父，1991年在吉隆坡逝世。",
+   "ta": "முகமது நோவா ஓமார் (1897–1991) ஜொகூர், மூவாரில் பிறந்தார்; அம்னோவின் தோற்றுநர்களில் ஒருவரான அவர் மலாயா யூனியனுக்கு எதிரான மலாய்க்காரர் எதிர்ப்பின் தலைவர்களில் ஒருவராக இருந்தார். 1959இல் ஜொகூர் பாரு தீமோர் தொகுதியில் வென்ற அவர், 1959 முதல் 1964 வரை மக்களவையின் முதல் சபாநாயகராகவும், பின்னர் 1969 முதல் 1970 வரை மேலவைத் தலைவராகவும் பணியாற்றினார். பிரதமர்கள் அப்துல் ரசாக் ஹுசேன், ஹுசேன் ஓன் ஆகியோரின் மாமனாரான அவர் 1991இல் கோலாலம்பூரில் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Abdul Razak Hussein",
+    "kind": "kin",
+    "note": "son-in-law"
+   },
+   {
+    "with": "Hussein Onn",
+    "kind": "kin",
+    "note": "son-in-law"
+   },
+   {
+    "with": "Najib Razak",
+    "kind": "kin",
+    "note": "grandson"
+   },
+   {
+    "with": "Hishammuddin Hussein",
+    "kind": "kin",
+    "note": "grandson"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mohamad_Noah_Omar"
+  ]
+ },
+ {
+  "id": "METT7",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "F0G2M",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "JE64X",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "S9J9F",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "3JMGA",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "R4RY0",
+  "found": true,
+  "wiki_en": "Ahmad Tuan Hussein",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1906,
+  "died": 1978,
+  "bio": {
+   "en": "Ahmad Tuan Hussein (1906–1978) was born in Alor Setar, Kedah, into a family of Islamic teachers and himself worked as a religious teacher. In the 1955 Federal Legislative Council election he won Krian in Perak for the Pan-Malayan Islamic Party, making him the only non-Alliance candidate elected that year and the first PAS candidate ever to win a legislative seat. He later returned to religious teaching and died in Penang in 1978.",
+   "ms": "Ahmad Tuan Hussein (1906–1978) dilahirkan di Alor Setar, Kedah, dalam keluarga guru agama dan beliau sendiri seorang guru agama. Dalam pilihan raya Majlis Perundangan Persekutuan 1955, beliau memenangi kerusi Krian di Perak bagi Persatuan Islam Se-Malaya, menjadikannya satu-satunya calon bukan Perikatan yang menang pada tahun itu dan calon PAS pertama yang memenangi kerusi badan perundangan. Beliau kemudian kembali mengajar agama dan meninggal dunia di Pulau Pinang pada 1978.",
+   "zh": "Ahmad Tuan Hussein（1906–1978）生于吉打亚罗士打的宗教教师世家，本身亦是宗教教师。1955年联邦立法议会选举中，他代表伊斯兰党赢得霹雳吉辇选区，成为该届唯一当选的非联盟候选人，也是伊斯兰党首位赢得立法议席的候选人。他其后重返宗教教学工作，1978年在槟城逝世。",
+   "ta": "அஹ்மாட் துவான் ஹுசேன் (1906–1978) கெடா, அலோர் ஸ்டாரில் இஸ்லாமிய ஆசிரியர் குடும்பத்தில் பிறந்து, தாமும் சமய ஆசிரியராகப் பணியாற்றினார். 1955 கூட்டரசு சட்டமன்றத் தேர்தலில் மலாயா இஸ்லாமியக் கட்சியின் சார்பில் பேராக், கிரியான் தொகுதியில் வென்ற அவர், அவ்வாண்டு வெற்றி பெற்ற ஒரே கூட்டணி அல்லாத வேட்பாளரும், சட்டமன்ற இடத்தை வென்ற முதல் பாஸ் வேட்பாளரும் ஆவார். பின்னர் சமயக் கல்விப் பணிக்குத் திரும்பிய அவர் 1978இல் பினாங்கில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ahmad_Tuan_Hussein"
+  ]
+ },
+ {
+  "id": "CPXBP",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "TDNMT",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "EZT2G",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "048DX",
+  "found": true,
+  "wiki_en": "Leong Yew Koh",
+  "name_zh": "梁宇皋",
+  "name_ta": null,
+  "born": 1888,
+  "died": 1963,
+  "bio": {
+   "en": "Leong Yew Koh (1888–1963) was born in Salak Utara, Perak, and qualified as a lawyer; he served in the Chinese government in the 1930s and led a Kuomintang-aligned guerrilla force in Perak during the Japanese occupation. A co-founder of the MCA and its first secretary-general, he won Ipoh-Menglembu in 1955 and became Minister of Health. He was the first Yang di-Pertua Negeri of Malacca (1957–1959) and then Minister of Justice until his death in 1963.",
+   "ms": "Leong Yew Koh (1888–1963) dilahirkan di Salak Utara, Perak, dan merupakan seorang peguam; beliau berkhidmat dengan kerajaan China pada 1930-an dan memimpin pasukan gerila yang bersekutu dengan Kuomintang di Perak semasa pendudukan Jepun. Sebagai pengasas bersama MCA dan setiausaha agungnya yang pertama, beliau memenangi Ipoh-Menglembu pada 1955 dan menjadi Menteri Kesihatan. Beliau ialah Yang di-Pertua Negeri Melaka yang pertama (1957–1959) dan kemudian Menteri Kehakiman sehingga meninggal dunia pada 1963.",
+   "zh": "梁宇皋（1888–1963）生于霹雳实兰北，是一名律师；1930年代曾在中国政府任职，日据时期在霹雳领导国民党系统的抗日游击队。他是马华创党人之一及首任总秘书，1955年赢得怡保－万里望选区并出任卫生部长。他于1957年至1959年任首任马六甲州元首，其后出任司法部长直至1963年逝世。",
+   "ta": "லியோங் யூ கோ (1888–1963) பேராக், சலாக் உத்தாராவில் பிறந்த ஒரு வழக்கறிஞர்; 1930களில் சீன அரசில் பணியாற்றிய அவர், ஜப்பானிய ஆக்கிரமிப்பின்போது பேராக்கில் கோமிண்டாங் சார்ந்த கொரில்லாப் படைக்குத் தலைமை தாங்கினார். ம.சீ.சங்கத்தின் தோற்றுநர்களில் ஒருவரும் அதன் முதல் தலைமைச் செயலாளருமான அவர், 1955இல் ஈப்போ-மெங்லெம்பு தொகுதியில் வென்று சுகாதார அமைச்சரானார். மலாக்காவின் முதல் ஆளுநராக (1957–1959) இருந்த அவர், பின்னர் 1963இல் காலமாகும் வரை நீதி அமைச்சராகப் பணியாற்றினார்."
+  },
+  "rel": [
+   {
+    "with": "Tan Cheng Lock",
+    "kind": "ally",
+    "note": "co-founded the MCA with him in 1949"
+   },
+   {
+    "with": "H. S. Lee",
+    "kind": "ally",
+    "note": "fellow MCA co-founder"
+   },
+   {
+    "with": "Tunku Abdul Rahman",
+    "kind": "ally",
+    "note": "served in his cabinets"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leong_Yew_Koh"
+  ]
+ },
+ {
+  "id": "VHS05",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "KHKG4",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "4P1VH",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "EZ42C",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "WNWBG",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "H80S6",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "R3CXR",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "4NBVD",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "JC44H",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "S7G93",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "02WDN",
+  "found": true,
+  "wiki_en": "Hassan Yunus",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1907,
+  "died": 1968,
+  "bio": {
+   "en": "Hassan Yunus (1907–1968) was born in Muar, Johor, studied at Al-Azhar University and served as Mufti of Johor from 1941 to 1947. An UMNO member, he represented Muar Utara in the Federal Legislative Council from 1955 to 1959. He then held the Bukit Serampang state seat and served as Menteri Besar of Johor from 1959 to 1967, through the formation of Malaysia, and died in Johor Bahru in 1968.",
+   "ms": "Hassan Yunus (1907–1968) dilahirkan di Muar, Johor, belajar di Universiti Al-Azhar dan menjadi Mufti Johor dari 1941 hingga 1947. Sebagai ahli UMNO, beliau mewakili Muar Utara dalam Majlis Perundangan Persekutuan dari 1955 hingga 1959. Beliau kemudian memegang kerusi negeri Bukit Serampang dan menjadi Menteri Besar Johor dari 1959 hingga 1967, merentasi pembentukan Malaysia, dan meninggal dunia di Johor Bahru pada 1968.",
+   "zh": "Hassan Yunus（1907–1968）生于柔佛麻坡，曾就读于爱资哈尔大学，1941年至1947年任柔佛州回教司法官（Mufti）。他是巫统党员，1955年至1959年代表麻坡北区出任联邦立法议员，其后任武吉士兰旁州议员，并于1959年至1967年出任柔佛州务大臣，任内经历马来西亚成立。他于1968年在新山逝世。",
+   "ta": "ஹசான் யூனுஸ் (1907–1968) ஜொகூர், மூவாரில் பிறந்து அல்-அசார் பல்கலைக்கழகத்தில் கல்வி கற்றார்; 1941 முதல் 1947 வரை ஜொகூர் முஃப்தியாகப் பணியாற்றினார். அம்னோ உறுப்பினரான அவர் 1955 முதல் 1959 வரை கூட்டரசு சட்டமன்றத்தில் மூவார் உத்தாராவைப் பிரதிநிதித்தார். பின்னர் புக்கிட் செராம்பாங் சட்டமன்ற உறுப்பினராகவும், மலேசியா உருவான காலகட்டத்தை உள்ளடக்கி 1959 முதல் 1967 வரை ஜொகூர் மந்திரி புசாராகவும் இருந்தார். அவர் 1968இல் ஜொகூர் பாருவில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hassan_Yunus"
+  ]
+ },
+ {
+  "id": "DSMPS",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "MN0VB",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "KG7FW",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "TBKME",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "4MNV9",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "JBE4D",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "026DH",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "DRYPN",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "2B34B",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ }
+]

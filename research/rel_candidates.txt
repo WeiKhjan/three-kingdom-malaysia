@@ -104,6 +104,26 @@ N0Q71	YQJ5S	mentor	Lim Kit Siang	served as Lim's political secretary from 1973
 PZ9VZ	65VJJ	ally	Ling Liong Sik	served as MCA deputy president under Ling; both stepped back in 2004
 RRCFX	4XZBA	mentor	Anwar Ibrahim	served as Anwar's political secretary from 1983; stayed in UMNO after Anwar's 1998 sacking
 RRCFX	2EWWY	rival	Wan Azizah Wan Ismail	defeated him in Permatang Pauh in 1999
+VFCE2	XWRAF	rival	G. Palanivel	defeated him for the MIC deputy presidency in 2006
+942PT	S09CJ	ally	Musa Hitam	served as his adviser and backed his team in the 1987 UMNO contest
+K24VN	3A1KH	rival	Chen Man Hin	defeated him for DAP national chairman in 1990
+NMNAN	PSEP4	rival	Nik Abdul Aziz Nik Mat	PAS leader who succeeded him as Menteri Besar of Kelantan after BN lost the state in 1990
+P2DPQ	TEQCX	rival	Hasan Mohamed Ali	defeated him in Parit Buntar in 1999
+QE33E	A0YW2	ally	Abdul Rahim Thamby Chik	Malacca UMNO colleague who succeeded him as Chief Minister in 1982
+E4N2B	5T56W	ally	Abdul Razak Hussein	served in his cabinet as Minister of Information and Home Affairs
+J6988	BAHYV	ally	Lee San Choon	served as MCA deputy president under him
+QWW1B	5T56W	kin	Abdul Razak Hussein	brother-in-law
+JNRFV	PX7J1	kin	Fatimah Hashim	wife; first married couple both to serve in the Malaysian cabinet
+ZX1HC	VCYZ9	rival	S. P. Seenivasagam	defeated him in Menglembu in 1974
+9M7MZ	ZAT99	rival	Mahathir Mohamad	lost Kota Star Selatan to him in 1964
+809X6	Y3YXE	ally	Tan Chee Khoon	fellow Gerakan co-founder who also left to form PEKEMAS in 1972
+809X6	X0HJ7	ally	Lim Chong Eu	fellow Gerakan co-founder; they parted when Gerakan joined the Barisan Nasional
+809X6	S2P87	ally	V. David	fellow PEKEMAS founder
+8D149	ZAT99	ally	Mahathir Mohamad	friend and fellow backbencher in Parliament
+0C5M4	KGXG0	kin	Ismail Abdul Rahman	brother-in-law
+0C5M4	XSZPV	kin	Suleiman Abdul Rahman	brother-in-law
+S8W9B	MRFRN	mentor	Tunku Abdul Rahman	asked him to stand for UMNO in 1955 and appointed him to his cabinets
+CNHBE	6ZMJF	rival	D. R. Seenivasagam	accused him of corruption in 1965; he lost his defamation suit against him
 S2P87	RX6GS	rival	Tan Koon Swan	lost the Damansara seat to him in 1982
 PSEP4	FHC75	kin	Nik Mohamad Abduh Nik Abdul Aziz	son
 PSEP4	EQXRZ	kin	Tuan Ibrahim Tuan Man	nephew
@@ -143,6 +163,15 @@ HK14R	85FP1	rival	Michael Jeyakumar Devaraj	defeated him in Sungai Siput in 2008
 FT9NN	NBCDR	ally	Abdul Hadi Awang	his deputy, who succeeded him as PAS president in 2002
 FT9NN	PSEP4	ally	Nik Abdul Aziz Nik Mat	led PAS alongside him as the party's spiritual leader
 FT9NN	4XZBA	ally	Anwar Ibrahim	fellow ABIM leader in the 1970s; chaired the Gerak coalition formed after Anwar's dismissal in 1998
+XSZPV	KGXG0	kin	Ismail Abdul Rahman	younger brother
+XSZPV	0C5M4	kin	Awang Hassan	brother-in-law; succeeded him as MP for Muar Selatan
+DPWP9	X0HJ7	rival	Lim Chong Eu	lost Tanjong to him in 1964 and 1974
+H2GR6	BBXZ3	ally	Ahmad Boestamam	Parti Ra'ayat leader under whom he served as party vice-president
+H2GR6	WNWBG	rival	Lee Eng Teh	defeated him in Damansara in 1959
+DKENN	5T56W	kin	Abdul Razak Hussein	son-in-law
+DKENN	B9H3E	kin	Hussein Onn	son-in-law
+DKENN	HWAMS	kin	Hishammuddin Hussein	grandson
+048DX	MRFRN	ally	Tunku Abdul Rahman	served in his cabinets
 WC8KA	PJJMW	ally	Tengku Razaleigh Hamzah	co-led the NGO Angkatan Amanah Merdeka from 2011
 8CBDQ	ZAT99	ally	Mahathir Mohamad	long-time confidant; served twice as his finance minister
 Q6H22	ZAT99	mentor	Mahathir Mohamad	was Mahathir's special assistant before entering Parliament

@@ -1,0 +1,787 @@
+[
+ {
+  "id": "4WK1G",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "NMNAN",
+  "found": true,
+  "wiki_en": "Mohamed Yaacob",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1926,
+  "died": 2009,
+  "bio": {
+   "en": "Mohamed Yaacob (1926–2009) was born in Tumpat, Kelantan, and practised as a lawyer before entering politics with UMNO. Elected MP for Tanah Merah in 1969, he served as Minister of Education (1973–1974), Minister of Energy, Technology and Research and Minister of Public Enterprises. He was Menteri Besar of Kelantan from 1978 to 1990, when Barisan Nasional lost the state, and later President of the Dewan Negara (1997–2000). He died in 2009.",
+   "ms": "Mohamed Yaacob (1926–2009) dilahirkan di Tumpat, Kelantan, dan bertugas sebagai peguam sebelum menceburi politik bersama UMNO. Dipilih sebagai Ahli Parlimen Tanah Merah pada 1969, beliau pernah menjadi Menteri Pendidikan (1973–1974), Menteri Tenaga, Teknologi dan Penyelidikan serta Menteri Perusahaan Awam. Beliau ialah Menteri Besar Kelantan dari 1978 hingga 1990, apabila Barisan Nasional kehilangan negeri itu, dan kemudian Yang Dipertua Dewan Negara (1997–2000). Beliau meninggal dunia pada 2009.",
+   "zh": "Mohamed Yaacob（1926–2009）生于吉兰丹道北，从政前为律师，属巫统。他于1969年当选丹那美拉国会议员，曾任教育部长（1973–1974）、能源、科技与研究部长及公共企业部长。1978年至1990年任吉兰丹州务大臣，直至国阵在该州失去政权；后于1997年至2000年任上议院议长。他于2009年逝世。",
+   "ta": "முகமட் யாக்கோப் (1926–2009) கிளந்தான், தும்பாட்டில் பிறந்தவர்; அரசியலுக்கு வருவதற்கு முன் வழக்கறிஞராகப் பணியாற்றினார். அம்னோ சார்பில் 1969இல் தானா மேரா நாடாளுமன்ற உறுப்பினராகத் தேர்ந்தெடுக்கப்பட்டார். கல்வி அமைச்சர் (1973–1974), எரிசக்தி, தொழில்நுட்பம் மற்றும் ஆய்வு அமைச்சர், பொது நிறுவனங்கள் அமைச்சர் ஆகிய பதவிகளை வகித்தார். 1978 முதல் 1990இல் தேசிய முன்னணி மாநிலத்தை இழக்கும் வரை கிளந்தான் மந்திரி புசாராகவும், பின்னர் மேலவைத் தலைவராகவும் (1997–2000) இருந்தார். 2009இல் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Nik Abdul Aziz Nik Mat",
+    "kind": "rival",
+    "note": "PAS leader who succeeded him as Menteri Besar of Kelantan after BN lost the state in 1990"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mohamed_Yaacob"
+  ]
+ },
+ {
+  "id": "H25WX",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "E612K",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "YN5A4",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "K57QE",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "ES963",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "A2AWA",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "FRXND",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "AN84H",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "P2DPQ",
+  "found": true,
+  "wiki_en": "Abdul Rahman Sulaiman",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1946,
+  "died": 2022,
+  "bio": {
+   "en": "Abdul Rahman Sulaiman (1946–2022) was born in Parit Buntar, Perak, and worked as a journalist. He represented Parit Buntar in the Dewan Rakyat for UMNO and Barisan Nasional, losing the seat to PAS's Hasan Mohamed Ali in 1999. He later chaired the national news agency Bernama from 2010 to 2016 and received the title Tan Sri in 2016. He died in 2022.",
+   "ms": "Abdul Rahman Sulaiman (1946–2022) dilahirkan di Parit Buntar, Perak, dan bertugas sebagai wartawan. Beliau mewakili Parit Buntar di Dewan Rakyat bagi UMNO dan Barisan Nasional, sebelum tewas kepada Hasan Mohamed Ali dari PAS pada 1999. Beliau kemudian menjadi Pengerusi Bernama dari 2010 hingga 2016 dan menerima gelaran Tan Sri pada 2016. Beliau meninggal dunia pada 2022.",
+   "zh": "Abdul Rahman Sulaiman（1946–2022）生于霹雳巴里文打，曾任记者。他代表巫统和国阵出任巴里文打国会议员，1999年败给伊斯兰党的哈山莫哈末阿里。其后于2010年至2016年任马来西亚国家新闻社（Bernama）主席，2016年获封丹斯里。他于2022年逝世。",
+   "ta": "அப்துல் ரஹ்மான் சுலைமான் (1946–2022) பேராக், பாரிட் புந்தாரில் பிறந்தவர்; பத்திரிகையாளராகப் பணியாற்றினார். அம்னோ மற்றும் தேசிய முன்னணி சார்பில் பாரிட் புந்தார் நாடாளுமன்ற உறுப்பினராக இருந்த அவர், 1999இல் பாஸ் கட்சியின் ஹசான் முகமட் அலியிடம் தோல்வியடைந்தார். பின்னர் 2010 முதல் 2016 வரை பெர்னாமா செய்தி நிறுவனத் தலைவராக இருந்தார்; 2016இல் டான்ஸ்ரீ விருது பெற்றார். 2022இல் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Hasan Mohamed Ali",
+    "kind": "rival",
+    "note": "defeated him in Parit Buntar in 1999"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abdul_Rahman_Sulaiman"
+  ]
+ },
+ {
+  "id": "AEPYJ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "GB4XG",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "WX3V5",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "HF88V",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "QE33E",
+  "found": true,
+  "wiki_en": "Mohd Adib Mohamad Adam",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1941,
+  "died": 2022,
+  "bio": {
+   "en": "Mohd Adib Mohamad Adam (1941–2022) was a Malacca UMNO politician who began as a civil servant and party official. He was Chief Minister of Malacca from 1978 to 1982, then MP for Alor Gajah (1982–1990), serving as Minister of Information (1982–1984) and Minister of Land and Regional Development (1984–1986) in Mahathir Mohamad's cabinet. Late in life he joined Bersatu. He died in 2022.",
+   "ms": "Mohd Adib Mohamad Adam (1941–2022) ialah ahli politik UMNO Melaka yang bermula sebagai pegawai kerajaan dan pegawai parti. Beliau menjadi Ketua Menteri Melaka dari 1978 hingga 1982, kemudian Ahli Parlimen Alor Gajah (1982–1990), serta Menteri Penerangan (1982–1984) dan Menteri Tanah dan Kemajuan Wilayah (1984–1986) dalam kabinet Mahathir Mohamad. Pada akhir hayatnya beliau menyertai Bersatu. Beliau meninggal dunia pada 2022.",
+   "zh": "Mohd Adib Mohamad Adam（1941–2022）是马六甲巫统政治人物，早年任公务员及党工。他于1978年至1982年任马六甲首席部长，之后任亚罗牙也国会议员（1982–1990），在马哈迪内阁中先后出任新闻部长（1982–1984）及土地与区域发展部长（1984–1986）。晚年加入土著团结党。他于2022年逝世。",
+   "ta": "முகமட் அடிப் முகமட் ஆடம் (1941–2022) அரசு அதிகாரியாகவும் கட்சிப் பணியாளராகவும் தொடங்கிய மலாக்கா அம்னோ அரசியல்வாதி. 1978 முதல் 1982 வரை மலாக்கா முதலமைச்சராக இருந்தார். பின்னர் அலோர் காஜா நாடாளுமன்ற உறுப்பினராக (1982–1990), மகாதீர் முகமது அமைச்சரவையில் தகவல் அமைச்சராகவும் (1982–1984) நிலம் மற்றும் வட்டார மேம்பாட்டு அமைச்சராகவும் (1984–1986) பணியாற்றினார். பிற்காலத்தில் பெர்சாத்துவில் இணைந்தார். 2022இல் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Abdul Rahim Thamby Chik",
+    "kind": "ally",
+    "note": "Malacca UMNO colleague who succeeded him as Chief Minister in 1982"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mohd_Adib_Mohamad_Adam"
+  ]
+ },
+ {
+  "id": "2K0M4",
+  "found": true,
+  "wiki_en": "Mustaffa Mohammad",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1941,
+  "died": 2021,
+  "bio": {
+   "en": "Mustaffa Mohammad (1941–2021) was a Johor UMNO politician who represented Sri Gading in the Dewan Rakyat from 1981 to 1990. He was a Parliamentary Secretary in the Prime Minister's Department (1983–1986) and Deputy Minister of Works (1986–1987) before serving as Minister of Social Welfare from 1987 to 1990. He died in 2021.",
+   "ms": "Mustaffa Mohammad (1941–2021) ialah ahli politik UMNO Johor yang mewakili Sri Gading di Dewan Rakyat dari 1981 hingga 1990. Beliau pernah menjadi Setiausaha Parlimen di Jabatan Perdana Menteri (1983–1986) dan Timbalan Menteri Kerja Raya (1986–1987) sebelum menjadi Menteri Kebajikan Masyarakat dari 1987 hingga 1990. Beliau meninggal dunia pada 2021.",
+   "zh": "Mustaffa Mohammad（1941–2021）是柔佛巫统政治人物，1981年至1990年任士里加丁国会议员。他曾任首相署政务次长（1983–1986）及工程部副部长（1986–1987），其后于1987年至1990年出任社会福利部长。他于2021年逝世。",
+   "ta": "முஸ்தபா முகமட் (1941–2021) ஜொகூர் அம்னோ அரசியல்வாதி; 1981 முதல் 1990 வரை ஸ்ரீ காடிங் நாடாளுமன்ற உறுப்பினராக இருந்தார். பிரதமர் துறை நாடாளுமன்றச் செயலாளராகவும் (1983–1986) பொதுப்பணி துணை அமைச்சராகவும் (1986–1987) பணியாற்றிய பின், 1987 முதல் 1990 வரை சமூக நல அமைச்சராக இருந்தார். 2021இல் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mustaffa_Mohammad"
+  ]
+ },
+ {
+  "id": "YW1BC",
+  "found": true,
+  "wiki_en": "Hu Sepang",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1947,
+  "died": 2020,
+  "bio": {
+   "en": "Hu Sepang (1947–2020) studied political science in Perth, Australia, and joined the DAP in 1972. He was a Negeri Sembilan state assemblyman from 1978 to 1990, successively for Sungei Ujong, Rahang and Mambau, and MP for Rasah from 1986 to 1990. He was among those detained without trial in Operation Lalang in 1987. He died in 2020.",
+   "ms": "Hu Sepang (1947–2020) belajar sains politik di Perth, Australia, dan menyertai DAP pada 1972. Beliau ialah ADUN Negeri Sembilan dari 1978 hingga 1990, berturut-turut bagi Sungei Ujong, Rahang dan Mambau, serta Ahli Parlimen Rasah dari 1986 hingga 1990. Beliau antara yang ditahan tanpa bicara dalam Operasi Lalang pada 1987. Beliau meninggal dunia pada 2020.",
+   "zh": "Hu Sepang（1947–2020）曾在澳大利亚珀斯修读政治学，1972年加入行动党。1978年至1990年间他先后任森美兰双溪乌绒、拉璜及马口州议员，1986年至1990年任拉沙国会议员。1987年茅草行动中，他是遭无审讯扣留者之一。他于2020年逝世。",
+   "ta": "ஹு செபாங் (1947–2020) ஆஸ்திரேலியாவின் பெர்த்தில் அரசியல் அறிவியல் பயின்றவர்; 1972இல் ஜசெகவில் இணைந்தார். 1978 முதல் 1990 வரை சுங்கை ஊஜோங், ராஹாங், மம்பாவ் ஆகிய தொகுதிகளுக்கு நெகிரி செம்பிலான் சட்டமன்ற உறுப்பினராகவும், 1986 முதல் 1990 வரை ரசா நாடாளுமன்ற உறுப்பினராகவும் இருந்தார். 1987 ஓப்பராசி லாலாங் நடவடிக்கையில் விசாரணையின்றித் தடுத்து வைக்கப்பட்டவர்களில் ஒருவர். 2020இல் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hu_Sepang"
+  ]
+ },
+ {
+  "id": "1EX8S",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "ZPVST",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "TKVZG",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "YJ2EB",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "5DEJX",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "SZK0K",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "YNVA8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "7PB9Q",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "B41C0",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "ZP5G4",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "TE137",
+  "found": true,
+  "wiki_en": "Teoh Teik Huat",
+  "name_zh": "张德发",
+  "name_ta": null,
+  "born": 1947,
+  "died": 2024,
+  "bio": {
+   "en": "Teoh Teik Huat (c. 1947–2024) was a Penang opposition politician. As a DAP member he was state assemblyman for Pengkalan Kota (1982–1990) and Paya Terubong (1990–1995), MP for Bagan from 1986 to 1990, and Penang DAP chairman, leading the party's 1990 bid for the state, in which it won 14 of 33 seats. He lost both his seats in 1995, later left the DAP and joined Parti Keadilan Nasional, which became PKR. He died in Perth in 2024.",
+   "ms": "Teoh Teik Huat (kira-kira 1947–2024) ialah ahli politik pembangkang Pulau Pinang. Sebagai ahli DAP, beliau ialah ADUN Pengkalan Kota (1982–1990) dan Paya Terubong (1990–1995), Ahli Parlimen Bagan dari 1986 hingga 1990, serta Pengerusi DAP Pulau Pinang yang memimpin percubaan parti itu menawan negeri pada 1990, apabila DAP memenangi 14 daripada 33 kerusi. Beliau kalah kedua-dua kerusi pada 1995, kemudian meninggalkan DAP dan menyertai Parti Keadilan Nasional yang menjadi PKR. Beliau meninggal dunia di Perth pada 2024.",
+   "zh": "张德发（约1947–2024）是槟城反对党政治人物。他在行动党时期任升旗亭州议员（1982–1990）和Paya Terubong州议员（1990–1995），1986年至1990年任北海国会议员，并任槟州行动党主席，领导该党1990年争夺州政权，取得33席中的14席。他于1995年两席皆失，后离开行动党加入国民公正党（后成为公正党）。他于2024年在珀斯逝世。",
+   "ta": "தியோ தெய்க் ஹுவாட் (ஏறத்தாழ 1947–2024) பினாங்கு எதிர்க்கட்சி அரசியல்வாதி. ஜசெக உறுப்பினராக பெங்காலான் கோத்தா (1982–1990), பாயா தெருபோங் (1990–1995) சட்டமன்ற உறுப்பினராகவும், 1986 முதல் 1990 வரை பாகான் நாடாளுமன்ற உறுப்பினராகவும், பினாங்கு ஜசெக தலைவராகவும் இருந்தார்; 1990இல் மாநில ஆட்சியைக் கைப்பற்றும் முயற்சியில் கட்சி 33இல் 14 இடங்களை வென்றது. 1995இல் இரு தொகுதிகளிலும் தோற்ற அவர், பின்னர் ஜசெகவை விட்டு, பிகேஆர் ஆக மாறிய தேசிய நீதிக் கட்சியில் இணைந்தார். 2024இல் பெர்த்தில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Teoh_Teik_Huat"
+  ]
+ },
+ {
+  "id": "6HHY8",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "C84QB",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "VJ4EJ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "5C2JN",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "XBX2M",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "V1M20",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "B2NBR",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "AAY2N",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "821BV",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "6G5Y0",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "SXH07",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "RRQMR",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "J8BJ6",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "3D4RW",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "VGCZX",
+  "found": true,
+  "wiki_en": "Syed Ahmad Shahabuddin",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1925,
+  "died": 2008,
+  "bio": {
+   "en": "Syed Ahmad Shahabuddin (1925–2008) was born in Kulim, Kedah, and rose through the Kedah UMNO organisation, serving as state party secretary from 1954. He was Menteri Besar of Kedah from 1967 to 1978, then MP for Padang Terap and Deputy Minister of Home Affairs (1978–1982). After a spell as High Commissioner to Singapore (1982–1984), he was Yang di-Pertua Negeri of Malacca from 1984 to 2004. He died in 2008.",
+   "ms": "Syed Ahmad Shahabuddin (1925–2008) dilahirkan di Kulim, Kedah, dan meningkat naik dalam UMNO Kedah, menjadi setiausaha parti negeri sejak 1954. Beliau ialah Menteri Besar Kedah dari 1967 hingga 1978, kemudian Ahli Parlimen Padang Terap dan Timbalan Menteri Dalam Negeri (1978–1982). Selepas menjadi Pesuruhjaya Tinggi ke Singapura (1982–1984), beliau menjadi Yang di-Pertua Negeri Melaka dari 1984 hingga 2004. Beliau meninggal dunia pada 2008.",
+   "zh": "Syed Ahmad Shahabuddin（1925–2008）生于吉打居林，在吉打巫统内逐步晋升，自1954年任州巫统秘书。他于1967年至1978年任吉打州务大臣，之后任巴东得腊国会议员兼内政部副部长（1978–1982）。其后出任驻新加坡最高专员（1982–1984），并于1984年至2004年任马六甲州元首。他于2008年逝世。",
+   "ta": "சையத் அகமட் சகாபுடின் (1925–2008) கெடா, கூலிமில் பிறந்தவர்; 1954 முதல் மாநிலச் செயலாளராக இருந்து கெடா அம்னோவில் உயர்ந்தார். 1967 முதல் 1978 வரை கெடா மந்திரி புசாராக இருந்தார்; பின்னர் பாடாங் தெராப் நாடாளுமன்ற உறுப்பினராகவும் உள்துறை துணை அமைச்சராகவும் (1978–1982) பணியாற்றினார். சிங்கப்பூருக்கான உயர் ஆணையராக (1982–1984) இருந்த பின், 1984 முதல் 2004 வரை மலாக்கா ஆளுநராக இருந்தார். 2008இல் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Syed_Ahmad_Shahabuddin"
+  ]
+ },
+ {
+  "id": "4JKTX",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "1M24Y",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "51273",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "SJGMN",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "3VJVG",
+  "found": true,
+  "wiki_en": "Au How Cheong",
+  "name_zh": "欧效翔",
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": {
+   "en": "Au How Cheong was a Gerakan politician from Perak who won the Telok Anson parliamentary seat for Barisan Nasional three times, in 1974, 1978 and 1982. He was Parliamentary Secretary in the Ministry of Energy, Telecommunications and Posts (1982–1986). After moving to state politics he won Sepetang in 1986 and served as a Perak state executive councillor for local government, consumer affairs and environment until 1990, retiring in 1995.",
+   "ms": "Au How Cheong ialah ahli politik Gerakan dari Perak yang memenangi kerusi Parlimen Telok Anson bagi Barisan Nasional tiga kali, pada 1974, 1978 dan 1982. Beliau menjadi Setiausaha Parlimen Kementerian Tenaga, Telekom dan Pos (1982–1986). Selepas beralih ke politik negeri, beliau memenangi Sepetang pada 1986 dan menjadi Ahli Majlis Mesyuarat Kerajaan Negeri Perak bagi kerajaan tempatan, hal ehwal pengguna dan alam sekitar hingga 1990, lalu bersara pada 1995.",
+   "zh": "欧效翔是霹雳州民政党政治人物，于1974、1978和1982年三度代表国阵赢得安顺国会议席。他曾任能源、电讯与邮政部政务次长（1982–1986）。转战州政坛后，他于1986年赢得十八丁州议席，并任霹雳州地方政府、消费人事务与环境行政议员至1990年，1995年退休。",
+   "ta": "ஔ ஹவ் சியோங் பேராக் மாநில கெராக்கான் அரசியல்வாதி; தேசிய முன்னணி சார்பில் 1974, 1978, 1982 என மூன்று முறை தெலுக் ஆன்சன் நாடாளுமன்றத் தொகுதியை வென்றார். எரிசக்தி, தொலைத்தொடர்பு மற்றும் அஞ்சல் அமைச்சின் நாடாளுமன்றச் செயலாளராக (1982–1986) இருந்தார். மாநில அரசியலுக்கு மாறி 1986இல் செபெத்தாங் தொகுதியை வென்று, 1990 வரை உள்ளாட்சி, பயனீட்டாளர் விவகாரம் மற்றும் சுற்றுச்சூழலுக்கான பேராக் ஆட்சிக்குழு உறுப்பினராக இருந்தார்; 1995இல் ஓய்வு பெற்றார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Au_How_Cheong"
+  ]
+ },
+ {
+  "id": "798XS",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "E4N2B",
+  "found": true,
+  "wiki_en": "Ghazali Shafie",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1922,
+  "died": 2010,
+  "bio": {
+   "en": "Muhammad Ghazali Shafie (1922–2010) was born in Kuala Lipis, Pahang. A career diplomat, he was Secretary-General of the Ministry of Foreign Affairs from 1959 to 1970. Entering politics with UMNO, he became a senator and later MP for Lipis (1974–1986), serving as Minister of Home Affairs (1973–1981) and Minister of Foreign Affairs (1981–1984). He died in 2010.",
+   "ms": "Muhammad Ghazali Shafie (1922–2010) dilahirkan di Kuala Lipis, Pahang. Sebagai diplomat kerjaya, beliau ialah Ketua Setiausaha Kementerian Luar Negeri dari 1959 hingga 1970. Menceburi politik bersama UMNO, beliau menjadi senator dan kemudian Ahli Parlimen Lipis (1974–1986), serta Menteri Dalam Negeri (1973–1981) dan Menteri Luar Negeri (1981–1984). Beliau meninggal dunia pada 2010.",
+   "zh": "Muhammad Ghazali Shafie（1922–2010）生于彭亨瓜拉立卑。他是职业外交官，1959年至1970年任外交部秘书长。他以巫统身份从政，先任上议员，后任立卑国会议员（1974–1986），并出任内政部长（1973–1981）及外交部长（1981–1984）。他于2010年逝世。",
+   "ta": "முகமட் கசாலி ஷாபி (1922–2010) பகாங், கோலா லிப்பிஸில் பிறந்தார். தொழில்முறை தூதரான அவர் 1959 முதல் 1970 வரை வெளியுறவு அமைச்சின் தலைமைச் செயலாளராக இருந்தார். அம்னோவில் இணைந்து செனட்டராகவும் பின்னர் லிப்பிஸ் நாடாளுமன்ற உறுப்பினராகவும் (1974–1986) இருந்து, உள்துறை அமைச்சர் (1973–1981), வெளியுறவு அமைச்சர் (1981–1984) பதவிகளை வகித்தார். 2010இல் காலமானார்."
+  },
+  "rel": [
+   {
+    "with": "Abdul Razak Hussein",
+    "kind": "ally",
+    "note": "served in his cabinet as Minister of Information and Home Affairs"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ghazali_Shafie"
+  ]
+ },
+ {
+  "id": "C5CD9",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "1HA4E",
+  "found": true,
+  "wiki_en": "Mokhtar Hashim",
+  "name_zh": null,
+  "name_ta": null,
+  "born": 1942,
+  "died": 2020,
+  "bio": {
+   "en": "Mokhtar Hashim (1942–2020) was an UMNO politician from Negeri Sembilan, elected MP for Rembau-Tampin in 1972 and for Tampin from 1974. He served as deputy minister in agriculture, defence and foreign affairs before becoming Minister of Culture, Youth and Sports (1980–1983). In 1983 he was convicted of the 1982 murder of state assembly speaker Taha Talib and sentenced to death; the sentence was commuted to life imprisonment, and he was released under a royal pardon in 1991. He died in 2020.",
+   "ms": "Mokhtar Hashim (1942–2020) ialah ahli politik UMNO dari Negeri Sembilan, dipilih sebagai Ahli Parlimen Rembau-Tampin pada 1972 dan Tampin mulai 1974. Beliau pernah menjadi timbalan menteri pertanian, pertahanan dan luar negeri sebelum menjadi Menteri Kebudayaan, Belia dan Sukan (1980–1983). Pada 1983 beliau disabitkan kesalahan membunuh Speaker DUN Taha Talib pada 1982 dan dijatuhi hukuman mati; hukuman itu diringankan kepada penjara seumur hidup, dan beliau dibebaskan dengan pengampunan diraja pada 1991. Beliau meninggal dunia pada 2020.",
+   "zh": "Mokhtar Hashim（1942–2020）是森美兰巫统政治人物，1972年当选林茂-淡边国会议员，1974年起任淡边国会议员。他曾任农业、国防及外交部副部长，后出任文化、青年及体育部长（1980–1983）。1983年他被裁定于1982年谋杀州议会议长Taha Talib罪成，判处死刑；后减为终身监禁，并于1991年获皇室赦免获释。他于2020年逝世。",
+   "ta": "மொக்தார் ஹாஷிம் (1942–2020) நெகிரி செம்பிலான் அம்னோ அரசியல்வாதி; 1972இல் ரெம்பாவ்-தம்பின், 1974 முதல் தம்பின் நாடாளுமன்ற உறுப்பினராகத் தேர்ந்தெடுக்கப்பட்டார். விவசாயம், தற்காப்பு, வெளியுறவு துணை அமைச்சராக இருந்த பின் கலாச்சார, இளைஞர் மற்றும் விளையாட்டு அமைச்சரானார் (1980–1983). 1982இல் சட்டமன்ற சபாநாயகர் தாஹா தாலிப் கொலை வழக்கில் 1983இல் குற்றவாளி எனத் தீர்ப்பளிக்கப்பட்டு மரண தண்டனை விதிக்கப்பட்டார்; அது ஆயுள் தண்டனையாகக் குறைக்கப்பட்டு, 1991இல் அரச மன்னிப்பில் விடுதலையானார். 2020இல் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mokhtar_Hashim"
+  ]
+ },
+ {
+  "id": "SH4MD",
+  "found": true,
+  "wiki_en": "Hee Tien Lai",
+  "name_zh": "许天来",
+  "name_ta": null,
+  "born": 1941,
+  "died": 2016,
+  "bio": {
+   "en": "Hee Tien Lai (1941–2016) was a physician born in Ayer Hitam, Johor. As an MCA candidate for Barisan Nasional he won the Ayer Hitam parliamentary seat in 1974, 1978 and 1982, and was Deputy Speaker of the Dewan Rakyat from 1982 to 1983. He later resigned, moved to Australia and practised medicine there. He died in Penang in 2016.",
+   "ms": "Hee Tien Lai (1941–2016) ialah doktor perubatan kelahiran Ayer Hitam, Johor. Sebagai calon MCA bagi Barisan Nasional, beliau memenangi kerusi Parlimen Ayer Hitam pada 1974, 1978 dan 1982, dan menjadi Timbalan Speaker Dewan Rakyat dari 1982 hingga 1983. Beliau kemudian meletak jawatan, berhijrah ke Australia dan berkhidmat sebagai doktor di sana. Beliau meninggal dunia di Pulau Pinang pada 2016.",
+   "zh": "许天来（1941–2016）是医生，生于柔佛亚依淡。他代表马华和国阵于1974、1978及1982年赢得亚依淡国会议席，1982年至1983年任下议院副议长。其后辞职移居澳大利亚行医。他于2016年在槟城逝世。",
+   "ta": "ஹீ தியென் லாய் (1941–2016) ஜொகூர், ஆயர் ஈத்தாமில் பிறந்த மருத்துவர். தேசிய முன்னணியின் மசீச வேட்பாளராக 1974, 1978, 1982இல் ஆயர் ஈத்தாம் நாடாளுமன்றத் தொகுதியை வென்றார்; 1982 முதல் 1983 வரை மக்களவை துணைச் சபாநாயகராக இருந்தார். பின்னர் பதவி விலகி ஆஸ்திரேலியாவுக்குக் குடிபெயர்ந்து மருத்துவராகப் பணியாற்றினார். 2016இல் பினாங்கில் காலமானார்."
+  },
+  "rel": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hee_Tien_Lai"
+  ]
+ },
+ {
+  "id": "0CGRZ",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "WZGPT",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ },
+ {
+  "id": "0D6S3",
+  "found": false,
+  "wiki_en": null,
+  "name_zh": null,
+  "name_ta": null,
+  "born": null,
+  "died": null,
+  "bio": null,
+  "rel": [],
+  "sources": []
+ }
+]
