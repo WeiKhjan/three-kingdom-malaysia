@@ -23,7 +23,7 @@ const rm = (n) => `RM${fmt(n)}k`;
 const pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}%`;
 const SAVE_KEY = "tiga-negara-save-v1";
 const ANIM_KEY = "tiga-negara-anim", GFX_KEY = "tiga-negara-gfx";
-const ANIM_SPEED = { on: 1, fast: 2.2, off: 0 };
+const ANIM_SPEED = { on: 1, fast: 2.2, off: 0, slow4: 0.25 };   // slow4: only by URL, for recording footage at a quarter speed
 const ETH = { M: "Malay", C: "Chinese", I: "Indian", A: "Orang Asli", O: "Other" };
 
 let avatarSVG = (p, o = {}) => {
@@ -90,7 +90,7 @@ function closeModal() {
 // ---- animation settings and small helpers
 function setAnim(mode) {
   app.anim = ANIM_SPEED[mode] === undefined ? "on" : mode;
-  try { localStorage.setItem(ANIM_KEY, app.anim); } catch { /* ignore */ }
+  if (app.anim !== "slow4") try { localStorage.setItem(ANIM_KEY, app.anim); } catch { /* ignore */ }
   if (app.view) app.view.speed = ANIM_SPEED[app.anim];
   if (app.sparks) app.sparks.speed = ANIM_SPEED[app.anim];
   document.body.classList.toggle("anim-off", app.anim === "off");

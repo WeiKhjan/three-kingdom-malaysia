@@ -240,6 +240,11 @@ export const CAMPAIGN = {
   },
   battleground: 5,   // a contested seat with a projected top-two margin under this many points
 };
+// Loyalty to the party, before the person's own record: PAS and DAP members are famously steadfast;
+// Bersatu and Pejuang, born of splits and the 2020 crossings, much less so. Others sit at the default.
+export const PARTY_LOYALTY = { PAS: 82, DAP: 80, PSM: 76, PRM: 72, PSRM: 72, PR: 72, AMANAH: 72, MCA: 70, MIC: 70, UMNO: 68, LPM: 70,
+  GERAKAN: 66, PPP: 62, MYPPP: 60, PKR: 62, PKN: 64, MUDA: 62, S46: 56, HAMIM: 56, BERJASA: 56, PUTRA: 54, PEJUANG: 50, BERSATU: 46, BEBAS: 42 };
+export const PARTY_LOYALTY_DEFAULT = 64;
 export const maxActionPoints = (seats) => Math.min(15, 4 + Math.floor(seats / 8));
 // Which communities a party's flag draws (Malay, Chinese, Indian, Orang Asli, others), for deciding
 // which partner should carry a coalition's flag in a seat. Parties not listed appeal evenly.

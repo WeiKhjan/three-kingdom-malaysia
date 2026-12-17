@@ -1,0 +1,6370 @@
+{
+ "048DX": {
+  "name": "",
+  "kar": 62,
+  "adm": 74,
+  "str": 72,
+  "ly": 5,
+  "why": "MCA co-founder and first secretary-general; Health then Justice Minister"
+ },
+ "VHS05": {
+  "name": "",
+  "kar": 58,
+  "adm": 58,
+  "str": 66,
+  "ly": -15,
+  "why": "MCA secretary-general; quit MCA 1959, later UDP and independent"
+ },
+ "98H99": {
+  "name": "",
+  "kar": 58,
+  "adm": 74,
+  "str": 62,
+  "ly": 5,
+  "why": "MCA co-founder; posts, labour and health minister; Senate President"
+ },
+ "AE0MW": {
+  "name": "Tan Siew Sin",
+  "kar": 72,
+  "adm": 92,
+  "str": 72,
+  "ly": 8,
+  "why": "Finance Minister 1959–74; MCA president 1961–74"
+ },
+ "DV0Q1": {
+  "name": "Veerasamy Thirungana Sambanthan",
+  "kar": 74,
+  "adm": 72,
+  "str": 70,
+  "ly": 8,
+  "why": "MIC president 1955–73; Merdeka signatory; works and unity minister"
+ },
+ "17NS4": {
+  "name": "Dato' Onn Bin Jaafar",
+  "kar": 88,
+  "adm": 74,
+  "str": 78,
+  "ly": -15,
+  "why": "UMNO founder; left to lead IMP and Parti Negara"
+ },
+ "XS9PQ": {
+  "name": "",
+  "kar": 60,
+  "adm": 70,
+  "str": 55,
+  "ly": -8,
+  "why": "Kelantan MB; envoy to US/UN; Speaker; Parti Negara then UMNO"
+ },
+ "BG1ZV": {
+  "name": "Datuk Hj. Mohd. Asri Bin Hj. Muda",
+  "kar": 82,
+  "adm": 72,
+  "str": 78,
+  "ly": -20,
+  "why": "PAS president 1969–82; Kelantan MB; left to found HAMIM, then UMNO"
+ },
+ "R4RY0": {
+  "name": "",
+  "kar": 58,
+  "adm": 40,
+  "str": 45,
+  "ly": 8,
+  "why": "first PAS candidate ever elected, 1955"
+ },
+ "WPJBM": {
+  "name": "",
+  "kar": 66,
+  "adm": 66,
+  "str": 66,
+  "ly": -18,
+  "why": "PAS deputy president; Local Govt Minister; expelled 1977, rejoined 1983"
+ },
+ "NVW76": {
+  "name": "",
+  "kar": 52,
+  "adm": 42,
+  "str": 58,
+  "ly": 10,
+  "why": "PAS co-founder; Penang PAS commissioner 1977–89"
+ },
+ "6ZMJF": {
+  "name": "D. R. Seenivasagam",
+  "kar": 85,
+  "adm": 45,
+  "str": 72,
+  "ly": 10,
+  "why": "PPP co-founder and leader; forceful opposition orator"
+ },
+ "2DV4V": {
+  "name": "",
+  "kar": 52,
+  "adm": 65,
+  "str": 50,
+  "ly": 3,
+  "why": "minister in Tunku's cabinets; Dewan Negara President"
+ },
+ "XSZPV": {
+  "name": "Suleiman Bin Dato' Abdul Rahman",
+  "kar": 58,
+  "adm": 72,
+  "str": 55,
+  "ly": 0,
+  "why": "Interior and Justice Minister 1957–61"
+ },
+ "KGXG0": {
+  "name": "Tun (Dr) Ismail Bin Dato' Haji A. Rahman",
+  "kar": 75,
+  "adm": 88,
+  "str": 80,
+  "ly": 5,
+  "why": "Deputy PM 1970–73; Home and External Affairs Minister"
+ },
+ "5SF6R": {
+  "name": "Haji Mohamed Khir Bin Johari",
+  "kar": 66,
+  "adm": 76,
+  "str": 76,
+  "ly": 6,
+  "why": "UMNO secretary-general 1955; Education Minister twice"
+ },
+ "VGCZX": {
+  "name": "",
+  "kar": 56,
+  "adm": 72,
+  "str": 62,
+  "ly": 3,
+  "why": "Kedah MB 1967–78; Deputy Home Minister; Malacca governor"
+ },
+ "TBKME": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "assistant commerce minister; ambassador"
+ },
+ "EZ42C": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "Selangor MB 1959–64; senior police officer"
+ },
+ "H9CSE": {
+  "name": "Abdul Ghafar Bin Baba",
+  "kar": 74,
+  "adm": 84,
+  "str": 72,
+  "ly": 10,
+  "why": "Deputy PM 1986–93; Malacca CM 1959–67; long-time UMNO VP"
+ },
+ "02WDN": {
+  "name": "",
+  "kar": 55,
+  "adm": 68,
+  "str": 48,
+  "ly": 0,
+  "why": "Johor Menteri Besar 1959–67; former Mufti of Johor"
+ },
+ "H80S6": {
+  "name": "",
+  "kar": 50,
+  "adm": 55,
+  "str": 45,
+  "ly": 0,
+  "why": "first Negeri Sembilan Speaker"
+ },
+ "6YYJB": {
+  "name": "",
+  "kar": 46,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Negeri Sembilan exco; state Speaker 1969–74"
+ },
+ "CNHBE": {
+  "name": "",
+  "kar": 58,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Transport, Health and Education Minister; Talib Report"
+ },
+ "3JMGA": {
+  "name": "",
+  "kar": 55,
+  "adm": 55,
+  "str": 62,
+  "ly": 5,
+  "why": "founded Penang UMNO; schools inspector"
+ },
+ "2B34B": {
+  "name": "Sheikh Ahmad Bin Mohd. Hashim",
+  "kar": 52,
+  "adm": 70,
+  "str": 55,
+  "ly": 3,
+  "why": "Perlis Menteri Besar 1959–71; founded Perlis UMNO"
+ },
+ "6Y8J7": {
+  "name": "",
+  "kar": 70,
+  "adm": 74,
+  "str": 65,
+  "ly": 6,
+  "why": "UMNO Youth chief 1951–64; cabinet minister 1955–74"
+ },
+ "NTG6Y": {
+  "name": "",
+  "kar": 70,
+  "adm": 66,
+  "str": 58,
+  "ly": -15,
+  "why": "Agriculture Minister 1955–62; expelled from UMNO, founded NCP"
+ },
+ "5T56W": {
+  "name": "Tun Haji Abdul Razak Bin Hussein",
+  "kar": 82,
+  "adm": 95,
+  "str": 92,
+  "ly": 8,
+  "why": "Prime Minister 1970–76; NEP architect; formed Barisan Nasional"
+ },
+ "CMVBA": {
+  "name": "Tunku Abdul Rahman Putra Al-Haj",
+  "kar": 93,
+  "adm": 90,
+  "str": 85,
+  "ly": 8,
+  "why": "first Prime Minister; UMNO president 1951–71; led independence"
+ },
+ "4PQVN": {
+  "name": "Mohamad Ghazali Bin Jawi",
+  "kar": 60,
+  "adm": 74,
+  "str": 68,
+  "ly": 0,
+  "why": "Perak MB twice; UMNO secretary-general; Agriculture Minister"
+ },
+ "S8W9B": {
+  "name": "",
+  "kar": 52,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Natural Resources Minister overseeing FELDA; later Labour, Health"
+ },
+ "VFPZS": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 42,
+  "ly": -12,
+  "why": "UMNO backbencher; stood for PAS 1969"
+ },
+ "MMAV7": {
+  "name": "",
+  "kar": 50,
+  "adm": 57,
+  "str": 45,
+  "ly": 0,
+  "why": "Terengganu Speaker; Assistant Youth Minister"
+ },
+ "DRYPN": {
+  "name": "",
+  "kar": 58,
+  "adm": 68,
+  "str": 55,
+  "ly": 0,
+  "why": "Terengganu MB 1961–69; Utusan Melayu chief editor"
+ },
+ "XTNPZ": {
+  "name": "",
+  "kar": 62,
+  "adm": 42,
+  "str": 55,
+  "ly": 3,
+  "why": "first woman elected to Legislative Council; anti-Malayan Union organiser"
+ },
+ "3D4FA": {
+  "name": "",
+  "kar": 55,
+  "adm": 42,
+  "str": 45,
+  "ly": -8,
+  "why": "won as independent 1959, joined MCA 1964"
+ },
+ "T6SKJ": {
+  "name": "",
+  "kar": 55,
+  "adm": 55,
+  "str": 55,
+  "ly": -25,
+  "why": "left MCA 1959; UDP, independent, founded UMCO"
+ },
+ "S2P87": {
+  "name": "",
+  "kar": 74,
+  "adm": 50,
+  "str": 66,
+  "ly": -25,
+  "why": "MTUC secretary-general; Labour→Gerakan→Pekemas→DAP"
+ },
+ "MJ8TV": {
+  "name": "",
+  "kar": 74,
+  "adm": 48,
+  "str": 70,
+  "ly": -12,
+  "why": "Labour Party chairman, led Socialist Front; later joined MCA"
+ },
+ "809X6": {
+  "name": "",
+  "kar": 58,
+  "adm": 45,
+  "str": 60,
+  "ly": -15,
+  "why": "Gerakan co-founder; left 1972 to found PEKEMAS"
+ },
+ "DPWP9": {
+  "name": "",
+  "kar": 64,
+  "adm": 45,
+  "str": 62,
+  "ly": -12,
+  "why": "Labour assistant secretary-general; later Gerakan, Pekemas co-founder"
+ },
+ "QYJWW": {
+  "name": "Ishak Bin Haji Mohammad",
+  "kar": 72,
+  "adm": 40,
+  "str": 60,
+  "ly": 5,
+  "why": "Labour Party chairman; celebrated satirical novelist Pak Sako"
+ },
+ "PVVHS": {
+  "name": "",
+  "kar": 52,
+  "adm": 42,
+  "str": 45,
+  "ly": -10,
+  "why": "four-term MCA MP; ran as independent 1978"
+ },
+ "A7TKR": {
+  "name": "",
+  "kar": 56,
+  "adm": 66,
+  "str": 50,
+  "ly": 8,
+  "why": "Bentong MP 1959–89; Health Minister 1986–89"
+ },
+ "BAHYV": {
+  "name": "Lee San Choon @ Lee Soo Seng",
+  "kar": 78,
+  "adm": 74,
+  "str": 76,
+  "ly": 5,
+  "why": "MCA president 1975–83; beat DAP chairman in Seremban 1982"
+ },
+ "T8VKY": {
+  "name": "",
+  "kar": 56,
+  "adm": 72,
+  "str": 55,
+  "ly": 0,
+  "why": "Commerce and Industry Minister 1962–69; MCA vice-president"
+ },
+ "5MN5W": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 58,
+  "ly": 3,
+  "why": "Health Minister in 1970s; MCA deputy president"
+ },
+ "MG6TF": {
+  "name": "Tan Sri V. Manickavasagam",
+  "kar": 66,
+  "adm": 70,
+  "str": 66,
+  "ly": 5,
+  "why": "MIC president 1973–79; Communications Minister"
+ },
+ "4K9V1": {
+  "name": "",
+  "kar": 72,
+  "adm": 45,
+  "str": 70,
+  "ly": 8,
+  "why": "PAS deputy president; Islamic intellectual and writer"
+ },
+ "6W6HV": {
+  "name": "Burhanuddin Bin Mohd. Noor",
+  "kar": 84,
+  "adm": 42,
+  "str": 76,
+  "ly": 5,
+  "why": "PAS president 1956–69; leading Malay nationalist thinker"
+ },
+ "VEAZH": {
+  "name": "",
+  "kar": 72,
+  "adm": 45,
+  "str": 60,
+  "ly": -30,
+  "why": "Kaum Ibu head; expelled UMNO 1956, PAS MP, rejoined UMNO 1972"
+ },
+ "G15DB": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 45,
+  "ly": -10,
+  "why": "one-term PAS MP; senator; quit PAS 1969"
+ },
+ "XQXPF": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS backbencher"
+ },
+ "80ZXA": {
+  "name": "",
+  "kar": 58,
+  "adm": 42,
+  "str": 55,
+  "ly": 8,
+  "why": "PAS Ulama Council head 1962–68"
+ },
+ "KEVFM": {
+  "name": "",
+  "kar": 52,
+  "adm": 50,
+  "str": 50,
+  "ly": -22,
+  "why": "long-time Kelantan assemblyman; PAS→HAMIM→Semangat 46"
+ },
+ "EWC1W": {
+  "name": "",
+  "kar": 64,
+  "adm": 45,
+  "str": 74,
+  "ly": -8,
+  "why": "left UMNO for PAS 1957; PAS deputy president and election director"
+ },
+ "VDMZD": {
+  "name": "Haji Yusof Bin Haji Abdullah",
+  "kar": 76,
+  "adm": 58,
+  "str": 80,
+  "ly": 10,
+  "why": "PAS president 1982–89; led ulama leadership shift; beat Mahathir 1969"
+ },
+ "S5E8Q": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": -12,
+  "why": "ex-PAS Youth head; crossed to UMNO 1961"
+ },
+ "VCYZ9": {
+  "name": "S.P. Seenivasagam",
+  "kar": 76,
+  "adm": 58,
+  "str": 68,
+  "ly": 8,
+  "why": "PPP president; Ipoh council head; took PPP into BN"
+ },
+ "H2GR6": {
+  "name": "",
+  "kar": 62,
+  "adm": 40,
+  "str": 55,
+  "ly": 5,
+  "why": "Parti Rakyat vice-president; elected at 23; labour activist"
+ },
+ "BBXZ3": {
+  "name": "Ahmad Boestamam",
+  "kar": 82,
+  "adm": 40,
+  "str": 70,
+  "ly": -10,
+  "why": "founded Parti Rakyat; leftist orator; later Marhaen, PEKEMAS"
+ },
+ "7WVWJ": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 48,
+  "ly": 0,
+  "why": "Dewan Rakyat Speaker 1964; Deputy Speaker 1964–69"
+ },
+ "ERY18": {
+  "name": "",
+  "kar": 45,
+  "adm": 55,
+  "str": 42,
+  "ly": 0,
+  "why": "parliamentary secretary, transport and land development"
+ },
+ "PX7J1": {
+  "name": "",
+  "kar": 70,
+  "adm": 68,
+  "str": 66,
+  "ly": 8,
+  "why": "first woman minister; led Kaum Ibu/Wanita UMNO 16 years"
+ },
+ "DKENN": {
+  "name": "",
+  "kar": 58,
+  "adm": 62,
+  "str": 58,
+  "ly": 5,
+  "why": "UMNO founder; first Dewan Rakyat Speaker; Senate President"
+ },
+ "J5Y3D": {
+  "name": "Tan Sri Syed Jaafar Hassan Albar",
+  "kar": 85,
+  "adm": 55,
+  "str": 72,
+  "ly": 8,
+  "why": "UMNO secretary-general; 'Lion of UMNO' orator; UMNO Youth chief"
+ },
+ "FYDCV": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 45,
+  "ly": 3,
+  "why": "three-term backbencher"
+ },
+ "169RW": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "two-term backbencher; later ambassador"
+ },
+ "DQJPD": {
+  "name": "",
+  "kar": 50,
+  "adm": 57,
+  "str": 50,
+  "ly": 0,
+  "why": "Deputy Minister of Islamic Affairs 1973–74"
+ },
+ "CJ3AT": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 48,
+  "ly": 0,
+  "why": "three-term backbencher; challenged Perak MB 1959"
+ },
+ "H1TR2": {
+  "name": "",
+  "kar": 46,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; Talib education committee member"
+ },
+ "3DTFE": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 50,
+  "ly": 0,
+  "why": "Penang UMNO Youth leader; Balik Pulau division chief"
+ },
+ "ZWPCH": {
+  "name": "",
+  "kar": 66,
+  "adm": 48,
+  "str": 58,
+  "ly": 5,
+  "why": "Ibu Zain: Kaum Ibu leader; pioneer of women's education"
+ },
+ "4FVTD": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "4JKTX": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; father of Anwar Ibrahim"
+ },
+ "J7A3N": {
+  "name": "",
+  "kar": 70,
+  "adm": 70,
+  "str": 64,
+  "ly": 5,
+  "why": "Wanita UMNO head 1972–84; Social Welfare Minister 1973–84"
+ },
+ "H5YRT": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; later senator"
+ },
+ "Y3YXE": {
+  "name": "Dr Tan Chee Khoon",
+  "kar": 84,
+  "adm": 45,
+  "str": 74,
+  "ly": -18,
+  "why": "'Mr Opposition', Opposition Leader; Labour→Gerakan→founded PEKEMAS"
+ },
+ "787RT": {
+  "name": "Chen Wing Sum",
+  "kar": 64,
+  "adm": 68,
+  "str": 66,
+  "ly": -22,
+  "why": "Housing Minister; MCA→Gerakan 1979, later rejoined MCA"
+ },
+ "HH9ZN": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 58,
+  "ly": 0,
+  "why": "Local Government and Housing Minister"
+ },
+ "SHFFP": {
+  "name": "Devan Nair",
+  "kar": 76,
+  "adm": 70,
+  "str": 78,
+  "ly": 0,
+  "why": "PAP's sole Malaysian MP; first DAP secretary-general; later Singapore President"
+ },
+ "20S2F": {
+  "name": "",
+  "kar": 58,
+  "adm": 62,
+  "str": 60,
+  "ly": 6,
+  "why": "PAS Terengganu Menteri Besar 1959–61; state commissioner"
+ },
+ "FAF97": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS backbencher"
+ },
+ "K9BEM": {
+  "name": "",
+  "kar": 58,
+  "adm": 42,
+  "str": 52,
+  "ly": 8,
+  "why": "PAS MP 1969–86; unseated minister Senu 1969"
+ },
+ "3WKPX": {
+  "name": "",
+  "kar": 52,
+  "adm": 42,
+  "str": 50,
+  "ly": 6,
+  "why": "PAS Youth deputy head; killed in office 1967"
+ },
+ "8F34N": {
+  "name": "",
+  "kar": 46,
+  "adm": 42,
+  "str": 42,
+  "ly": 3,
+  "why": "PAS backbencher"
+ },
+ "N4G2Y": {
+  "name": "",
+  "kar": 55,
+  "adm": 50,
+  "str": 55,
+  "ly": -12,
+  "why": "Tunku's secretary; left UMNO for Parti Rakyat; led Malacca council"
+ },
+ "X0HJ7": {
+  "name": "Dr Lim Chong Eu",
+  "kar": 80,
+  "adm": 86,
+  "str": 82,
+  "ly": -15,
+  "why": "Penang CM 1969–90; ex-MCA president; founded UDP and Gerakan"
+ },
+ "SKHG2": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 45,
+  "ly": -22,
+  "why": "Alliance candidate 1964; PAS MP 1982; joined HAMIM 1983"
+ },
+ "1V91F": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 50,
+  "ly": 0,
+  "why": "assistant agriculture minister; Deputy MB of Perak"
+ },
+ "666DV": {
+  "name": "",
+  "kar": 52,
+  "adm": 55,
+  "str": 62,
+  "ly": 3,
+  "why": "PAC chairman; UMNO Treasurer-General"
+ },
+ "9MJG8": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": 3,
+  "why": "first woman in Johor assembly; three-seat MP 1964–78"
+ },
+ "GEJMJ": {
+  "name": "",
+  "kar": 66,
+  "adm": 82,
+  "str": 66,
+  "ly": 6,
+  "why": "Terengganu MB 1974–99; UMNO vice-president"
+ },
+ "ZAT99": {
+  "name": "Mahathir Bin Mohamad",
+  "kar": 95,
+  "adm": 95,
+  "str": 95,
+  "ly": -30,
+  "why": "PM 1981–2003, 2018–20; left UMNO, founded Bersatu then Pejuang"
+ },
+ "B1KX7": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Housing and Villages Minister 1976"
+ },
+ "D06J5": {
+  "name": "",
+  "kar": 48,
+  "adm": 55,
+  "str": 42,
+  "ly": 0,
+  "why": "Perak State Physician; one-term backbencher"
+ },
+ "ZA495": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Terengganu assemblyman; deputy minister until 1982"
+ },
+ "E6BXW": {
+  "name": "",
+  "kar": 70,
+  "adm": 72,
+  "str": 76,
+  "ly": 6,
+  "why": "early UMNO secretary-general; Information Minister; UMNO Youth chief"
+ },
+ "KTWPK": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 45,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "0C5M4": {
+  "name": "",
+  "kar": 50,
+  "adm": 62,
+  "str": 48,
+  "ly": 3,
+  "why": "Deputy Speaker; High Commissioner to Australia; Penang governor"
+ },
+ "RC043": {
+  "name": "",
+  "kar": 56,
+  "adm": 68,
+  "str": 55,
+  "ly": 0,
+  "why": "Culture, Youth and Sports then Agriculture Minister 1973–77"
+ },
+ "8D149": {
+  "name": "",
+  "kar": 60,
+  "adm": 58,
+  "str": 52,
+  "ly": 0,
+  "why": "youth movement leader; Melewar Group founder; son of first Agong"
+ },
+ "KWYPZ": {
+  "name": "",
+  "kar": 56,
+  "adm": 70,
+  "str": 55,
+  "ly": 5,
+  "why": "longest-serving Speaker 1982–2004; briefly Kedah MB"
+ },
+ "YQJ5S": {
+  "name": "Lim Kit Siang",
+  "kar": 92,
+  "adm": 52,
+  "str": 88,
+  "ly": 15,
+  "why": "DAP secretary-general 1969–99; long-time Opposition Leader"
+ },
+ "CPJGD": {
+  "name": "Goh Hock Guan",
+  "kar": 60,
+  "adm": 48,
+  "str": 66,
+  "ly": -15,
+  "why": "second DAP secretary-general; later joined Gerakan"
+ },
+ "ZX1HC": {
+  "name": "",
+  "kar": 72,
+  "adm": 42,
+  "str": 62,
+  "ly": -18,
+  "why": "DAP acting sec-gen; left to found SDP 1978, rejoined 1998"
+ },
+ "J5K84": {
+  "name": "",
+  "kar": 80,
+  "adm": 56,
+  "str": 58,
+  "ly": -5,
+  "why": "popular KL DAP MP; quit party 1990; social activist"
+ },
+ "H25WX": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 50,
+  "ly": 8,
+  "why": "three-term DAP MP; Penang assemblyman"
+ },
+ "3A1KH": {
+  "name": "Chen Man Hin",
+  "kar": 70,
+  "adm": 45,
+  "str": 72,
+  "ly": 15,
+  "why": "DAP founding national chairman 1966–99"
+ },
+ "J6988": {
+  "name": "",
+  "kar": 58,
+  "adm": 70,
+  "str": 60,
+  "ly": -15,
+  "why": "crossed DAP to MCA 1972; Labour Minister 1978–82"
+ },
+ "4ETZ0": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 52,
+  "ly": 0,
+  "why": "MCA vice-president; Deputy Trade Minister; ambassador to US"
+ },
+ "CVCH9": {
+  "name": "",
+  "kar": 58,
+  "adm": 52,
+  "str": 60,
+  "ly": -15,
+  "why": "PAS Youth chief; left for HAMIM, rejoined PAS 1999"
+ },
+ "PSEP4": {
+  "name": "Nik Abdul Aziz Bin Nik Mat",
+  "kar": 93,
+  "adm": 80,
+  "str": 80,
+  "ly": 15,
+  "why": "Kelantan MB 1990–2013; PAS spiritual leader; famed preacher"
+ },
+ "VBY3W": {
+  "name": "",
+  "kar": 46,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "PAS backbencher"
+ },
+ "4FGZ4": {
+  "name": "",
+  "kar": 52,
+  "adm": 42,
+  "str": 50,
+  "ly": -15,
+  "why": "PAS MP; left to chair KITA party"
+ },
+ "BBK3T": {
+  "name": "",
+  "kar": 55,
+  "adm": 42,
+  "str": 52,
+  "ly": 6,
+  "why": "PAS Youth head 1970–71; Kelantan royal"
+ },
+ "7RQVT": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 52,
+  "ly": 10,
+  "why": "PAS Pasir Puteh division chief 1957–83"
+ },
+ "J4X80": {
+  "name": "Mohamed Bin Rahmat",
+  "kar": 68,
+  "adm": 76,
+  "str": 82,
+  "ly": 6,
+  "why": "UMNO and BN secretary-general 1988–96; Information Minister"
+ },
+ "B9H3E": {
+  "name": "Dato Hussein Onn",
+  "kar": 70,
+  "adm": 88,
+  "str": 68,
+  "ly": -5,
+  "why": "third PM 1976–81; left UMNO 1951, rejoined 1968"
+ },
+ "XMTTP": {
+  "name": "",
+  "kar": 60,
+  "adm": 80,
+  "str": 62,
+  "ly": 5,
+  "why": "Foreign Minister twice; Trade and Defence Minister"
+ },
+ "SRBGY": {
+  "name": "",
+  "kar": 58,
+  "adm": 66,
+  "str": 56,
+  "ly": 3,
+  "why": "Culture, Youth and Sports Minister 1976–80; ex-journalist"
+ },
+ "CGCF9": {
+  "name": "",
+  "kar": 55,
+  "adm": 50,
+  "str": 52,
+  "ly": 3,
+  "why": "early UMNO woman leader; second woman senator; UN delegate"
+ },
+ "PR2NW": {
+  "name": "",
+  "kar": 56,
+  "adm": 68,
+  "str": 55,
+  "ly": 0,
+  "why": "Agriculture Minister 1978–80; biographer"
+ },
+ "90MCM": {
+  "name": "",
+  "kar": 48,
+  "adm": 48,
+  "str": 48,
+  "ly": 3,
+  "why": "veteran Melaka UMNO backbencher"
+ },
+ "FW0H6": {
+  "name": "",
+  "kar": 72,
+  "adm": 68,
+  "str": 62,
+  "ly": 5,
+  "why": "DBP director; national language champion; Speaker 1978–82"
+ },
+ "ES963": {
+  "name": "",
+  "kar": 55,
+  "adm": 55,
+  "str": 58,
+  "ly": 3,
+  "why": "parliamentary secretary; YADIM chair; UMNO Ulama Council chair"
+ },
+ "QWW1B": {
+  "name": "",
+  "kar": 62,
+  "adm": 74,
+  "str": 60,
+  "ly": 0,
+  "why": "Defence and Trade Minister; AFC president 1978–94"
+ },
+ "S09CJ": {
+  "name": "Musa Bin Hitam",
+  "kar": 78,
+  "adm": 82,
+  "str": 76,
+  "ly": 0,
+  "why": "Deputy PM 1981–86; Education Minister; UMNO deputy president"
+ },
+ "B8FYF": {
+  "name": "",
+  "kar": 50,
+  "adm": 52,
+  "str": 48,
+  "ly": 3,
+  "why": "veteran Kedah UMNO; briefly Deputy Speaker"
+ },
+ "NMNAN": {
+  "name": "",
+  "kar": 62,
+  "adm": 78,
+  "str": 62,
+  "ly": 0,
+  "why": "Kelantan MB 1978–90; Education Minister; Senate President"
+ },
+ "KX9VT": {
+  "name": "Karpal Singh",
+  "kar": 90,
+  "adm": 45,
+  "str": 70,
+  "ly": 15,
+  "why": "'Tiger of Jelutong'; DAP chairman; leading lawyer"
+ },
+ "D83RC": {
+  "name": "",
+  "kar": 58,
+  "adm": 42,
+  "str": 66,
+  "ly": 10,
+  "why": "DAP vice-chairman and organising secretary; ISA detainee"
+ },
+ "64FJA": {
+  "name": "",
+  "kar": 55,
+  "adm": 42,
+  "str": 48,
+  "ly": 8,
+  "why": "two-term DAP MP; ISA detainee"
+ },
+ "0EJSB": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 50,
+  "ly": -12,
+  "why": "three-term DAP MP; joined PKR 1999"
+ },
+ "0D6S3": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 45,
+  "ly": 5,
+  "why": "two-term DAP MP"
+ },
+ "N0Q71": {
+  "name": "",
+  "kar": 72,
+  "adm": 45,
+  "str": 70,
+  "ly": 12,
+  "why": "DAP deputy secretary-general; Rocket editor; twice ISA detainee"
+ },
+ "WZGPT": {
+  "name": "",
+  "kar": 56,
+  "adm": 60,
+  "str": 64,
+  "ly": -22,
+  "why": "MCA→Gerakan→MCA; Deputy Finance Minister; MCA secretary-general"
+ },
+ "MZB6S": {
+  "name": "",
+  "kar": 55,
+  "adm": 58,
+  "str": 50,
+  "ly": 3,
+  "why": "Deputy Minister of Agriculture, Works, National Unity"
+ },
+ "Y5P2H": {
+  "name": "",
+  "kar": 56,
+  "adm": 58,
+  "str": 62,
+  "ly": 5,
+  "why": "five-term Gerakan MP; deputy minister; political scientist"
+ },
+ "Z9SDW": {
+  "name": "",
+  "kar": 56,
+  "adm": 70,
+  "str": 56,
+  "ly": -10,
+  "why": "Primary Industries Minister 1978–86; moved MCA to Gerakan"
+ },
+ "3VJVG": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "parliamentary secretary; Perak exco"
+ },
+ "GFKSH": {
+  "name": "",
+  "kar": 48,
+  "adm": 57,
+  "str": 45,
+  "ly": 0,
+  "why": "four-term MP; Deputy Trade Minister"
+ },
+ "SH4MD": {
+  "name": "",
+  "kar": 48,
+  "adm": 52,
+  "str": 42,
+  "ly": 0,
+  "why": "Deputy Speaker 1982–83"
+ },
+ "4Z06Q": {
+  "name": "",
+  "kar": 54,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Health Minister 1978–82; Transport Minister 1983–86"
+ },
+ "65VJJ": {
+  "name": "Dato' Seri Dr. Lim Liong Seek @ Ling Liong Sik",
+  "kar": 72,
+  "adm": 82,
+  "str": 80,
+  "ly": 8,
+  "why": "MCA president and Transport Minister 1986–2003"
+ },
+ "WYTPP": {
+  "name": "Neo Yee Pan @ Lim Chye",
+  "kar": 58,
+  "adm": 68,
+  "str": 66,
+  "ly": 0,
+  "why": "MCA secretary-general; Housing Minister; acting president in crisis"
+ },
+ "0CGRZ": {
+  "name": "",
+  "kar": 50,
+  "adm": 66,
+  "str": 48,
+  "ly": 0,
+  "why": "Health Minister 1983–86"
+ },
+ "798XS": {
+  "name": "Mak Hoon Ting @ Mak Hon Kam",
+  "kar": 55,
+  "adm": 66,
+  "str": 55,
+  "ly": -12,
+  "why": "Labour Minister 1982–86; left MCA, PPP president 1988"
+ },
+ "E3Z27": {
+  "name": "Subramaniam A/L Sinniah @ Dato S. Subra",
+  "kar": 62,
+  "adm": 58,
+  "str": 66,
+  "ly": 3,
+  "why": "MIC deputy president 1979–2006; deputy minister"
+ },
+ "HK14R": {
+  "name": "S. Samy Vellu",
+  "kar": 80,
+  "adm": 80,
+  "str": 80,
+  "ly": 10,
+  "why": "MIC president 1979–2010; Works Minister nearly three decades"
+ },
+ "KTHVA": {
+  "name": "",
+  "kar": 54,
+  "adm": 62,
+  "str": 60,
+  "ly": 0,
+  "why": "EPU economist; deputy minister 1976–90; MIC vice-president"
+ },
+ "ZAFE0": {
+  "name": "",
+  "kar": 66,
+  "adm": 60,
+  "str": 76,
+  "ly": 12,
+  "why": "PAS secretary-general and Youth chief; quit deputy ministry over 1977 crisis"
+ },
+ "9M7MZ": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 52,
+  "ly": -12,
+  "why": "left PAS with Asri 1983; HAMIM deputy president"
+ },
+ "Q54R8": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 50,
+  "ly": 8,
+  "why": "PAS Setiu division chief; Terengganu treasurer"
+ },
+ "EYS73": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": -10,
+  "why": "ex-PSRM candidate; beat DAP chairman for MCA 1990"
+ },
+ "51273": {
+  "name": "",
+  "kar": 46,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "three-term backbencher"
+ },
+ "ANJZT": {
+  "name": "",
+  "kar": 48,
+  "adm": 57,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Housing and Defence Minister"
+ },
+ "E612K": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 48,
+  "ly": -12,
+  "why": "deputy minister in four portfolios; joined Semangat 46 1990"
+ },
+ "2P3FX": {
+  "name": "Rais Yatim",
+  "kar": 66,
+  "adm": 78,
+  "str": 70,
+  "ly": -20,
+  "why": "NS MB; Foreign Minister; joined Semangat 46, returned UMNO 1996"
+ },
+ "Y6C2N": {
+  "name": "Dato' Seri Sanusi Junid",
+  "kar": 68,
+  "adm": 76,
+  "str": 80,
+  "ly": 5,
+  "why": "UMNO secretary-general; Agriculture Minister; Kedah MB"
+ },
+ "PKYN4": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 52,
+  "ly": 0,
+  "why": "Kedah Menteri Besar 1978–85"
+ },
+ "RFS9J": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "two-term backbencher"
+ },
+ "TQA04": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 48,
+  "ly": 3,
+  "why": "Wanita UMNO figure; Perak Orang Besar"
+ },
+ "HJB4M": {
+  "name": "",
+  "kar": 48,
+  "adm": 57,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Communications Minister"
+ },
+ "8RQ6D": {
+  "name": "",
+  "kar": 52,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Perak Menteri Besar 1969–74"
+ },
+ "P3EJ4": {
+  "name": "",
+  "kar": 55,
+  "adm": 57,
+  "str": 45,
+  "ly": 0,
+  "why": "writer 'Ngumba'; Deputy Information Minister"
+ },
+ "E4N2B": {
+  "name": "",
+  "kar": 66,
+  "adm": 82,
+  "str": 84,
+  "ly": 3,
+  "why": "'King Ghaz'; Home Minister 1973–81; Foreign Minister"
+ },
+ "0F8SF": {
+  "name": "Dato' Abdullah Ahmad",
+  "kar": 60,
+  "adm": 60,
+  "str": 76,
+  "ly": 0,
+  "why": "Razak's political secretary; deputy minister; NST editor-in-chief"
+ },
+ "RDQ96": {
+  "name": "",
+  "kar": 52,
+  "adm": 57,
+  "str": 58,
+  "ly": 0,
+  "why": "Razak's press secretary; Deputy Labour Minister"
+ },
+ "6ESM6": {
+  "name": "Haji Mohamed Suhaimi Bin Haji Kamaruddin",
+  "kar": 62,
+  "adm": 58,
+  "str": 66,
+  "ly": -20,
+  "why": "UMNO Youth chief 1977–82; Semangat 46 secretary-general"
+ },
+ "1HA4E": {
+  "name": "",
+  "kar": 58,
+  "adm": 66,
+  "str": 55,
+  "ly": 0,
+  "why": "Culture, Youth and Sports Minister 1980–83"
+ },
+ "JNRFV": {
+  "name": "",
+  "kar": 52,
+  "adm": 76,
+  "str": 58,
+  "ly": 0,
+  "why": "Attorney General 1963–77; Law and Land Minister"
+ },
+ "XEMSJ": {
+  "name": "",
+  "kar": 55,
+  "adm": 48,
+  "str": 55,
+  "ly": -15,
+  "why": "first woman UMNO Kelantan chief; Semangat 46 women's head"
+ },
+ "PJJMW": {
+  "name": "Tengku Razaleigh Hamzah",
+  "kar": 82,
+  "adm": 86,
+  "str": 82,
+  "ly": -15,
+  "why": "Finance Minister 1976–84; Petronas founder; founded Semangat 46"
+ },
+ "XGBYN": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 48,
+  "ly": -15,
+  "why": "Penang DAP deputy chairman; defected to MCA 1981"
+ },
+ "VDN8Z": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 42,
+  "ly": -15,
+  "why": "DAP MP; joined MCA 1982"
+ },
+ "YW1BC": {
+  "name": "",
+  "kar": 58,
+  "adm": 48,
+  "str": 58,
+  "ly": 10,
+  "why": "NS DAP assemblyman; Operation Lalang detainee"
+ },
+ "SAYK9": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 42,
+  "ly": -15,
+  "why": "DAP MP; defected to MCA 1981"
+ },
+ "RX6GS": {
+  "name": "Chin Khoon @ Tan Koon Swan",
+  "kar": 72,
+  "adm": 70,
+  "str": 74,
+  "ly": 0,
+  "why": "MCA president 1985–86; ran Multi-Purpose Holdings"
+ },
+ "5F5EE": {
+  "name": "",
+  "kar": 56,
+  "adm": 57,
+  "str": 58,
+  "ly": 5,
+  "why": "first MCA women's wing chief 1975–85; deputy minister"
+ },
+ "A2AWA": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 50,
+  "ly": -22,
+  "why": "PAS candidate 1978; UMNO MP; joined Semangat 46"
+ },
+ "7T45M": {
+  "name": "",
+  "kar": 66,
+  "adm": 58,
+  "str": 66,
+  "ly": -15,
+  "why": "ABIM co-founder; PAS vice-president; left for UMNO 1989"
+ },
+ "FT9NN": {
+  "name": "Dato Haji Fadzil Noor",
+  "kar": 80,
+  "adm": 50,
+  "str": 84,
+  "ly": 12,
+  "why": "PAS president 1989–2002; Opposition Leader; built Barisan Alternatif"
+ },
+ "4AC2Z": {
+  "name": "",
+  "kar": 60,
+  "adm": 48,
+  "str": 55,
+  "ly": -5,
+  "why": "eight-term Kepong MP; ex-Pekemas; DAP vice-chairman"
+ },
+ "A0YW2": {
+  "name": "",
+  "kar": 70,
+  "adm": 74,
+  "str": 66,
+  "ly": -22,
+  "why": "Malacca CM 1982–94; UMNO Youth chief; later Bersatu, Wawasan"
+ },
+ "FSKNH": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 48,
+  "ly": 0,
+  "why": "parliamentary secretary; Terengganu exco"
+ },
+ "ZS8NF": {
+  "name": "Mohamad Tajol Rosli Bin Mohd Ghazali",
+  "kar": 60,
+  "adm": 72,
+  "str": 58,
+  "ly": 3,
+  "why": "Perak MB 1999–2008; deputy minister"
+ },
+ "4B233": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "one-term backbencher"
+ },
+ "49P2V": {
+  "name": "Shahrir Abdul Samad",
+  "kar": 70,
+  "adm": 70,
+  "str": 64,
+  "ly": -8,
+  "why": "Federal Territories and Domestic Trade Minister; won 1988 as independent"
+ },
+ "K79QT": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 52,
+  "ly": 0,
+  "why": "PAC chairman 1985–90; MARA chairman"
+ },
+ "T2NWC": {
+  "name": "Abdullah Bin Ahmad Badawi",
+  "kar": 78,
+  "adm": 90,
+  "str": 66,
+  "ly": 5,
+  "why": "PM 2003–09; record 2004 majority; Foreign and Home Minister"
+ },
+ "4VJ63": {
+  "name": "",
+  "kar": 48,
+  "adm": 57,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Energy and Works Minister"
+ },
+ "QK7ZK": {
+  "name": "",
+  "kar": 52,
+  "adm": 70,
+  "str": 50,
+  "ly": 0,
+  "why": "Negeri Sembilan MB 1969–78"
+ },
+ "QRD5A": {
+  "name": "",
+  "kar": 58,
+  "adm": 78,
+  "str": 56,
+  "ly": 0,
+  "why": "Foreign Minister 1987–92; Selangor MB 1997–2000"
+ },
+ "CBXK8": {
+  "name": "",
+  "kar": 54,
+  "adm": 60,
+  "str": 52,
+  "ly": -12,
+  "why": "Deputy Trade Minister; followed Razaleigh to Semangat 46"
+ },
+ "WC8KA": {
+  "name": "",
+  "kar": 62,
+  "adm": 70,
+  "str": 60,
+  "ly": -12,
+  "why": "Tourism and Information Minister; left UMNO 2012, founded IKATAN"
+ },
+ "YN5A4": {
+  "name": "",
+  "kar": 46,
+  "adm": 55,
+  "str": 42,
+  "ly": 0,
+  "why": "parliamentary secretary, foreign affairs and agriculture"
+ },
+ "V6S7Q": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "one-term MP; Perak Speaker"
+ },
+ "20SC1": {
+  "name": "Tan Sri Muhyiddin Bin Md Yasin",
+  "kar": 80,
+  "adm": 92,
+  "str": 86,
+  "ly": -15,
+  "why": "PM 2020–21; DPM; Johor MB; expelled UMNO, founded Bersatu"
+ },
+ "A8GXE": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, one term Panti"
+ },
+ "478XM": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": -12,
+  "why": "deputy minister 1981–82; joined Semangat 46"
+ },
+ "A1MW6": {
+  "name": "Mohd Najib Bin Tun Abdul Razak",
+  "kar": 85,
+  "adm": 93,
+  "str": 82,
+  "ly": 5,
+  "why": "PM 2009–18; Finance and Defence Minister; UMNO president"
+ },
+ "T0KW0": {
+  "name": "",
+  "kar": 45,
+  "adm": 52,
+  "str": 48,
+  "ly": 0,
+  "why": "ex-journalist; political secretary to DPM; one term"
+ },
+ "21FC5": {
+  "name": "Rafidah Aziz",
+  "kar": 82,
+  "adm": 84,
+  "str": 70,
+  "ly": 0,
+  "why": "trade minister 1987–2008; Wanita UMNO head"
+ },
+ "GX10R": {
+  "name": "",
+  "kar": 42,
+  "adm": 50,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher; later Selangor assemblyman"
+ },
+ "ZPVG8": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Minister of Justice; lawyer"
+ },
+ "8Y7GZ": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": 0,
+  "why": "ex-Utusan editor; Deputy Minister of Primary Industries"
+ },
+ "8QPB0": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 50,
+  "ly": -15,
+  "why": "left DAP to co-found MDP 1998; rejoined 2002"
+ },
+ "GAEXC": {
+  "name": "Datuk Seri Kerk Choo Ting",
+  "kar": 58,
+  "adm": 62,
+  "str": 62,
+  "ly": 0,
+  "why": "Gerakan deputy president; deputy minister; education activist"
+ },
+ "F71J5": {
+  "name": "Koh Tsu Koon",
+  "kar": 72,
+  "adm": 80,
+  "str": 68,
+  "ly": 0,
+  "why": "Penang Chief Minister 1990–2008; Gerakan president"
+ },
+ "1EX8S": {
+  "name": "",
+  "kar": 42,
+  "adm": 55,
+  "str": 42,
+  "ly": 0,
+  "why": "Deputy Minister of Youth and Sports 1986–87"
+ },
+ "2KPM8": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 55,
+  "ly": 0,
+  "why": "MCA vice-president; deputy trade minister; ambassador"
+ },
+ "5AP8V": {
+  "name": "Dato' Lee Kim Sai",
+  "kar": 72,
+  "adm": 74,
+  "str": 72,
+  "ly": 0,
+  "why": "MCA deputy president; Health, Labour, Housing minister"
+ },
+ "NBCDR": {
+  "name": "Tuan Guru Haji Abdul Hadi Awang",
+  "kar": 90,
+  "adm": 72,
+  "str": 82,
+  "ly": 12,
+  "why": "PAS president since 2002; Terengganu MB 1999–2004"
+ },
+ "Q7726": {
+  "name": "Mohd Sabu",
+  "kar": 88,
+  "adm": 72,
+  "str": 74,
+  "ly": -12,
+  "why": "famed orator; left PAS to found Amanah; Defence Minister"
+ },
+ "QE33E": {
+  "name": "",
+  "kar": 60,
+  "adm": 72,
+  "str": 58,
+  "ly": -8,
+  "why": "Malacca CM 1978–82; Information Minister; later Bersatu"
+ },
+ "Q7X2A": {
+  "name": "",
+  "kar": 55,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Perlis MB 1986–95; Dewan Negara President"
+ },
+ "9W4V6": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": -15,
+  "why": "to Semangat 46 1989, back to UMNO 1996; deputy minister"
+ },
+ "C7SJG": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, one term Baling"
+ },
+ "CW2TZ": {
+  "name": "",
+  "kar": 45,
+  "adm": 60,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy minister, primary industries and housing"
+ },
+ "Q6H22": {
+  "name": "Megat Junid Bin Megat Ayob",
+  "kar": 62,
+  "adm": 68,
+  "str": 70,
+  "ly": 0,
+  "why": "Mahathir aide; Domestic Trade Minister; deputy home minister"
+ },
+ "BRNFR": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 50,
+  "ly": -15,
+  "why": "deputy finance and defence minister; Bersatu 2020, back to UMNO"
+ },
+ "KT701": {
+  "name": "Mohd Radzi Sheikh Ahmad",
+  "kar": 58,
+  "adm": 72,
+  "str": 74,
+  "ly": -20,
+  "why": "UMNO sec-gen; Home Minister; Semangat 46, later Bersatu"
+ },
+ "8CBDQ": {
+  "name": "Daim Zainuddin",
+  "kar": 65,
+  "adm": 92,
+  "str": 88,
+  "ly": 0,
+  "why": "Finance Minister 1984–91, 1999–2001; Mahathir's key strategist"
+ },
+ "SEQRR": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "Minister of Public Enterprises and National Unity"
+ },
+ "6CCRH": {
+  "name": "",
+  "kar": 58,
+  "adm": 68,
+  "str": 52,
+  "ly": 0,
+  "why": "Pahang MB 1978–81; ABIM founder; MARA and DBP chair"
+ },
+ "75G1W": {
+  "name": "",
+  "kar": 42,
+  "adm": 56,
+  "str": 42,
+  "ly": 0,
+  "why": "one term; Johor state exco"
+ },
+ "W2MHJ": {
+  "name": "",
+  "kar": 58,
+  "adm": 78,
+  "str": 68,
+  "ly": 0,
+  "why": "Pahang MB 1986–99; Information Minister; UMNO sec-gen"
+ },
+ "P2DPQ": {
+  "name": "",
+  "kar": 45,
+  "adm": 55,
+  "str": 45,
+  "ly": 0,
+  "why": "ex-journalist; Bernama chairman"
+ },
+ "622PN": {
+  "name": "",
+  "kar": 42,
+  "adm": 56,
+  "str": 42,
+  "ly": 0,
+  "why": "one term; Perak state exco"
+ },
+ "4XZBA": {
+  "name": "Anwar Ibrahim",
+  "kar": 96,
+  "adm": 90,
+  "str": 90,
+  "ly": -10,
+  "why": "PM since 2022; Reformasi leader; sacked from UMNO, founded PKR"
+ },
+ "HF88V": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": -15,
+  "why": "deputy minister; joined Semangat 46, returned 1994"
+ },
+ "2K0M4": {
+  "name": "",
+  "kar": 48,
+  "adm": 66,
+  "str": 48,
+  "ly": 0,
+  "why": "Minister of Social Welfare 1987–90"
+ },
+ "PBBRB": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "Minister of National Unity 1995–99; deputy transport minister"
+ },
+ "0ASXE": {
+  "name": "",
+  "kar": 52,
+  "adm": 70,
+  "str": 50,
+  "ly": 0,
+  "why": "Tourism Minister; Deputy Finance Minister"
+ },
+ "TE137": {
+  "name": "",
+  "kar": 58,
+  "adm": 45,
+  "str": 62,
+  "ly": -12,
+  "why": "Penang DAP chairman; later left DAP for Keadilan"
+ },
+ "9XW09": {
+  "name": "",
+  "kar": 62,
+  "adm": 50,
+  "str": 58,
+  "ly": -35,
+  "why": "expelled DAP, formed MDP; PKR then independent, Warisan"
+ },
+ "31SVK": {
+  "name": "Lim Guan Eng",
+  "kar": 86,
+  "adm": 82,
+  "str": 82,
+  "ly": 10,
+  "why": "Penang CM 2008–18; Finance Minister; DAP sec-gen; ISA detainee"
+ },
+ "015VP": {
+  "name": "",
+  "kar": 65,
+  "adm": 50,
+  "str": 62,
+  "ly": 12,
+  "why": "DAP national chairman; longest-serving MP, Cheras since 1995"
+ },
+ "8SRBC": {
+  "name": "Datuk Seri Lim Keng Yaik",
+  "kar": 80,
+  "adm": 80,
+  "str": 78,
+  "ly": -10,
+  "why": "Gerakan president 1980–2007; long-serving minister; left MCA"
+ },
+ "1X0G4": {
+  "name": "Chua Jui Meng",
+  "kar": 70,
+  "adm": 74,
+  "str": 62,
+  "ly": -12,
+  "why": "Health Minister 1995–2004; left MCA for PKR 2009"
+ },
+ "RTSN4": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher, one term Bukit Mertajam"
+ },
+ "6G5Y0": {
+  "name": "",
+  "kar": 48,
+  "adm": 66,
+  "str": 48,
+  "ly": 0,
+  "why": "Housing and Health Minister 1986–90"
+ },
+ "1YCGC": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": 0,
+  "why": "MCA women's wing head; deputy minister"
+ },
+ "RRQMR": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 42,
+  "ly": 0,
+  "why": "Deputy Minister of Trade and Industry; lawyer"
+ },
+ "VCMDJ": {
+  "name": "",
+  "kar": 42,
+  "adm": 56,
+  "str": 42,
+  "ly": 0,
+  "why": "Deputy Minister of Education 1986–90"
+ },
+ "4PD9Y": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 48,
+  "ly": 0,
+  "why": "deputy finance minister; five-term MP"
+ },
+ "VFCE2": {
+  "name": "",
+  "kar": 60,
+  "adm": 62,
+  "str": 65,
+  "ly": 0,
+  "why": "MIC deputy president 1979–2006; deputy minister"
+ },
+ "B2NBR": {
+  "name": "",
+  "kar": 50,
+  "adm": 55,
+  "str": 62,
+  "ly": 0,
+  "why": "MIC secretary-general; Deputy Speaker"
+ },
+ "ZNFSJ": {
+  "name": "",
+  "kar": 62,
+  "adm": 50,
+  "str": 60,
+  "ly": -15,
+  "why": "expelled from MIC 1988; founded and led IPF"
+ },
+ "48N7E": {
+  "name": "",
+  "kar": 55,
+  "adm": 60,
+  "str": 52,
+  "ly": -12,
+  "why": "Kelantan Speaker 1995–2008; left PAS for Amanah 2015"
+ },
+ "0TZ55": {
+  "name": "Khalid Abd Samad",
+  "kar": 70,
+  "adm": 66,
+  "str": 66,
+  "ly": -10,
+  "why": "Federal Territories Minister; ISA detainee; left PAS for Amanah"
+ },
+ "0YQQG": {
+  "name": "",
+  "kar": 58,
+  "adm": 55,
+  "str": 52,
+  "ly": 10,
+  "why": "Kelantan Speaker; PAS cleric; ISA detainee 1964–68"
+ },
+ "H3J6Q": {
+  "name": "",
+  "kar": 60,
+  "adm": 45,
+  "str": 62,
+  "ly": 0,
+  "why": "PRM president and sec-gen; later PKR; select committee chair"
+ },
+ "K24VN": {
+  "name": "",
+  "kar": 58,
+  "adm": 45,
+  "str": 55,
+  "ly": -10,
+  "why": "CUEPACS leader; SDP head, then DAP's first Malay MP"
+ },
+ "EJDED": {
+  "name": "Shahidan Bin Kassim",
+  "kar": 72,
+  "adm": 74,
+  "str": 68,
+  "ly": -12,
+  "why": "Perlis MB 1995–2008; FT Minister; left UMNO for PAS 2022"
+ },
+ "XYF60": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher, three terms Baling"
+ },
+ "14K6X": {
+  "name": "Mohd Tamrin B. Abdul Ghafar",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": -20,
+  "why": "son of Ghafar Baba; left UMNO, joined then left PAS"
+ },
+ "V3PBY": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 50,
+  "ly": 0,
+  "why": "deputy foreign and defence minister; BAM president"
+ },
+ "YWCG7": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 48,
+  "ly": -12,
+  "why": "deputy minister 1986–2003; left UMNO for PUTRA 2018"
+ },
+ "GS84V": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, two terms Kuala Langat"
+ },
+ "5C2JN": {
+  "name": "",
+  "kar": 50,
+  "adm": 62,
+  "str": 52,
+  "ly": 0,
+  "why": "Dewan Negara President; corporate career, author"
+ },
+ "GRJ4Q": {
+  "name": "",
+  "kar": 65,
+  "adm": 80,
+  "str": 64,
+  "ly": 0,
+  "why": "Johor MB 1995–2013; Youth and Sports Minister"
+ },
+ "FN4SG": {
+  "name": "",
+  "kar": 45,
+  "adm": 55,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Speaker 1999–2004"
+ },
+ "EHQE9": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 50,
+  "ly": 0,
+  "why": "giant-killer who beat Hadi Awang; deputy minister"
+ },
+ "K2TVS": {
+  "name": "",
+  "kar": 60,
+  "adm": 70,
+  "str": 58,
+  "ly": 0,
+  "why": "National Unity Minister; Wanita UMNO head 1996–2000"
+ },
+ "942PT": {
+  "name": "",
+  "kar": 55,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Johor MB 1982–86; minister; dropped after 1987 contest"
+ },
+ "RVFN8": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy finance and human resources minister"
+ },
+ "QKY99": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, two terms Pagoh"
+ },
+ "K46W1": {
+  "name": "",
+  "kar": 68,
+  "adm": 45,
+  "str": 60,
+  "ly": -35,
+  "why": "UMNO, Semangat 46, PAS, independent; founded Perkasa, PUTRA"
+ },
+ "DDM2Y": {
+  "name": "",
+  "kar": 48,
+  "adm": 55,
+  "str": 45,
+  "ly": 0,
+  "why": "parliamentary secretary; ex-ADO Pendang"
+ },
+ "7PB9Q": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "religious affairs minister; FELDA chairman"
+ },
+ "FKRS8": {
+  "name": "Tawfik Tun Dr Ismail",
+  "kar": 55,
+  "adm": 48,
+  "str": 50,
+  "ly": -8,
+  "why": "son of Tun Dr Ismail; left UMNO 2009; independent"
+ },
+ "B1ZBM": {
+  "name": "",
+  "kar": 42,
+  "adm": 52,
+  "str": 42,
+  "ly": 0,
+  "why": "parliamentary secretary, three terms"
+ },
+ "SZK0K": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher, one term Tanah Merah"
+ },
+ "C6RQ3": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy minister 1987–2004"
+ },
+ "8KJKT": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 50,
+  "ly": 5,
+  "why": "Penang state exco 2008–18; three-term DAP MP"
+ },
+ "AFD88": {
+  "name": "Dato' Ngeh Koo Ham",
+  "kar": 65,
+  "adm": 62,
+  "str": 70,
+  "ly": 5,
+  "why": "Perak DAP chairman; Perak exco; Speaker"
+ },
+ "G1GVR": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 52,
+  "ly": 12,
+  "why": "DAP treasurer 1999–2025; member since 1968"
+ },
+ "4ZPGD": {
+  "name": "Kerk Kim Hock",
+  "kar": 62,
+  "adm": 50,
+  "str": 70,
+  "ly": 10,
+  "why": "DAP secretary-general 1999–2004; ISA detainee"
+ },
+ "BKGKK": {
+  "name": "",
+  "kar": 58,
+  "adm": 45,
+  "str": 60,
+  "ly": 0,
+  "why": "activist sociologist; ISA detainee; SUARAM director"
+ },
+ "TGE8E": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 52,
+  "ly": 0,
+  "why": "Housing Minister 2010–13; MCA vice-president"
+ },
+ "85THA": {
+  "name": "Ong Tee Keat",
+  "kar": 70,
+  "adm": 72,
+  "str": 62,
+  "ly": -12,
+  "why": "MCA president 2008–10; Transport Minister; left MCA for Warisan"
+ },
+ "PZ9VZ": {
+  "name": "Dato' Lim Ah Lek",
+  "kar": 60,
+  "adm": 72,
+  "str": 65,
+  "ly": 0,
+  "why": "MCA deputy president; Human Resources Minister 1990–99"
+ },
+ "DX3AH": {
+  "name": "Tan Sri Dr Ting Chew Peh",
+  "kar": 58,
+  "adm": 74,
+  "str": 70,
+  "ly": 0,
+  "why": "MCA secretary-general 1990–2005; Housing Minister"
+ },
+ "MRFF3": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher, three terms Kampar"
+ },
+ "2T7T7": {
+  "name": "",
+  "kar": 62,
+  "adm": 74,
+  "str": 65,
+  "ly": 0,
+  "why": "Transport Minister; MCA deputy president"
+ },
+ "CPXYT": {
+  "name": "Ong Ka Ting",
+  "kar": 68,
+  "adm": 76,
+  "str": 72,
+  "ly": 0,
+  "why": "MCA president 2003–08; Housing Minister"
+ },
+ "JEWR5": {
+  "name": "",
+  "kar": 50,
+  "adm": 56,
+  "str": 50,
+  "ly": -12,
+  "why": "left MCA for PKR 2008; PKR treasurer"
+ },
+ "MKA9C": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 50,
+  "ly": 0,
+  "why": "deputy finance minister; beat Chen Man Hin 1995"
+ },
+ "Q0P5S": {
+  "name": "",
+  "kar": 55,
+  "adm": 72,
+  "str": 58,
+  "ly": 0,
+  "why": "Human Resources Minister 1999–2008; economist"
+ },
+ "HA3CP": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": 0,
+  "why": "deputy minister 1999–2008"
+ },
+ "MQSEZ": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 52,
+  "ly": 0,
+  "why": "deputy home and energy minister"
+ },
+ "XWRAF": {
+  "name": "G. Palanivel",
+  "kar": 55,
+  "adm": 68,
+  "str": 55,
+  "ly": -10,
+  "why": "MIC president 2010–15; minister; ousted from MIC"
+ },
+ "XRZ50": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 55,
+  "ly": 0,
+  "why": "MIC treasurer-general; deputy minister"
+ },
+ "N3FH3": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 58,
+  "ly": 0,
+  "why": "MIC vice-president; Perak MIC chairman; deputy minister"
+ },
+ "5W7TC": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": 0,
+  "why": "academic; Deputy Minister of Agriculture"
+ },
+ "9AYR2": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS MP, two terms Bachok"
+ },
+ "CRZZ6": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS MP two terms; Kuala Krai division head"
+ },
+ "D621J": {
+  "name": "Dato' Wira Hj Mahfuz Omar",
+  "kar": 72,
+  "adm": 58,
+  "str": 65,
+  "ly": -10,
+  "why": "PAS Youth chief; ISA detainee; left PAS for Amanah; deputy minister"
+ },
+ "HBFCY": {
+  "name": "",
+  "kar": 55,
+  "adm": 50,
+  "str": 58,
+  "ly": 5,
+  "why": "PAS vice-president; disciplinary committee chair"
+ },
+ "WSAZ8": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 5,
+  "why": "PAS MP two terms Tumpat"
+ },
+ "WQYZ0": {
+  "name": "Dr. Syed Husin Ali",
+  "kar": 68,
+  "adm": 48,
+  "str": 72,
+  "ly": 10,
+  "why": "PRM president 1990–2003; PKR deputy president; ISA detainee"
+ },
+ "TFR8A": {
+  "name": "",
+  "kar": 65,
+  "adm": 72,
+  "str": 62,
+  "ly": -12,
+  "why": "to Semangat 46 1989, back to UMNO 1996; four-portfolio minister"
+ },
+ "AG38C": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 48,
+  "ly": -15,
+  "why": "Semangat 46 MP; later contested for UMNO"
+ },
+ "F1WP0": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": 0,
+  "why": "deputy finance and health minister; founded MAKNA"
+ },
+ "G6P1F": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "religious affairs minister; FELDA chairman"
+ },
+ "5VHT8": {
+  "name": "Khaled Nordin",
+  "kar": 68,
+  "adm": 80,
+  "str": 70,
+  "ly": 0,
+  "why": "Defence Minister; Johor MB 2013–18; UMNO vice-president"
+ },
+ "CSNZA": {
+  "name": "",
+  "kar": 42,
+  "adm": 56,
+  "str": 42,
+  "ly": 0,
+  "why": "Perlis state exco for religious affairs"
+ },
+ "Q2R65": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; political secretary to Home Minister"
+ },
+ "R4SH4": {
+  "name": "Syed Hamid Albar",
+  "kar": 62,
+  "adm": 82,
+  "str": 68,
+  "ly": 0,
+  "why": "Foreign Minister 1999–2008; Defence, Home, Justice Minister"
+ },
+ "5WXTG": {
+  "name": "",
+  "kar": 55,
+  "adm": 58,
+  "str": 55,
+  "ly": -12,
+  "why": "deputy minister; left UMNO for PKR 2008, PKR Pahang chief"
+ },
+ "QGG8N": {
+  "name": "",
+  "kar": 72,
+  "adm": 74,
+  "str": 76,
+  "ly": -15,
+  "why": "BN secretary-general; minister; removed from UMNO, joined PAS"
+ },
+ "7NP69": {
+  "name": "",
+  "kar": 45,
+  "adm": 55,
+  "str": 45,
+  "ly": 0,
+  "why": "ex-journalist; Bernama chairman"
+ },
+ "F0GNR": {
+  "name": "",
+  "kar": 58,
+  "adm": 55,
+  "str": 62,
+  "ly": 0,
+  "why": "Musa Hitam aide; MARA chair; BN Backbenchers Club president"
+ },
+ "KKP3M": {
+  "name": "",
+  "kar": 58,
+  "adm": 74,
+  "str": 58,
+  "ly": 0,
+  "why": "Science Minister; Second Finance Minister; US ambassador"
+ },
+ "VPKAK": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy minister; Terengganu exco"
+ },
+ "66HW8": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": 0,
+  "why": "Selangor state exco"
+ },
+ "876HJ": {
+  "name": "",
+  "kar": 52,
+  "adm": 66,
+  "str": 50,
+  "ly": 0,
+  "why": "minister for Islamic affairs; PM's religious adviser"
+ },
+ "04Z15": {
+  "name": "",
+  "kar": 42,
+  "adm": 55,
+  "str": 42,
+  "ly": 0,
+  "why": "Deputy Minister of Rural Development"
+ },
+ "06B1D": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 52,
+  "ly": 0,
+  "why": "MARA chairman; NCCIM president"
+ },
+ "NW7NK": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 50,
+  "ly": -15,
+  "why": "Penang Deputy CM; expelled from UMNO 2013; helped found Bersatu"
+ },
+ "HYCN5": {
+  "name": "Teresa Kok",
+  "kar": 80,
+  "adm": 70,
+  "str": 65,
+  "ly": 10,
+  "why": "Minister of Primary Industries; Selangor senior exco; huge majorities"
+ },
+ "5CDQG": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 48,
+  "ly": 0,
+  "why": "deputy internal security and information minister"
+ },
+ "PFG2N": {
+  "name": "Tan Kee Kwong",
+  "kar": 55,
+  "adm": 56,
+  "str": 52,
+  "ly": -12,
+  "why": "son of Tan Chee Khoon; deputy minister; left Gerakan for PKR"
+ },
+ "2W9TK": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy culture minister; FINAS chairman"
+ },
+ "EGPJW": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher, one term Ipoh Timor"
+ },
+ "V1ZGD": {
+  "name": "",
+  "kar": 50,
+  "adm": 56,
+  "str": 50,
+  "ly": -12,
+  "why": "left MCA for PKR 2008; PKR treasurer"
+ },
+ "247P7": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "parliamentary secretary; Johor state exco"
+ },
+ "DB779": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": 0,
+  "why": "deputy information, tourism and finance minister"
+ },
+ "MHY94": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Speaker 1999–2008"
+ },
+ "NAB8S": {
+  "name": "",
+  "kar": 58,
+  "adm": 58,
+  "str": 58,
+  "ly": -10,
+  "why": "left DAP for MCA 1974; MCA Youth chief; ISA detainee"
+ },
+ "9JVY9": {
+  "name": "",
+  "kar": 45,
+  "adm": 60,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Minister of Education 2002–08"
+ },
+ "QM9E4": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 45,
+  "ly": 0,
+  "why": "first Malaysian Indian woman MP; MIC women's leader"
+ },
+ "9WV4W": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, one term Telok Kemang"
+ },
+ "W5CVM": {
+  "name": "",
+  "kar": 62,
+  "adm": 58,
+  "str": 55,
+  "ly": -10,
+  "why": "left PAS for Amanah 2015; deputy law minister"
+ },
+ "0TM9W": {
+  "name": "",
+  "kar": 60,
+  "adm": 66,
+  "str": 62,
+  "ly": 10,
+  "why": "Kelantan Deputy MB 2013–23; PAS vice-president"
+ },
+ "8RQSH": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 62,
+  "ly": 5,
+  "why": "PRM secretary-general 1989–2003; academic"
+ },
+ "46YBX": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 48,
+  "ly": -25,
+  "why": "Semangat 46, back to UMNO; Bersatu 2018–21, back to UMNO"
+ },
+ "GR79E": {
+  "name": "",
+  "kar": 45,
+  "adm": 60,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy defence and home minister"
+ },
+ "YD8DF": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, one term Arau"
+ },
+ "YGBJT": {
+  "name": "Zahid Hamidi",
+  "kar": 72,
+  "adm": 84,
+  "str": 78,
+  "ly": 5,
+  "why": "DPM 2015–18 and since 2022; UMNO president; Home Minister"
+ },
+ "K360M": {
+  "name": "",
+  "kar": 45,
+  "adm": 60,
+  "str": 50,
+  "ly": 0,
+  "why": "economist; MAVCOM chair"
+ },
+ "9J5Y5": {
+  "name": "",
+  "kar": 65,
+  "adm": 74,
+  "str": 62,
+  "ly": 0,
+  "why": "Malacca CM 1999–2013; UMNO vice-president"
+ },
+ "GT99T": {
+  "name": "",
+  "kar": 55,
+  "adm": 74,
+  "str": 58,
+  "ly": 0,
+  "why": "Terengganu MB 2004–08; Higher Education Minister"
+ },
+ "0SY9R": {
+  "name": "",
+  "kar": 70,
+  "adm": 76,
+  "str": 62,
+  "ly": 0,
+  "why": "de facto law minister 2004–13; Tourism Minister; outspoken"
+ },
+ "3250E": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 45,
+  "ly": 0,
+  "why": "ex-journalist; two terms Hulu Langat"
+ },
+ "RRCSF": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": -12,
+  "why": "beat Rais Yatim 1995; N. Sembilan exco; joined Bersatu 2018"
+ },
+ "9YX58": {
+  "name": "",
+  "kar": 62,
+  "adm": 82,
+  "str": 66,
+  "ly": -20,
+  "why": "MITI Minister 2009–18; to Bersatu 2018, back to UMNO 2026"
+ },
+ "W84JJ": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Kedah exco; Tourism Promotion Board chairman"
+ },
+ "W4BPN": {
+  "name": "",
+  "kar": 48,
+  "adm": 68,
+  "str": 48,
+  "ly": 0,
+  "why": "Perlis MB 2008–13"
+ },
+ "YFNJP": {
+  "name": "",
+  "kar": 50,
+  "adm": 68,
+  "str": 48,
+  "ly": 0,
+  "why": "first Higher Education Minister; Chief Scout"
+ },
+ "M7ZC3": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": 0,
+  "why": "Terengganu UMNO Youth chief; state exco"
+ },
+ "2QFSQ": {
+  "name": "",
+  "kar": 48,
+  "adm": 62,
+  "str": 48,
+  "ly": 0,
+  "why": "Dewan Negara President 2010–16; lawyer"
+ },
+ "R8786": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Minister of Science; five-term assemblyman"
+ },
+ "3GK32": {
+  "name": "",
+  "kar": 42,
+  "adm": 52,
+  "str": 42,
+  "ly": 0,
+  "why": "parliamentary secretary; four terms Langkawi"
+ },
+ "468BS": {
+  "name": "Shahrizat Abdul Jalil",
+  "kar": 72,
+  "adm": 72,
+  "str": 65,
+  "ly": 0,
+  "why": "Women's Minister 2001–12; Wanita UMNO head"
+ },
+ "KYP5M": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 45,
+  "ly": 0,
+  "why": "Malaysian Youth Council president"
+ },
+ "K1408": {
+  "name": "",
+  "kar": 42,
+  "adm": 56,
+  "str": 42,
+  "ly": 0,
+  "why": "Johor state exco 2008–13"
+ },
+ "0QW9C": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 45,
+  "ly": -10,
+  "why": "Muhyiddin's brother; left UMNO for Bersatu 2016"
+ },
+ "DD97N": {
+  "name": "",
+  "kar": 52,
+  "adm": 74,
+  "str": 55,
+  "ly": -8,
+  "why": "Home Minister 2004–06; PAC chair; later Bersatu"
+ },
+ "32V0J": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": 0,
+  "why": "Perak exco; Perak Wanita UMNO chief"
+ },
+ "1XBMZ": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Selangor state exco 2004–08"
+ },
+ "M6KBV": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 42,
+  "ly": 0,
+  "why": "Mayor of Shah Alam"
+ },
+ "7K8DY": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher, one term Sri Gading"
+ },
+ "7NAEA": {
+  "name": "",
+  "kar": 52,
+  "adm": 76,
+  "str": 58,
+  "ly": 0,
+  "why": "Second Finance Minister 2009–16"
+ },
+ "B2AGF": {
+  "name": "",
+  "kar": 65,
+  "adm": 72,
+  "str": 68,
+  "ly": -15,
+  "why": "Selangor UMNO chief; minister; dismissed UMNO, joined Bersatu"
+ },
+ "RRCFX": {
+  "name": "",
+  "kar": 55,
+  "adm": 62,
+  "str": 62,
+  "ly": 0,
+  "why": "Penang Deputy CM; Anwar's political secretary"
+ },
+ "HWAMS": {
+  "name": "Hishammuddin Hussein",
+  "kar": 75,
+  "adm": 82,
+  "str": 70,
+  "ly": 0,
+  "why": "Defence, Foreign, Home, Education Minister; UMNO vice-president"
+ },
+ "XCY7K": {
+  "name": "Dato Kamarudin Jaffar",
+  "kar": 60,
+  "adm": 58,
+  "str": 68,
+  "ly": -35,
+  "why": "sacked by UMNO; PAS sec-gen; to PKR then Bersatu"
+ },
+ "K1T0C": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 55,
+  "ly": 0,
+  "why": "economist; USM deputy vice-chancellor"
+ },
+ "5D3QM": {
+  "name": "",
+  "kar": 50,
+  "adm": 55,
+  "str": 58,
+  "ly": 0,
+  "why": "UMNO permanent chairman; FAMA chairman"
+ },
+ "NW7Z5": {
+  "name": "",
+  "kar": 65,
+  "adm": 45,
+  "str": 50,
+  "ly": 5,
+  "why": "youngest woman MP at 26; three terms Batu Gajah"
+ },
+ "ZDJWX": {
+  "name": "",
+  "kar": 65,
+  "adm": 60,
+  "str": 60,
+  "ly": 10,
+  "why": "DAP Wanita chief 2000–23; Penang exco"
+ },
+ "8H5R5": {
+  "name": "",
+  "kar": 65,
+  "adm": 65,
+  "str": 58,
+  "ly": 5,
+  "why": "Human Resources Minister 2018–20; DAP vice-chairman"
+ },
+ "41362": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 45,
+  "ly": -22,
+  "why": "DAP, then PKR, then independent"
+ },
+ "VDNJH": {
+  "name": "",
+  "kar": 68,
+  "adm": 78,
+  "str": 68,
+  "ly": 5,
+  "why": "Penang CM since 2018; Penang DAP chairman 1999–2024"
+ },
+ "DTPEW": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 48,
+  "ly": -30,
+  "why": "MIC to PKR, quit PKR, independent, back to MIC"
+ },
+ "GE82V": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Minister of International Trade"
+ },
+ "9A91G": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 50,
+  "ly": -10,
+  "why": "left Gerakan 2008 to serve Pakatan Penang govt"
+ },
+ "Y7DH6": {
+  "name": "",
+  "kar": 60,
+  "adm": 70,
+  "str": 62,
+  "ly": 0,
+  "why": "Gerakan president 2013–18; Plantation Minister"
+ },
+ "XVQF2": {
+  "name": "Tan Sri Liow Tiong Lai",
+  "kar": 62,
+  "adm": 76,
+  "str": 68,
+  "ly": 0,
+  "why": "MCA president 2013–18; Health and Transport Minister"
+ },
+ "3CF2A": {
+  "name": "",
+  "kar": 50,
+  "adm": 70,
+  "str": 62,
+  "ly": 0,
+  "why": "Transport Minister; MCA secretary-general"
+ },
+ "ADPCQ": {
+  "name": "",
+  "kar": 55,
+  "adm": 60,
+  "str": 62,
+  "ly": 0,
+  "why": "first woman MCA secretary-general; deputy minister"
+ },
+ "KM18F": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; twice beat Saifuddin Nasution"
+ },
+ "10TB0": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher, two terms Rasah"
+ },
+ "99K1C": {
+  "name": "",
+  "kar": 62,
+  "adm": 72,
+  "str": 55,
+  "ly": 0,
+  "why": "Tourism Minister 2009–13; Wanita MCA head"
+ },
+ "2DGWP": {
+  "name": "",
+  "kar": 45,
+  "adm": 55,
+  "str": 45,
+  "ly": 0,
+  "why": "MIC Selangor women's head; parliamentary secretary"
+ },
+ "R4ENV": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 62,
+  "ly": 0,
+  "why": "MIC secretary-general and treasurer-general"
+ },
+ "YSZMJ": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Minister of Domestic Trade"
+ },
+ "H8CH5": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 45,
+  "ly": 0,
+  "why": "Selangor MIC secretary; died in office"
+ },
+ "BKVRE": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 55,
+  "ly": 5,
+  "why": "PAS MP one term; Kelantan strategic studies director"
+ },
+ "9AZ1M": {
+  "name": "",
+  "kar": 58,
+  "adm": 52,
+  "str": 45,
+  "ly": 5,
+  "why": "former National Mosque imam; PAS MP"
+ },
+ "1A3HF": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 42,
+  "ly": 5,
+  "why": "PAS MP; died 2009"
+ },
+ "WPY3K": {
+  "name": "Dr Hatta Ramli",
+  "kar": 58,
+  "adm": 58,
+  "str": 78,
+  "ly": -10,
+  "why": "PAS elections director; Amanah sec-gen; left PAS 2015"
+ },
+ "40RAS": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 45,
+  "ly": 8,
+  "why": "PAS division chief; one term"
+ },
+ "YZ4T9": {
+  "name": "Datuk Seri Dr Mujahid Yusof Rawa",
+  "kar": 65,
+  "adm": 66,
+  "str": 62,
+  "ly": -10,
+  "why": "religious affairs minister; left PAS for Amanah"
+ },
+ "SAM1J": {
+  "name": "",
+  "kar": 50,
+  "adm": 48,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS one-term MP for Jeli; later senator"
+ },
+ "YZTTD": {
+  "name": "Ds Dr Dzulkefly Bin Ahmad",
+  "kar": 68,
+  "adm": 70,
+  "str": 72,
+  "ly": -12,
+  "why": "PAS research chief; left PAS to co-found Amanah; Health Minister"
+ },
+ "AF2CZ": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 42,
+  "ly": 5,
+  "why": "PAS one-term MP for Kuala Nerus"
+ },
+ "DWRF8": {
+  "name": "",
+  "kar": 52,
+  "adm": 52,
+  "str": 52,
+  "ly": -12,
+  "why": "PAS MP 1999–2004; left PAS for Amanah"
+ },
+ "865P5": {
+  "name": "Datuk Husam",
+  "kar": 72,
+  "adm": 62,
+  "str": 66,
+  "ly": -25,
+  "why": "Kelantan finance exco; PAS VP expelled 2016; Amanah then PKR"
+ },
+ "3MC8H": {
+  "name": "",
+  "kar": 58,
+  "adm": 62,
+  "str": 72,
+  "ly": -25,
+  "why": "Ex-PAS; Bersatu deputy finance minister; Pejuang secretary-general"
+ },
+ "HB4HN": {
+  "name": "",
+  "kar": 46,
+  "adm": 48,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "TEQCX": {
+  "name": "",
+  "kar": 60,
+  "adm": 62,
+  "str": 62,
+  "ly": -12,
+  "why": "PAS vice-president; Selangor exco; expelled by PAS 2012"
+ },
+ "3K089": {
+  "name": "",
+  "kar": 46,
+  "adm": 44,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "ZGNRP": {
+  "name": "",
+  "kar": 55,
+  "adm": 46,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS MP Pasir Mas 1999–2008; beat Ibrahim Ali"
+ },
+ "1RHM3": {
+  "name": "",
+  "kar": 52,
+  "adm": 44,
+  "str": 40,
+  "ly": 0,
+  "why": "former imam; one-term PAS MP"
+ },
+ "F27H9": {
+  "name": "",
+  "kar": 52,
+  "adm": 46,
+  "str": 44,
+  "ly": 5,
+  "why": "PAS MP Rantau Panjang 1999–2008"
+ },
+ "71CAP": {
+  "name": "",
+  "kar": 46,
+  "adm": 52,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; chaired state company Permint Granite"
+ },
+ "VM6RG": {
+  "name": "",
+  "kar": 74,
+  "adm": 45,
+  "str": 48,
+  "ly": 0,
+  "why": "National Laureate novelist; PAS MP for Sik 1999–2004"
+ },
+ "R6GP7": {
+  "name": "Nasharudin",
+  "kar": 68,
+  "adm": 50,
+  "str": 72,
+  "ly": -10,
+  "why": "PAS secretary-general and deputy president; left PAS 2013"
+ },
+ "04M5W": {
+  "name": "",
+  "kar": 62,
+  "adm": 58,
+  "str": 62,
+  "ly": 5,
+  "why": "PKR VP; human rights lawyer; deputy rural development minister"
+ },
+ "G5N62": {
+  "name": "",
+  "kar": 58,
+  "adm": 66,
+  "str": 62,
+  "ly": -12,
+  "why": "Penang Deputy CM I; left PKR for Bersatu 2020"
+ },
+ "HAEHH": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 42,
+  "ly": 5,
+  "why": "keADILan one-term MP for Kemaman"
+ },
+ "CQ93N": {
+  "name": "",
+  "kar": 72,
+  "adm": 60,
+  "str": 60,
+  "ly": 8,
+  "why": "Kuantan MP; anti-Lynas campaigner; PKR secretary-general"
+ },
+ "NXKZD": {
+  "name": "",
+  "kar": 54,
+  "adm": 60,
+  "str": 74,
+  "ly": -25,
+  "why": "Left UMNO; keADILan and Amanah founding secretary-general"
+ },
+ "G6B66": {
+  "name": "Datuk Seri Saifuddin Nasution Ismail",
+  "kar": 68,
+  "adm": 74,
+  "str": 80,
+  "ly": -8,
+  "why": "PKR secretary-general twice; Home Minister; ex-UMNO"
+ },
+ "JF7X0": {
+  "name": "",
+  "kar": 50,
+  "adm": 56,
+  "str": 45,
+  "ly": -12,
+  "why": "keADILan MP; later switched to PAS; Kelantan exco"
+ },
+ "2EWWY": {
+  "name": "Dato' Seri Dr Wan Azizah Binti Wan Ismail",
+  "kar": 82,
+  "adm": 80,
+  "str": 62,
+  "ly": 15,
+  "why": "PKR founding president 1999–2018; first woman Deputy PM"
+ },
+ "MP2KE": {
+  "name": "Tian Chua",
+  "kar": 76,
+  "adm": 48,
+  "str": 62,
+  "ly": -10,
+  "why": "Reformasi activist; PKR VP; expelled after 2022 independent run"
+ },
+ "2FJX2": {
+  "name": "",
+  "kar": 58,
+  "adm": 62,
+  "str": 55,
+  "ly": -5,
+  "why": "Left UMNO for Keadilan; Dewan Rakyat Speaker since 2022"
+ },
+ "2Y0ZP": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 42,
+  "ly": 5,
+  "why": "one of Keadilan's first five MPs"
+ },
+ "85FP1": {
+  "name": "Michael Jeyakumar Devaraj",
+  "kar": 70,
+  "adm": 48,
+  "str": 64,
+  "ly": 10,
+  "why": "PSM leader; defeated Samy Vellu 2008"
+ },
+ "WS03Z": {
+  "name": "",
+  "kar": 48,
+  "adm": 48,
+  "str": 42,
+  "ly": 0,
+  "why": "one-term UMNO MP; former senator"
+ },
+ "5VWNH": {
+  "name": "",
+  "kar": 44,
+  "adm": 46,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "X405Z": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Minister of Entrepreneur Development 2004–08"
+ },
+ "SHTY3": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "Chief Minister of Melaka 1997–99"
+ },
+ "JDVWR": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "4HYDX": {
+  "name": "",
+  "kar": 58,
+  "adm": 48,
+  "str": 48,
+  "ly": 0,
+  "why": "ex-journalist; Perak FA manager; UMNO MP"
+ },
+ "5VWZ3": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "62S0B": {
+  "name": "",
+  "kar": 58,
+  "adm": 70,
+  "str": 55,
+  "ly": -12,
+  "why": "Mersing MP 1999–2022; left UMNO for Bersatu; Rural Development Minister"
+ },
+ "PYZA8": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "UMNO MP; Johor state exco 2008–13"
+ },
+ "0PFZJ": {
+  "name": "",
+  "kar": 66,
+  "adm": 78,
+  "str": 62,
+  "ly": 0,
+  "why": "Perak MB 1983–99; Dewan Rakyat Speaker; Penang governor"
+ },
+ "YNVKT": {
+  "name": "",
+  "kar": 46,
+  "adm": 56,
+  "str": 42,
+  "ly": 0,
+  "why": "Johor exco; religious teacher to sultan"
+ },
+ "H707B": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 46,
+  "ly": 0,
+  "why": "Selangor Speaker; deputy science minister 1999–2004"
+ },
+ "Y5BGT": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 48,
+  "ly": 0,
+  "why": "Minister of Works 2008–09; chaired KTM"
+ },
+ "8CPJJ": {
+  "name": "",
+  "kar": 60,
+  "adm": 56,
+  "str": 46,
+  "ly": 0,
+  "why": "outspoken backbencher; Johor Speaker 2013–18"
+ },
+ "5X8ZB": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy Education Minister 2004–06"
+ },
+ "03Y5R": {
+  "name": "Shaziman Bin Abu Mansor",
+  "kar": 58,
+  "adm": 70,
+  "str": 52,
+  "ly": 0,
+  "why": "Minister of Works 2009–13; energy minister"
+ },
+ "QYYB9": {
+  "name": "",
+  "kar": 46,
+  "adm": 56,
+  "str": 48,
+  "ly": 0,
+  "why": "Johor exco and Speaker; UMNO division chief"
+ },
+ "QXXFW": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": 0,
+  "why": "political secretary to Anwar; corporate chair; Temerloh MP"
+ },
+ "TDBCN": {
+  "name": "",
+  "kar": 56,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "ex-fighter pilot; Federal Territories Minister; US ambassador"
+ },
+ "GZSAT": {
+  "name": "",
+  "kar": 52,
+  "adm": 46,
+  "str": 45,
+  "ly": 8,
+  "why": "DAP since 1988; first DAP win in Labis"
+ },
+ "C7F0S": {
+  "name": "",
+  "kar": 48,
+  "adm": 46,
+  "str": 52,
+  "ly": -20,
+  "why": "Gerakan VP; left to lead PCM; later Wawasan"
+ },
+ "B2NNA": {
+  "name": "",
+  "kar": 54,
+  "adm": 58,
+  "str": 48,
+  "ly": 0,
+  "why": "Gerakan deputy minister of information and domestic trade"
+ },
+ "DAWC0": {
+  "name": "",
+  "kar": 44,
+  "adm": 48,
+  "str": 40,
+  "ly": -12,
+  "why": "Gerakan MP; later joined Amanah"
+ },
+ "PEF78": {
+  "name": "Wee Ka Siong",
+  "kar": 72,
+  "adm": 76,
+  "str": 72,
+  "ly": 5,
+  "why": "MCA president since 2018; Transport Minister 2020–22"
+ },
+ "53TH5": {
+  "name": "Ong Ka Chuan",
+  "kar": 56,
+  "adm": 70,
+  "str": 70,
+  "ly": 0,
+  "why": "Housing Minister; Second MITI Minister; twice MCA secretary-general"
+ },
+ "ZJR2M": {
+  "name": "",
+  "kar": 50,
+  "adm": 46,
+  "str": 42,
+  "ly": 0,
+  "why": "MCA MP Gelang Patah 2004–13; former senator"
+ },
+ "GQWE5": {
+  "name": "",
+  "kar": 54,
+  "adm": 52,
+  "str": 52,
+  "ly": 0,
+  "why": "unseated DAP sec-gen Kerk Kim Hock 2004; Najib's political secretary"
+ },
+ "JNRSD": {
+  "name": "Datuk Dr Chua Soi Lek @ Chua Kin Seng",
+  "kar": 76,
+  "adm": 72,
+  "str": 72,
+  "ly": 0,
+  "why": "Health Minister 2004–08; MCA president 2010–13"
+ },
+ "HVZSG": {
+  "name": "",
+  "kar": 48,
+  "adm": 56,
+  "str": 44,
+  "ly": 0,
+  "why": "Deputy Minister of National Unity 2008–09"
+ },
+ "C630H": {
+  "name": "",
+  "kar": 48,
+  "adm": 50,
+  "str": 50,
+  "ly": 0,
+  "why": "MCA vice-president; parliamentary secretary"
+ },
+ "1XPST": {
+  "name": "",
+  "kar": 54,
+  "adm": 60,
+  "str": 58,
+  "ly": 0,
+  "why": "MIC deputy president; Perak Speaker; deputy minister"
+ },
+ "5APVZ": {
+  "name": "",
+  "kar": 60,
+  "adm": 64,
+  "str": 64,
+  "ly": 5,
+  "why": "MIC president since 2018; Dewan Negara President"
+ },
+ "QK8JQ": {
+  "name": "S. Subramaniam",
+  "kar": 60,
+  "adm": 74,
+  "str": 58,
+  "ly": 0,
+  "why": "Health Minister 2013–18; Human Resources Minister; MIC president"
+ },
+ "RR1Y6": {
+  "name": "",
+  "kar": 50,
+  "adm": 56,
+  "str": 45,
+  "ly": -8,
+  "why": "Deputy natural resources minister; left MIC 2018"
+ },
+ "HY1SW": {
+  "name": "",
+  "kar": 62,
+  "adm": 58,
+  "str": 60,
+  "ly": -10,
+  "why": "PPP president 1993–2018; deputy minister; later ran as independent"
+ },
+ "EGBQK": {
+  "name": "",
+  "kar": 64,
+  "adm": 46,
+  "str": 48,
+  "ly": 5,
+  "why": "PAS doctor; won Titiwangsa 2008, first PAS FT seat in decades"
+ },
+ "27AVJ": {
+  "name": "",
+  "kar": 66,
+  "adm": 64,
+  "str": 62,
+  "ly": 8,
+  "why": "PAS vice-president; Religious Affairs Minister 2021–22"
+ },
+ "YFAQD": {
+  "name": "",
+  "kar": 60,
+  "adm": 60,
+  "str": 55,
+  "ly": -12,
+  "why": "PAS women leader; left PAS for Amanah; Selangor exco"
+ },
+ "PKZ88": {
+  "name": "Datuk Seri Salahuddin Ayub",
+  "kar": 78,
+  "adm": 72,
+  "str": 70,
+  "ly": -12,
+  "why": "PAS Youth chief and VP; Amanah deputy president; Agriculture Minister"
+ },
+ "EQXRZ": {
+  "name": "Ustaz Dato' Tuan Ibrahim",
+  "kar": 70,
+  "adm": 70,
+  "str": 70,
+  "ly": 10,
+  "why": "PAS deputy president since 2015; Environment and Water Minister"
+ },
+ "6G67J": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 46,
+  "ly": 5,
+  "why": "PAS Parit division head; won on fourth try 2022"
+ },
+ "3365D": {
+  "name": "",
+  "kar": 54,
+  "adm": 48,
+  "str": 50,
+  "ly": 5,
+  "why": "PAS women's wing national head; former senator"
+ },
+ "SYXA1": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS MP Pendang; Kedah health exco 2020–23"
+ },
+ "CD9KG": {
+  "name": "",
+  "kar": 52,
+  "adm": 64,
+  "str": 58,
+  "ly": 5,
+  "why": "Kelantan Deputy MB 1990–2004; PAS treasurer"
+ },
+ "W6E0K": {
+  "name": "Xavier Jayakumar",
+  "kar": 56,
+  "adm": 66,
+  "str": 52,
+  "ly": -15,
+  "why": "Water and Land Minister 2018–20; left PKR 2021, joined PBM"
+ },
+ "DBJC4": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "cardiologist; Deputy Minister of Health 2018–20"
+ },
+ "8RCY8": {
+  "name": "",
+  "kar": 62,
+  "adm": 46,
+  "str": 48,
+  "ly": -25,
+  "why": "ex-PAS; PKR MP sacked 2010; Perkasa; ran for BN 2013"
+ },
+ "6ET7A": {
+  "name": "",
+  "kar": 66,
+  "adm": 58,
+  "str": 64,
+  "ly": 5,
+  "why": "PKR Youth chief and VP; senior political secretary to Anwar"
+ },
+ "5CRWB": {
+  "name": "",
+  "kar": 54,
+  "adm": 48,
+  "str": 42,
+  "ly": 0,
+  "why": "Perlis royal; one-term UMNO MP for Arau"
+ },
+ "W7T0V": {
+  "name": "",
+  "kar": 52,
+  "adm": 64,
+  "str": 55,
+  "ly": 0,
+  "why": "ex-Bank Negara assistant governor; Deputy Finance Minister 2006–13"
+ },
+ "FZT07": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 46,
+  "ly": 0,
+  "why": "Deputy Minister of Health 2013–18"
+ },
+ "7NNK5": {
+  "name": "",
+  "kar": 58,
+  "adm": 56,
+  "str": 48,
+  "ly": 0,
+  "why": "Islamic scholar; deputy minister for Islamic affairs 2008–13"
+ },
+ "XB7C2": {
+  "name": "Ismail Sabri Bin Yaakob",
+  "kar": 76,
+  "adm": 86,
+  "str": 74,
+  "ly": 5,
+  "why": "9th Prime Minister 2021–22; Deputy PM; Defence Minister"
+ },
+ "M7MGT": {
+  "name": "",
+  "kar": 52,
+  "adm": 66,
+  "str": 50,
+  "ly": 0,
+  "why": "Minister for Islamic affairs 2004–08; PM's religious adviser"
+ },
+ "DA6BW": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 44,
+  "ly": 0,
+  "why": "founding rector of UTeM; parliamentary secretary"
+ },
+ "1YCSY": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "479GR": {
+  "name": "",
+  "kar": 48,
+  "adm": 48,
+  "str": 44,
+  "ly": 0,
+  "why": "academic; one-term UMNO MP for Gerik"
+ },
+ "NB1W1": {
+  "name": "",
+  "kar": 46,
+  "adm": 52,
+  "str": 42,
+  "ly": 0,
+  "why": "physician; one-term UMNO MP for Gombak"
+ },
+ "ZM42W": {
+  "name": "",
+  "kar": 46,
+  "adm": 48,
+  "str": 44,
+  "ly": -12,
+  "why": "UMNO MP; later stood for Pejuang 2022"
+ },
+ "KD577": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 52,
+  "ly": 0,
+  "why": "UMNO supreme council member; Terengganu exco"
+ },
+ "C6S0N": {
+  "name": "",
+  "kar": 46,
+  "adm": 56,
+  "str": 44,
+  "ly": 0,
+  "why": "Pahang state exco 2008–13"
+ },
+ "M5JGE": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; chaired Tun Perak Institute"
+ },
+ "SQNTC": {
+  "name": "",
+  "kar": 60,
+  "adm": 78,
+  "str": 64,
+  "ly": 0,
+  "why": "longest-serving Negeri Sembilan MB 1982–2004; FELDA chairman"
+ },
+ "589PR": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 58,
+  "ly": 0,
+  "why": "UMNO Kedah liaison secretary; division organiser"
+ },
+ "3E67D": {
+  "name": "",
+  "kar": 48,
+  "adm": 46,
+  "str": 48,
+  "ly": 0,
+  "why": "UMNO MP Ketereh; long-time Kelantan assemblyman"
+ },
+ "HYQT0": {
+  "name": "",
+  "kar": 72,
+  "adm": 62,
+  "str": 58,
+  "ly": -35,
+  "why": "Law minister who resigned 2008; UMNO, PKR, KITA, DAP, UMNO, PAS"
+ },
+ "PH77R": {
+  "name": "",
+  "kar": 48,
+  "adm": 48,
+  "str": 56,
+  "ly": 0,
+  "why": "UMNO Kedah liaison secretary; beat Mohamad Sabu 2004"
+ },
+ "SXH9S": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 50,
+  "ly": 0,
+  "why": "Dewan Rakyat Deputy Speaker; Deputy Home Minister 2020–22"
+ },
+ "P4G0N": {
+  "name": "",
+  "kar": 50,
+  "adm": 68,
+  "str": 50,
+  "ly": 0,
+  "why": "Domestic Trade Minister 2013–15; ex-ambassador"
+ },
+ "EFNQF": {
+  "name": "",
+  "kar": 46,
+  "adm": 52,
+  "str": 46,
+  "ly": 0,
+  "why": "UMNO division chief; one-term MP"
+ },
+ "YGPQN": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 44,
+  "ly": 0,
+  "why": "educationist; Deputy Education Minister 2008"
+ },
+ "FNV36": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 50,
+  "ly": 0,
+  "why": "succeeded Mahathir in Kubang Pasu; deputy minister in four posts"
+ },
+ "1WASJ": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": 0,
+  "why": "Deputy MITI and natural resources minister"
+ },
+ "5BCW3": {
+  "name": "",
+  "kar": 48,
+  "adm": 52,
+  "str": 46,
+  "ly": -12,
+  "why": "UMNO MP; PTPTN chairman; left UMNO for Bersatu 2018"
+ },
+ "9YJ9Z": {
+  "name": "",
+  "kar": 50,
+  "adm": 52,
+  "str": 66,
+  "ly": -25,
+  "why": "left UMNO for Bersatu; Bersatu secretary-general 2020; then Pejuang"
+ },
+ "K2557": {
+  "name": "",
+  "kar": 54,
+  "adm": 58,
+  "str": 50,
+  "ly": -12,
+  "why": "four-term UMNO MP; switched to PAS 2022; deputy minister"
+ },
+ "0T9EK": {
+  "name": "",
+  "kar": 64,
+  "adm": 64,
+  "str": 56,
+  "ly": -8,
+  "why": "ex-Utusan chief editor; Information Minister 2006–08; left UMNO 2018"
+ },
+ "C5D0D": {
+  "name": "",
+  "kar": 56,
+  "adm": 58,
+  "str": 56,
+  "ly": 0,
+  "why": "UMNO Youth vice-chief; deputy minister 2008–18"
+ },
+ "K2V5B": {
+  "name": "",
+  "kar": 48,
+  "adm": 50,
+  "str": 58,
+  "ly": 0,
+  "why": "UMNO supreme council; Penang UMNO liaison chairman"
+ },
+ "JZCV5": {
+  "name": "",
+  "kar": 46,
+  "adm": 56,
+  "str": 48,
+  "ly": 0,
+  "why": "Kedah exco; political secretary to Finance Minister"
+ },
+ "7MZK1": {
+  "name": "",
+  "kar": 54,
+  "adm": 68,
+  "str": 48,
+  "ly": 0,
+  "why": "first JAKIM director-general; religious affairs minister; MARA chair"
+ },
+ "K0S4Z": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "9XW9V": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 52,
+  "ly": -20,
+  "why": "crossed UMNO→PKR→UMNO in 2009 Perak crisis"
+ },
+ "EE9Q7": {
+  "name": "",
+  "kar": 74,
+  "adm": 74,
+  "str": 62,
+  "ly": 5,
+  "why": "Puteri UMNO founding chief; Law Minister; Tourism and Youth minister"
+ },
+ "6E476": {
+  "name": "",
+  "kar": 58,
+  "adm": 74,
+  "str": 62,
+  "ly": 0,
+  "why": "Johor Menteri Besar 2020–22; Johor UMNO chief"
+ },
+ "W520B": {
+  "name": "Nur Jazlan",
+  "kar": 62,
+  "adm": 60,
+  "str": 56,
+  "ly": 0,
+  "why": "Public Accounts Committee chair; Deputy Home Minister"
+ },
+ "7KKJS": {
+  "name": "",
+  "kar": 66,
+  "adm": 72,
+  "str": 76,
+  "ly": 5,
+  "why": "UMNO secretary-general 2009–18; Federal Territories Minister"
+ },
+ "Q8KC0": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 44,
+  "ly": 0,
+  "why": "ASN senior manager; first MP for Rembau"
+ },
+ "YQJRX": {
+  "name": "",
+  "kar": 44,
+  "adm": 45,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "YEMQ9": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 44,
+  "ly": 0,
+  "why": "UMNO division chief; backbencher"
+ },
+ "QNAK3": {
+  "name": "",
+  "kar": 45,
+  "adm": 52,
+  "str": 42,
+  "ly": -20,
+  "why": "UMNO MP; ran independent 2013; later Bersatu Terengganu exco"
+ },
+ "QKYJV": {
+  "name": "Abdul Aziz Bin Shamsuddin",
+  "kar": 52,
+  "adm": 68,
+  "str": 66,
+  "ly": 0,
+  "why": "Mahathir's long-time political secretary; Rural Development Minister"
+ },
+ "GNT47": {
+  "name": "",
+  "kar": 46,
+  "adm": 56,
+  "str": 46,
+  "ly": 0,
+  "why": "academic; Kedah state exco"
+ },
+ "46KGM": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "deputy minister in three ministries 2008–16"
+ },
+ "ZNG34": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "9WG9K": {
+  "name": "",
+  "kar": 60,
+  "adm": 72,
+  "str": 56,
+  "ly": -15,
+  "why": "Chief Minister of Melaka 2013–18; left UMNO for PKR 2021"
+ },
+ "B0KMY": {
+  "name": "",
+  "kar": 56,
+  "adm": 68,
+  "str": 48,
+  "ly": 0,
+  "why": "Health Minister during COVID 2020–21; Science Minister"
+ },
+ "SWV9N": {
+  "name": "",
+  "kar": 48,
+  "adm": 46,
+  "str": 42,
+  "ly": 0,
+  "why": "one-term UMNO MP; KL FA president"
+ },
+ "BHEWS": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": 8,
+  "why": "one of first opposition MPs from Johor"
+ },
+ "CQM8G": {
+  "name": "",
+  "kar": 68,
+  "adm": 70,
+  "str": 64,
+  "ly": -12,
+  "why": "Penang Deputy CM II 2008–23; left DAP 2023, founded Urimai"
+ },
+ "G5AAS": {
+  "name": "",
+  "kar": 64,
+  "adm": 64,
+  "str": 90,
+  "ly": 8,
+  "why": "DAP chief strategist; deputy defence and finance minister"
+ },
+ "XW2KX": {
+  "name": "",
+  "kar": 66,
+  "adm": 45,
+  "str": 60,
+  "ly": -22,
+  "why": "political blogger; ex-Gerakan to DAP; later Warisan"
+ },
+ "ADBHE": {
+  "name": "",
+  "kar": 62,
+  "adm": 56,
+  "str": 52,
+  "ly": 0,
+  "why": "DAP MP Klang; chaired water commission SPAN"
+ },
+ "Y4ABV": {
+  "name": "",
+  "kar": 54,
+  "adm": 48,
+  "str": 50,
+  "ly": -12,
+  "why": "DAP Melaka chairman; left DAP 2017"
+ },
+ "049AK": {
+  "name": "Tony Pua",
+  "kar": 76,
+  "adm": 62,
+  "str": 80,
+  "ly": 5,
+  "why": "DAP publicity secretary; economic critic; Finance Minister's political secretary"
+ },
+ "NV73R": {
+  "name": "Gobind Singh Deo",
+  "kar": 76,
+  "adm": 72,
+  "str": 66,
+  "ly": 8,
+  "why": "DAP chairman 2025; Communications then Digital Minister"
+ },
+ "VVDYK": {
+  "name": "Loke Siew Fook",
+  "kar": 84,
+  "adm": 78,
+  "str": 84,
+  "ly": 10,
+  "why": "DAP secretary-general since 2022; Transport Minister"
+ },
+ "R43TJ": {
+  "name": "",
+  "kar": 60,
+  "adm": 46,
+  "str": 48,
+  "ly": 5,
+  "why": "DAP lawyer; Kepong MP with 92% vote"
+ },
+ "JDH1F": {
+  "name": "",
+  "kar": 70,
+  "adm": 60,
+  "str": 60,
+  "ly": 5,
+  "why": "DAP women's chief and Johor chair; deputy education minister"
+ },
+ "PWHVF": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 42,
+  "ly": -12,
+  "why": "one-term DAP MP; left party 2013 to run independent"
+ },
+ "WG22B": {
+  "name": "Nga Kor Ming",
+  "kar": 88,
+  "adm": 74,
+  "str": 70,
+  "ly": 8,
+  "why": "famed DAP orator; Housing and Local Government Minister"
+ },
+ "5VJ3T": {
+  "name": "",
+  "kar": 54,
+  "adm": 45,
+  "str": 52,
+  "ly": 5,
+  "why": "DAP MP; won Cameron Highlands petition"
+ },
+ "3H9CR": {
+  "name": "",
+  "kar": 52,
+  "adm": 48,
+  "str": 66,
+  "ly": 5,
+  "why": "Gerakan secretary-general 2013–18"
+ },
+ "ETAMM": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 55,
+  "ly": 0,
+  "why": "MCA treasurer-general; deputy minister in four ministries"
+ },
+ "6YZF1": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 58,
+  "ly": 0,
+  "why": "China studies academic; Deputy Higher Education Minister; MCA VP"
+ },
+ "18CNY": {
+  "name": "Chua Tee Yong",
+  "kar": 56,
+  "adm": 62,
+  "str": 56,
+  "ly": 0,
+  "why": "MCA VP; Deputy Finance and MITI minister"
+ },
+ "1F8Q6": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 55,
+  "ly": 0,
+  "why": "MCA VP; deputy minister; won 2019 by-election"
+ },
+ "Z05Z8": {
+  "name": "",
+  "kar": 62,
+  "adm": 68,
+  "str": 62,
+  "ly": 5,
+  "why": "MIC deputy president; Human Resources Minister 2020–22"
+ },
+ "S6G0T": {
+  "name": "",
+  "kar": 52,
+  "adm": 46,
+  "str": 46,
+  "ly": 5,
+  "why": "nuclear science lecturer; two-term PAS MP"
+ },
+ "CRA8M": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 42,
+  "ly": -12,
+  "why": "PAS one-term MP; joined Amanah 2016"
+ },
+ "P675R": {
+  "name": "",
+  "kar": 46,
+  "adm": 44,
+  "str": 44,
+  "ly": 5,
+  "why": "persistent PAS candidate; won Kuala Krau 2022"
+ },
+ "66J5T": {
+  "name": "",
+  "kar": 72,
+  "adm": 48,
+  "str": 62,
+  "ly": 8,
+  "why": "PAS Youth chief and information chief; popular preacher"
+ },
+ "2F81S": {
+  "name": "",
+  "kar": 46,
+  "adm": 44,
+  "str": 42,
+  "ly": -12,
+  "why": "PAS one-term MP; joined Amanah 2016"
+ },
+ "3F72T": {
+  "name": "",
+  "kar": 50,
+  "adm": 46,
+  "str": 50,
+  "ly": -12,
+  "why": "PAS MP; joined Amanah 2015; Kelantan PH chairman"
+ },
+ "F16ZE": {
+  "name": "",
+  "kar": 62,
+  "adm": 60,
+  "str": 55,
+  "ly": 10,
+  "why": "PAS Muslimat chief; four-term MP; deputy women's minister"
+ },
+ "KKPD6": {
+  "name": "",
+  "kar": 46,
+  "adm": 52,
+  "str": 42,
+  "ly": -10,
+  "why": "ex-state education deputy director; PAS MP later with Amanah"
+ },
+ "5WY42": {
+  "name": "",
+  "kar": 54,
+  "adm": 48,
+  "str": 48,
+  "ly": 0,
+  "why": "PKR MP unseated MCA's Chor Chee Heung"
+ },
+ "EZTZ6": {
+  "name": "Zuraida Binti Kamaruddin",
+  "kar": 66,
+  "adm": 68,
+  "str": 58,
+  "ly": -25,
+  "why": "PKR women's chief; Housing Minister; PKR→Bersatu→PBM"
+ },
+ "WQ98E": {
+  "name": "",
+  "kar": 44,
+  "adm": 44,
+  "str": 40,
+  "ly": -12,
+  "why": "left PKR 2010 to sit as independent"
+ },
+ "BJTX1": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 46,
+  "ly": 0,
+  "why": "public-interest lawyer; one-term PKR MP"
+ },
+ "G3YAH": {
+  "name": "",
+  "kar": 62,
+  "adm": 82,
+  "str": 58,
+  "ly": -12,
+  "why": "PNB and Guthrie chief; Selangor MB 2008–14; expelled by PKR"
+ },
+ "4QERF": {
+  "name": "",
+  "kar": 52,
+  "adm": 48,
+  "str": 48,
+  "ly": -15,
+  "why": "PKR Penang chairman; quit PKR 2010; later ambassador"
+ },
+ "MX9SH": {
+  "name": "",
+  "kar": 60,
+  "adm": 70,
+  "str": 55,
+  "ly": 8,
+  "why": "first woman Health Minister; FT Minister; PKR VP"
+ },
+ "39C6H": {
+  "name": "Dato' Seri Azmin Ali",
+  "kar": 78,
+  "adm": 80,
+  "str": 80,
+  "ly": -22,
+  "why": "Selangor MB; Economic Affairs Minister; left PKR for Bersatu 2020"
+ },
+ "269PK": {
+  "name": "",
+  "kar": 46,
+  "adm": 60,
+  "str": 46,
+  "ly": -12,
+  "why": "ex-UMNO Selangor Deputy MB; joined PKR 2005"
+ },
+ "G4MAN": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 52,
+  "ly": 0,
+  "why": "PKR Terengganu chief; one-term MP"
+ },
+ "6ZNF5": {
+  "name": "",
+  "kar": 62,
+  "adm": 44,
+  "str": 52,
+  "ly": -10,
+  "why": "HINDRAF activist; PKR MP; moved to PRM 2018"
+ },
+ "S8X61": {
+  "name": "",
+  "kar": 58,
+  "adm": 44,
+  "str": 45,
+  "ly": 0,
+  "why": "recorded the 'Lingam video'; one-term PKR MP"
+ },
+ "WQZ8J": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 44,
+  "ly": -12,
+  "why": "PKR MP; joined Bersatu 2020"
+ },
+ "9AM6B": {
+  "name": "",
+  "kar": 48,
+  "adm": 54,
+  "str": 44,
+  "ly": 0,
+  "why": "PKR MP; Kedah assembly Speaker 2018–20"
+ },
+ "6Q28T": {
+  "name": "",
+  "kar": 56,
+  "adm": 46,
+  "str": 62,
+  "ly": -5,
+  "why": "trade unionist; ex-UMNO; key in 2014 Kajang Move"
+ },
+ "5TW3P": {
+  "name": "Nurul Izzah Anwar",
+  "kar": 84,
+  "adm": 52,
+  "str": 72,
+  "ly": 10,
+  "why": "Reformasi icon; PKR deputy president 2025"
+ },
+ "TF2HR": {
+  "name": "",
+  "kar": 45,
+  "adm": 44,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "4GXJG": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 44,
+  "ly": -25,
+  "why": "Gerakan to PKR; quit PKR 2010; KITA; independent"
+ },
+ "WPK8A": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": 5,
+  "why": "PKR MP; Selangor exco 2018–23"
+ },
+ "84ETM": {
+  "name": "",
+  "kar": 56,
+  "adm": 48,
+  "str": 55,
+  "ly": 5,
+  "why": "four-term PKR MP; treasurer-general; select committee chair"
+ },
+ "05NAV": {
+  "name": "",
+  "kar": 45,
+  "adm": 44,
+  "str": 42,
+  "ly": -12,
+  "why": "PKR one-term MP; joined Bersatu 2020"
+ },
+ "7ANH5": {
+  "name": "",
+  "kar": 48,
+  "adm": 44,
+  "str": 52,
+  "ly": 0,
+  "why": "PKR Negeri Sembilan chief; two-term MP"
+ },
+ "R65TY": {
+  "name": "",
+  "kar": 46,
+  "adm": 46,
+  "str": 44,
+  "ly": -12,
+  "why": "UMNO MP; briefly Bersatu before returning"
+ },
+ "XWRM1": {
+  "name": "",
+  "kar": 60,
+  "adm": 62,
+  "str": 56,
+  "ly": 0,
+  "why": "Tabung Haji chairman 2013–18; UMNO supreme council"
+ },
+ "03KAF": {
+  "name": "",
+  "kar": 54,
+  "adm": 60,
+  "str": 56,
+  "ly": 0,
+  "why": "Deputy Education Minister; JASA head; Johor Speaker"
+ },
+ "XTPKN": {
+  "name": "",
+  "kar": 45,
+  "adm": 52,
+  "str": 44,
+  "ly": 0,
+  "why": "Melaka municipal president; one-term MP"
+ },
+ "VK5X3": {
+  "name": "",
+  "kar": 44,
+  "adm": 44,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "R5FTT": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 40,
+  "ly": -20,
+  "why": "UMNO MP; later PKR then Bersatu"
+ },
+ "3SW9H": {
+  "name": "",
+  "kar": 50,
+  "adm": 60,
+  "str": 48,
+  "ly": 0,
+  "why": "Melaka exco; Deputy Agriculture Minister 2020–22"
+ },
+ "8ERJY": {
+  "name": "",
+  "kar": 46,
+  "adm": 56,
+  "str": 44,
+  "ly": 0,
+  "why": "Negeri Sembilan exco; one-term MP"
+ },
+ "Z1HZG": {
+  "name": "Dato' Seri Utama Mukhriz Mahathir",
+  "kar": 72,
+  "adm": 74,
+  "str": 66,
+  "ly": -25,
+  "why": "Kedah MB twice; expelled UMNO; co-founded Bersatu; Pejuang leader"
+ },
+ "QZMMZ": {
+  "name": "",
+  "kar": 46,
+  "adm": 54,
+  "str": 44,
+  "ly": 0,
+  "why": "Terengganu exco; one-term MP"
+ },
+ "QGGJ7": {
+  "name": "",
+  "kar": 52,
+  "adm": 50,
+  "str": 52,
+  "ly": 0,
+  "why": "former UMNO Youth vice-chief; one-term MP"
+ },
+ "S9K65": {
+  "name": "Dato Seri Hamzah Zainudin",
+  "kar": 70,
+  "adm": 76,
+  "str": 84,
+  "ly": -25,
+  "why": "Home Minister; Bersatu sec-gen; ex-UMNO; founded Wawasan 2026"
+ },
+ "NVX3W": {
+  "name": "",
+  "kar": 56,
+  "adm": 66,
+  "str": 52,
+  "ly": 0,
+  "why": "Energy and Natural Resources Minister 2020–21"
+ },
+ "NTH3M": {
+  "name": "",
+  "kar": 64,
+  "adm": 70,
+  "str": 62,
+  "ly": 5,
+  "why": "Wanita UMNO chief; Higher Education Minister; first woman PAC chair"
+ },
+ "R4STP": {
+  "name": "",
+  "kar": 50,
+  "adm": 56,
+  "str": 48,
+  "ly": 0,
+  "why": "Perak exco for Islamic affairs and education"
+ },
+ "Y7RP1": {
+  "name": "",
+  "kar": 60,
+  "adm": 58,
+  "str": 56,
+  "ly": 5,
+  "why": "outspoken UMNO MP; FELCRA and Prasarana chairman"
+ },
+ "8G4WR": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 40,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "R3DTE": {
+  "name": "Datuk Seri Ahmad Maslan",
+  "kar": 66,
+  "adm": 62,
+  "str": 72,
+  "ly": 5,
+  "why": "UMNO information chief and secretary-general; Deputy Finance Minister"
+ },
+ "KHMCT": {
+  "name": "Khairy Jamaluddin",
+  "kar": 86,
+  "adm": 76,
+  "str": 74,
+  "ly": -10,
+  "why": "UMNO Youth chief; Health Minister and vaccine czar; expelled 2023"
+ },
+ "QB0H7": {
+  "name": "",
+  "kar": 44,
+  "adm": 44,
+  "str": 44,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "QESD4": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 46,
+  "ly": 0,
+  "why": "long-serving Terengganu state exco"
+ },
+ "2EJ1N": {
+  "name": "",
+  "kar": 52,
+  "adm": 82,
+  "str": 72,
+  "ly": 0,
+  "why": "Second Finance Minister 2004–09; Mahathir's crisis economic adviser"
+ },
+ "Q00F7": {
+  "name": "Dato' Sri Saifuddin Abdullah",
+  "kar": 64,
+  "adm": 74,
+  "str": 66,
+  "ly": -30,
+  "why": "Foreign Minister; UMNO→PKR→Bersatu→Wawasan"
+ },
+ "WXT4V": {
+  "name": "",
+  "kar": 52,
+  "adm": 66,
+  "str": 48,
+  "ly": 0,
+  "why": "Minister for National Unity 2020–22; Johor exco"
+ },
+ "2XB94": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": -15,
+  "why": "Ex-Masterskill CEO; left PKR for PN 2020, deputy minister"
+ },
+ "BBKPY": {
+  "name": "",
+  "kar": 68,
+  "adm": 68,
+  "str": 70,
+  "ly": 8,
+  "why": "DAP deputy sec-gen; Human Resources Minister; Perak Speaker 2009"
+ },
+ "C304R": {
+  "name": "",
+  "kar": 62,
+  "adm": 45,
+  "str": 52,
+  "ly": 8,
+  "why": "DAP MP; women's rights advocate; daughter of P. Patto"
+ },
+ "HRWXQ": {
+  "name": "",
+  "kar": 66,
+  "adm": 42,
+  "str": 55,
+  "ly": -10,
+  "why": "Anti-Lynas activist; dropped by DAP, ran independent 2022"
+ },
+ "PC2BK": {
+  "name": "Zairil Khir Johari",
+  "kar": 58,
+  "adm": 60,
+  "str": 62,
+  "ly": 0,
+  "why": "Penang exco; Penang Institute head; Lim Guan Eng aide"
+ },
+ "57M06": {
+  "name": "",
+  "kar": 74,
+  "adm": 68,
+  "str": 64,
+  "ly": 5,
+  "why": "Human Resources Minister; Penang DAP chief; ex-deputy finance minister"
+ },
+ "MFWJA": {
+  "name": "",
+  "kar": 55,
+  "adm": 58,
+  "str": 58,
+  "ly": 5,
+  "why": "Lawyer; Perak exco 2008–09; DAP MP"
+ },
+ "YBHVG": {
+  "name": "",
+  "kar": 50,
+  "adm": 45,
+  "str": 48,
+  "ly": 0,
+  "why": "Surgeon; one-term DAP MP Kampar"
+ },
+ "DHDHZ": {
+  "name": "",
+  "kar": 55,
+  "adm": 60,
+  "str": 60,
+  "ly": 3,
+  "why": "Ex-DAPSY chief; Negeri Sembilan exco"
+ },
+ "JS73K": {
+  "name": "",
+  "kar": 62,
+  "adm": 52,
+  "str": 62,
+  "ly": -12,
+  "why": "Blogger Sakmongkol AK47; quit UMNO for DAP 2012"
+ },
+ "C1M4G": {
+  "name": "",
+  "kar": 72,
+  "adm": 60,
+  "str": 92,
+  "ly": 0,
+  "why": "Renowned DAP election analyst/strategist; deputy MITI minister"
+ },
+ "MGXQ9": {
+  "name": "",
+  "kar": 50,
+  "adm": 52,
+  "str": 50,
+  "ly": 0,
+  "why": "Lim Guan Eng political secretary; one-term MP"
+ },
+ "PRS94": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": 3,
+  "why": "Three-term Perak assemblyman; beat Gerakan president 2013"
+ },
+ "3T7EC": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 48,
+  "ly": 0,
+  "why": "Malacca exco; MCA MP; senator"
+ },
+ "VZX46": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "V2NT3": {
+  "name": "",
+  "kar": 58,
+  "adm": 58,
+  "str": 50,
+  "ly": 3,
+  "why": "MIC deputy education minister 2013–18"
+ },
+ "PCRBQ": {
+  "name": "",
+  "kar": 58,
+  "adm": 58,
+  "str": 52,
+  "ly": 5,
+  "why": "PAS deputy minister for religious affairs"
+ },
+ "BCZQ6": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 50,
+  "ly": 8,
+  "why": "Terengganu exco; SPAN chairman; three-term PAS MP"
+ },
+ "HV9SC": {
+  "name": "",
+  "kar": 62,
+  "adm": 58,
+  "str": 58,
+  "ly": -10,
+  "why": "Left PAS for AMANAH 2015; AMANAH women chief; deputy minister"
+ },
+ "D7SG7": {
+  "name": "",
+  "kar": 66,
+  "adm": 45,
+  "str": 60,
+  "ly": 8,
+  "why": "PAS Youth chief; PN Youth chief"
+ },
+ "PW79R": {
+  "name": "Datuk Seri Takiyuddin",
+  "kar": 68,
+  "adm": 72,
+  "str": 80,
+  "ly": 10,
+  "why": "PAS secretary-general since 2015; law minister"
+ },
+ "N7Z08": {
+  "name": "",
+  "kar": 60,
+  "adm": 66,
+  "str": 50,
+  "ly": -15,
+  "why": "Plantation Minister 2020–21; left PAS for UMNO 2022"
+ },
+ "W3B4T": {
+  "name": "",
+  "kar": 60,
+  "adm": 58,
+  "str": 52,
+  "ly": -10,
+  "why": "Terengganu royal architect; left PAS for AMANAH 2015"
+ },
+ "BEBQE": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "backbencher; three-term Kelantan assemblyman"
+ },
+ "FHC75": {
+  "name": "Nik Abduh",
+  "kar": 70,
+  "adm": 45,
+  "str": 55,
+  "ly": 8,
+  "why": "Son of Nik Aziz; ex-PAS Youth chief"
+ },
+ "YVPSN": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "backbencher"
+ },
+ "8P02K": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 45,
+  "ly": 5,
+  "why": "Doctor; Kelantan exco since 2018"
+ },
+ "7GGQ0": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 48,
+  "ly": 3,
+  "why": "Deputy tourism minister 2018–20"
+ },
+ "0JCHY": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "9324Z": {
+  "name": "Sim Tze Tzin",
+  "kar": 62,
+  "adm": 60,
+  "str": 60,
+  "ly": 5,
+  "why": "Ex-Anwar aide; deputy agriculture minister"
+ },
+ "W194E": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 55,
+  "ly": 0,
+  "why": "PKR secretary whip"
+ },
+ "PAPBB": {
+  "name": "",
+  "kar": 65,
+  "adm": 45,
+  "str": 58,
+  "ly": -10,
+  "why": "Trade policy voice; left PKR for BERSAMA 2026"
+ },
+ "N8N0C": {
+  "name": "",
+  "kar": 48,
+  "adm": 48,
+  "str": 45,
+  "ly": 0,
+  "why": "Two-term PKR MP; MARDI chairman"
+ },
+ "C2A4M": {
+  "name": "",
+  "kar": 50,
+  "adm": 55,
+  "str": 52,
+  "ly": 0,
+  "why": "Retired navy First Admiral; senator"
+ },
+ "6D3BS": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 50,
+  "ly": 3,
+  "why": "PKR Kedah chair"
+ },
+ "YCXVR": {
+  "name": "",
+  "kar": 65,
+  "adm": 42,
+  "str": 55,
+  "ly": -10,
+  "why": "Human rights lawyer; ex-PKR VP; left PKR 2024"
+ },
+ "YAVVC": {
+  "name": "Rafizi Ramli",
+  "kar": 86,
+  "adm": 72,
+  "str": 88,
+  "ly": -10,
+  "why": "PKR strategy director/deputy president; Economy Minister; left for BERSAMA"
+ },
+ "402M7": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 48,
+  "ly": 5,
+  "why": "backbencher; PKR president's office"
+ },
+ "RJ71X": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 58,
+  "ly": -15,
+  "why": "Ex-PKR deputy sec-gen; quit for PN, co-founded PBM"
+ },
+ "ZGB6Z": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": -12,
+  "why": "Deputy health minister; left UMNO for BERSATU"
+ },
+ "54GTV": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 45,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "ZH173": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy communications minister 2013–18"
+ },
+ "RJX21": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "W414Y": {
+  "name": "",
+  "kar": 58,
+  "adm": 70,
+  "str": 50,
+  "ly": 3,
+  "why": "Islamic affairs minister 2009–18; retired major general"
+ },
+ "0MEJA": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 48,
+  "ly": 0,
+  "why": "UMNO division chief; GLC chairman"
+ },
+ "YCJPX": {
+  "name": "",
+  "kar": 48,
+  "adm": 62,
+  "str": 48,
+  "ly": 3,
+  "why": "Deputy finance minister 2016–18; Kedah exco"
+ },
+ "PDEBV": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": -12,
+  "why": "Left UMNO for AMANAH 2018"
+ },
+ "9T3DY": {
+  "name": "",
+  "kar": 65,
+  "adm": 68,
+  "str": 55,
+  "ly": 3,
+  "why": "Housing minister; youth & sports minister"
+ },
+ "E94V2": {
+  "name": "",
+  "kar": 42,
+  "adm": 48,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; FELDA-linked posts"
+ },
+ "CG274": {
+  "name": "",
+  "kar": 48,
+  "adm": 50,
+  "str": 48,
+  "ly": 0,
+  "why": "UMNO division chief; MPOB chairman"
+ },
+ "GM3J8": {
+  "name": "",
+  "kar": 48,
+  "adm": 52,
+  "str": 48,
+  "ly": 0,
+  "why": "Ex-PM special officer; LKIM chairman"
+ },
+ "QH6JB": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Kedah exco 2004–08"
+ },
+ "ZBW1C": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": 5,
+  "why": "UMNO division chief; deputy minister in several governments"
+ },
+ "A97GP": {
+  "name": "",
+  "kar": 60,
+  "adm": 58,
+  "str": 62,
+  "ly": 3,
+  "why": "Kelantan UMNO chief; supreme council member"
+ },
+ "QE3PJ": {
+  "name": "",
+  "kar": 64,
+  "adm": 60,
+  "str": 55,
+  "ly": -12,
+  "why": "Ex-Puteri UMNO chief; joined BERSATU 2018; PAC chair"
+ },
+ "2ZD9G": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "CMH35": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 45,
+  "ly": -10,
+  "why": "Deputy comms minister; dropped by UMNO, ran independent"
+ },
+ "8NMXR": {
+  "name": "",
+  "kar": 62,
+  "adm": 78,
+  "str": 62,
+  "ly": 5,
+  "why": "Kedah MB 2005–08; Education Minister; UMNO VP"
+ },
+ "AT2EZ": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "ZDK6F": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "W1Z4J": {
+  "name": "",
+  "kar": 42,
+  "adm": 48,
+  "str": 42,
+  "ly": -12,
+  "why": "Left UMNO for BERSATU after 2018"
+ },
+ "FDY6H": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 45,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "JWA8Y": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 48,
+  "ly": 0,
+  "why": "Ex-FT UMNO Youth head"
+ },
+ "ECJVP": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": -12,
+  "why": "Left UMNO for PAS 2018"
+ },
+ "ZHQ77": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "MXZSN": {
+  "name": "",
+  "kar": 45,
+  "adm": 60,
+  "str": 45,
+  "ly": 0,
+  "why": "Deputy transport minister; Johor exco"
+ },
+ "0NTJJ": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": -12,
+  "why": "Left UMNO for BERSATU; deputy defence minister"
+ },
+ "1Q5XD": {
+  "name": "",
+  "kar": 42,
+  "adm": 62,
+  "str": 45,
+  "ly": 0,
+  "why": "Ex-university DVC; deputy science minister"
+ },
+ "W0XZK": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 45,
+  "ly": -12,
+  "why": "Ex-Syariah judge; left UMNO for BERSATU; deputy minister"
+ },
+ "PA0B7": {
+  "name": "",
+  "kar": 64,
+  "adm": 76,
+  "str": 60,
+  "ly": 3,
+  "why": "Second Finance Minister; MITI minister; UMNO VP"
+ },
+ "5FGWV": {
+  "name": "",
+  "kar": 55,
+  "adm": 48,
+  "str": 58,
+  "ly": -10,
+  "why": "Left PAS for AMANAH 2015; AMANAH vice-president"
+ },
+ "EH219": {
+  "name": "",
+  "kar": 48,
+  "adm": 50,
+  "str": 45,
+  "ly": -5,
+  "why": "AMANAH founder member from 2015; one-term MP"
+ },
+ "48NTJ": {
+  "name": "",
+  "kar": 62,
+  "adm": 45,
+  "str": 48,
+  "ly": 0,
+  "why": "Youngest MP ever elected (22) in 2018"
+ },
+ "ZNGCP": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 50,
+  "ly": -5,
+  "why": "Entrepreneur Development Minister; ex-Petronas engineer"
+ },
+ "CBKB3": {
+  "name": "",
+  "kar": 66,
+  "adm": 74,
+  "str": 68,
+  "ly": 0,
+  "why": "Senior Minister & Education Minister; BERSATU VP"
+ },
+ "PH7HA": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 52,
+  "ly": 0,
+  "why": "Deputy minister in three governments; N. Sembilan BERSATU chief"
+ },
+ "8SS82": {
+  "name": "Syed Saddiq",
+  "kar": 88,
+  "adm": 66,
+  "str": 74,
+  "ly": -12,
+  "why": "Youngest minister; expelled from BERSATU, founded MUDA"
+ },
+ "XGQPM": {
+  "name": "",
+  "kar": 66,
+  "adm": 58,
+  "str": 74,
+  "ly": -10,
+  "why": "Ex-IDEAS CEO; BERSATU info chief; membership ended 2025"
+ },
+ "SY7KF": {
+  "name": "",
+  "kar": 68,
+  "adm": 70,
+  "str": 52,
+  "ly": -15,
+  "why": "Education Minister 2018–20; BERSATU to PKR"
+ },
+ "5FW1P": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 70,
+  "ly": -25,
+  "why": "BERSATU first sec-gen; UMNO→BERSATU→PEJUANG, expelled"
+ },
+ "5E565": {
+  "name": "",
+  "kar": 45,
+  "adm": 56,
+  "str": 45,
+  "ly": -12,
+  "why": "Left UMNO for BERSATU 2018; deputy minister"
+ },
+ "QR2X5": {
+  "name": "Ahmad Faizal Azumu @ Peja",
+  "kar": 70,
+  "adm": 72,
+  "str": 64,
+  "ly": -12,
+  "why": "Perak MB 2018–20; BERSATU deputy president; ex-UMNO"
+ },
+ "K4XF9": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": -15,
+  "why": "Backed Anwar govt; BERSATU membership ended 2024"
+ },
+ "M6YT8": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 45,
+  "ly": 0,
+  "why": "Anaesthesiologist; deputy minister for national unity"
+ },
+ "RTT88": {
+  "name": "",
+  "kar": 62,
+  "adm": 72,
+  "str": 58,
+  "ly": -10,
+  "why": "Women & Rural Development Minister; BERSATU women chief; ex-UMNO"
+ },
+ "XX3RW": {
+  "name": "",
+  "kar": 76,
+  "adm": 72,
+  "str": 62,
+  "ly": 5,
+  "why": "Energy, Science & Environment Minister; DAP publicity secretary"
+ },
+ "YSZY4": {
+  "name": "",
+  "kar": 52,
+  "adm": 64,
+  "str": 55,
+  "ly": 5,
+  "why": "Penang housing exco; two-time state exco"
+ },
+ "S2C9M": {
+  "name": "Ramkarpal Singh",
+  "kar": 74,
+  "adm": 62,
+  "str": 58,
+  "ly": 8,
+  "why": "Son of Karpal Singh; law deputy minister; DAP deputy sec-gen"
+ },
+ "H2HMW": {
+  "name": "",
+  "kar": 58,
+  "adm": 60,
+  "str": 62,
+  "ly": 5,
+  "why": "Ex-DAP Youth chief; PAC chairman; deputy education minister"
+ },
+ "QYKSJ": {
+  "name": "",
+  "kar": 60,
+  "adm": 48,
+  "str": 50,
+  "ly": 5,
+  "why": "Outspoken DAP lawyer; three-term Penang assemblyman"
+ },
+ "EXE3H": {
+  "name": "",
+  "kar": 60,
+  "adm": 55,
+  "str": 55,
+  "ly": 5,
+  "why": "Ex-journalist; TalentCorp chair; DAP Johor deputy chair"
+ },
+ "B74TX": {
+  "name": "",
+  "kar": 55,
+  "adm": 52,
+  "str": 68,
+  "ly": 8,
+  "why": "DAP national organising secretary; Malacca DAP chairman"
+ },
+ "4ZPSZ": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 60,
+  "ly": 5,
+  "why": "DAP N. Sembilan state secretary; huge majorities"
+ },
+ "WTCDS": {
+  "name": "",
+  "kar": 55,
+  "adm": 55,
+  "str": 60,
+  "ly": 8,
+  "why": "Royal-family DAP Malay MP; deputy minister; DAP deputy sec-gen"
+ },
+ "ZVB8Z": {
+  "name": "",
+  "kar": 82,
+  "adm": 68,
+  "str": 62,
+  "ly": 8,
+  "why": "First woman Speaker (Selangor); Youth & Sports Minister"
+ },
+ "Q5VN2": {
+  "name": "",
+  "kar": 48,
+  "adm": 58,
+  "str": 48,
+  "ly": 3,
+  "why": "Perak exco from 2022"
+ },
+ "R9Z0D": {
+  "name": "",
+  "kar": 52,
+  "adm": 45,
+  "str": 48,
+  "ly": 0,
+  "why": "Ex-MIC Youth chief; senator"
+ },
+ "WBYB5": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS religious teacher; big 2022 majority"
+ },
+ "0VNRD": {
+  "name": "",
+  "kar": 64,
+  "adm": 50,
+  "str": 66,
+  "ly": 8,
+  "why": "Ex-PAS Youth chief; PAS information chief"
+ },
+ "4C3V6": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 45,
+  "ly": 5,
+  "why": "Two-term PAS MP; ITBM chairman"
+ },
+ "3XMVW": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 48,
+  "ly": 5,
+  "why": "Kedah exco 2010–13"
+ },
+ "S3R0A": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 45,
+  "ly": 5,
+  "why": "PAS Kemaman division chief"
+ },
+ "DFPPE": {
+  "name": "",
+  "kar": 52,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "Young PAS Muslimat leader"
+ },
+ "41SFR": {
+  "name": "",
+  "kar": 45,
+  "adm": 52,
+  "str": 45,
+  "ly": 5,
+  "why": "Ex-Kelantan Deputy Speaker; PAS division chief"
+ },
+ "NFW6F": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 48,
+  "ly": 5,
+  "why": "Deputy science minister; shipbuilding executive"
+ },
+ "V74ZP": {
+  "name": "",
+  "kar": 68,
+  "adm": 45,
+  "str": 64,
+  "ly": 8,
+  "why": "PAS information chief; ex-PAS Youth chief; firebrand"
+ },
+ "BDNQA": {
+  "name": "",
+  "kar": 55,
+  "adm": 58,
+  "str": 48,
+  "ly": 8,
+  "why": "PAS Ulama wing head; deputy agriculture minister"
+ },
+ "T31MB": {
+  "name": "",
+  "kar": 48,
+  "adm": 56,
+  "str": 45,
+  "ly": 5,
+  "why": "Deputy human resources minister 2020–22"
+ },
+ "WJ42Q": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 45,
+  "ly": 5,
+  "why": "TEKUN chairman; ex-Terengganu assemblyman"
+ },
+ "X18F1": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 45,
+  "ly": 5,
+  "why": "backbencher; MAPIM deputy president"
+ },
+ "6GWH8": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "backbencher; religious teacher"
+ },
+ "9545B": {
+  "name": "",
+  "kar": 52,
+  "adm": 60,
+  "str": 58,
+  "ly": -15,
+  "why": "Ex-Kelantan PAS secretary & exco; joined UMNO 2022"
+ },
+ "ERYXY": {
+  "name": "",
+  "kar": 52,
+  "adm": 52,
+  "str": 55,
+  "ly": 0,
+  "why": "Anwar's political secretary; PKR assemblyman in two states"
+ },
+ "TM7QF": {
+  "name": "",
+  "kar": 52,
+  "adm": 68,
+  "str": 55,
+  "ly": -12,
+  "why": "Penang deputy CM; Dewan Rakyat Deputy Speaker; PKR→BERSATU"
+ },
+ "C9HAQ": {
+  "name": "",
+  "kar": 42,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "RSE80": {
+  "name": "",
+  "kar": 70,
+  "adm": 66,
+  "str": 72,
+  "ly": 5,
+  "why": "Ex-PKR Youth chief; Economy Minister; NOW co-founder"
+ },
+ "TS1RB": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 52,
+  "ly": 0,
+  "why": "PH Perlis chairman"
+ },
+ "V30YY": {
+  "name": "",
+  "kar": 60,
+  "adm": 55,
+  "str": 60,
+  "ly": 5,
+  "why": "PKR information chief; Johor PKR leader; ex-Bersih VP"
+ },
+ "6HJHC": {
+  "name": "",
+  "kar": 78,
+  "adm": 68,
+  "str": 74,
+  "ly": 5,
+  "why": "Communications Minister & govt spokesman; PKR comms director"
+ },
+ "37AFQ": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 45,
+  "ly": 0,
+  "why": "backbencher; PKR division chief"
+ },
+ "9ZYKS": {
+  "name": "",
+  "kar": 74,
+  "adm": 45,
+  "str": 62,
+  "ly": 0,
+  "why": "Bersih 2.0 chair; women's rights activist"
+ },
+ "B3BZ0": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 45,
+  "ly": 8,
+  "why": "Retired admiral; vacated seat for Anwar"
+ },
+ "4NQWY": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 8,
+  "why": "Refused to back PN government 2021"
+ },
+ "391B8": {
+  "name": "",
+  "kar": 72,
+  "adm": 68,
+  "str": 62,
+  "ly": 5,
+  "why": "Ex-PKR Youth chief; Environment Minister; author"
+ },
+ "H1VMR": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 45,
+  "ly": 3,
+  "why": "backbencher; two-term Perak assemblyman"
+ },
+ "EZG3X": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "NMB2G": {
+  "name": "",
+  "kar": 64,
+  "adm": 70,
+  "str": 60,
+  "ly": 5,
+  "why": "PKR VP; Science Minister"
+ },
+ "6KMHR": {
+  "name": "",
+  "kar": 42,
+  "adm": 48,
+  "str": 42,
+  "ly": -20,
+  "why": "UMNO→BERSATU; backed Anwar, membership ended"
+ },
+ "13XGB": {
+  "name": "",
+  "kar": 48,
+  "adm": 62,
+  "str": 48,
+  "ly": -12,
+  "why": "Left UMNO for BERSATU; deputy minister; Terengganu exco"
+ },
+ "APZK6": {
+  "name": "",
+  "kar": 55,
+  "adm": 60,
+  "str": 62,
+  "ly": 3,
+  "why": "N. Sembilan UMNO chief; deputy minister"
+ },
+ "8TF86": {
+  "name": "",
+  "kar": 45,
+  "adm": 52,
+  "str": 45,
+  "ly": 0,
+  "why": "UMNO division chief; RISDA chairman"
+ },
+ "ZTADJ": {
+  "name": "",
+  "kar": 50,
+  "adm": 56,
+  "str": 45,
+  "ly": 0,
+  "why": "Lawyer; deputy minister in PM's Dept"
+ },
+ "6JYHM": {
+  "name": "",
+  "kar": 55,
+  "adm": 60,
+  "str": 55,
+  "ly": 3,
+  "why": "Deputy finance minister; BBC chairman"
+ },
+ "82QBZ": {
+  "name": "",
+  "kar": 52,
+  "adm": 66,
+  "str": 55,
+  "ly": 3,
+  "why": "Ex-Pahang deputy MB; PAC chair on 1MDB; TNB chair"
+ },
+ "03YFA": {
+  "name": "",
+  "kar": 64,
+  "adm": 70,
+  "str": 60,
+  "ly": -10,
+  "why": "Malacca Chief Minister 2018–20; ex-PAS, AMANAH VP"
+ },
+ "7VGS0": {
+  "name": "",
+  "kar": 55,
+  "adm": 45,
+  "str": 55,
+  "ly": -10,
+  "why": "First AMANAH Youth chief; ex-PAS"
+ },
+ "TM811": {
+  "name": "",
+  "kar": 48,
+  "adm": 50,
+  "str": 52,
+  "ly": -10,
+  "why": "Ex-PAS; joined AMANAH 2015"
+ },
+ "G2XF4": {
+  "name": "",
+  "kar": 55,
+  "adm": 60,
+  "str": 58,
+  "ly": -10,
+  "why": "Johor AMANAH chief; ex-Johor exco; ex-PAS"
+ },
+ "TQ01H": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": -12,
+  "why": "Left BERSATU for Parti Wawasan Negara 2026"
+ },
+ "SKJPA": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 45,
+  "ly": -15,
+  "why": "Backed Anwar govt; BERSATU membership ended"
+ },
+ "BWTD6": {
+  "name": "",
+  "kar": 42,
+  "adm": 48,
+  "str": 42,
+  "ly": -20,
+  "why": "UMNO→BERSATU 2022; backed Anwar, membership ended"
+ },
+ "1N46K": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; former hostel warden"
+ },
+ "GF9TY": {
+  "name": "",
+  "kar": 45,
+  "adm": 55,
+  "str": 48,
+  "ly": 0,
+  "why": "Retired army major general"
+ },
+ "GD7TJ": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 50,
+  "ly": -15,
+  "why": "Ex-Perak MB political secretary; backed Anwar, membership ended"
+ },
+ "TA8GW": {
+  "name": "",
+  "kar": 45,
+  "adm": 62,
+  "str": 45,
+  "ly": -12,
+  "why": "Kedah exco; left UMNO for BERSATU 2018"
+ },
+ "BXGDA": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; unseated PKR sec-gen 2022"
+ },
+ "AYHMJ": {
+  "name": "",
+  "kar": 48,
+  "adm": 48,
+  "str": 52,
+  "ly": -10,
+  "why": "Kedah BERSATU chairman; ex-UMNO senator"
+ },
+ "AP9WM": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; retired navy commander"
+ },
+ "1KR6B": {
+  "name": "",
+  "kar": 64,
+  "adm": 58,
+  "str": 64,
+  "ly": -12,
+  "why": "Ex-Armada chief; deputy minister; expelled from BERSATU 2026"
+ },
+ "6CRGG": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "XZ62T": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 48,
+  "ly": 0,
+  "why": "BERSATU Johor information chief"
+ },
+ "3V8WX": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": -12,
+  "why": "Left BERSATU for Parti Wawasan Negara"
+ },
+ "8EE17": {
+  "name": "",
+  "kar": 45,
+  "adm": 58,
+  "str": 50,
+  "ly": -15,
+  "why": "Left PKR 2020, toppling Kedah PH govt; Kedah exco"
+ },
+ "WYGR3": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "77JYY": {
+  "name": "",
+  "kar": 48,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; Javanese haze letter in Parliament"
+ },
+ "NSG87": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 55,
+  "ly": 5,
+  "why": "Johor exco 2018–19; DAP assistant organising secretary"
+ },
+ "AMK13": {
+  "name": "",
+  "kar": 68,
+  "adm": 45,
+  "str": 58,
+  "ly": 5,
+  "why": "Civil-rights lawyer; Lim Kit Siang's political secretary; DAP VC"
+ },
+ "TMJWA": {
+  "name": "",
+  "kar": 64,
+  "adm": 45,
+  "str": 50,
+  "ly": 5,
+  "why": "DAP's first female Malay MP"
+ },
+ "N243Z": {
+  "name": "",
+  "kar": 58,
+  "adm": 45,
+  "str": 50,
+  "ly": 5,
+  "why": "Columnist; Aliran activist; DAP MP"
+ },
+ "AK6Q9": {
+  "name": "",
+  "kar": 64,
+  "adm": 60,
+  "str": 62,
+  "ly": 5,
+  "why": "Ex-DAP Youth chief; Perak exco; IUSY president"
+ },
+ "CZWKJ": {
+  "name": "",
+  "kar": 52,
+  "adm": 48,
+  "str": 58,
+  "ly": 5,
+  "why": "Accountant; Nga Kor Ming's political secretary"
+ },
+ "9A9B2": {
+  "name": "",
+  "kar": 60,
+  "adm": 62,
+  "str": 55,
+  "ly": 0,
+  "why": "HINDRAF leader ex-ISA detainee; Selangor exco 10 years"
+ },
+ "73EMM": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 45,
+  "ly": 5,
+  "why": "backbencher; two-term Pahang assemblyman"
+ },
+ "HJQ65": {
+  "name": "Lim Hui Ying",
+  "kar": 62,
+  "adm": 58,
+  "str": 52,
+  "ly": 8,
+  "why": "Daughter of Lim Kit Siang; deputy finance minister"
+ },
+ "ZAVFH": {
+  "name": "",
+  "kar": 55,
+  "adm": 50,
+  "str": 68,
+  "ly": 8,
+  "why": "Hadi Awang's political secretary; PAS asst sec-gen"
+ },
+ "Y1JYF": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "backbencher"
+ },
+ "2QG39": {
+  "name": "",
+  "kar": 52,
+  "adm": 62,
+  "str": 50,
+  "ly": 5,
+  "why": "Selangor education exco 2008–14"
+ },
+ "N12Z0": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 55,
+  "ly": 5,
+  "why": "Ex-PAS Kedah commissioner"
+ },
+ "1JPQT": {
+  "name": "",
+  "kar": 50,
+  "adm": 62,
+  "str": 58,
+  "ly": 5,
+  "why": "PAS Selangor commissioner; Selangor exco"
+ },
+ "MHYJP": {
+  "name": "",
+  "kar": 48,
+  "adm": 60,
+  "str": 45,
+  "ly": 5,
+  "why": "Terengganu exco 2018–23"
+ },
+ "GCHTE": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher; unseated Fuziah Salleh"
+ },
+ "QC1ZR": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "ASD1Z": {
+  "name": "",
+  "kar": 50,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "Religious teacher; unseated Mahdzir Khalid"
+ },
+ "FXD4J": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 52,
+  "ly": 10,
+  "why": "PAS division chief for 20 years through defeats"
+ },
+ "WZ6R7": {
+  "name": "",
+  "kar": 45,
+  "adm": 42,
+  "str": 42,
+  "ly": 5,
+  "why": "backbencher; religious teacher"
+ },
+ "RH66G": {
+  "name": "",
+  "kar": 55,
+  "adm": 42,
+  "str": 48,
+  "ly": 5,
+  "why": "Penang PAS info chief; unseated Nurul Izzah"
+ },
+ "9KXCT": {
+  "name": "",
+  "kar": 60,
+  "adm": 52,
+  "str": 62,
+  "ly": 8,
+  "why": "PAS Kedah commissioner; PAS Ulama wing head"
+ },
+ "FP6HK": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "8CCAD": {
+  "name": "",
+  "kar": 42,
+  "adm": 42,
+  "str": 42,
+  "ly": 0,
+  "why": "backbencher"
+ },
+ "KVKKD": {
+  "name": "",
+  "kar": 60,
+  "adm": 60,
+  "str": 50,
+  "ly": 8,
+  "why": "Kelantan women's exco; ex-senator"
+ },
+ "5HY22": {
+  "name": "",
+  "kar": 55,
+  "adm": 64,
+  "str": 50,
+  "ly": 5,
+  "why": "Selangor exco for most of 2008–23"
+ },
+ "FVP91": {
+  "name": "Amirudin Shari",
+  "kar": 76,
+  "adm": 78,
+  "str": 70,
+  "ly": 5,
+  "why": "Selangor Menteri Besar since 2018; PKR VP"
+ },
+ "3Q4JK": {
+  "name": "",
+  "kar": 52,
+  "adm": 58,
+  "str": 52,
+  "ly": 5,
+  "why": "Perak tourism exco; PKR Perak vice-chairman"
+ },
+ "G93ST": {
+  "name": "",
+  "kar": 72,
+  "adm": 56,
+  "str": 60,
+  "ly": 0,
+  "why": "Student activist; PKR Youth chief; deputy minister"
+ },
+ "3VYX1": {
+  "name": "",
+  "kar": 64,
+  "adm": 68,
+  "str": 55,
+  "ly": 5,
+  "why": "First female Education Minister; PKR women's chief"
+ },
+ "2HN70": {
+  "name": "",
+  "kar": 55,
+  "adm": 50,
+  "str": 62,
+  "ly": -12,
+  "why": "PKR treasurer & comms director; left for BERSAMA 2026"
+ },
+ "YNVXC": {
+  "name": "",
+  "kar": 65,
+  "adm": 74,
+  "str": 64,
+  "ly": 8,
+  "why": "N. Sembilan MB 2018–26; PKR VP; PKR since 1999"
+ },
+ "88Y9S": {
+  "name": "",
+  "kar": 55,
+  "adm": 52,
+  "str": 62,
+  "ly": 5,
+  "why": "Ran PKR Segamat campaign 2018; deputy minister"
+ },
+ "KRVWF": {
+  "name": "",
+  "kar": 60,
+  "adm": 62,
+  "str": 55,
+  "ly": -10,
+  "why": "Ex-MIC, joined PKR 2020; HR Minister; PKR VP"
+ },
+ "5248R": {
+  "name": "",
+  "kar": 60,
+  "adm": 62,
+  "str": 48,
+  "ly": 0,
+  "why": "Youngest MP 2022; Youth & Sports Minister"
+ },
+ "BFR18": {
+  "name": "",
+  "kar": 50,
+  "adm": 58,
+  "str": 50,
+  "ly": 5,
+  "why": "Johor trade & investment exco 2018–20"
+ },
+ "N1DT9": {
+  "name": "",
+  "kar": 48,
+  "adm": 45,
+  "str": 66,
+  "ly": 8,
+  "why": "PKR chief organising secretary; member since 1999"
+ },
+ "A8HT4": {
+  "name": "",
+  "kar": 60,
+  "adm": 55,
+  "str": 48,
+  "ly": 0,
+  "why": "First Orang Asli MP; Deputy Speaker; ex-police ACP"
+ },
+ "38BB4": {
+  "name": "",
+  "kar": 48,
+  "adm": 62,
+  "str": 48,
+  "ly": 3,
+  "why": "N. Sembilan exco 2008–18"
+ },
+ "FTA8S": {
+  "name": "",
+  "kar": 45,
+  "adm": 48,
+  "str": 45,
+  "ly": 0,
+  "why": "backbencher; UMNO deputy division chief"
+ },
+ "THFPZ": {
+  "name": "",
+  "kar": 50,
+  "adm": 48,
+  "str": 48,
+  "ly": 0,
+  "why": "Won Pekan after Najib family; UniKL chairman"
+ },
+ "P455C": {
+  "name": "Tok Mat",
+  "kar": 82,
+  "adm": 84,
+  "str": 78,
+  "ly": 8,
+  "why": "N. Sembilan MB 2004–18; UMNO deputy president; Foreign Minister"
+ },
+ "PZNKY": {
+  "name": "",
+  "kar": 45,
+  "adm": 45,
+  "str": 48,
+  "ly": 0,
+  "why": "UMNO Tampin division chief"
+ },
+ "4TJ7C": {
+  "name": "",
+  "kar": 45,
+  "adm": 50,
+  "str": 45,
+  "ly": 0,
+  "why": "RISDA chairman; ex-FELDA"
+ }
+}

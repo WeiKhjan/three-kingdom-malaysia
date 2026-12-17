@@ -2,7 +2,7 @@
 import {
   UNITS, MAX_UNITS_PER_SEAT, DEV_MAX, devCost, COST, ELECTION_CYCLE, FLIP_MARGIN, recruitable, seatBaseIncome,
   armyPower, tigerRoar, unitPower, partyFit, MONTHS, DEV_EN, PARTY_BASE_INCOME, MANIFESTOS, PARTY_MANIFESTO, DEPOSIT, DEPOSIT_SHARE,
-  DIVISION_ORDERS, GROUND, DIVISION_RESERVE, JELAJAH_NEGERI, CAMPAIGN, AID, maxActionPoints,
+  DIVISION_ORDERS, GROUND, DIVISION_RESERVE, JELAJAH_NEGERI, CAMPAIGN, AID, maxActionPoints, PARTY_LOYALTY, PARTY_LOYALTY_DEFAULT,
 } from "./rules.js";
 import { terrainOf, relOf, EVENTS, EVENT } from "./history.js";
 import { ISSUES, ISSUE, SILENT } from "./issues.js";
@@ -133,18 +133,22 @@ export class Game {
     if (this._stats.has(i)) return this._stats.get(i);
     const p = this.person(i);
     const h = hashStr(p.id);
-    let pct = 45;
+    let pct = 45, party = null;
     if (i < this.sc.people.length) {
-      for (const c of this.codes) { const r = this.sc.seats[c].res.find((x) => x[0] === i); if (r) { pct = r[3] || 45; break; } }
+      for (const c of this.codes) { const r = this.sc.seats[c].res.find((x) => x[0] === i); if (r) { pct = r[3] || 45; party = r[1]; break; } }
     }
+    // researched MPs (scripts/build_traits.py): charisma, administration and strategy from the documented
+    // record; for the others a formula from their election record, kept below the well-known figures
+    const t = i < this.sc.people.length ? this.sc.traits?.[i] : null;
+    const base = PARTY_LOYALTY[party] ?? PARTY_LOYALTY_DEFAULT;
     const st = {
-      kar: Math.round(clamp(38 + (h % 25) + (Math.min(pct, 80) - 45) * 0.45 + p.wins * 3, 20, 99)),
-      pen: Math.round(clamp(35 + ((h >>> 5) % 25) + p.wins * 5 + ((p.age || 45) > 50 ? 5 : 0), 20, 99)),
-      str: Math.round(clamp(35 + ((h >>> 10) % 30) + p.runs * 2.5, 20, 99)),
-      loy0: Math.round(clamp(55 + ((h >>> 15) % 30) + p.wins * 3, 30, 98)),
+      kar: t?.[0] ?? Math.round(clamp(38 + (h % 22) + (Math.min(pct, 80) - 45) * 0.4 + Math.min(p.wins, 5) * 2, 25, 68)),
+      pen: t?.[1] ?? Math.round(clamp(36 + ((h >>> 5) % 18) + Math.min(p.wins, 5) * 2 + ((p.age || 45) > 50 ? 3 : 0), 25, 64)),
+      str: t?.[2] ?? Math.round(clamp(36 + ((h >>> 10) % 22) + Math.min(p.runs, 6) * 1.5, 25, 66)),
+      loy0: Math.round(clamp(base + 4 + (t?.[3] ?? 0) + Math.min(p.wins, 6) * 1.5 + ((h >>> 15) % 13) - 6, 15, 98)),
     };
-    // a party's leader is its best-known face, and does not cross the floor
-    if (this.leaderSet().has(i)) { st.kar = Math.min(99, st.kar + 12); st.str = Math.min(99, st.str + 8); st.loy0 = 99; }
+    // a party's leader does not cross the floor; an unresearched leader is still the party's best-known face
+    if (this.leaderSet().has(i)) { if (!t?.[0]) { st.kar = Math.min(99, st.kar + 12); st.str = Math.min(99, st.str + 8); } st.loy0 = 99; }
     this._stats.set(i, st);
     return st;
   }
