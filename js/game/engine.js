@@ -57,7 +57,7 @@ export class Game {
     // games begun before history mode existed carry on as free play
     s.mode ??= "free"; s.hist ??= { done: {}, flags: {} }; s.leaders ??= {}; s.born ??= {}; s.bornCo ??= {}; s.frozen ??= 0; s.pending ??= null; s.issue ??= null; s.issues ??= {};
   }
-  init({ player, difficulty = 1, seed = 12345, rules = "classic", mode = "history" }) {
+  init({ player, difficulty = 1, seed = 12345, rules = "classic", mode = "history", step = 1 }) {
     const sc = this.sc;
     const [y, m] = sc.date.split("-").map(Number);
     const s = (this.s = {
@@ -69,7 +69,7 @@ export class Game {
       rules, nextNat: ELECTION_CYCLE, nextState: ELECTION_CYCLE / 2, dissolved: false, prk: null, cool: {}, goodwill: {},
       // "history": real events fire when their conditions are met, politicians keep their real bonds and rivalries, and each
       // party's flag travels only as far as it really does. "free": none of that.
-      mode, hist: { done: {}, flags: {} }, leaders: {}, born: {}, bornCo: {}, frozen: 0, pending: null, issue: null, issues: {},
+      mode, step, hist: { done: {}, flags: {} }, leaders: {}, born: {}, bornCo: {}, frozen: 0, pending: null, issue: null, issues: {},
     });
     const rng = mulberry32(seed);
     for (const [p, meta] of Object.entries(sc.parties)) {
@@ -201,6 +201,9 @@ export class Game {
     for (const c of this.seatsOf(p)) { const i = this.s.seats[c].mp; const per = this.person(i); const v = per.wins * 100 + this.stats(i).kar; if (v > bv) { bv = v; best = i; } }
     return best;
   }
+  // months the calendar moves on each turn (1, 2 or 3); polling and nomination days still land on their month
+  get step() { return this.s.step || 1; }
+  setStep(n) { this.s.step = Math.max(1, Math.min(3, Math.round(n) || 1)); }
   year() { return this.s.year0 + Math.floor((this.s.month0 + this.s.turn) / 12); }
   month() { return (this.s.month0 + this.s.turn) % 12; }
   dateLabel(t = this.s.turn) { const k = this.s.month0 + t; return `${MONTHS[k % 12]} ${this.s.year0 + Math.floor(k / 12)}`; }
@@ -1267,7 +1270,12 @@ export class Game {
     for (const p of Object.keys(s.parties)) { const d = this.divisionWork(p); if (p === s.player) divisions = d; }
     this.stepMood();
     this.drift();
-    s.turn++;
+    // move the calendar on: one month in the campaign, else `step` months, stopping the month before polling day
+    // (nomination day) and then on polling day itself
+    const poll = s.nextState < s.nextNat ? s.nextState : s.nextNat;
+    let to = s.turn + (s.camp ? 1 : this.step);
+    to = s.turn < poll - 1 ? Math.min(to, poll - 1) : Math.min(to, poll);
+    s.turn = Math.max(s.turn + 1, to);
     const event = this.randomEvent();
     const vacancy = this.maybeVacancy();
     let election = null, byelection = null, fall = null;
@@ -1835,7 +1843,7 @@ export class Game {
       const at = e.at[0] * 12 + e.at[1] - 1, until = e.until[0] * 12 + e.until[1] - 1;
       if (until < start) { s.hist.done[e.id] = { t: 0, out: "past" }; continue; }
       if (now < at) continue;
-      if (now > until) { s.hist.done[e.id] = { t: s.turn, out: "lapsed" }; continue; }
+      if (now - this.step >= until) { s.hist.done[e.id] = { t: s.turn, out: "lapsed" }; continue; }
       if (!e.needs(this).every((x) => x[1])) continue;
       const actor = e.actor ? e.actor(this) : null;
       if (e.choices && actor && actor === s.player && !s.autoHistory) { if (!out.length) { s.pending = { id: e.id, turn: s.turn }; out.push({ id: e.id, pending: true }); } break; }

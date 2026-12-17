@@ -33,7 +33,7 @@ let avatarSVG = (p, o = {}) => {
 };
 let logoFiles = new Set();
 
-const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, rules: "real", gmode: "history", preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
+const app = { index: null, game: null, geo: null, view: null, lens: "control", sel: null, mode: null, selUnits: new Set(), difficulty: 1, rules: "real", gmode: "history", step: 3, preview: null, newsOpen: true, anim: "on", busy: false, nums: {} };
 window.__app = app;
 
 // ------------------------------------------------------------------ small render helpers
@@ -219,7 +219,7 @@ function showTitle() {
     <div class="sub">${T("Three Kingdoms of the Peninsula")}</div>
     <div class="rule"></div>
     <div class="lang-row">${langSeg()}</div>
-    <p>${T("A grand strategy game in the tradition of <i>Romance of the Three Kingdoms</i>, played on the real parliamentary seats of Peninsular Malaysia. Choose a general election, take charge of a real party with its real candidates, build up your seats, raise your <i>jentera</i> and go <i>turun padang</i> from constituency to constituency, then fight the campaign when the rakyat are called to vote. One round is one month; the rakyat vote for their state governments and for Parliament in turn, every two and a half years.")}</p>
+    <p>${T("A grand strategy game in the tradition of <i>Romance of the Three Kingdoms</i>, played on the real parliamentary seats of Peninsular Malaysia. Choose a general election, take charge of a real party with its real candidates, build up your seats, raise your <i>jentera</i> and go <i>turun padang</i> from constituency to constituency, then fight the campaign when the rakyat are called to vote. One round is one to three months, as you choose; the rakyat vote for their state governments and for Parliament in turn, every two and a half years.")}</p>
     <div class="title-actions">
       <button class="btn gold" data-act="new">${T("New game")}</button>
       ${hasSave() ? `<button class="btn" data-act="continue">${T("Continue")}</button>` : ""}
@@ -247,6 +247,8 @@ function showScenarios() {
 const rulesNote = (r = app.rules) => (r === "real"
   ? T("Seats change hands only at elections and by-elections, or when an MP crosses the floor. Turun padang wins you support for polling day.")
   : T("A seat falls at once when turun padang leaves you {n} points ahead, as a province falls to an army.", { n: R.FLIP_MARGIN }));
+const paceSeg = (cur) => `<div class="seg">${[1, 2, 3].map((n) => `<button data-act="pace" data-n="${n}" aria-pressed="${cur === n}">${n === 1 ? T("1 month") : T("{n} months", { n })}</button>`).join("")}</div>`;
+const endLabel = (g) => g.step > 1 ? T("Next {n} months", { n: g.step }) : T("End month");
 const gmodeNote = (m = app.gmode) => (m === "history"
   ? T("Real events arrive when their conditions are met, politicians keep their real loyalties and rivalries, and a party's flag travels only as far as it really does: PAS struggles in the cities, the DAP in the kampung.")
   : T("No scripted history, no old loyalties, and any party can win anywhere."));
@@ -274,6 +276,7 @@ async function showParties(id) {
       <span class="muted" id="rules-note">${rulesNote()}</span></div>
     <div class="setup-opts"><span class="kicker">${T("History")}</span><div class="seg">${[["history", N("As it happened")], ["free", N("Free play")]].map(([k, n]) => `<button data-act="gmode" data-r="${k}" aria-pressed="${app.gmode === k}">${T(n)}</button>`).join("")}</div>
       <span class="muted" id="gmode-note">${gmodeNote()}</span></div>
+    <div class="setup-opts"><span class="kicker">${T("Pace")}</span>${paceSeg(app.step)}<span class="muted">${T("Months per turn. Polling day and nomination day still fall in their own month.")}</span></div>
     <div class="party-grid">${parties.map(([p, m]) => {
       const ld = g.leaderOf(p), mp = ld.i, per = g.person(mp), d = difficultyOf(g, p);
       const bloc = g.blocOf(p), states = Object.entries(g.s.stateGov).filter(([, x]) => x.lead === p).map(([s]) => s);
@@ -328,7 +331,7 @@ async function historicNight(g, sc) {
 async function startGame(id, party) {
   const sc = await loadScenario(id), map = await loadMap(sc.delim);
   setNames(sc);
-  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, rules: app.rules, mode: app.gmode, seed: (Date.now() % 2147483647) | 0 });
+  app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, rules: app.rules, mode: app.gmode, step: app.step, seed: (Date.now() % 2147483647) | 0 });
   enterGame(map);
   const g = app.game, night = await historicNight(g, sc);
   // polling day: the map goes dark, and the count fills it in seat by seat
@@ -413,7 +416,7 @@ function renderTopbar() {
       ${sndBtn("hide-m fs-icon snd-icon")}
       <button class="btn hide-m" data-act="help" title="${T("How to play")}">?</button>
       <button class="btn only-m" data-act="news-modal" title="${T("News")}">${T("News")}</button>
-      ${g.s.camp ? `<button class="btn gold camp-end" data-act="end" title="${T("End the campaign week (E)")}">${g.s.camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")}</button>` : `<button class="btn gold" data-act="end" title="${T("End the month (E)")}">${T("End month")}</button>`}</div>`;
+      ${g.s.camp ? `<button class="btn gold camp-end" data-act="end" title="${T("End the campaign week (E)")}">${g.s.camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")}</button>` : `<button class="btn gold" data-act="end" title="${T("End the month (E)")}">${endLabel(g)}</button>`}</div>`;
   renderBottombar();
   document.body.classList.toggle("campaign", !!g.s.camp);
   const date = dl(g);
@@ -436,7 +439,7 @@ const bbIcon = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidd
 function renderBottombar() {
   const g = app.game, camp = g.s.camp, me = g.s.player, P = g.s.parties[me];
   const lens = LENSES.find((l) => l.id === app.lens) || LENSES[1];
-  const end = camp ? (camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")) : T("End month");
+  const end = camp ? (camp.week < R.CAMPAIGN.weeks ? T("End week") : T("To the polls")) : g.step > 1 ? T("{n} months", { n: g.step }) : T("End month");   // short: the icon says "next"
   $("#bottombar").innerHTML = `<button class="bb-btn" data-act="party">${bbIcon("hq")}<span>${T("HQ")}</span></button>
     <button class="bb-btn" data-act="lens-menu" aria-expanded="${document.body.classList.contains("lens-open")}">${bbIcon("map")}<span>${T(lens.name)}</span></button>
     <button class="bb-btn" data-act="news-modal">${bbIcon("news")}<span>${T("News")}</span></button>
@@ -1543,7 +1546,7 @@ function gameTourSteps() {
     { target: () => $("#topbar .tb-party"),
       title: T("Party headquarters"), body: T("Your divisions' standing orders, the manifesto, pacts and coalition partners and, once you lead the government, the power to dissolve Parliament.") },
     { target: () => $("#topbar .turn"),
-      title: T("The calendar"), body: T("One round is one month. State elections come at mid-term, and the general election is due within five years. Elections and by-elections are when seats change hands.") },
+      title: T("The calendar"), body: T("One round is one to three months (Pace, in the menu). State elections come at mid-term, and the general election is due within five years. Elections and by-elections are when seats change hands.") },
     { target: () => shown("#topbar .tb-buttons", "#bottombar"),
       title: T("End the month"), body: T("<b>Delegate</b> hands your leftover actions to the organising secretary. When you are done, <b>End month</b>: rivals make their moves, your divisions do their work and the news arrives.") },
     { outro: true, wide: true, art: tourArt(), title: T("Ready"), doneLabel: T("Play"),
@@ -1629,6 +1632,7 @@ const acts = {
   menu: () => modal(`<div class="modal-head"><div><div class="kicker">Tiga Negara</div><h2>${T("Menu")}</h2></div><button class="icon-btn" data-act="close">✕</button></div>
     <div class="modal-body"><p class="note">${T("The game saves itself at the end of every month, in this browser.")}${app.game ? ` ${T("Rules: {name}.", { name: app.game.s.rules === "real" ? T("Realistic") : T("Three Kingdoms") })}` : ""}</p>
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Language")}</span>${langSeg()}</div>
+      ${app.game ? `<div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Pace")}</span>${paceSeg(app.game.step)}<span class="muted">${T("Months per turn. Polling day and nomination day still fall in their own month.")}</span></div>` : ""}
       <div class="setup-opts" style="margin:12px 0 4px"><span class="kicker">${T("Animation")}</span><div class="seg">${[["on", N("Full")], ["fast", N("Fast")], ["off", N("Off")]].map(([k, n]) => `<button data-act="anim" data-m="${k}" aria-pressed="${app.anim === k}">${T(n)}</button>`).join("")}</div>
       <span class="muted">${T("Tap the map or press Space to skip one that is playing.")}</span></div>
       ${sndRows()}
@@ -1708,6 +1712,7 @@ const acts = {
   "propose-pact": (d) => { const r = app.game.proposePact(app.game.s.player, d.party); toast(say(r.msg), !r.ok || !r.success); save(); refresh(); partyModal("parliament"); },
   "break-pact": (d) => { const r = app.game.breakPact(app.game.s.player, d.party); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("parliament"); },
   jelajah: () => { const r = app.game.jelajah(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("parliament"); },
+  pace: (d) => { const n = Number(d.n); if (app.game) { app.game.setStep(n); save(); refresh(); } else app.step = n; document.querySelectorAll('[data-act="pace"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.n === d.n)); },
   gmode: (d) => { app.gmode = d.r; document.querySelectorAll('[data-act="gmode"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === d.r)); const n = $("#gmode-note"); if (n) n.textContent = gmodeNote(); },
   decide: (d) => { const g = app.game, next = app.afterCard; const r = g.decide(d.c); save(); refresh(); if (r) historyCard(g, r, next); else { closeModal(); } },
   stance: (d) => { const g = app.game, next = app.afterCard, id = g.s.issue?.id; const r = g.takeStance(d.c || null); save(); refresh(); if (r) stanceResult(g, r, next); else closeModal(); },

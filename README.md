@@ -289,6 +289,7 @@ and `RULES=classic node tests/sim.mjs` uses the Three Kingdoms rules. `node test
 plays four scenarios to their first campaign and checks nomination day, rallies, buses and the vote.
 `node tests/history.mjs` plays every scenario in history mode and prints the events that fired;
 `PLAYER=BERSATU ASK=alt node tests/history.mjs GE-14 60` takes the road history did not.
+`node tests/pace.mjs` checks that at 2 or 3 months per turn every election still falls on its month, with nomination day the month before.
 
 ## Credits and licences
 
@@ -311,3 +312,9 @@ politicians are used to describe the public electoral record.
 On election night, click any seat on the count map (or in the "Every seat" list) to see its result: each candidate, votes, share and majority. Votes are an estimate from the seat's electorate and turnout. The seat panel keeps the latest general election or by-election result.
 
 Screens wider than 1180px use a dashboard layout: a left column with the House, state governments and news, a taller top bar, and a wider seat panel.
+
+## Pace
+
+A turn covers one, two or three months (new games default to three). Choose it on the party screen, or change it mid-game from the menu.
+The calendar never skips the month before polling day: nomination day and the campaign weeks happen as before, and polling day
+lands in its own month.
