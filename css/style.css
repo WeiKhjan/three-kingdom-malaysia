@@ -984,3 +984,13 @@ table.hot tr.near td:first-child { color: #ffb3a1; }
   .camp-chip { box-shadow: 0 2px 8px rgba(0,0,0,.5); background: rgba(13,24,37,.9); }
   body.busy .camp-chips { display: none; }
 }
+
+/* ---- the issue of the day: "?" on each stand, and the card that explains it */
+.choice { position: relative; }
+.choice > .why-btn { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(201,164,92,.7); background: rgba(0,0,0,.35); color: var(--gold-bright); font: 700 14px var(--serif); cursor: help; }
+.choice > .why-btn:hover, .choice > .why-btn:focus-visible { background: var(--gold-bright); color: #1a1208; }
+.choice:has(> .why-btn) > b { padding-right: 30px; }
+.why-text { font-size: 15px; line-height: 1.6; }
+.choice.why-react { cursor: default; min-height: 0; }
+.choice.why-react:hover { border-color: rgba(201,164,92,.45); background: rgba(13,24,37,.7); }
+@media (max-width: 900px) { .choice > .why-btn { width: 32px; height: 32px; top: 6px; right: 6px; } .choice:has(> .why-btn) > b { padding-right: 36px; } }

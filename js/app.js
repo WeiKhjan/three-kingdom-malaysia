@@ -10,7 +10,7 @@ import { EventScene } from "./render/scene.js";
 import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { EVENT, TERRAIN_NAME, BOND_NAME, bondsOf } from "./game/history.js";
 import { REL } from "./game/relations.js";
-import { ISSUE } from "./game/issues.js";
+import { ISSUE, SILENT, SILENT_WHY } from "./game/issues.js";
 import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
 import { Tour } from "./ui/tour.js";
@@ -1448,16 +1448,30 @@ function reactions(eff) {
   if (eff.funds && app.game.governs(app.game.s.player)) out.push(`<span class="${eff.funds > 0 ? "up" : "down"}">${T("Funds")} ${eff.funds > 0 ? "+" : "−"}RM${Math.abs(eff.funds)}k</span>`);
   return out.join("");
 }
-function issueCard(g, next) {
+// "?" on each stand: why the voters react as they do
+const whyBtn = (id) => `<span class="why-btn" data-act="why" data-c="${id}" role="button" tabindex="0" title="${T("Why do voters react this way?")}" aria-label="${T("Why do voters react this way?")}">?</span>`;
+function whyHTML(g, id) {
+  const q = ISSUE[g.s.issue?.id], c = q?.choices.find((x) => x.id === id);
+  const eff = c ? c.eff : SILENT;
+  return `<div class="modal-head issue-head"><div><div class="kicker">${T("Issue of the day")} · ${esc(T(q.title))}</div><h2>${c ? esc(T(c.label)) : T("Say nothing")}</h2></div></div>
+    <div class="modal-body help">
+      <div class="section">${T("Why voters react this way")}</div>
+      <p class="why-text">${esc(T(c ? c.why : SILENT_WHY))}</p>
+      <div class="section">${T("What it moves")}</div>
+      <div class="choice why-react"><span class="react">${reactions(eff)}</span></div>
+      <p class="note">${T("Each ▲ or ▼ is a shift in support wherever your party has a following, larger where more of those voters live. Two arrows mean a strong reaction.")}</p></div>
+    <div class="modal-foot"><button class="btn" data-act="why-back">${T("Back to the question")}</button><button class="btn gold" data-act="stance" data-c="${id}">${c ? T("Take this stand") : T("Say nothing")}</button></div>`;
+}
+function issueCard(g, next, back = false) {
   const cur = g.s.issue, q = cur && ISSUE[cur.id]; if (!q) return next?.();
   app.afterCard = next;
   const by = {}; for (const [p, c] of cur.others || []) (by[c] ||= []).push(p);
-  sound.play("note");
+  if (!back) sound.play("note");
   modal(`<div class="modal-head issue-head"><div><div class="kicker">${T("Issue of the day")} · ${esc(dl(g))}</div><h2>${esc(T(q.title))}</h2></div></div>
     <div class="modal-body help"><p class="issue-text">${esc(T(q.text))}</p>
       <div class="section">${T("Where does {party} stand?", { party: esc(pname(g.s.player)) })}</div>
-      <div class="choices">${q.choices.map((c) => `<button class="choice" data-act="stance" data-c="${c.id}"><b>${esc(T(c.label))}</b><span class="react">${reactions(c.eff)}</span>${by[c.id] ? `<span class="with">${by[c.id].map((p) => ptag(p, 15)).join(" ")}</span>` : ""}</button>`).join("")}
-        <button class="choice silent" data-act="stance" data-c=""><b>${T("Say nothing")}</b><span class="react"><span class="down">${T("Everyone")} ▼</span><span class="down">${T("Influence")} −6</span></span></button></div>
+      <div class="choices">${q.choices.map((c) => `<button class="choice" data-act="stance" data-c="${c.id}">${whyBtn(c.id)}<b>${esc(T(c.label))}</b><span class="react">${reactions(c.eff)}</span>${by[c.id] ? `<span class="with">${by[c.id].map((p) => ptag(p, 15)).join(" ")}</span>` : ""}</button>`).join("")}
+        <button class="choice silent" data-act="stance" data-c="">${whyBtn("")}<b>${T("Say nothing")}</b><span class="react"><span class="down">${T("Everyone")} ▼</span><span class="down">${T("Influence")} −6</span></span></button></div>
       <p class="note">${T("A stand moves voters wherever your party has a following, and your partners notice whom you court. The other parties have already spoken.")}</p></div>`, { wide: true, onClose: next });
 }
 function stanceResult(g, r, next) {
@@ -1817,6 +1831,8 @@ const acts = {
   pace: (d) => { const n = Number(d.n); if (app.game) { app.game.setStep(n); save(); refresh(); } else app.step = n; document.querySelectorAll('[data-act="pace"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.n === d.n)); },
   gmode: (d) => { app.gmode = d.r; document.querySelectorAll('[data-act="gmode"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === d.r)); const n = $("#gmode-note"); if (n) n.textContent = gmodeNote(); },
   decide: (d) => { const g = app.game, next = app.afterCard; const r = g.decide(d.c); save(); refresh(); if (r) historyCard(g, r, next); else { closeModal(); } },
+  why: (d) => { const g = app.game, next = app.afterCard; if (!g.s.issue) return; sound.play("page"); modal(whyHTML(g, d.c), { wide: true, onClose: next }); },
+  "why-back": () => { const g = app.game, next = app.afterCard; modal.onClose = null; issueCard(g, next, true); },
   stance: (d) => { const g = app.game, next = app.afterCard, id = g.s.issue?.id; const r = g.takeStance(d.c || null); save(); refresh(); if (r) stanceResult(g, r, next); else closeModal(); },
   "open-decision": () => openDecision(),
   bio: (d) => bioModal(d.i),

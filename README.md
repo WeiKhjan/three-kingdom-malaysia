@@ -87,7 +87,12 @@ loyally their voters follow each other; a partner that is crossed or angry field
 In the first week you may drop weak sitting MPs for fresh faces, at the risk of the old MP standing as an
 independent. Then come three weeks, one per turn, with a poll each week: hold a *ceramah perdana*
 (a big rally that also lifts nearby contests), react to events on the trail, and in the final week
-lay on *balik mengundi* buses to bring outstation voters home to the close seats. The top bar is
+lay on *balik mengundi* buses to bring outstation voters home to the close seats. Each week you also
+pick a **campaign focus**: bread-and-butter issues (strongest in the towns), local pledges in the states
+you govern, an online war room (a little everywhere) or the TV debate (your leader's charisma decides
+it; lose and your coalition's mood sags). Every rival picks one too, and the week's poll lists them.
+Seats projected within 5 points fly a red pennant on the map as **battlegrounds**; the count in the top
+bar opens the full list, and the top bar counts down the days to polling day. The top bar is
 hung with bunting, a contests lens shows every fight on the map, and "To the polls" ends the
 campaign. Between elections the same field work is called *turun padang*; "campaign" is kept for
 this month.
@@ -247,7 +252,8 @@ in the 1950s, the national language, the New Economic Policy, hudud, the UEC, fu
 Jawi in the textbook, lottery shops. You pick one of three stands or say nothing. A stand moves support among
 the voters it speaks to (by community, by city, town or countryside) wherever your party has a following, and
 may cost or earn influence, funds and your partners' goodwill. Saying nothing costs a little everywhere.
-The other parties take their own stands, and you see whom each one sided with.
+The other parties take their own stands, and you see whom each one sided with. The **?** on each stand
+explains why each group of voters reacts the way it does.
 
 The events and their rules are in js/game/history.js; the issues are in js/game/issues.js.
 
