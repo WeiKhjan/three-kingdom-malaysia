@@ -1,0 +1,986 @@
+[
+{
+"id": "41362",
+"name": "Goh Kheng Huat",
+"ballot": [
+"Goh Kheng Huat"
+],
+"born_approx": 1963,
+"eth": "C",
+"sex": "M",
+"record": [
+"1999 Nibong Tebal (Pulau Pinang) DAP won 51.1%",
+"2004 Nibong Tebal (Pulau Pinang) PKR lost 40.5%",
+"2022 Nibong Tebal (Pulau Pinang) BEBAS lost 0.7%"
+],
+"party_leader": []
+},
+{
+"id": "5VWNH",
+"name": "Mohd. Zain bin Omar",
+"ballot": [
+"Dato Mohd. Zain B. Hj. Omar"
+],
+"born_approx": 1942,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Balik Pulau (Pulau Pinang) UMNO won 60.2%"
+],
+"party_leader": []
+},
+{
+"id": "F0VTK",
+"name": "Thong Fah Chong",
+"ballot": [
+"Thong Fah Chong"
+],
+"born_approx": 1957,
+"eth": "C",
+"sex": "M",
+"record": [
+"1999 Ipoh Timor (Perak) MCA won 51.7%",
+"2004 Ipoh Timor (Perak) MCA lost 39.8%"
+],
+"party_leader": []
+},
+{
+"id": "3K089",
+"name": "Mat Basir bin Rahmat",
+"ballot": [
+"Ustaz Haji Mat Basir Bin Rahmat"
+],
+"born_approx": 1940,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Parit (Perak) PAS won 52.8%"
+],
+"party_leader": []
+},
+{
+"id": "5VWZ3",
+"name": "Amihamzah bin Ahmad",
+"ballot": [
+"Amihamzah Bin Ahmad"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Lipis (Pahang) UMNO won 61.6%"
+],
+"party_leader": []
+},
+{
+"id": "H707B",
+"name": "Zainal bin Dahalan",
+"ballot": [
+"Dato' Hj. Zainal B. Dahalan"
+],
+"born_approx": 1948,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Sabak Bernam (Selangor) UMNO won 52.0%"
+],
+"party_leader": []
+},
+{
+"id": "JDVWR",
+"name": "Mohamed Sayuti bin Said",
+"ballot": [
+"Mohamed Sayuti Bin Said"
+],
+"born_approx": 1948,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Kuala Selangor (Selangor) UMNO won 63.3%"
+],
+"party_leader": []
+},
+{
+"id": "H8CH5",
+"name": "S. A. Anpalagan",
+"ballot": [
+"S.Anpalagan"
+],
+"born_approx": 1963,
+"eth": "I",
+"sex": "M",
+"record": [
+"1999 Telok Kemang (Negeri Sembilan) MIC won 61.0%"
+],
+"party_leader": []
+},
+{
+"id": "PYZA8",
+"name": "Robia binti Kosai",
+"ballot": [
+"Dr Robia Bt Dato' Kosai"
+],
+"born_approx": 1949,
+"eth": "M",
+"sex": "F",
+"record": [
+"1999 Muar (Johor) UMNO won 62.7%"
+],
+"party_leader": []
+},
+{
+"id": "XTBET",
+"name": "Siam bin Kasrin",
+"ballot": [
+"Siam Bin Kasrin"
+],
+"born_approx": 1949,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Batu Pahat (Johor) UMNO won 69.0%"
+],
+"party_leader": []
+},
+{
+"id": "QYYB9",
+"name": "Mohamed Ali bin Hassan",
+"ballot": [
+"Datuk Ali Hassan"
+],
+"born_approx": 1938,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Tebrau (Johor) UMNO won 78.1%"
+],
+"party_leader": []
+},
+{
+"id": "YNVKT",
+"name": "Abdul Kadir bin Annuar",
+"ballot": [
+"Dato' Hj. Abdul Kadir Bin Annuar"
+],
+"born_approx": 1933,
+"eth": "M",
+"sex": "M",
+"record": [
+"1999 Pulai (Johor) UMNO won 76.4%"
+],
+"party_leader": []
+},
+{
+"id": "RVFN8",
+"name": "Affifudin bin Omar",
+"ballot": [
+"Affifuddin Bin Haji Omar",
+"Affifudin Bin Haji Omar",
+"Dato' Dr Affifudin Haji Omar"
+],
+"born_approx": 1943,
+"eth": "M",
+"sex": "M",
+"record": [
+"1986 Padang Terap (Kedah) UMNO won 58.8%",
+"1990 Padang Terap (Kedah) UMNO won 61.0%",
+"1995 Padang Terap (Kedah) UMNO won 56.5%"
+],
+"party_leader": []
+},
+{
+"id": "XYF60",
+"name": "Raja Ariffin bin Raja Sulaiman",
+"ballot": [
+"Haji Raja Ariffin Bin Raja Sulaiman",
+"Raja Ariffin Bin Raja Sulaiman"
+],
+"born_approx": 1941,
+"eth": "M",
+"sex": "M",
+"record": [
+"1986 Baling (Kedah) UMNO won 60.6%",
+"1990 Baling (Kedah) UMNO won 62.9%",
+"1995 Baling (Kedah) UMNO won 57.7%"
+],
+"party_leader": []
+},
+{
+"id": "GTM53",
+"name": "Mohd. Zihim bin Mohd. Hassan",
+"ballot": [
+"Haji Mohd Zihin Bin Haji Mohd Hassan",
+"Mohd Zihim Bin Mohd Hassan",
+"Mohd. Zihim Bin Mohd. Hassan"
+],
+"born_approx": 1939,
+"eth": "M",
+"sex": "M",
+"record": [
+"1986 Larut (Perak) UMNO won 73.4%",
+"1990 Larut (Perak) UMNO won 73.6%",
+"1995 Larut (Perak) UMNO won 100.0%"
+],
+"party_leader": []
+},
+{
+"id": "M7M78",
+"name": "Ong Tin Kim (Wong Thean Ching)",
+"ballot": [
+"Ong Tin Kim",
+"Ong Tin Kim @ Wong Thean Ching"
+],
+"born_approx": 1938,
+"eth": "C",
+"sex": "M",
+"record": [
+"1986 Telok Intan (Perak) GERAKAN won 49.6%",
+"1990 Telok Intan (Perak) GERAKAN won 53.2%",
+"1995 Telok Intan (Perak) GERAKAN won 67.7%"
+],
+"party_leader": []
+},
+{
+"id": "1YCGC",
+"name": "Teng Gaik Kwan (Teng Ah Luan)",
+"ballot": [
+"Teng Ah Luan @ Teng Gaik Kwan",
+"Teng Gaik Kwan"
+],
+"born_approx": 1939,
+"eth": "C",
+"sex": "F",
+"record": [
+"1986 Raub (Pahang) MCA won 55.8%",
+"1990 Raub (Pahang) MCA won 61.5%",
+"1995 Raub (Pahang) MCA won 66.5%"
+],
+"party_leader": []
+},
+{
+"id": "B1ZBM",
+"name": "Mohd. Noh bin Rajab",
+"ballot": [
+"Mohd Noh Bin Rajab",
+"Mohd. Noh Bin Rajob"
+],
+"born_approx": 1947,
+"eth": "M",
+"sex": "M",
+"record": [
+"1986 Tampin (Negeri Sembilan) UMNO won 79.1%",
+"1990 Tampin (Negeri Sembilan) UMNO won 75.1%",
+"1995 Tampin (Negeri Sembilan) UMNO won 85.7%"
+],
+"party_leader": []
+},
+{
+"id": "PF4XT",
+"name": "Siti Zainabon binti Abu Bakar",
+"ballot": [
+"Siti Zainab Bte Abu Bakar",
+"Zainabon @ Zainab Binti Abu Bakar",
+"Zainabon @ Zainab Bte. Abu Bakar"
+],
+"born_approx": 1941,
+"eth": "M",
+"sex": "F",
+"record": [
+"1986 Tebrau (Johor) UMNO won 62.8%",
+"1990 Tebrau (Johor) UMNO won 63.5%",
+"1995 Tebrau (Johor) UMNO won 89.0%"
+],
+"party_leader": []
+},
+{
+"id": "Q2R65",
+"name": "Wan Hanafiah bin Wan Mat Saman",
+"ballot": [
+"Wan Hanafiah Bin Wan Mat Saman",
+"Wan Hanafiah Wan Mat Saman",
+"Wan Mohd. Hanafiah Bin Wan Mohd. Saman"
+],
+"born_approx": 1939,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Kota Setar (Kedah) UMNO won 55.1%",
+"1995 Pokok Sena (Kedah) UMNO won 55.0%",
+"1999 Pokok Sena (Kedah) UMNO lost 46.5%"
+],
+"party_leader": []
+},
+{
+"id": "JG8RD",
+"name": "Che Ibrahim bin Mustafa",
+"ballot": [
+"Che Ibrahim Bin Mustafa",
+"Cik Gu Ibrahim B. Mustafa"
+],
+"born_approx": 1953,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Sungai Petani (Kedah) UMNO won 62.4%",
+"1995 Sungai Petani (Kedah) UMNO won 78.7%"
+],
+"party_leader": []
+},
+{
+"id": "SBMWZ",
+"name": "Lim Lay Hoon",
+"ballot": [
+"Lim Lay Hoon"
+],
+"born_approx": 1943,
+"eth": "C",
+"sex": "F",
+"record": [
+"1990 Padang Serai (Kedah) MCA won 61.5%",
+"1995 Padang Serai (Kedah) MCA won 69.1%"
+],
+"party_leader": []
+},
+{
+"id": "WSAZ8",
+"name": "Wan Jamil bin Wan Mahmood",
+"ballot": [
+"Ustaz Wan Jamil Bin Wan Mahmood",
+"Wan Mohd Jamin Bin Wan Mahmood"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Tumpat (Kelantan) PAS won 64.9%",
+"1995 Tumpat (Kelantan) PAS won 52.9%"
+],
+"party_leader": []
+},
+{
+"id": "AG38C",
+"name": "Ilani binti Isahak",
+"ballot": [
+"Hajjah Ilani Dato' Hj. Isahak",
+"Hjh. Ilani Bt. Dato' Hj. Isahak",
+"Ilani Binti Isahak"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "F",
+"record": [
+"1990 Kota Baharu (Kelantan) S46 won 68.6%",
+"1995 Kota Bharu (Kelantan) S46 won 57.5%",
+"1999 Kota Bharu (Kelantan) UMNO lost 37.8%"
+],
+"party_leader": []
+},
+{
+"id": "9AYR2",
+"name": "Buniyamin bin Yaakob",
+"ballot": [
+"Buniyamin Bin Yaakob",
+"Ustaz Hj. Buniyamin"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Bachok (Kelantan) PAS won 66.4%",
+"1995 Bachok (Kelantan) PAS won 56.6%"
+],
+"party_leader": []
+},
+{
+"id": "5XKTM",
+"name": "Ibrahim bin Pateh Mohamed",
+"ballot": [
+"Cik Gu Ibrahim Pateh",
+"Ibrahim Bin Pateh Mohamed"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Tanah Merah (Kelantan) S46 won 64.4%",
+"1995 Tanah Merah (Kelantan) S46 won 50.4%"
+],
+"party_leader": []
+},
+{
+"id": "CRZZ6",
+"name": "Ibrahim bin Mahmood",
+"ballot": [
+"Haji Ibrahim Mahmood",
+"Ibrahim Bin Mahmood"
+],
+"born_approx": 1948,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Kuala Krai (Kelantan) PAS won 68.4%",
+"1995 Kuala Krai (Kelantan) PAS won 56.0%"
+],
+"party_leader": []
+},
+{
+"id": "VPKAK",
+"name": "Tengku Mahmud bin Mansor",
+"ballot": [
+"Tengku Mahmud Bin Mansor"
+],
+"born_approx": 1941,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Setiu (Terengganu) UMNO won 57.0%",
+"1995 Setiu (Terengganu) UMNO won 57.7%",
+"1999 Setiu (Terengganu) UMNO lost 45.6%"
+],
+"party_leader": []
+},
+{
+"id": "NX8TJ",
+"name": "Qamaruz Zaman bin Ismail",
+"ballot": [
+"Dato' Haji Qamaruzzaman Bin Hj. Ismail",
+"Qamaruz Zaman Bin Haji Ismail"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Bagan Serai (Perak) UMNO won 55.6%",
+"1995 Bagan Serai (Perak) UMNO won 61.7%"
+],
+"party_leader": []
+},
+{
+"id": "N3FH3",
+"name": "K. Kumaron (Kumaran) a/l Karunagaran",
+"ballot": [
+"Dato K. Kumaran",
+"K. Kumarana/L Karunagaran"
+],
+"born_approx": 1937,
+"eth": "I",
+"sex": "M",
+"record": [
+"1990 Tapah (Perak) MIC won 60.5%",
+"1995 Tapah (Perak) MIC won 64.5%"
+],
+"party_leader": []
+},
+{
+"id": "Q1C5X",
+"name": "Mahbud bin Hashim",
+"ballot": [
+"Haji Mahbud Bin Haji Hashim",
+"Mahbud Bin Haji Hashim"
+],
+"born_approx": 1952,
+"eth": "M",
+"sex": "M",
+"record": [
+"1990 Sabak Bernam (Selangor) UMNO won 77.4%",
+"1995 Sabak Bernam (Selangor) UMNO won 83.6%"
+],
+"party_leader": []
+},
+{
+"id": "XRZ50",
+"name": "Masilamane a/l Muthukrishnen (M. Mahalingam)",
+"ballot": [
+"Dato M. Mahalingam",
+"Dato' M. Mahalingam A/L Muthukrishnan"
+],
+"born_approx": 1935,
+"eth": "I",
+"sex": "M",
+"record": [
+"1990 Kapar (Selangor) MIC won 58.2%",
+"1995 Subang (Selangor) MIC won 76.4%"
+],
+"party_leader": []
+},
+{
+"id": "MKA9C",
+"name": "Wong See Wah",
+"ballot": [
+"Dato' Wong See Wah",
+"Wong See Wah"
+],
+"born_approx": 1946,
+"eth": "C",
+"sex": "M",
+"record": [
+"1990 Rasah (Negeri Sembilan) MCA won 53.1%",
+"1995 Rasah (Negeri Sembilan) MCA won 59.8%"
+],
+"party_leader": []
+},
+{
+"id": "YD8DF",
+"name": "Kamarudin bin Ahmad",
+"ballot": [
+"Kamarudin Bin Ahmad"
+],
+"born_approx": 1950,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Arau (Perlis) UMNO won 63.5%"
+],
+"party_leader": []
+},
+{
+"id": "W84JJ",
+"name": "Hanafi bin Ramli",
+"ballot": [
+"Hanafi Bin Ramli"
+],
+"born_approx": 1943,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Jerlun (Kedah) UMNO won 55.5%"
+],
+"party_leader": []
+},
+{
+"id": "5YMP1",
+"name": "Karia @ Zakaria bin Said @ Mohd Said",
+"ballot": [
+"Karia @ Zakaria Bin Said @ Mohd Said"
+],
+"born_approx": 1944,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Kuala Kedah (Kedah) UMNO won 53.6%"
+],
+"party_leader": []
+},
+{
+"id": "B3PGQ",
+"name": "Zainuddin bin Mohamad Nor",
+"ballot": [
+"Zainuddin Bin Mohamad Nor"
+],
+"born_approx": 1951,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Pasir Mas (Kelantan) S46 won 54.5%"
+],
+"party_leader": []
+},
+{
+"id": "ZNTYD",
+"name": "Mohamed bin Abdullah",
+"ballot": [
+"Mohamed Bin Haji Abdullah"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Pasir Puteh (Kelantan) S46 won 54.6%"
+],
+"party_leader": []
+},
+{
+"id": "33H0P",
+"name": "Sukri bin Mohamed",
+"ballot": [
+"Dato Hj. Shukri Mohamed",
+"Sukri Bin Haji Mohamed"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Machang (Kelantan) S46 won 55.2%",
+"1999 Machang (Kelantan) UMNO lost 39.5%"
+],
+"party_leader": []
+},
+{
+"id": "M7ZC3",
+"name": "Abdul Rahin bin Mohd. Said",
+"ballot": [
+"Abdul Rahin Bin Dato' Mohd Said",
+"Abdul Rahin Bin Mohd. Said"
+],
+"born_approx": 1959,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Kuala Nerus (Terengganu) UMNO won 53.4%",
+"1999 Kuala Nerus (Terengganu) UMNO lost 40.2%"
+],
+"party_leader": []
+},
+{
+"id": "R8786",
+"name": "Abu Bakar bin Daud",
+"ballot": [
+"Abu Bakar Bin Daud",
+"Dato' Abu Bakar Bin Daud"
+],
+"born_approx": 1936,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Kuala Terengganu (Terengganu) UMNO won 55.2%",
+"1999 Kuala Terengganu (Terengganu) UMNO lost 35.2%"
+],
+"party_leader": []
+},
+{
+"id": "4RFAA",
+"name": "Mustafa bin Muda",
+"ballot": [
+"Haji Mustafa Bin Muda"
+],
+"born_approx": 1952,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Hulu Terengganu (Terengganu) UMNO won 54.6%"
+],
+"party_leader": []
+},
+{
+"id": "QNNEC",
+"name": "Mokhtaruddin bin Wan Yusof",
+"ballot": [
+"Mokatar Rudin Bin Wan Yusof @ Haji Mokhtaruddin Bin Wan Yusof"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Dungun (Terengganu) UMNO won 51.7%"
+],
+"party_leader": []
+},
+{
+"id": "V3BGN",
+"name": "Ramli bin Taib",
+"ballot": [
+"Ramli Bin Taib"
+],
+"born_approx": 1962,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Kemaman (Terengganu) UMNO won 60.6%"
+],
+"party_leader": []
+},
+{
+"id": "K360M",
+"name": "Nungsari bin Ahmad Radhi",
+"ballot": [
+"Nungsari Bin Ahmad Radhi"
+],
+"born_approx": 1960,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Balik Pulau (Pulau Pinang) UMNO won 84.6%"
+],
+"party_leader": []
+},
+{
+"id": "EGPJW",
+"name": "Chang Kon You",
+"ballot": [
+"Chang Kon You @ Chen Kwan Wu"
+],
+"born_approx": 1948,
+"eth": "C",
+"sex": "M",
+"record": [
+"1995 Ipoh Timor (Perak) MCA won 50.3%"
+],
+"party_leader": []
+},
+{
+"id": "RSRSQ",
+"name": "Yeong Chee Wah",
+"ballot": [
+"Yeong Chee Wah"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1995 Batu Gajah (Perak) MCA won 52.0%",
+"1999 Batu Gajah (Perak) MCA lost 47.0%"
+],
+"party_leader": []
+},
+{
+"id": "32V0J",
+"name": "Ainon Khariyah binti Mohd. Abas",
+"ballot": [
+"Ainon Khariyah Binti Mohd. Abas"
+],
+"born_approx": 1944,
+"eth": "M",
+"sex": "F",
+"record": [
+"1995 Parit (Perak) UMNO won 68.2%"
+],
+"party_leader": []
+},
+{
+"id": "QMZE8",
+"name": "Yap Yit Thong (Yap Thong)",
+"ballot": [
+"Yap Thong @ Yap Yit Thong"
+],
+"born_approx": 1944,
+"eth": "C",
+"sex": "M",
+"record": [
+"1995 Lumut (Perak) MCA won 66.5%"
+],
+"party_leader": []
+},
+{
+"id": "KYP5M",
+"name": "Abu Dahari bin Osman",
+"ballot": [
+"Abu Dahari Bin Osman"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Lipis (Pahang) UMNO won 68.8%"
+],
+"party_leader": []
+},
+{
+"id": "FMSY7",
+"name": "Ahmad Kamaruzaman bin Mohamed Baria",
+"ballot": [
+"Ahmad Kamaruzaman Bin Mohamed Baria"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Jerantut (Pahang) UMNO won 62.7%"
+],
+"party_leader": []
+},
+{
+"id": "6FV2Q",
+"name": "Lim Kuo Phau",
+"ballot": [
+"Lim Kuo Phau"
+],
+"born_approx": 1950,
+"eth": "C",
+"sex": "M",
+"record": [
+"1995 PJ Utara (Selangor) MCA won 100.0%"
+],
+"party_leader": []
+},
+{
+"id": "M6KBV",
+"name": "Salamon bin Selamat",
+"ballot": [
+"Salamon Bin Selamat"
+],
+"born_approx": 1947,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Shah Alam (Selangor) UMNO won 83.3%"
+],
+"party_leader": []
+},
+{
+"id": "C6DVT",
+"name": "Chong Chek Ah",
+"ballot": [
+"Chong Chek Ah"
+],
+"born_approx": 1951,
+"eth": "C",
+"sex": "M",
+"record": [
+"1995 Batu (W.P. Kuala Lumpur) GERAKAN won 69.1%"
+],
+"party_leader": []
+},
+{
+"id": "K1T0C",
+"name": "Kamal bin Mat Salih",
+"ballot": [
+"Kamal Bin Mat Salih"
+],
+"born_approx": 1946,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Wangsa Maju (W.P. Kuala Lumpur) UMNO won 81.8%"
+],
+"party_leader": []
+},
+{
+"id": "RRCSF",
+"name": "Yunus bin Rahmat",
+"ballot": [
+"Yunus Bin Rahmat"
+],
+"born_approx": 1955,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Jelebu (Negeri Sembilan) UMNO won 55.6%"
+],
+"party_leader": []
+},
+{
+"id": "9WV4W",
+"name": "Krishnan a/l Letchumanan",
+"ballot": [
+"Krishnan A/L Letchumanan"
+],
+"born_approx": 1948,
+"eth": "I",
+"sex": "M",
+"record": [
+"1995 Telok Kemang (Negeri Sembilan) MIC won 73.8%"
+],
+"party_leader": []
+},
+{
+"id": "K1408",
+"name": "Zainal Abidin bin Osman",
+"ballot": [
+"Zainail Abidin Bin Osman"
+],
+"born_approx": 1949,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Mersing (Johor) UMNO won 76.8%"
+],
+"party_leader": []
+},
+{
+"id": "7K8DY",
+"name": "Hamzah bin Ramli",
+"ballot": [
+"Hamzah Bin Ramli"
+],
+"born_approx": 1947,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Sri Gading (Johor) UMNO won 86.2%"
+],
+"party_leader": []
+},
+{
+"id": "EEMJG",
+"name": "Mansor bin Masikon",
+"ballot": [
+"Mansor Bin Masikon"
+],
+"born_approx": 1944,
+"eth": "M",
+"sex": "M",
+"record": [
+"1995 Batu Pahat (Johor) UMNO won 79.4%"
+],
+"party_leader": []
+},
+{
+"id": "FSKNH",
+"name": "Awang bin Abdul Jabar",
+"ballot": [
+"Awang Bin Jabar",
+"Awang Jabar",
+"Haji Awang Jabar"
+],
+"born_approx": 1945,
+"eth": "M",
+"sex": "M",
+"record": [
+"1978 Dungun (Terengganu) UMNO won 55.9%",
+"1982 Dungun (Terengganu) UMNO won 56.1%",
+"1986 Dungun (Terengganu) UMNO won 61.5%",
+"1990 Dungun (Terengganu) UMNO won 55.6%"
+],
+"party_leader": []
+},
+{
+"id": "K79QT",
+"name": "Ismail bin Said",
+"ballot": [
+"Dato' Ismail Bin Said",
+"Ismail @ Mansor Bin Said",
+"Ismail @ Mansor Said"
+],
+"born_approx": 1949,
+"eth": "M",
+"sex": "M",
+"record": [
+"1978 Kemaman (Terengganu) UMNO won 64.8%",
+"1982 Kemaman (Terengganu) UMNO won 62.5%",
+"1986 Kemaman (Terengganu) UMNO won 69.6%",
+"1990 Kemaman (Terengganu) UMNO won 64.3%"
+],
+"party_leader": []
+},
+{
+"id": "0EJSB",
+"name": "Gooi Hock Seng",
+"ballot": [
+"Goi Hock Seng",
+"Goi Hock Seng @ Gooi Hock Seng",
+"Gooi Hock Seng",
+"Gooi Hock Seng @ Goi Hock Seng"
+],
+"born_approx": 1942,
+"eth": "C",
+"sex": "M",
+"record": [
+"1974 Jelutong (Pulau Pinang) DAP lost 29.3%",
+"1982 Bukit Bendera (Pulau Pinang) DAP won 54.8%",
+"1986 Bukit Bendera (Pulau Pinang) DAP won 58.5%",
+"1990 Bukit Bendera (Pulau Pinang) DAP won 62.6%",
+"1995 Bukit Bendera (Pulau Pinang) DAP lost 47.1%"
+],
+"party_leader": []
+},
+{
+"id": "CBXK8",
+"name": "Abdul Manan bin Othman",
+"ballot": [
+"Abdul Maman Bin Othman",
+"Abdul Manan Bin Othman",
+"Dato Abdul Manan Bin Othman",
+"Haji Abdul Manan Bin Othman"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1978 Kuala Trengganu (Terengganu) UMNO won 52.1%",
+"1982 Kuala Trengganu (Terengganu) UMNO won 56.4%",
+"1990 Kuala Terengganu (Terengganu) S46 won 51.8%",
+"1995 Kuala Terengganu (Terengganu) S46 lost 44.8%"
+],
+"party_leader": []
+}
+]

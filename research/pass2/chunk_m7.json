@@ -1,0 +1,852 @@
+[
+{
+"id": "BGQZZ",
+"name": "Teo Chze Chong",
+"ballot": [
+"Dato' Teoh Chze Chong",
+"Teo Chze Chong"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Johore Tengah (Johor) MCA won 86.9%",
+"1959 Segamat Selatan (Johor) MCA won 61.7%"
+],
+"party_leader": []
+},
+{
+"id": "S6T8Z",
+"name": "Tengku Indra Petra bin Sultan Ibrahim",
+"ballot": [
+"Tengku Indra Petra",
+"Tengku Indra Petra Bin Sultan Ibrahim"
+],
+"born_approx": 1915,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Kelantan Utara (Kelantan) UMNO won 81.9%",
+"1959 Ulu Kelantan (Kelantan) UMNO won 50.5%"
+],
+"party_leader": []
+},
+{
+"id": "VFPZS",
+"name": "Wan Yahya bin Wan Mohd",
+"ballot": [
+"Wan Yahya Bin Haji Wan Mohamed",
+"Wan Yahya Bin Haji Wan Mohd",
+"Wan Yahya Bin Haji Wan Mohd."
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Trengganu Selatan (Terengganu) UMNO won 86.1%",
+"1959 Kemaman (Terengganu) UMNO won 100.0%",
+"1969 Kemaman (Terengganu) PAS lost 47.5%"
+],
+"party_leader": []
+},
+{
+"id": "XRKPK",
+"name": "Azahari bin Ibrahim",
+"ballot": [
+"Haji Azahari Bin Haji Ibrahim"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kubang Pasu Barat (Kedah) UMNO won 59.8%"
+],
+"party_leader": []
+},
+{
+"id": "81NXE",
+"name": "Lim Joo Kong",
+"ballot": [
+"Lim Joo Kong"
+],
+"born_approx": 1912,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Alor Star (Kedah) MCA won 62.3%"
+],
+"party_leader": []
+},
+{
+"id": "NRE6J",
+"name": "Wan Sulaiman bin Wan Tam",
+"ballot": [
+"Wan Sulaiman Bin Wan Tam"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kota Star Selatan (Kedah) UMNO won 51.7%"
+],
+"party_leader": []
+},
+{
+"id": "3F6FP",
+"name": "Ismail Yusof",
+"ballot": [
+"Ismail Yusof"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Jerai (Kedah) UMNO won 63.9%"
+],
+"party_leader": []
+},
+{
+"id": "H5YRT",
+"name": "Samad bin Osman",
+"ballot": [
+"Samad Osman"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Sungei Patani (Kedah) UMNO won 61.8%"
+],
+"party_leader": []
+},
+{
+"id": "YWQ1Y",
+"name": "Tan Tye Chek",
+"ballot": [
+"Tan Tye Shek"
+],
+"born_approx": 1917,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Kulim-Bandar Bahru (Kedah) MCA won 69.6%"
+],
+"party_leader": []
+},
+{
+"id": "95S8S",
+"name": "Che' Hassan bin Ahmad",
+"ballot": [
+"Haji Che' Hassan"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Tumpat (Kelantan) PAS won 61.6%"
+],
+"party_leader": []
+},
+{
+"id": "G15DB",
+"name": "Wan Mustapha bin Ali",
+"ballot": [
+"Wan Mustapha",
+"Wan Mustapha Bin Haji Ali"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kelantan Hilir (Kelantan) PAS won 74.2%",
+"1964 Kota Bharu Hilir (Kelantan) PAS lost 48.5%"
+],
+"party_leader": []
+},
+{
+"id": "KEVFM",
+"name": "Nik Man bin Nik Mohamed",
+"ballot": [
+"Nik Man Bin Nik Mohamed",
+"Nik Man Bin Nik Mohbamed"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Pasir Mas Hilir (Kelantan) PAS won 79.9%",
+"1969 Tumpat (Kelantan) PAS lost 45.0%"
+],
+"party_leader": []
+},
+{
+"id": "XQXPF",
+"name": "Ahmad",
+"ballot": [
+"Haji Ahmad"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kota Bharu Hilir (Kelantan) PAS won 60.0%"
+],
+"party_leader": []
+},
+{
+"id": "EWC1W",
+"name": "Raja Hanifah",
+"ballot": [
+"Dato' Raja Hanifah"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Pasir Mas Hulu (Kelantan) PAS won 72.8%"
+],
+"party_leader": []
+},
+{
+"id": "9538N",
+"name": "Harun bin Pilus",
+"ballot": [
+"Harun Bin Pilus"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Trengganu Tengah (Terengganu) PAS won 59.3%"
+],
+"party_leader": []
+},
+{
+"id": "PV5HN",
+"name": "Ahmad bin Yusof",
+"ballot": [
+"Ahmad Bin Haji Yusof"
+],
+"born_approx": 1919,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Krian Darat (Perak) UMNO won 58.3%"
+],
+"party_leader": []
+},
+{
+"id": "4HXTS",
+"name": "Mohd. Abbas bin Ahmad",
+"ballot": [
+"Mohd. Abbas @ Mohd. Abas Bin Ahmad"
+],
+"born_approx": 1911,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Hilir Perak (Perak) UMNO won 53.0%"
+],
+"party_leader": []
+},
+{
+"id": "BD9ZB",
+"name": "Abdullah bin Abdul Raof",
+"ballot": [
+"Haji Abdullah Bin Haji Abdul Raof"
+],
+"born_approx": 1908,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kuala Kangsar (Perak) UMNO won 44.7%"
+],
+"party_leader": []
+},
+{
+"id": "DP6P5",
+"name": "Yong Woo Ming",
+"ballot": [
+"Yong Woo Ming"
+],
+"born_approx": 1912,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Sitiawan (Perak) MCA won 41.7%"
+],
+"party_leader": []
+},
+{
+"id": "28B3V",
+"name": "Chan Swee Ho",
+"ballot": [
+"Chan Swee Ho"
+],
+"born_approx": 1929,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Ulu Kinta (Perak) PPP won 53.9%",
+"1964 Ulu Kinta (Perak) PPP lost 40.0%"
+],
+"party_leader": []
+},
+{
+"id": "CHDAP",
+"name": "Khong Kok Yat",
+"ballot": [
+"Khong Kok Yat"
+],
+"born_approx": 1930,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Batu Gajah (Perak) PPP won 55.3%",
+"1964 Batu Gajah (Perak) PPP lost 48.1%"
+],
+"party_leader": []
+},
+{
+"id": "PTFHH",
+"name": "Leong Kee Nyean",
+"ballot": [
+"Leong Kee Nyean"
+],
+"born_approx": 1927,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Kampar (Perak) MCA won 48.6%"
+],
+"party_leader": []
+},
+{
+"id": "7YXWY",
+"name": "Woo Saik Hong",
+"ballot": [
+"Woo Saik Hong"
+],
+"born_approx": 1909,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Telok Anson (Perak) MCA won 63.8%"
+],
+"party_leader": []
+},
+{
+"id": "ETA1G",
+"name": "Yahya bin Ahmad",
+"ballot": [
+"Yahya Bin Haji Ahmad"
+],
+"born_approx": 1918,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Bagan Datoh (Perak) UMNO won 61.7%"
+],
+"party_leader": []
+},
+{
+"id": "27N3Q",
+"name": "Dahari Ali",
+"ballot": [
+"Dahari Ali"
+],
+"born_approx": 1922,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kuala Selangor (Selangor) UMNO won 43.0%"
+],
+"party_leader": []
+},
+{
+"id": "93189",
+"name": "Ng Ann Teck",
+"ballot": [
+"Ng Ann Teck"
+],
+"born_approx": 1931,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Batu (Selangor) LPM won 57.7%"
+],
+"party_leader": []
+},
+{
+"id": "12VR8",
+"name": "Liu Yoong Peng",
+"ballot": [
+"Y. P. Liu"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Rawang (Selangor) LPM won 57.0%"
+],
+"party_leader": []
+},
+{
+"id": "DMTNX",
+"name": "Cheah Theam Swee",
+"ballot": [
+"Cheah Theam Swee"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Bukit Bintang (Selangor) MCA won 37.3%"
+],
+"party_leader": []
+},
+{
+"id": "92B85",
+"name": "Syed Hashim bin Syed Ajam",
+"ballot": [
+"Syed Hashim Bin Syed Ajam"
+],
+"born_approx": 1904,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Sabak Bernam (Selangor) UMNO won 65.5%"
+],
+"party_leader": []
+},
+{
+"id": "T6SKJ",
+"name": "Chin See Yin",
+"ballot": [
+"Chin See Vin",
+"Chin See Yin"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Seremban Timor (Negeri Sembilan) BEBAS won 40.6%",
+"1969 Seremban Timor (Negeri Sembilan) PCMB lost 3.5%"
+],
+"party_leader": []
+},
+{
+"id": "MFGTB",
+"name": "Hassan bin Mansor",
+"ballot": [
+"Hassan Bin Mansor"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Malacca Selatan (Melaka) UMNO won 56.1%"
+],
+"party_leader": []
+},
+{
+"id": "XKSNQ",
+"name": "Kang Kok Seng",
+"ballot": [
+"Kang Kock Seng"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Batu Pahat (Johor) MCA won 68.0%"
+],
+"party_leader": []
+},
+{
+"id": "METT7",
+"name": "Ahmad bin Mohamed Shah",
+"ballot": [
+"Ahmad Bin Mohamed Shah"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Johore Bahru Barat (Johor) UMNO won 61.8%"
+],
+"party_leader": []
+},
+{
+"id": "F0G2M",
+"name": "Hashim bin Awang",
+"ballot": [
+"Hashim Awang"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Wellesley North (Pulau Pinang) UMNO won 100.0%"
+],
+"party_leader": []
+},
+{
+"id": "JE64X",
+"name": "Tay Hooi Soo",
+"ballot": [
+"Tay Hooi Soo"
+],
+"born_approx": 1897,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Wellesley South (Pulau Pinang) MCA won 81.7%",
+"1959 Seberang Selatan (Pulau Pinang) MCA lost 34.6%"
+],
+"party_leader": []
+},
+{
+"id": "S9J9F",
+"name": "Chee Swee Ee",
+"ballot": [
+"Chee Swee Ee"
+],
+"born_approx": 1902,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 George Town (Pulau Pinang) MCA won 70.2%"
+],
+"party_leader": []
+},
+{
+"id": "3JMGA",
+"name": "Zainul Abidin bin Sultan Mydin",
+"ballot": [
+"Zainul Abidin Bin Sultan Mydin"
+],
+"born_approx": 1898,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Penang Island (Pulau Pinang) UMNO won 83.6%"
+],
+"party_leader": []
+},
+{
+"id": "CPXBP",
+"name": "Cheah Kay Chuan",
+"ballot": [
+"Dr Cheah Khay Chuan"
+],
+"born_approx": 1904,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Larut and Matang (Perak) MCA won 64.0%"
+],
+"party_leader": []
+},
+{
+"id": "TDNMT",
+"name": "Mior Ariff bin Mior Alwi",
+"ballot": [
+"Haji Mior Ariff Bin Mior Alwi"
+],
+"born_approx": 1905,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Dindings (Perak) UMNO won 78.8%"
+],
+"party_leader": []
+},
+{
+"id": "EZT2G",
+"name": "Abdul Aziz bin Mat Jabar",
+"ballot": [
+"Abdul Aziz Bin Haji Mat Jabar"
+],
+"born_approx": 1909,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Sungei Perak Hilir (Perak) UMNO won 77.6%"
+],
+"party_leader": []
+},
+{
+"id": "VHS05",
+"name": "Too Joon Hing",
+"ballot": [
+"Too Joon Hing"
+],
+"born_approx": 1911,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Kinta Selatan (Perak) MCA won 83.1%",
+"1959 Sitiawan (Perak) BEBAS lost 39.3%",
+"1964 Sitiawan (Perak) UDP lost 39.6%",
+"1974 Ipoh (Perak) BEBAS lost 4.8%"
+],
+"party_leader": []
+},
+{
+"id": "KHKG4",
+"name": "Cheah Ewe Keat",
+"ballot": [
+"Cheah Ewe Keat"
+],
+"born_approx": 1903,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Kuala Lumpur Timor (Selangor) MCA won 66.4%"
+],
+"party_leader": []
+},
+{
+"id": "4P1VH",
+"name": "Raja Rastam Shahrome bin Raja Said Tauphy",
+"ballot": [
+"Raja Rastam Shahrome Bin Raja Said Tauphy"
+],
+"born_approx": 1907,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Kuala Selangor (Selangor) UMNO won 68.2%"
+],
+"party_leader": []
+},
+{
+"id": "EZ42C",
+"name": "Abu Bakar bin Baginda",
+"ballot": [
+"Abu Bakar Bin Bagina"
+],
+"born_approx": 1899,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Langat (Selangor) UMNO won 76.7%"
+],
+"party_leader": []
+},
+{
+"id": "WNWBG",
+"name": "Lee Eng Teh",
+"ballot": [
+"Lee Eng Teh"
+],
+"born_approx": 1909,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Selangor Tengah (Selangor) MCA won 68.9%",
+"1959 Damansara (Selangor) MCA lost 38.5%"
+],
+"party_leader": []
+},
+{
+"id": "H80S6",
+"name": "Abdul Jalil bin Aminudin",
+"ballot": [
+"Abdul Jalil Bin Haji Aminudin"
+],
+"born_approx": 1903,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Negri Sembilan Selatan (Negeri Sembilan) UMNO won 77.1%"
+],
+"party_leader": []
+},
+{
+"id": "R3CXR",
+"name": "Lim Kee Siong",
+"ballot": [
+"Lim Kee Siong"
+],
+"born_approx": 1903,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Seremban (Negeri Sembilan) MCA won 78.5%"
+],
+"party_leader": []
+},
+{
+"id": "4NBVD",
+"name": "Tan Luan Hong",
+"ballot": [
+"Dr L. H. Tan",
+"Tan Luan Hong"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Johore Selatan (Johor) MCA won 90.3%",
+"1964 Segamat Selatan (Johor) UDP lost 9.0%"
+],
+"party_leader": []
+},
+{
+"id": "JC44H",
+"name": "S. Chelvasingam Macintyre",
+"ballot": [
+"S. Chelvasingam Macintyre"
+],
+"born_approx": 1903,
+"eth": "I",
+"sex": "M",
+"record": [
+"1955 Batu Pahat (Johor) MIC won 87.5%"
+],
+"party_leader": []
+},
+{
+"id": "S7G93",
+"name": "Tan Suan Kok",
+"ballot": [
+"Tan Suan Kok"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Muar Selatan (Johor) MCA won 85.2%",
+"1959 Batu Pahat Dalam (Johor) BEBAS lost 24.4%"
+],
+"party_leader": []
+},
+{
+"id": "DSMPS",
+"name": "Lee Thean Hin",
+"ballot": [
+"Lee Thean Hin"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Alor Star (Kedah) MCA won 94.0%"
+],
+"party_leader": []
+},
+{
+"id": "MN0VB",
+"name": "Tunku Kassim Ibni Almarhom Sultan Abdul Hamid",
+"ballot": [
+"Tunku Kassim Ibni Almarhom Sultan Abdul Hamid"
+],
+"born_approx": 1894,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Kota Star (Kedah) UMNO won 92.7%"
+],
+"party_leader": []
+},
+{
+"id": "KG7FW",
+"name": "Lim Teng Kwang",
+"ballot": [
+"Lim Teng Kwang"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1955 Kedah Selatan (Kedah) MCA won 93.1%"
+],
+"party_leader": []
+},
+{
+"id": "TBKME",
+"name": "Abdul Khalid bin Awang Osman",
+"ballot": [
+"Abdul Khalid Bin Awang Osman"
+],
+"born_approx": 1925,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Kelantan Selatan (Kelantan) UMNO won 66.9%"
+],
+"party_leader": []
+},
+{
+"id": "4MNV9",
+"name": "Nik Hassan bin Nik Yahya",
+"ballot": [
+"Nik Hassan Bin Haji Nik Yahya"
+],
+"born_approx": 1926,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Kelantan Timor (Kelantan) UMNO won 81.1%"
+],
+"party_leader": []
+},
+{
+"id": "JBE4D",
+"name": "Tengku Ahmad bin Tengku Abdul Ghaffar",
+"ballot": [
+"Tengku Ahmad Bin Tengku Abdul Ghaffar"
+],
+"born_approx": 1908,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Pasir Mas (Kelantan) UMNO won 73.6%"
+],
+"party_leader": []
+},
+{
+"id": "026DH",
+"name": "Abdul Hamid bin Mahmud",
+"ballot": [
+"Abdul Hamid Bin Mahmud"
+],
+"born_approx": 1910,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Kelantan Tengah (Kelantan) UMNO won 85.4%"
+],
+"party_leader": []
+},
+{
+"id": "DRYPN",
+"name": "Ibrahim Fikri bin Mohamed",
+"ballot": [
+"Ibrahim Fikri Bin Mohamed"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Trengganu Utara (Terengganu) UMNO won 88.5%"
+],
+"party_leader": []
+},
+{
+"id": "2B34B",
+"name": "Sheikh Ahmad bin Mohd. Hashim",
+"ballot": [
+"Sheikh Ahmad Bin Mohd. Hashim"
+],
+"born_approx": 1897,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Perlis (Perlis) UMNO won 66.8%"
+],
+"party_leader": []
+}
+]

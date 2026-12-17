@@ -1,0 +1,967 @@
+[
+{
+"id": "MYA1T",
+"name": "Tiah Eng Bee",
+"ballot": [
+"Tiah Eng Bee"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Kluang Utara (Johor) MCA won 53.5%",
+"1969 Kluang Utara (Johor) MCA won 53.0%"
+],
+"party_leader": []
+},
+{
+"id": "T85KT",
+"name": "Chan Yoon Onn",
+"ballot": [
+"Chan Yoon Onn"
+],
+"born_approx": 1920,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Kampar (Perak) PPP lost 42.3%",
+"1964 Kampar (Perak) PPP lost 35.0%",
+"1969 Ulu Kinta (Perak) PPP won 58.5%"
+],
+"party_leader": []
+},
+{
+"id": "644DF",
+"name": "Jimmy Loh Jee Mee",
+"ballot": [
+"Loh Jee Mee",
+"Loh Jee Mee @ Jimmy"
+],
+"born_approx": 1930,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Batang Padang (Perak) BEBAS lost 15.7%",
+"1969 Batang Padang (Perak) DAP won 50.4%",
+"1974 Batang Padang (Perak) DAP lost 42.7%",
+"1978 Batang Padang (Perak) DAP lost 38.9%",
+"1986 Tapah (Perak) DAP lost 33.2%"
+],
+"party_leader": []
+},
+{
+"id": "BT16E",
+"name": "Sulaiman bin Mohd. Attas",
+"ballot": [
+"Dr. Sulaiman Bin Mohd. Attas",
+"Sulaiman Bin Mohd. Attas"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Malacca Utara (Melaka) PR lost 18.6%",
+"1969 Rembau-Tampin (Negeri Sembilan) UMNO won 100.0%"
+],
+"party_leader": []
+},
+{
+"id": "VBY3W",
+"name": "Mawardi bin Teh",
+"ballot": [
+"Haji Mawardi Bin Lebai Teh"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Kota Star Utara (Kedah) PAS won 53.7%"
+],
+"party_leader": []
+},
+{
+"id": "CGCF9",
+"name": "Bibi Aishah binti Hamid Don",
+"ballot": [
+"Bibi Aishah Binti Hamid Don"
+],
+"born_approx": 1929,
+"eth": "M",
+"sex": "F",
+"record": [
+"1969 Kulim Utara (Kedah) UMNO won 67.7%"
+],
+"party_leader": []
+},
+{
+"id": "KBRKV",
+"name": "Abdul Aziz bin Omar",
+"ballot": [
+"Dr Abdul Aziz Bin Omar"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Tumpat (Kelantan) UMNO won 55.0%"
+],
+"party_leader": []
+},
+{
+"id": "S2BCY",
+"name": "Hussain bin Sulaiman",
+"ballot": [
+"Hussain Bin Haji Sulaiman"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Besut (Terengganu) UMNO won 51.9%"
+],
+"party_leader": []
+},
+{
+"id": "6S3P2",
+"name": "Mustapha bin Hussain",
+"ballot": [
+"Mustapha Bin Hussain",
+"Mustapha Bin Hussein",
+"Mustapha Bin Hussin"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Seberang Tengah (Pulau Pinang) GERAKAN won 58.3%",
+"1974 Bukit Mertajam (Pulau Pinang) KITA lost 5.3%",
+"1978 Bukit Mertajam (Pulau Pinang) KITA lost 1.1%"
+],
+"party_leader": []
+},
+{
+"id": "MFVZ6",
+"name": "Gabriel Thomas Selvaraj",
+"ballot": [
+"Gabriel Thomas Selvaraj"
+],
+"born_approx": null,
+"eth": "I",
+"sex": "M",
+"record": [
+"1969 Penang Selatan (Pulau Pinang) GERAKAN won 58.7%"
+],
+"party_leader": []
+},
+{
+"id": "KB2KQ",
+"name": "Ng Hoe Hun",
+"ballot": [
+"Ng Hoe Hun"
+],
+"born_approx": 1934,
+"eth": "C",
+"sex": "M",
+"record": [
+"1969 Larut Selatan (Perak) GERAKAN won 49.8%",
+"1974 Taiping (Perak) KITA lost 1.8%",
+"1999 Taiping (Perak) MDP lost 1.4%"
+],
+"party_leader": []
+},
+{
+"id": "T6ER9",
+"name": "Ahmad Damanhuri bin Abdul Wahab",
+"ballot": [
+"Ahmad Damanhuri Bin Jh. Abdul Wahab"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Hilir Perak (Perak) UMNO won 59.7%"
+],
+"party_leader": []
+},
+{
+"id": "4FGZ4",
+"name": "Hashim bin Gera",
+"ballot": [
+"Hashim Bin Gera"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Parit (Perak) PAS won 51.4%",
+"1974 Batu Gajah (Perak) BEBAS lost 2.0%"
+],
+"party_leader": []
+},
+{
+"id": "TFCSX",
+"name": "R. C. Mahadeva Rayan",
+"ballot": [
+"R. C. Mahadeva Rayan",
+"R.C.M. Rayan"
+],
+"born_approx": 1916,
+"eth": "I",
+"sex": "M",
+"record": [
+"1969 Ipoh (Perak) PPP won 82.1%",
+"1974 Ipoh (Perak) PPP lost 33.1%"
+],
+"party_leader": []
+},
+{
+"id": "DKSTG",
+"name": "Chan Fu King",
+"ballot": [
+"Chan Fu King"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1969 Telok Anson (Perak) DAP won 55.3%",
+"1974 Telok Anson (Perak) DAP lost 44.3%",
+"1978 Telok Anson (Perak) DAP lost 44.9%",
+"1982 Telok Anson (Perak) DAP lost 46.2%"
+],
+"party_leader": []
+},
+{
+"id": "VAJ3M",
+"name": "Mohamed bin Taib",
+"ballot": [
+"Mohd. Bin Taib"
+],
+"born_approx": 1916,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Kuantan (Pahang) UMNO won 44.6%"
+],
+"party_leader": []
+},
+{
+"id": "ACZSF",
+"name": "Raja Nong Chik bin Raja Ishak",
+"ballot": [
+"Raja Nong Chik Bin Raja Ishak"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1969 Kuala Selangor (Selangor) UMNO won 61.0%"
+],
+"party_leader": []
+},
+{
+"id": "7WH19",
+"name": "Yeoh Teck Chye",
+"ballot": [
+"Yeoh Teck Chye"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1969 Bukit Bintang (Selangor) GERAKAN won 66.9%",
+"1974 Kuala Lumpur Bandar (W.P. Kuala Lumpur) PEKEMAS lost 6.7%"
+],
+"party_leader": []
+},
+{
+"id": "BA73J",
+"name": "Hor Cheok Foon",
+"ballot": [
+"Hor Cheok Foon"
+],
+"born_approx": 1937,
+"eth": "C",
+"sex": "M",
+"record": [
+"1969 Damansara (Selangor) DAP won 56.3%",
+"1974 Damansara (W.P. Kuala Lumpur) DAP lost 28.1%"
+],
+"party_leader": []
+},
+{
+"id": "A5DR3",
+"name": "Soorian Arjunan",
+"ballot": [
+"Soorian Arjunan"
+],
+"born_approx": null,
+"eth": "I",
+"sex": "M",
+"record": [
+"1969 Port Dickson (Negeri Sembilan) DAP won 53.9%"
+],
+"party_leader": []
+},
+{
+"id": "MEFYY",
+"name": "Sinnathamby Seeveratnam",
+"ballot": [
+"Sinnathamby Seeveratnam"
+],
+"born_approx": null,
+"eth": "I",
+"sex": "M",
+"record": [
+"1969 Seremban Barat (Negeri Sembilan) DAP won 59.4%"
+],
+"party_leader": []
+},
+{
+"id": "4E4YW",
+"name": "Chu Chee Peng",
+"ballot": [
+"Chu Chee Peng"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1969 Kluang Selatan (Johor) MCA won 64.4%"
+],
+"party_leader": []
+},
+{
+"id": "2DV4V",
+"name": "Abdul Hamid Khan bin Sakhawat Ali Khan",
+"ballot": [
+"Abdul Hamid Khan Bin Haji Sakhawat Ali Khan"
+],
+"born_approx": 1900,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Batang Padang (Perak) UMNO won 82.2%",
+"1959 Batang Padang (Perak) UMNO won 54.3%",
+"1964 Batang Padang (Perak) UMNO won 58.7%"
+],
+"party_leader": []
+},
+{
+"id": "6YYJB",
+"name": "Mohd Idris bin Mat Sil",
+"ballot": [
+"Mohd. Idrid Bin Mat Sil",
+"Mohd. Idris Bin Matsil"
+],
+"born_approx": 1913,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Negri Sembilan Utara (Negeri Sembilan) UMNO won 91.1%",
+"1964 Jelebu-Jempol (Negeri Sembilan) UMNO won 68.7%"
+],
+"party_leader": []
+},
+{
+"id": "169RW",
+"name": "Abdul Khalid",
+"ballot": [
+"Haji Abdul Khalid"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kota Star Utara (Kedah) UMNO won 58.7%",
+"1964 Kota Star Utara (Kedah) UMNO won 63.1%"
+],
+"party_leader": []
+},
+{
+"id": "DR8PH",
+"name": "Harun bin Abdullah",
+"ballot": [
+"Harun Bin Abdullah"
+],
+"born_approx": 1919,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Baling (Kedah) UMNO won 70.3%",
+"1964 Baling (Kedah) UMNO won 68.2%"
+],
+"party_leader": []
+},
+{
+"id": "VF0ZN",
+"name": "Hanafi bin Mohd Yunus",
+"ballot": [
+"Hanafi Bin Mohd Yunus",
+"Hanafi Bin Mohd. Yunus"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kulim Utara (Kedah) UMNO won 82.9%",
+"1964 Kulim Utara (Kedah) UMNO won 76.7%"
+],
+"party_leader": []
+},
+{
+"id": "4K9V1",
+"name": "Zulkiflee bin Muhammad",
+"ballot": [
+"Zulkiflee Bin Muhammad"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Bachok (Kelantan) PAS won 78.7%",
+"1964 Bachok (Kelantan) PAS won 60.5%"
+],
+"party_leader": []
+},
+{
+"id": "80ZXA",
+"name": "Hussein Rahimi bin Saman",
+"ballot": [
+"Haji Husain Rahimi Bin Haji Saman",
+"Haji Hussein Rahimi"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Kota Bharu Hulu (Kelantan) PAS won 79.8%",
+"1964 Kota Bharu Hulu (Kelantan) PAS won 66.4%"
+],
+"party_leader": []
+},
+{
+"id": "S5E8Q",
+"name": "Othman bin Abdullah",
+"ballot": [
+"Othman Abdullah"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Tanah Merah (Kelantan) PAS won 65.3%",
+"1964 Hilir Perak (Perak) UMNO won 65.1%"
+],
+"party_leader": []
+},
+{
+"id": "EVP1R",
+"name": "Geh Chong Keat",
+"ballot": [
+"Geh Chong Keat"
+],
+"born_approx": 1923,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Penang Utara (Pulau Pinang) MCA won 50.0%",
+"1964 Penang Utara (Pulau Pinang) MCA won 52.2%",
+"1969 Penang Utara (Pulau Pinang) MCA lost 39.0%"
+],
+"party_leader": []
+},
+{
+"id": "3DTFE",
+"name": "Ismail bin Idris",
+"ballot": [
+"Ismail Bin Dris",
+"Ismail Bin Idris"
+],
+"born_approx": 1920,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Penang Selatan (Pulau Pinang) UMNO won 44.0%",
+"1964 Penang Selatan (Pulau Pinang) UMNO won 48.2%",
+"1969 Penang Selatan (Pulau Pinang) UMNO lost 41.3%"
+],
+"party_leader": []
+},
+{
+"id": "KDFFC",
+"name": "Abdul Rauf bin Abdul Rahman",
+"ballot": [
+"Abdul Rauf Bin A. Rahman"
+],
+"born_approx": 1897,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Krian Laut (Perak) UMNO won 51.6%",
+"1964 Krian Laut (Perak) UMNO won 50.9%"
+],
+"party_leader": []
+},
+{
+"id": "WHRAR",
+"name": "Hussein bin Mohd. Noordin",
+"ballot": [
+"Hussein Bin Mohd. Noordin"
+],
+"born_approx": 1920,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Parit (Perak) UMNO won 60.0%",
+"1964 Parit (Perak) UMNO won 59.7%",
+"1969 Parit (Perak) UMNO lost 48.6%"
+],
+"party_leader": []
+},
+{
+"id": "3D4FA",
+"name": "Yeoh Tat Beng",
+"ballot": [
+"Yeoh Tat Beng"
+],
+"born_approx": 1914,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Bruas (Perak) BEBAS won 38.8%",
+"1964 Bruas (Perak) MCA won 53.3%"
+],
+"party_leader": []
+},
+{
+"id": "ZYRCX",
+"name": "Hussein bin Hassan",
+"ballot": [
+"Husein Bin To' Muda Hassan",
+"Hussein Bin Hassan"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Raub (Pahang) UMNO won 56.9%",
+"1964 Raub (Pahang) UMNO won 69.4%"
+],
+"party_leader": []
+},
+{
+"id": "4GHTH",
+"name": "Zakaria bin Mohd. Taib",
+"ballot": [
+"Haji Zakaria Bin Haji Mohd. Taib",
+"Haki Zakaria Bin Haji Mohd. Taib"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Langat (Selangor) UMNO won 57.4%",
+"1964 Langat (Selangor) UMNO won 70.7%"
+],
+"party_leader": []
+},
+{
+"id": "4FVTD",
+"name": "Redza bin Mohd. Said",
+"ballot": [
+"Haji Redza Bin Haji Mohd. Said"
+],
+"born_approx": 1911,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Rembau-Tampin (Negeri Sembilan) UMNO won 68.7%",
+"1964 Rembau-Tampin (Negeri Sembilan) UMNO won 65.4%"
+],
+"party_leader": []
+},
+{
+"id": "7XHWP",
+"name": "Mahima Singh Thaliwal a/l Karam Singh",
+"ballot": [
+"T. Mahima Singh",
+"T. Mahima Singh A/L Karam Singh"
+],
+"born_approx": 1906,
+"eth": "O",
+"sex": "M",
+"record": [
+"1959 Port Dickson (Negeri Sembilan) MIC won 100.0%",
+"1964 Port Dickson (Negeri Sembilan) MIC won 49.3%",
+"1969 Port Dickson (Negeri Sembilan) MIC lost 34.7%"
+],
+"party_leader": []
+},
+{
+"id": "WFPAC",
+"name": "Quek Kai Dong",
+"ballot": [
+"Quek Kai Dong"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Seremban Barat (Negeri Sembilan) BEBAS won 38.9%",
+"1964 Seremban Timor (Negeri Sembilan) MCA won 44.0%"
+],
+"party_leader": []
+},
+{
+"id": "3B2EY",
+"name": "Tan Kee Gak",
+"ballot": [
+"Tan Kee Gak"
+],
+"born_approx": 1922,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Bandar Malacca (Melaka) MP won 52.7%",
+"1964 Bandar Malacca (Melaka) MCA won 49.4%"
+],
+"party_leader": []
+},
+{
+"id": "YRK16",
+"name": "Aziz bin Ishak",
+"ballot": [
+"Aziz Bin Ishak",
+"Azri Ishak"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Muar Dalam (Johor) UMNO won 74.2%",
+"1964 Muar Dalam (Johor) UMNO won 84.4%"
+],
+"party_leader": []
+},
+{
+"id": "6R2H3",
+"name": "Chan Chong Wen",
+"ballot": [
+"Chan Chong Wen"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1959 Kluang Selatan (Johor) MCA won 65.8%",
+"1964 Kluang Selatan (Johor) MCA won 65.0%"
+],
+"party_leader": []
+},
+{
+"id": "VA6YS",
+"name": "Abdullah bin Mohd. Salleh",
+"ballot": [
+"Haji Abdullah Bin Haji Mohd. Salleh",
+"Hj. Abdullah Bin Hj. Md. Salleh"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1959 Segamat Utara (Johor) UMNO won 52.8%",
+"1964 Segamat Utara (Johor) UMNO won 57.2%"
+],
+"party_leader": []
+},
+{
+"id": "8F34N",
+"name": "Wan Hassan bin Wan Daud",
+"ballot": [
+"Wan Hassan Bin Wan Daud"
+],
+"born_approx": 1938,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Tumpat (Kelantan) PAS won 50.5%"
+],
+"party_leader": []
+},
+{
+"id": "FAF97",
+"name": "Ahmad bin Abdullah",
+"ballot": [
+"Haji Ahmad Bin Abdullah"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Kelantan Hilir (Kelantan) PAS won 66.2%"
+],
+"party_leader": []
+},
+{
+"id": "3WKPX",
+"name": "Abdul Samad bin Gul Ahmad Mianji",
+"ballot": [
+"Abdul Samad Bin Gul Ahmad Mianji"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Pasir Mas Hulu (Kelantan) PAS won 64.2%"
+],
+"party_leader": []
+},
+{
+"id": "AQZVF",
+"name": "Mustapha bin Ahmad",
+"ballot": [
+"Mustapha Bin Ahmad"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Tanah Merah (Kelantan) PAS won 51.6%",
+"1969 Tanah Merah (Kelantan) PAS lost 48.2%"
+],
+"party_leader": []
+},
+{
+"id": "4ABSD",
+"name": "Hussein bin Sulaiman",
+"ballot": [
+"Hussein Bin Sulaiman"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Ulu Kelantan (Kelantan) UMNO won 57.1%"
+],
+"party_leader": []
+},
+{
+"id": "ZA495",
+"name": "Abdullah bin Abdul Rahman",
+"ballot": [
+"Dato'  Bijaya Di-Raja (Abdullah Bin Abdul Rahman)"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Kuala Trengganu Selatan (Terengganu) UMNO won 57.9%"
+],
+"party_leader": []
+},
+{
+"id": "9K6G0",
+"name": "Suleiman bin Ali",
+"ballot": [
+"Suleiman Bin Ali"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Dungun (Terengganu) UMNO won 51.0%"
+],
+"party_leader": []
+},
+{
+"id": "F9S93",
+"name": "Md. Noordin bin Mastan",
+"ballot": [
+"Md. Noordin Bin Mastan"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Seberang Selatan (Pulau Pinang) UMNO won 60.6%"
+],
+"party_leader": []
+},
+{
+"id": "F938Z",
+"name": "Kam Woon Wah",
+"ballot": [
+"Kam Woon Wah"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Sitiawan (Perak) MCA won 60.4%",
+"1969 Sitiawan (Perak) MCA lost 40.7%"
+],
+"party_leader": []
+},
+{
+"id": "0DHMC",
+"name": "Chim Foon",
+"ballot": [
+"Chim Foon"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Ulu Kinta (Perak) MCA won 46.3%"
+],
+"party_leader": []
+},
+{
+"id": "78XRY",
+"name": "Ng Fah Yam",
+"ballot": [
+"Ng Fah Yam"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Batu Gajah (Perak) MCA won 51.9%",
+"1969 Batu Gajah (Perak) MCA lost 34.1%"
+],
+"party_leader": []
+},
+{
+"id": "E49XG",
+"name": "Toh Theam Hock",
+"ballot": [
+"Toh Theam Hock"
+],
+"born_approx": 1932,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Kampar (Perak) MCA won 48.5%"
+],
+"party_leader": []
+},
+{
+"id": "VV26M",
+"name": "Ng Kam Poh",
+"ballot": [
+"Ng Kam Poh"
+],
+"born_approx": 1926,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Telok Anson (Perak) MCA won 57.1%",
+"1969 Telok Anson (Perak) MCA lost 38.3%"
+],
+"party_leader": []
+},
+{
+"id": "0N3NR",
+"name": "Raja Rome bin Raja Maamor",
+"ballot": [
+"Raja Rome Bin Raja Maamor"
+],
+"born_approx": 1908,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Kuala Selangor (Selangor) UMNO won 72.5%"
+],
+"party_leader": []
+},
+{
+"id": "P3SDD",
+"name": "S. Y. Chan",
+"ballot": [
+"S. Y. Chan"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Setapak (Selangor) MCA won 50.4%"
+],
+"party_leader": []
+},
+{
+"id": "WZ5HZ",
+"name": "Tan Toh Hong",
+"ballot": [
+"Tan Toh Hong"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Bukit Bintang (Selangor) MCA won 42.5%",
+"1969 Bukit Bintang (Selangor) MCA lost 33.1%"
+],
+"party_leader": []
+},
+{
+"id": "P99ED",
+"name": "Siow Loong Hin",
+"ballot": [
+"Siow Loong Hin"
+],
+"born_approx": null,
+"eth": "C",
+"sex": "M",
+"record": [
+"1964 Seremban Barat (Negeri Sembilan) MCA won 53.9%"
+],
+"party_leader": []
+},
+{
+"id": "JNDB0",
+"name": "Abdul Karim bin Abu",
+"ballot": [
+"Abd. Karim Bin Abu"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Malacca Selatan (Melaka) UMNO won 72.3%",
+"1974 Jasin (Melaka) PEKEMAS lost 25.9%",
+"1978 Jasin (Melaka) DAP lost 21.2%"
+],
+"party_leader": []
+},
+{
+"id": "KXMQ3",
+"name": "Rahmat bin Daud",
+"ballot": [
+"Haji Rahmat Bin Haji Daud"
+],
+"born_approx": null,
+"eth": "M",
+"sex": "M",
+"record": [
+"1964 Johore Bahru Barat (Johor) UMNO won 69.1%"
+],
+"party_leader": []
+},
+{
+"id": "YYS2A",
+"name": "Mohamed Sulong bin Mohamed Ali",
+"ballot": [
+"Mohamed Sulong Bin Mohamed Ali",
+"Mohd. Sulong Bin Mohd. Ali"
+],
+"born_approx": 1908,
+"eth": "M",
+"sex": "M",
+"record": [
+"1955 Ulu Pahang (Pahang) UMNO won 89.4%",
+"1959 Lipis (Pahang) UMNO won 75.4%"
+],
+"party_leader": []
+}
+]
