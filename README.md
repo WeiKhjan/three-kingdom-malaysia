@@ -55,6 +55,7 @@ Malaysia, and these are the things that were added so that it rings true:
 | Feature | In the game |
 | --- | --- |
 | Culaan | The canvass. A map lens and a chip on every seat show where your side stands: *putih* (ahead by 10 points or more), *kelabu* (in play), *hitam* (out of reach). The top bar counts the seats you would win today. |
+| Gabungan | The coalitions lens colours every seat by the coalition (gabungan) of the party that holds it; the legend counts each coalition's seats and shows its member parties. |
 | Manifesto | Five platforms: cost of living, rural development, faith-race-and-homeland, a Malaysia for all, reform and integrity. Each gains votes in some seats and loses them in others. None wins both the Malay heartland and the mixed towns, and reform is awkward once you are in government. |
 | Dissolution | The party that leads the federal government picks the election date. |
 | Bantuan Rakyat | Once a year the federal government can announce cash aid, which warms the national mood. |

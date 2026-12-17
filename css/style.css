@@ -994,3 +994,4 @@ table.hot tr.near td:first-child { color: #ffb3a1; }
 .choice.why-react { cursor: default; min-height: 0; }
 .choice.why-react:hover { border-color: rgba(201,164,92,.45); background: rgba(13,24,37,.7); }
 @media (max-width: 900px) { .choice > .why-btn { width: 32px; height: 32px; top: 6px; right: 6px; } .choice:has(> .why-btn) > b { padding-right: 36px; } }
+.legend-row em { display: inline-flex; gap: 2px; font-style: normal; margin-left: 2px; }

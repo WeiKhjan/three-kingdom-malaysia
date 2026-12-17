@@ -1795,4 +1795,5 @@ export default {
   "Each ▲ or ▼ is a shift in support wherever your party has a following, larger where more of those voters live. Two arrows mean a strong reaction.": "每个 ▲ 或 ▼ 代表贵党在有支持者的地方支持度的变化；相关选民越多的选区，变化越大。两个箭头表示反应强烈。",
   "Back to the question": "返回议题",
   "Take this stand": "采取这个立场",
+  "Coalitions": "政党联盟",
 };

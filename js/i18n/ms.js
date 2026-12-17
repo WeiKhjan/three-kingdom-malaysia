@@ -1699,4 +1699,5 @@ export default {
   "Each ▲ or ▼ is a shift in support wherever your party has a following, larger where more of those voters live. Two arrows mean a strong reaction.": "Setiap ▲ atau ▼ ialah perubahan sokongan di mana-mana parti anda ada pengikut, lebih besar di tempat lebih ramai pengundi itu tinggal. Dua anak panah bermakna reaksi yang kuat.",
   "Back to the question": "Kembali ke soalan",
   "Take this stand": "Ambil pendirian ini",
+  "Coalitions": "Gabungan",
 };

@@ -168,18 +168,22 @@ const unitIcons = (types) => types.map((t) => `<span title="${esc(unitName(t).ma
 const CONTEST_COL = ["#e8c56a", "#3f8fb5", "#e08a2e", "#c0392b"];   // unopposed, straight, three-cornered, more
 const LENSES = [
   { id: "contests", name: N("Contests"), camp: true },
-  { id: "control", name: N("Control") }, { id: "support", name: N("My support") }, { id: "culaan", name: N("Culaan") },
+  { id: "control", name: N("Control") }, { id: "bloc", name: N("Coalitions") }, { id: "support", name: N("My support") }, { id: "culaan", name: N("Culaan") },
   { id: "community", name: N("Communities") }, { id: "dev", name: N("Development") }, { id: "stategov", name: N("State governments") },
   { id: "type", name: N("Urban / rural") },
 ];
 // culaan: the canvasser's colours for a seat that is safe, in play, or out of reach
 const SHADE = { putih: "#efe6cf", kelabu: "#8f979f", hitam: "#23272d" };
 const SHADE_NAME = { putih: N("Putih"), kelabu: N("Kelabu"), hitam: N("Hitam") };
+// coalition colours for the Gabungan lens; a party that stands alone keeps its own colour
+const COAL_COL = { PERIKATAN: "#2b4aa8", BN: "#1c2f8c", SF: "#b33a3a", HAK: "#7a5bb5", APU: "#2e9b4f", GR: "#e0861f", BA: "#13908c", PR: "#e0861f", PH: "#d7262e", GS: "#1f8a3c", PN: "#17847f", GTA: "#8b5a2b" };
+const blocColor = (b) => COAL_COL[b] || partyColor(b);
 function fillFor(g, code) {
   const st = g.st(code), seat = g.seat(code);
   switch (app.lens) {
     case "support": { const v = st.sup[g.s.player] || 0; return mix("#1b2733", partyColor(g.s.player), Math.min(1, v / 60)); }
     case "culaan": return SHADE[g.standing(code, g.s.player).shade];
+    case "bloc": return mix("#1b2733", blocColor(g.blocOf(st.owner)), 0.66 + Math.min(0.34, (st.sup[st.owner] || 0) / 160));
     case "contests": { const l = g.contests(code); return l.length ? CONTEST_COL[Math.min(3, l.length - 1)] : "#2a3440"; }
     case "community": { const i = seat.demo.indexOf(Math.max(...seat.demo)); return mix("#27313b", R.COMMUNITIES[i].color, Math.min(1, 0.25 + (seat.demo[i] - 35) / 60)); }
     case "dev": { const d = st.dev[0] + st.dev[1] + st.dev[2]; return mix("#232d38", "#e8c56a", d / 15); }
@@ -189,6 +193,11 @@ function fillFor(g, code) {
   }
 }
 function legendHTML(g) {
+  if (app.lens === "bloc") {
+    const by = {};
+    for (const [p, n] of Object.entries(g.seatCounts())) { const b = g.blocOf(p); (by[b] ||= { n: 0, ps: [] }).n += n; by[b].ps.push(p); }
+    return Object.entries(by).sort((a, b) => b[1].n - a[1].n).map(([b, x]) => `<span title="${esc(x.ps.map(pname).join(" · "))}"><i class="sw" style="background:${blocColor(b)}"></i>${esc(x.ps.length > 1 || b !== x.ps[0] ? blocName(b) : pname(b))} <b>${x.n}</b>${x.ps.length > 1 ? `<em class="muted">${x.ps.map((p) => logo(p, 13)).join("")}</em>` : ""}</span>`).join("");
+  }
   if (app.lens === "contests") { const k = g.s.camp?.kinds || {}; return [[N("Won unopposed"), k.unopposed], [N("Straight fight"), k.straight], [N("Three-cornered fight"), k.three], [N("Multi-cornered fight"), k.multi]].map(([n, v], i) => `<span><i class="sw" style="background:${CONTEST_COL[i]}"></i>${T(n)} <b>${v || 0}</b></span>`).join("") + (app.bg?.length ? `<span>🚩 ${T("Battlegrounds")} <b>${app.bg.length}</b></span>` : ""); }
   if (app.lens === "community") return R.COMMUNITIES.map((c) => `<span><i class="sw" style="background:${c.color}"></i>${T(c.name)}</span>`).join("");
   if (app.lens === "type") return [[N("Urban"), "#c98a4a"], [N("Semi-urban"), "#8f9a5a"], [N("Rural"), "#3f7a4f"]].map(([n, c]) => `<span><i class="sw" style="background:${c}"></i>${T(n)}</span>`).join("");
@@ -529,7 +538,18 @@ function renderLens() {
   $("#lens-dock").innerHTML = LENSES.filter((l) => !l.camp || app.game?.s.camp).map((l) => `<button class="lens-btn" data-act="lens" data-id="${l.id}" aria-pressed="${app.lens === l.id}">${T(l.name)}</button>`).join("");
   $("#legend").innerHTML = `<div class="legend-row">${legendHTML(app.game)}</div>`;
   if (app.game && $("#bottombar").innerHTML) renderBottombar();
+  placeLegend();
 }
+// the legend sits just above the lens buttons, however many rows they wrap to
+function placeLegend() {
+  const d = $("#lens-dock"), l = $("#legend");
+  if (!d || !l) return;
+  l.style.bottom = "";
+  if (d.hidden || l.hidden || getComputedStyle(l).bottom === "auto" || getComputedStyle(d).display === "none") return;
+  const dr = d.getBoundingClientRect(), lr = l.getBoundingClientRect();
+  if (dr.height && lr.bottom > dr.top - 6 && lr.left < dr.right && lr.right > dr.left) l.style.bottom = `${Math.round(innerHeight - dr.top + 6)}px`;
+}
+addEventListener("resize", () => requestAnimationFrame(placeLegend));
 // the seat sheet on a phone: half the screen, all of it, or just its title
 function setSheet(state) {
   const el = $("#seat-panel");

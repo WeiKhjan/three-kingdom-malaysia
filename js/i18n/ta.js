@@ -1770,4 +1770,5 @@ export default {
   "Each ▲ or ▼ is a shift in support wherever your party has a following, larger where more of those voters live. Two arrows mean a strong reaction.": "ஒவ்வொரு ▲ அல்லது ▼ உம் உங்கள் கட்சிக்கு ஆதரவாளர்கள் உள்ள இடங்களில் ஆதரவின் மாற்றம்; அந்த வாக்காளர்கள் அதிகம் வாழும் இடங்களில் பெரியது. இரண்டு அம்புகள் வலுவான எதிர்வினையைக் குறிக்கும்.",
   "Back to the question": "கேள்விக்குத் திரும்பு",
   "Take this stand": "இந்த நிலைப்பாட்டை எடு",
+  "Coalitions": "கூட்டணிகள்",
 };
