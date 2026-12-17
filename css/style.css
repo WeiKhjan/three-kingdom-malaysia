@@ -953,3 +953,34 @@ b.terrain-2 { color: #ffd9a0; } b.terrain-3 { color: #ffc2b5; }
 .res-pop .rp-d.bad { color: #2a0d0a; background: var(--bad); }
 @keyframes rp-d { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 @media (max-width: 900px) and (min-height: 521px) { .res-pop .rp-title { font-size: 17px; } .res-pop .rp-num { font-size: 20px; } }
+
+/* ---- campaign period: the week's focus, battleground seats, countdown to polling day */
+.camp-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 14px; border: 1px solid rgba(255,210,122,.55); background: rgba(0,0,0,.3); color: #ffe7b0; font: 600 12.5px var(--sans, system-ui); cursor: pointer; white-space: nowrap; }
+.camp-chip:hover { border-color: #ffd27a; background: rgba(90,60,20,.5); }
+.camp-chip b { font-size: 13px; }
+.bg-chip { border-color: rgba(232,64,46,.7); }
+.focus-chip.todo { background: linear-gradient(180deg, #e0b04a, #b5452f); color: #fff8e6; animation: chip-call 1.4s ease-in-out infinite; }
+@keyframes chip-call { 50% { box-shadow: 0 0 0 4px rgba(255,210,122,.25), 0 0 14px rgba(224,120,60,.6); } }
+body.anim-off .focus-chip.todo { animation: none; }
+.camp-turn .countdown b { font: 700 16px var(--serif); color: #ffd27a; text-shadow: 0 0 10px rgba(224,120,60,.55); padding: 0 1px; }
+@media (max-width: 1720px) { .camp-chip .chip-lab { display: none; } }
+.focus-choices { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.focus-choice { grid-template-columns: auto 1fr; align-items: start; gap: 12px; }
+.focus-choice .fc-icon { font-size: 28px; line-height: 1.1; }
+.focus-choice .fc-main { display: grid; gap: 4px; }
+.focus-choice .fc-main > span { font-size: 12.5px; color: var(--ink-dim); }
+.focus-choice .fc-main > .fc-meta { color: #ffd27a; font-weight: 600; }
+.focus-choice:disabled { opacity: .45; cursor: default; }
+.focus-choice.picked { opacity: 1; border-color: var(--gold-bright); background: rgba(58,47,21,.6); }
+.rival-focus { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.rival-focus span { display: inline-flex; align-items: center; gap: 5px; }
+.rival-focus em { font-style: normal; font-size: 11.5px; } .rival-focus em.good { color: #a8e6a1; } .rival-focus em.bad { color: #ffb3a1; }
+table.hot tr.near td:first-child { color: #ffb3a1; }
+@media (max-width: 900px) { .camp-chip { padding: 3px 7px; font-size: 12px; } }
+@media (max-width: 1640px) and (min-width: 901px) { body.campaign #topbar .yield.hide-m { display: none; } }
+.camp-chips { display: flex; gap: 8px; }
+@media (max-width: 900px) and (min-height: 521px) {
+  .camp-chips { position: fixed; left: 8px; top: calc(var(--topbar-h) + 40px); z-index: 6; }
+  .camp-chip { box-shadow: 0 2px 8px rgba(0,0,0,.5); background: rgba(13,24,37,.9); }
+  body.busy .camp-chips { display: none; }
+}

@@ -39,7 +39,10 @@ export class MapView {
     this.bind();
     this.gl = null;                    // optional WebGL terrain under the map (render/gl.js)
     const loop = (now) => {
-      if (this.dirty || this.targets || this.fx.length || this.tween || this.fade) this.draw();
+      // battleground flags flutter: a gentle redraw at ~15 fps while any are up
+      const flutter = this.pulse && !this.held.size && this.speed && now - (this.lastPulse || 0) > 66;
+      if (flutter) this.lastPulse = now;
+      if (this.dirty || this.targets || this.fx.length || this.tween || this.fade || flutter) this.draw();
       this.gl?.frame(now, this);
       requestAnimationFrame(loop);
     };
@@ -251,6 +254,19 @@ export class MapView {
     c.addEventListener("wheel", (e) => { e.preventDefault(); const p = pos(e); this.zoomAt(p[0], p[1], Math.exp(-e.deltaY * 0.0016)); }, { passive: false });
   }
 
+  // a battleground seat: a pulsing ring round the pip and a small red pennant on a pole
+  flag(ctx, sx, sy, r, now) {
+    const t = this.speed ? now / 1000 : 0, a = 0.35 + 0.35 * Math.sin(t * 3.2 + sx * 0.05);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(sx, sy, r + 4 + 1.5 * Math.sin(t * 3.2 + sx * 0.05), 0, 7);
+    ctx.strokeStyle = `rgba(255,96,72,${(a + 0.15).toFixed(2)})`; ctx.lineWidth = 2.5; ctx.stroke();
+    const px = sx + r * 0.7, top = sy - r - 18, w = 13, wave = Math.sin(t * 5 + sy * 0.1) * 2;
+    ctx.beginPath(); ctx.moveTo(px, sy - r * 0.6); ctx.lineTo(px, top); ctx.strokeStyle = "#f3e3bf"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, top); ctx.quadraticCurveTo(px + w / 2, top + 1 + wave, px + w, top + 3 + wave * 0.6);
+    ctx.lineTo(px, top + 9); ctx.closePath();
+    ctx.fillStyle = "#e8402e"; ctx.fill(); ctx.strokeStyle = "rgba(8,12,18,.7)"; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.restore();
+  }
   draw() {
     const { ctx, geo } = this;
     this.dirty = false;
@@ -337,12 +353,13 @@ export class MapView {
       if (!L) continue;
       const big = Math.min(wpx, hpx);
       const sel = s.code === this.selected || s.code === this.hover;
-      if (big < 16 && !sel) continue;
+      if (big < (L.flag ? 9 : 16) && !sel) continue;
       // party pip + unit count
       const r = big > 70 ? 8 : big > 34 ? 6.5 : 5;
       ctx.beginPath(); ctx.arc(sx, sy, r + 1.5, 0, 7); ctx.fillStyle = "rgba(10,14,20,.85)"; ctx.fill();
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fillStyle = L.color; ctx.fill();
       ctx.strokeStyle = L.star ? "#ffe9a8" : "rgba(236,208,142,.7)"; ctx.lineWidth = L.star ? 2 : 1; ctx.stroke();
+      if (L.flag) this.flag(ctx, sx, sy, r, now);
       if (L.units) { ctx.fillStyle = L.ink; ctx.font = `700 ${r > 6 ? 9 : 8}px system-ui, sans-serif`; ctx.fillText(String(L.units), sx, sy + 0.5); }
       if (big > 42 || sel) {
         const fs = sel ? 12 : big > 110 ? 12 : 10.5;

@@ -17,13 +17,13 @@ for (const id of ["GE-14", "GE-11", "GE-15"]) for (const step of [1, 2, 3]) for 
     const r = g.endTurn(); turns++;
     const adv = g.s.turn - before;
     if (adv < 1 || adv > step) { bad++; console.log("BAD advance", id, step, before, "->", g.s.turn); }
-    if (r.nomination) lastNom = g.s.turn;
     if (r.election) {
       const due = r.election.type === "national" ? pollNat : pollState;
       if (g.s.turn !== due) { bad++; console.log("BAD poll month", id, step, r.election.type, g.s.turn, "due", due); }
       if (lastNom !== g.s.turn - 1) { bad++; console.log("BAD nomination", id, step, r.election.type, "nom", lastNom, "poll", g.s.turn); }
       elections.push(`${r.election.type[0]}@${g.s.turn}`);
     }
+    if (r.nomination) lastNom = g.s.turn;   // after the check: a snap poll's nomination can open on another poll's day
   }
   console.log(id, "step", step, mode, "turns", turns, "elections", elections.join(" "));
 }

@@ -231,6 +231,14 @@ export const CAMPAIGN = {
   rally: { ap: 2, cost: 60 },                 // ceramah perdana: the party leader's mega-rally, once a week
   buses: { ap: 2, cost: 120, margin: 6, lift: 1.2 },  // balik mengundi: buses home for outstation voters, final week
   freshFace: 1.0,    // support a new candidate brings
+  // the week's campaign focus: one a week, picked by every party. Support points in the seats it stands in.
+  focus: {
+    economy: { urban: 0.8, semi: 0.45, rural: 0.15 },          // bread and butter: plays best in the towns
+    pledges: { lift: 1.0, cost: 40 },                          // local pledges where the party governs the state
+    online: { lift: 0.35, cost: 50 },                          // cyber troopers: a little everywhere
+    debate: { win: 0.6, lose: -0.45, lift: 0.4 },              // TV debate: the leader's charisma decides it
+  },
+  battleground: 5,   // a contested seat with a projected top-two margin under this many points
 };
 export const maxActionPoints = (seats) => Math.min(15, 4 + Math.floor(seats / 8));
 // Which communities a party's flag draws (Malay, Chinese, Indian, Orang Asli, others), for deciding

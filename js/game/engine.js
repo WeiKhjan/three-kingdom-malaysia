@@ -1265,6 +1265,7 @@ export class Game {
     this.rng = mulberry32(s.seed + s.turn * 7919 + 13);
     const battles = [];
     const order = Object.keys(s.parties).filter((p) => p !== s.player).sort((a, b) => hashStr(a + s.turn) - hashStr(b + s.turn));
+    this.aiFocus();
     for (const p of order) this.aiTurn(p, battles);
     let divisions = null;
     for (const p of Object.keys(s.parties)) { const d = this.divisionWork(p); if (p === s.player) divisions = d; }
@@ -1628,6 +1629,71 @@ export class Game {
     this.log("info", M("{party} charters buses to bring outstation voters home: {n} marginal seats get a lift.", { party: { p }, n: list.length }), { parties: [p] });
     return { ok: true, seats: list, msg: M("Balik mengundi: buses for {n} marginal seats are booked.", { n: list.length }) };
   }
+  // The week's campaign focus (one a week). Takes effect at once in the seats the party stands in.
+  focusOptions(p) {
+    const F = CAMPAIGN.focus, mine = this.campSeats(p), gov = mine.filter((c) => this.governsState(p, c));
+    return [
+      { id: "economy", cost: 0, n: mine.filter((c) => this.seat(c).cls !== "rural").length },
+      { id: "pledges", cost: F.pledges.cost, n: gov.length, off: !gov.length },
+      { id: "online", cost: F.online.cost, n: mine.length },
+      { id: "debate", cost: 0, chance: this.debateChance(p) },
+    ];
+  }
+  campSeats(p) { const k = this.s.camp?.contests || {}; return Object.keys(k).filter((c) => k[c].length > 1 && k[c].includes(p)); }   // contested seats it stands in
+  governsState(p, c) { const g = this.govOf(this.seat(c).state); return !!g && (g.lead === p || g.partners.includes(p)); }
+  debateChance(p) { const L = this.leaderOf(p); return clamp(0.2 + (L ? this.stats(L.i).kar : 45) / 170, 0.3, 0.75); }
+  focusOf(p) { const f = this.s.camp?.focus?.[p]; return f && f.w === this.s.camp.week ? f : null; }
+  campaignFocus(p, id) {
+    const camp = this.s.camp, F = CAMPAIGN.focus;
+    if (!camp || camp.desk) return { ok: false, msg: M("Pick the week's campaign focus once nominations close.") };
+    if (this.focusOf(p)) return { ok: false, msg: M("You have already set this week's campaign focus.") };
+    const opt = this.focusOptions(p).find((o) => o.id === id);
+    if (!opt || opt.off) return { ok: false, msg: M("That focus is not open to you.") };
+    if (this.s.parties[p].funds < opt.cost) return { ok: false, msg: M("Not enough funds (need RM{n}k).", { n: opt.cost }) };
+    this.s.parties[p].funds -= opt.cost;
+    const mine = this.campSeats(p), b = this.blocOf(p), r = { ok: true, id, seats: 0, gain: 0 };
+    const lift = (list, f) => { for (const c of list) { const g = this.shift(c, p, f(c)); if (g > 0.05) { r.seats++; r.gain += g; } } };
+    if (id === "economy") lift(mine, (c) => F.economy[this.seat(c).cls] ?? 0.3);
+    else if (id === "pledges") lift(mine.filter((c) => this.governsState(p, c)), () => F.pledges.lift);
+    else if (id === "online") lift(mine, () => F.online.lift);
+    else if (id === "debate") {
+      r.won = this.rng() < opt.chance;
+      if (b in this.s.mood) { this.s.mood[b] = clamp(this.s.mood[b] + (r.won ? F.debate.win : F.debate.lose), -8, 8); this.centreMood(); }
+      if (r.won) lift(mine, () => F.debate.lift);
+      const L = this.leaderOf(p), v = { party: { p }, name: L ? this.person(L.i).ballot : "" };
+      this.log("event", r.won ? M("{party}'s {name} wins the televised debate.", v) : M("{party}'s {name} stumbles in the televised debate.", v), { parties: [p] });
+    }
+    camp.focus ||= {};
+    camp.focus[p] = { w: camp.week, id, won: r.won };
+    const v = { n: r.seats, x: r.gain.toFixed(1) };
+    r.msg = id === "debate" ? (r.won ? M("You win the debate: your coalition's mood lifts, and +{x} support across {n} seats.", v) : M("You lose the debate: your coalition's mood dips."))
+      : r.seats ? M("+{x} support in all, across {n} seats.", v) : M("It made little difference.");
+    return r;
+  }
+  // Every other party picks its focus for the week.
+  aiFocus() {
+    const s = this.s, camp = s.camp;
+    if (!camp || camp.desk) return;
+    for (const p of Object.keys(s.parties)) {
+      if (p === s.player || p === "BEBAS" || this.focusOf(p)) continue;
+      const opts = this.focusOptions(p).filter((o) => !o.off && s.parties[p].funds >= o.cost + 60);
+      if (!opts.length || !this.campSeats(p).length) continue;
+      const all = this.campSeats(p).length;
+      const val = (o) => (o.id === "debate" ? all * (o.chance * 0.9 - 0.2) : o.id === "online" ? o.n * 0.4 : o.id === "pledges" ? o.n * 0.85 : o.n * 0.6) * (0.7 + this.rng() * 0.6);
+      const best = opts.map((o) => ({ o, v: val(o) })).sort((a, b) => b.v - a.v)[0].o;
+      this.campaignFocus(p, best.id);
+    }
+  }
+  battlegrounds() {
+    const camp = this.s.camp, out = [];
+    if (!camp) return out;
+    const swing = this.electionSwing(1, camp.week / (CAMPAIGN.weeks + 1));
+    for (const c of Object.keys(camp.contests)) {
+      const res = this.seatVote(c, 0, swing);
+      if (res[1] && res[0].pct - res[1].pct < CAMPAIGN.battleground) out.push({ c, party: res[0].party, second: res[1].party, margin: res[0].pct - res[1].pct });
+    }
+    return out.sort((a, b) => a.margin - b.margin);
+  }
   // A campaign week: the rivals campaign, things happen, the pollsters report.
   campaignEvents() {
     const s = this.s, out = [], parties = Object.keys(s.parties).filter((p) => p !== "BEBAS" && this.seatsOf(p).length + Object.values(s.camp.contests).filter((l) => l.includes(p)).length >= 3);
@@ -1660,6 +1726,7 @@ export class Game {
     this.rng = mulberry32(s.seed + s.turn * 7919 + camp.week * 104729);
     const battles = [];
     const order = Object.keys(s.parties).filter((p) => p !== s.player).sort((a, b) => hashStr(a + s.turn + camp.week) - hashStr(b + s.turn + camp.week));
+    this.aiFocus();
     for (const p of order) this.aiTurn(p, battles);
     const events = this.campaignEvents();
     camp.week++;

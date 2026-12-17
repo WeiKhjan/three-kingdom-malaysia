@@ -59,7 +59,26 @@ for (const [id, player] of [["GE-14", "PKR"], ["GE-04", "UMNO"], ["GE-12", "PAS"
   if (g.rally(player, mine[1] || mine[0]).ok) fail("two rallies in one week");
   if (g.buses(player).ok) fail("buses before the final week");
   const ap0 = s.parties[player].ap;
-  for (let w = 1; w < 3; w++) {
+  // the week's campaign focus: one a week, each choice works, the rivals pick theirs too
+  const ids = ["economy", "online", "debate"];
+  for (let w = 1; w <= 3; w++) {
+    if (w > 1) {
+      const r = g.endWeek();
+      if (!r || r.week !== w) fail(`week ${w - 1} did not advance`);
+      if (s.parties[player].ap < ap0 - 2) fail("action points not refreshed");
+      console.log(`  week ${r.week}: poll ${JSON.stringify(Object.entries(r.poll.seats).sort((a, b) => b[1] - a[1]).slice(0, 4))}; events ${r.events.length}; rival actions ${r.battles.length}`);
+      const ai = Object.keys(s.parties).filter((p) => p !== player && camp.focus?.[p]?.w === w - 1);
+      if (!ai.length) fail("no rival picked a campaign focus");
+    }
+    s.parties[player].funds = Math.max(s.parties[player].funds, 200);
+    const opts = g.focusOptions(player), id = w === 1 && !opts[1].off ? "pledges" : ids[w - 1];
+    const f0 = s.parties[player].funds, fr = g.campaignFocus(player, id);
+    if (!fr.ok) fail(`focus ${id}: ${fr.msg.k}`);
+    if (s.parties[player].funds !== f0 - opts.find((o) => o.id === id).cost) fail("focus cost not paid");
+    if (g.campaignFocus(player, "economy").ok) fail("two focuses in one week");
+    console.log(`  focus ${id}: ${fr.won ?? ""} ${fr.seats} seats +${fr.gain.toFixed(1)}; battlegrounds ${g.battlegrounds().length}`);
+  }
+  for (let w = 1; w < 0; w++) {
     const r = g.endWeek();
     if (!r || r.week !== w + 1) fail(`week ${w} did not advance`);
     if (s.parties[player].ap < ap0 - 2) fail("action points not refreshed");

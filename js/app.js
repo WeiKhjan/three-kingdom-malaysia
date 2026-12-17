@@ -189,7 +189,7 @@ function fillFor(g, code) {
   }
 }
 function legendHTML(g) {
-  if (app.lens === "contests") { const k = g.s.camp?.kinds || {}; return [[N("Won unopposed"), k.unopposed], [N("Straight fight"), k.straight], [N("Three-cornered fight"), k.three], [N("Multi-cornered fight"), k.multi]].map(([n, v], i) => `<span><i class="sw" style="background:${CONTEST_COL[i]}"></i>${T(n)} <b>${v || 0}</b></span>`).join(""); }
+  if (app.lens === "contests") { const k = g.s.camp?.kinds || {}; return [[N("Won unopposed"), k.unopposed], [N("Straight fight"), k.straight], [N("Three-cornered fight"), k.three], [N("Multi-cornered fight"), k.multi]].map(([n, v], i) => `<span><i class="sw" style="background:${CONTEST_COL[i]}"></i>${T(n)} <b>${v || 0}</b></span>`).join("") + (app.bg?.length ? `<span>🚩 ${T("Battlegrounds")} <b>${app.bg.length}</b></span>` : ""); }
   if (app.lens === "community") return R.COMMUNITIES.map((c) => `<span><i class="sw" style="background:${c.color}"></i>${T(c.name)}</span>`).join("");
   if (app.lens === "type") return [[N("Urban"), "#c98a4a"], [N("Semi-urban"), "#8f9a5a"], [N("Rural"), "#3f7a4f"]].map(([n, c]) => `<span><i class="sw" style="background:${c}"></i>${T(n)}</span>`).join("");
   if (app.lens === "dev") return `<span><i class="sw" style="background:#232d38"></i>${T("Undeveloped")}</span><span><i class="sw" style="background:#e8c56a"></i>${T("Fully developed")}</span>`;
@@ -201,7 +201,7 @@ function legendHTML(g) {
 function bindMap(g) {
   const v = app.view;
   v.fill = (c) => fillFor(g, c);
-  v.label = (c) => { const st = g.st(c); return { name: g.seat(c).name, color: partyColor(st.owner), ink: partyInk(st.owner), units: st.units.length || "", star: st.owner === g.s.player }; };
+  v.label = (c) => { const st = g.st(c); return { name: g.seat(c).name, color: partyColor(st.owner), ink: partyInk(st.owner), units: st.units.length || "", star: st.owner === g.s.player, flag: !!app.bgSet?.has(c) }; };
   v.invalidate();
 }
 
@@ -395,7 +395,55 @@ function refresh() {
   sound.setMood(moodFor()); sound.setTheme(app.game?.s.player);
   const g = app.game;
   if (!g) return;
+  app.bg = g.s.camp && !g.s.camp.desk ? g.battlegrounds() : [];
+  app.bgSet = new Set(app.bg.map((x) => x.c));
+  app.view.pulse = app.bgSet.size > 0;
   renderTopbar(); renderNews(); renderLens(); renderSeat(); app.view.invalidate();
+}
+// ------------------------------------------------------------ the campaign period: focus, battlegrounds, countdown
+const daysLeft = (g) => (R.CAMPAIGN.weeks - g.s.camp.week + 1) * 7;
+const FOCUS = {
+  economy: { icon: "🛒", name: N("Bread and butter"), text: N("Prices, jobs and wages. Strongest in the towns, weakest in the kampung.") },
+  pledges: { icon: "🏗️", name: N("Local pledges"), text: N("Roads, clinics and clean water, promised in the states your party governs.") },
+  online: { icon: "📱", name: N("Online war room"), text: N("Cyber troopers and short videos: a small lift in every seat you contest.") },
+  debate: { icon: "📺", name: N("The TV debate"), text: N("Your leader goes on live television. Win, and your whole coalition lifts; stumble, and it sags.") },
+};
+function campChips(g) {
+  if (g.s.camp.desk) return "";
+  const f = g.focusOf(g.s.player), F = f && FOCUS[f.id], n = app.bg?.length || 0;
+  return `<div class="camp-chips"><button class="camp-chip focus-chip ${f ? "" : "todo"}" data-act="focus" title="${T("This week's campaign focus")}">${F ? F.icon : "🎯"}<span class="chip-lab">${F ? esc(T(F.name)) : T("Pick a focus")}</span></button>
+    <button class="camp-chip bg-chip" data-act="battlegrounds" title="${T("Battleground seats: a projected margin under {n} points", { n: R.CAMPAIGN.battleground })}">🚩<b class="num">${n}</b><span class="chip-lab">${T("Battlegrounds")}</span></button></div>`;
+}
+function focusHTML(g) {
+  const me = g.s.player, camp = g.s.camp, cur = g.focusOf(me), funds = g.s.parties[me].funds, L = g.leaderOf(me);
+  const meta = (o) => o.id === "debate" ? T("{name} · chance of winning {n}%", { name: esc(L ? g.person(L.i).name : pname(me)), n: Math.round(o.chance * 100) })
+    : o.off ? T("You govern no state where you are in a contest.")
+    : (o.id === "economy" ? T("{n} town and mixed seats", { n: o.n }) : TN(o.n, "1 seat", "{n} seats")) + " · " + (o.cost ? rm(o.cost) : T("Free"));
+  return `<div class="modal-head"><div><div class="kicker">${T("Campaign · week {w} of {n}", { w: camp.week, n: R.CAMPAIGN.weeks })} · ${T("{n} days to polling day", { n: daysLeft(g) })}</div><h2>${T("This week's campaign focus")}</h2></div></div>
+    <div class="modal-body">
+      <p>${cur ? T("This week your campaign leads on: {x}.", { x: `<b>${FOCUS[cur.id].icon} ${esc(T(FOCUS[cur.id].name))}</b>` }) : T("Pick what your campaign leads on this week. Your rivals are choosing theirs too. One a week.")}</p>
+      <div class="choices focus-choices">${g.focusOptions(me).map((o) => { const F = FOCUS[o.id], dis = cur || o.off || funds < o.cost;
+        return `<button class="choice focus-choice${cur?.id === o.id ? " picked" : ""}" data-act="focus-pick" data-f="${o.id}" ${dis ? "disabled" : ""}><span class="fc-icon">${F.icon}</span><span class="fc-main"><b>${esc(T(F.name))}</b><span>${esc(T(F.text))}</span><span class="fc-meta">${meta(o)}</span></span></button>`; }).join("")}</div>
+    </div>
+    <div class="modal-foot"><button class="btn ${cur ? "gold" : ""}" data-act="close">${cur ? T("Back to the campaign") : T("Decide later")}</button></div>`;
+}
+function focusPick(g, next) {
+  const camp = g.s.camp;
+  if (!camp || camp.desk || g.focusOf(g.s.player)) return next?.();
+  modal(focusHTML(g), { wide: true, onClose: next });
+}
+function rivalFocus(g, week) {
+  const me = g.s.player, f = g.s.camp.focus || {};
+  const list = Object.keys(f).filter((p) => p !== me && f[p].w === week && g.s.parties[p]).sort((a, b) => g.campSeats(b).length - g.campSeats(a).length).slice(0, 6);
+  if (!list.length) return "";
+  return `<div class="section">${T("What your rivals campaigned on")}</div><div class="rival-focus">${list.map((p) => { const F = FOCUS[f[p].id]; return `<span>${ptag(p, 16)} ${F.icon} ${esc(T(F.name))}${f[p].id === "debate" ? ` <em class="${f[p].won ? "good" : "bad"}">${f[p].won ? T("won") : T("lost")}</em>` : ""}</span>`; }).join("")}</div>`;
+}
+function battlegroundHTML(g) {
+  const me = g.s.player, list = app.bg || [];
+  return `<div class="modal-head"><div><div class="kicker">${T("Campaign · week {w} of {n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</div><h2>🚩 ${T("Battleground seats")}</h2></div></div>
+    <div class="modal-body"><p>${T("Seats where the top two are projected within {n} points of each other. A few days' work can tip them either way.", { n: R.CAMPAIGN.battleground })}</p>
+      ${list.length ? `<table class="t hot"><tr><th>${T("Seat")}</th><th>${T("Leading")}</th><th class="r">${T("Margin")}</th></tr>${list.map((x) => `<tr data-act="goto" data-seat="${x.c}" class="${x.party === me ? "me" : x.second === me ? "near" : ""}"><td>${esc(g.seat(x.c).name)} <span class="muted">${esc(stateName(g.seat(x.c).state))}</span></td><td>${ptag(x.party, 16)} <span class="muted">${T("over")}</span> ${ptag(x.second, 16)}</td><td class="r num">${x.margin.toFixed(1)}</td></tr>`).join("")}</table>` : `<p class="note">${T("No seat is that close right now.")}</p>`}</div>
+    <div class="modal-foot"><button class="btn gold" data-act="close">${T("Back to the campaign")}</button></div>`;
 }
 function renderTopbar() {
   const g = app.game, p = g.s.player, P = g.s.parties[p], inc = g.income(p), counts = g.seatCounts(), ne = g.nextElection();
@@ -409,7 +457,7 @@ function renderTopbar() {
       <span class="yield ap-yield" title="${T("Action points left this month")}"><span class="lab">${T("Actions")}</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? (i >= (app.nums.ap ?? 99) ? "gain" : "") : i < (app.nums.ap ?? 0) ? "off spent" : "off"}"></i>`).join("")}</span></span>
       <span class="yield hide-m" title="${T("Culaan: the seats you would win if the rakyat voted today")}"><span class="lab">${T("Culaan")}</span><span class="val" data-roll="proj" data-v="${proj}">${proj}</span></span>
     </div><div class="spacer"></div>
-    ${g.s.camp ? `<div class="turn camp-turn"><b>${esc(dl(g))}</b><br><span class="soon"><span class="long">${T("Campaign · week {w} of {n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span><span class="short">${T("Campaign · week {w}/{n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })}</span></span></div>` : `<div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.called ? TN(ne.in, "Parliament dissolved: polling day in 1 month", "Parliament dissolved: polling day in {n} months") : ne.type === "national" ? TN(ne.in, "General election due in 1 month", "General election due in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.called ? T("Polling day in {n} mo", { n: ne.in }) : ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>`}
+    ${g.s.camp ? `${campChips(g)}<div class="turn camp-turn"><b>${esc(dl(g))}</b><br><span class="soon"><span class="long">${T("Week {w} of {n}", { w: g.s.camp.week, n: R.CAMPAIGN.weeks })} · </span><span class="countdown" title="${T("Days to polling day")}">${T("{n} days to polling day", { n: `<b class="num">${daysLeft(g)}</b>` })}</span></span></div>` : `<div class="turn"><b>${esc(dl(g))}</b><br><span class="${ne.in <= 6 ? "soon" : ""}"><span class="long">${ne.called ? TN(ne.in, "Parliament dissolved: polling day in 1 month", "Parliament dissolved: polling day in {n} months") : ne.type === "national" ? TN(ne.in, "General election due in 1 month", "General election due in {n} months") : TN(ne.in, "State elections in 1 month", "State elections in {n} months")}</span><span class="short">${ne.called ? T("Polling day in {n} mo", { n: ne.in }) : ne.type === "national" ? T("General election in {n} mo", { n: ne.in }) : T("State polls in {n} mo", { n: ne.in })}</span></span></div>`}
     <span class="turn-ap" title="${T("Action points left this month")}"><span class="lab">${T("Actions")}</span><span class="ap-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < P.ap ? "" : "off"}"></i>`).join("")}</span></span>
     <div class="tb-buttons"><button class="btn" data-act="auto" title="${T("Let your organising secretary spend the remaining action points on defence and development")}">${T("Delegate")}</button>
       ${fs.can ? `<button class="btn hide-m fs-icon" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${FS_ICON(fs.on)}</button>` : ""}
@@ -1221,6 +1269,7 @@ function nominationHTML(g) {
       <div class="section">${T("The campaign")}</div>
       <ul class="help-list"><li>${T("The campaign runs for {n} weeks. Each week you get a full set of actions, your rivals move, and the polls are published.", { n: R.CAMPAIGN.weeks })}</li>
         <li>${T("Marching jentera into a rival seat is now campaigning: bigger swings, lighter losses. Ceramah count for more, and you may hold one in any seat where you have a candidate.")}</li>
+        <li>${T("Each week, pick the <b>campaign focus</b>: bread-and-butter issues, local pledges, an online war room or the TV debate. Seats marked with a red flag are <b>battlegrounds</b>, within 5 points.")}</li>
         <li>${T("Once a week your leader can hold a <b>ceramah perdana</b>. In the final week you can lay on buses so that outstation voters can go home to vote (<b>balik mengundi</b>).")}</li>
         <li>${T("Nothing changes hands until polling day.")}</li></ul></div>
     <div class="modal-foot"><button class="btn gold" data-act="close">${T("Start campaigning")}</button></div>`;
@@ -1326,7 +1375,7 @@ async function nominationDay(g, next) {
   app.view.crossfade(700); app.lens = "contests"; renderLens(); app.view.invalidate();
   refresh();
   await wait(900);
-  const filed = () => { sound.play("stamp"); g.closeNomination(g.s.player, app.desk?.choices || {}); app.desk = null; save(); refresh(); renderLens(); app.view.invalidate(); modal(nominationHTML(g), { wide: true, onClose: next }); };
+  const filed = () => { sound.play("stamp"); g.closeNomination(g.s.player, app.desk?.choices || {}); app.desk = null; save(); refresh(); renderLens(); app.view.invalidate(); modal(nominationHTML(g), { wide: true, onClose: () => focusPick(g, next) }); };
   if (g.s.camp?.desk && g.deskRows(g.s.player).length) { app.desk = { choices: {}, tab: null }; modal(deskHTML(g), { wide: true, onClose: filed }); }
   else filed();
 }
@@ -1338,6 +1387,7 @@ function weekHTML(g, r) {
     <div class="modal-body">${pollBars(g, r.poll, r.prev)}
       ${r.events.length ? `<div class="section">${T("On the campaign trail")}</div><ul class="help-list">${r.events.map((e) => `<li>${esc(say(e.msg))}</li>`).join("")}</ul>` : ""}
       ${hits.length ? `<div class="section">${T("Rivals in your seats")}</div><p class="note">${hits.map((b) => T(b.win ? "{party} won ground in {seat}" : "{party} was held off in {seat}", { party: esc(pname(b.attacker)), seat: esc(g.seat(b.to).name) })).join(" · ")}</p>` : ""}
+      ${rivalFocus(g, r.week - 1)}
       <div class="section">${T("The closest fights")}</div>${hotSeats(g, r.poll)}
       ${last ? `<div class="section">${T("The final week")}</div><p>${T("This is the last week of the campaign. When you end it, the rakyat go to the polls.")}</p>
         ${canBus ? `<button class="btn gold block" data-act="buses" ${g.busTargets(me).length && g.s.parties[me].ap >= R.CAMPAIGN.buses.ap && g.s.parties[me].funds >= R.CAMPAIGN.buses.cost ? "" : "disabled"}>🚌 ${T("Balik mengundi: buses home for {n} marginal seats · {x} · {a} actions", { n: g.busTargets(me).length, x: rm(R.CAMPAIGN.buses.cost), a: R.CAMPAIGN.buses.ap })}</button>` : camp.buses[me] ? `<p class="note">${T("Your buses are booked.")}</p>` : ""}` : ""}</div>
@@ -1358,7 +1408,7 @@ async function endWeek() {
     v.crossfade(320); v.release();
   }
   refresh();
-  const week = () => modal(weekHTML(g, r), { wide: true });
+  const week = () => modal(weekHTML(g, r), { wide: true, onClose: () => setTimeout(() => focusPick(g), 0) });
   if (r.battles.some((b) => b.to) && (!bt || bt.skipped || bt.shown < bt.total)) modal(battleSummaryHTML(g, r.battles), { wide: true, onClose: () => setTimeout(week, 0) });
   else week();
 }
@@ -1707,6 +1757,18 @@ const acts = {
     toast(say(r.msg), !r.ok || r.rebel); save(); refresh();
     if (modal.open && $("#modal .weak")) { const f = modal.onClose; modal(nominationHTML(g), { wide: true, onClose: f }); }
   },
+  focus: () => { const g = app.game; if (g.s.camp && !g.s.camp.desk) modal(focusHTML(g), { wide: true }); },
+  "focus-pick": (d) => {
+    const g = app.game, me = g.s.player, r = g.campaignFocus(me, d.f);
+    if (!r.ok) { toast(say(r.msg), true); return; }
+    closeModal(); save(); refresh();
+    sound.play(d.f === "debate" ? (r.won ? "cheer" : "groan") : "stamp");
+    const F = FOCUS[d.f];
+    toast(`${F.icon} ${T(F.name)}: ${say(r.msg)}`, d.f === "debate" && !r.won);
+    const seats = g.campSeats(me).filter((c) => app.view.onScreen(c, 0)).slice(0, d.f === "debate" && !r.won ? 0 : 10);
+    for (const c of seats) seatFx(c, F.icon, partyColor(me));
+  },
+  battlegrounds: () => modal(battlegroundHTML(app.game), { wide: true }),
   buses: () => { const g = app.game, r = g.buses(g.s.player); toast(say(r.msg), !r.ok); save(); refresh(); if (r.ok) { closeModal(); for (const c of r.seats.slice(0, 12)) seatFx(c, "🚌", "#ffd27a"); } },
   ceramah: () => { const r = app.game.ceramah(app.game.s.player, app.sel); if (report(r)) seatFx(app.sel, `📣 +${r.gain.toFixed(1)}`, "#9be29b"); },
   pujuk: () => {
