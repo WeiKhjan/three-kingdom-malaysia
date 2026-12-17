@@ -321,7 +321,7 @@ lands in its own month.
 
 ## Party theme music
 
-Playing DAP, the gamelan under ordinary months and the campaign gives way to the instrumental "Berjuang Untuk Rakyat Malaysia"
+Playing DAP, the generated music gives way, all game long (months, campaign, fights, election night), to the instrumental "Berjuang Untuk Rakyat Malaysia"
 (assets/music/dap.mp3, supplied by the project owner). It was softened for play under the game: treble rolled off, gentle
-compression, -23 LUFS with peaks at -10 dB, fades at both ends so it loops cleanly. Fights and election night keep their own music;
+compression, -23 LUFS with peaks at -10 dB, fades at both ends so it loops cleanly. Sound effects still play over it;
 the Music volume setting applies. Other parties can get a theme the same way (THEMES in js/audio.js).

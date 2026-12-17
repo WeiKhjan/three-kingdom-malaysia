@@ -7,8 +7,8 @@
 //   sound.setMood("calm")     the music under the game: calm | campaign | tension | battle | null
 //   sound.hold("battle")      a mood for a while (a fight, a count), until sound.release()
 //   sound.play("click")       a sound effect, see FX below
-//   sound.setTheme("DAP")     a party's own recorded theme replaces the gamelan in calm and campaign moods
-//                             (fights and the count keep theirs); null for none
+//   sound.setTheme("DAP")     a party's own recorded theme replaces the generated music in every mood
+//                             (months, campaign, fights, election night); null for none
 const KEY = "tiga-negara-sound";
 const LEVELS = { music: [0, 0.35, 0.7], sfx: [0, 0.45, 0.9] };
 const SL = (k) => 2 ** (k / 5); // five equal steps to the octave, near enough to Javanese and Malay slendro
@@ -190,7 +190,7 @@ class Sound {
     if (!c || c.state !== "running") return;
     if (this.next < c.currentTime - 0.3) this.next = c.currentTime + 0.05; // after a pause
     const level = LEVELS.music[this.cfg.music] ?? 0;
-    const theme = this.theme && level > 0 && !this.held.length && (this.base === "calm" || this.base === "campaign") ? this.theme : null;
+    const theme = this.theme && level > 0 && this.mood ? this.theme : null;
     this.themeTo(theme, level);
     while (this.next < c.currentTime + 0.2) {
       const m = theme ? null : this.mood;
