@@ -318,3 +318,10 @@ Screens wider than 1180px use a dashboard layout: a left column with the House, 
 A turn covers one, two or three months (new games default to three). Choose it on the party screen, or change it mid-game from the menu.
 The calendar never skips the month before polling day: nomination day and the campaign weeks happen as before, and polling day
 lands in its own month.
+
+## Party theme music
+
+Playing DAP, the gamelan under ordinary months and the campaign gives way to the instrumental "Berjuang Untuk Rakyat Malaysia"
+(assets/music/dap.mp3, supplied by the project owner). It was softened for play under the game: treble rolled off, gentle
+compression, -23 LUFS with peaks at -10 dB, fades at both ends so it loops cleanly. Fights and election night keep their own music;
+the Music volume setting applies. Other parties can get a theme the same way (THEMES in js/audio.js).

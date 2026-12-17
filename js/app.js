@@ -208,7 +208,7 @@ function bindMap(g) {
 // ------------------------------------------------------------------ title and setup screens
 function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } }
 function showTitle() {
-  sound.setMood("calm");
+  sound.setMood("calm"); sound.setTheme(null);
   if (tour.active) tour.end(false);
   app.pendingTour = false;
   app.game = null; document.body.classList.remove("opening"); hud(false); app.screen = showTitle;
@@ -392,7 +392,7 @@ async function continueGame() {
 // the music under the game: kompang in a campaign, the gamelan otherwise
 const moodFor = () => (app.game?.s.camp ? "campaign" : "calm");
 function refresh() {
-  sound.setMood(moodFor());
+  sound.setMood(moodFor()); sound.setTheme(app.game?.s.player);
   const g = app.game;
   if (!g) return;
   renderTopbar(); renderNews(); renderLens(); renderSeat(); app.view.invalidate();

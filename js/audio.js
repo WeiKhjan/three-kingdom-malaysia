@@ -7,12 +7,18 @@
 //   sound.setMood("calm")     the music under the game: calm | campaign | tension | battle | null
 //   sound.hold("battle")      a mood for a while (a fight, a count), until sound.release()
 //   sound.play("click")       a sound effect, see FX below
+//   sound.setTheme("DAP")     a party's own recorded theme replaces the gamelan in calm and campaign moods
+//                             (fights and the count keep theirs); null for none
 const KEY = "tiga-negara-sound";
 const LEVELS = { music: [0, 0.35, 0.7], sfx: [0, 0.45, 0.9] };
 const SL = (k) => 2 ** (k / 5); // five equal steps to the octave, near enough to Javanese and Malay slendro
 const BASE = 146.83; // D3
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+// recorded themes, by party: softened and loudness-matched for play under the game (assets/music/)
+const THEMES = { DAP: "assets/music/dap.mp3" };
+const THEME_GAIN = 2.3; // times the music level: brings the -23 LUFS file up level with the gamelan
 
 // the moods: beats a minute, and which parts play
 const MOODS = {
@@ -35,7 +41,7 @@ class Sound {
     for (const ev of ["pointerdown", "keydown", "touchend"]) addEventListener(ev, go, { capture: true, passive: true });
     document.addEventListener("visibilitychange", () => {
       if (!this.ctx) return;
-      if (document.hidden) this.ctx.suspend().catch(() => {}); else if (this.on) this.ctx.resume().catch(() => {});
+      if (document.hidden) { this.ctx.suspend().catch(() => {}); this.el?.pause(); } else if (this.on) { this.ctx.resume().catch(() => {}); this.themeOn = false; this.themeLevel = -1; }
     });
   }
   // the first tap or key press: start the audio (browsers refuse before one)
@@ -72,16 +78,18 @@ class Sound {
   // ---- settings
   setMute(m) {
     this.cfg.mute = !!m; this.save();
-    if (m) { this.ctx?.suspend().catch(() => {}); return; }
+    if (m) { this.ctx?.suspend().catch(() => {}); this.el?.pause(); this.themeOn = false; this.themeLevel = -1; return; }
     this.unlock();
   }
   setLevel(kind, i) {
     this.cfg[kind] = i; this.save();
     const bus = kind === "music" ? this.mus : this.fx;
     if (bus) bus.gain.setTargetAtTime(LEVELS[kind][i] ?? 0, this.ctx.currentTime, 0.08);
+    if (kind === "music") this.themeLevel = -1; // pump() fades the theme to the new level
     if (kind === "sfx" && i) this.play("note");
   }
   setMood(m) { this.base = m; }
+  setTheme(p) { this.theme = THEMES[p] || null; }
   hold(m) { this.held.push(m); }
   release() { this.held.pop(); }
 
@@ -181,12 +189,46 @@ class Sound {
     const c = this.ctx;
     if (!c || c.state !== "running") return;
     if (this.next < c.currentTime - 0.3) this.next = c.currentTime + 0.05; // after a pause
+    const level = LEVELS.music[this.cfg.music] ?? 0;
+    const theme = this.theme && level > 0 && !this.held.length && (this.base === "calm" || this.base === "campaign") ? this.theme : null;
+    this.themeTo(theme, level);
     while (this.next < c.currentTime + 0.2) {
-      const m = this.mood;
+      const m = theme ? null : this.mood;
       if (m !== this.cur) this.enter(m);
       const M = MOODS[m], t = this.next;
       if (M && (LEVELS.music[this.cfg.music] ?? 0) > 0) this.beat(M, this.step, t);
       this.next += 60 / (M ? M.bpm : 80) / 2; this.step++;
+    }
+  }
+  // ---- a recorded theme: fetched once into a blob (seekable everywhere, works offline from the cache),
+  // played through its own gain so it fades in and out under the game
+  themeTo(src, level) {
+    const c = this.ctx, want = src ? level * THEME_GAIN : 0;
+    if (src && src !== this.themeSrc) {
+      this.themeSrc = src; this.themeOn = false;
+      if (this.el) { this.el.pause(); this.el = null; }
+      fetch(src).then((r) => r.ok ? r.blob() : null).then((b) => {
+        if (!b || this.themeSrc !== src) return;
+        const el = new Audio(URL.createObjectURL(b)); el.loop = true; el.preload = "auto";
+        this.themeGain ??= this.gain(0, this.master);
+        c.createMediaElementSource(el).connect(this.themeGain);
+        this.el = el;
+      }).catch(() => {});
+    }
+    const on = !!(src && this.el);
+    if (on === this.themeOn && Math.abs(this.themeLevel - want) < 1e-3) return;
+    this.themeOn = on; this.themeLevel = want;
+    if (!this.themeGain) return;
+    const g = this.themeGain.gain, t = c.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t);
+    if (on) {
+      clearTimeout(this.themeStop);
+      this.el.play().catch(() => { this.themeOn = false; });
+      g.linearRampToValueAtTime(want, t + 2.5);
+    } else {
+      g.linearRampToValueAtTime(0.0001, t + 1.2);
+      const el = this.el; clearTimeout(this.themeStop);
+      if (el) this.themeStop = setTimeout(() => { if (!this.themeOn) el.pause(); }, 1400);
     }
   }
   enter(m) {

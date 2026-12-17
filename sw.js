@@ -1,4 +1,4 @@
-// Offline play. On the first visit this service worker stores the whole game (about 2.5 MB) in the
+// Offline play. On the first visit this service worker stores the whole game (about 6 MB, music included) in the
 // browser, so it opens and plays without a connection afterwards. scripts/stamp_sw.py fills in the
 // version and the file list when the site is published; unstamped (local development) it stays out
 // of the way and every request goes to the network.
