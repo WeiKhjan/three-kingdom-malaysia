@@ -222,13 +222,10 @@ function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { re
 // keeps that page as it is and only adds what depends on this browser (the Continue button, sound, full screen).
 const LANDING = (() => { const el = document.querySelector("#screen [data-landing]"); return el ? { html: $("#screen").innerHTML, lang: el.dataset.landing } : null; })();
 function titleExtras() {
-  const box = $("#screen [data-title-actions]");
+  // a row of its own, with its height kept free in the page, so that nothing moves when it fills in
+  const box = $("#screen [data-title-extras]");
   if (!box) return;
-  box.querySelectorAll("[data-extra]").forEach((b) => b.remove());
-  const add = (html) => box.insertAdjacentHTML("beforeend", html.replace(/^<(\w+)/, "<$1 data-extra"));
-  if (hasSave()) box.querySelector('[data-act="new"]').insertAdjacentHTML("afterend", `<button class="btn" data-extra data-act="continue">${T("Continue")}</button>`);
-  add(sndBtn());
-  if (fs.can) add(`<button class="btn" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${fsLabel()}</button>`);
+  box.innerHTML = `${hasSave() ? `<button class="btn gold" data-act="continue">${T("Continue")}</button>` : ""}${sndBtn()}${fs.can ? `<button class="btn" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${fsLabel()}</button>` : ""}`;
 }
 function showTitle() {
   sound.setMood("calm"); sound.setTheme(null);
@@ -1893,6 +1890,8 @@ const acts = {
   end: () => endMonth(),
 };
 document.addEventListener("click", (e) => {
+  // until the game has loaded, the page's own small script keeps a press of Play for later
+  if (!app.index) return;
   if (app.busy) { if (e.target.closest('[data-act="bt-skip"]')) skipTour(); else skipAnim(); return; }
   const el = e.target.closest("[data-act]");
   if (el) { if (el.disabled) return; if (el.dataset.act !== "mute" && el.dataset.act !== "snd-on") sound.play("click"); const f = acts[el.dataset.act]; if (f) f(el.dataset, el); return; }
@@ -1986,7 +1985,10 @@ async function boot() {
   document.documentElement.classList.add("tn-ready");
   // a press of Play before the game had loaded (the published pages note it) is carried out now
   const queued = window.__tnQueued; window.__tnQueued = null;
-  if (queued && acts[queued]) acts[queued]({});
+  // ?play=GE-14, from an election's page: straight to choosing a party in that election
+  const play = new URLSearchParams(location.search).get("play");
+  if (play && app.index.scenarios.some((s) => s.id === play)) showParties(play);
+  else if (queued && acts[queued]) acts[queued]({});
 }
 // offline play: sw.js keeps the whole game in the browser; a new version waits until the player reloads
 function offline() {
