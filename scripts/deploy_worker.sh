@@ -11,7 +11,8 @@ git -C "$ROOT" archive HEAD index.html manifest.webmanifest sw.js css js data as
 python3 "$ROOT/scripts/stamp_sw.py" "$TMP/site"
 python3 "$ROOT/scripts/pack_worker.py" "$TMP/site" "$TMP/out"
 cd "$TMP/out"
-echo '{"main_module":"worker.js","compatibility_date":"2026-12-01"}' > meta.json
+# Workers Logs keep only what the Worker logs itself (requests it cannot serve), not every request
+echo '{"main_module":"worker.js","compatibility_date":"2026-12-01","observability":{"enabled":true,"head_sampling_rate":1,"logs":{"enabled":true,"invocation_logs":false}}}' > meta.json
 args=(-F "metadata=@meta.json;type=application/json" -F "worker.js=@worker.js;filename=worker.js;type=application/javascript+module")
 for f in f*.txt; do args+=(-F "$f=@$f;filename=$f;type=text/plain"); done
 for f in f*.bin; do if [ -e "$f" ]; then args+=(-F "$f=@$f;filename=$f;type=application/octet-stream"); fi; done

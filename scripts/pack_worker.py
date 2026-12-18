@@ -19,11 +19,15 @@ worker = "\n".join(imports) + "\nconst FILES = {\n" + "\n".join(table) + "\n};\n
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
-    let path = decodeURIComponent(url.pathname);
+    // misses are logged (Workers Logs) so that missing files and old links can be found and fixed
+    const miss = (status) => console.log(JSON.stringify({ miss: status, method: request.method, path: url.pathname, query: url.search.slice(0, 120),
+      ua: (request.headers.get("User-Agent") || "").slice(0, 160), ref: request.headers.get("Referer") || "", country: request.cf?.country || "" }));
+    if (request.method !== "GET" && request.method !== "HEAD") { miss(405); return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } }); }
+    let path;
+    try { path = decodeURIComponent(url.pathname); } catch { path = url.pathname; }
     if (path.endsWith("/")) path += "index.html";
     const f = FILES[path];
-    if (!f) return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    if (!f) { miss(404); return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } }); }
     const [body, type, etag] = f;
     const headers = {
       "Content-Type": type, ETag: etag,

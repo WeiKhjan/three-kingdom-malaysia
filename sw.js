@@ -9,8 +9,10 @@ const CACHE = `tiga-negara-${VERSION}`;
 
 self.addEventListener("install", (e) => {
   if (!STAMPED) { self.skipWaiting(); return; }
-  // a fresh copy of every file, bypassing the HTTP cache, so the stored set is one consistent version
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))));
+  // every file checked with the server (ETag), so the stored set is one consistent version; a file the
+  // browser already holds comes back as a 304 instead of downloading again ("reload" re-downloaded all 7 MB
+  // on every update, and twice over on a first visit)
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "no-cache" })))));
 });
 
 self.addEventListener("activate", (e) => {
