@@ -1022,3 +1022,6 @@ html:not(.tn-ready) .btn-play.waiting::after { content: " · " attr(data-loading
 .landing .site-foot { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 16px; font-size: 13px; color: var(--ink-dim); }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 10px; }
 .site-foot .muted { opacity: .75; }
+.share-row { margin: 16px 0 6px; padding: 10px 0 0; border-top: 1px solid var(--line); text-align: center; }
+.share-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.share-btns .btn { text-decoration: none; }

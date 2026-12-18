@@ -1796,4 +1796,12 @@ export default {
   "Back to the question": "返回议题",
   "Take this stand": "采取这个立场",
   "Coalitions": "政党联盟",
+  "GE{n} ({year})": "第{n}届大选（{year}）",
+  "the 1955 election": "1955年选举",
+  "I led {party} to {n} of {total} seats and formed the government in Tiga Negara, starting from {election}. Can you beat that?": "我在《半岛三国》中从{election}开局，带领{party}赢得{total}席中的{n}席并组成政府。你能超越吗？",
+  "I led {party} to {n} of {total} seats in Tiga Negara, starting from {election}. Can you beat that?": "我在《半岛三国》中从{election}开局，带领{party}赢得{total}席中的{n}席。你能超越吗？",
+  "Share your result": "分享你的战绩",
+  "Share": "分享",
+  "Copy link": "复制链接",
+  "Link copied": "链接已复制",
 };

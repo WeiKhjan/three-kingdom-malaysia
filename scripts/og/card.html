@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The share-preview card of one election (scripts/og/make.cjs): its real seat map and seat count, 1200x630. -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0d2238;font-family:"Palatino Linotype",Palatino,Georgia,serif;color:#efe4c6}
+canvas{position:absolute;left:0;top:0}
+.txt{position:absolute;left:640px;top:70px;width:520px}
+.seal{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;border:2px solid #c9a45c;background:radial-gradient(circle at 35% 30%,#24467a,#0f2340);font-size:40px;color:#ecd08e;box-shadow:0 0 30px rgba(236,208,142,.25)}
+h1{font-weight:500;letter-spacing:.16em;font-size:58px;margin:18px 0 0;color:#ecd08e}
+.ge{font-size:42px;margin:20px 0 6px;color:#fff}
+.title{font-style:italic;font-size:30px;color:#efe4c6}
+.bar{display:flex;height:22px;margin:30px 0 10px;border-radius:3px;overflow:hidden;border:1px solid rgba(201,164,92,.6)}
+.legend{font:22px -apple-system,"Segoe UI",system-ui,sans-serif;color:#c4b796;line-height:1.5}
+.legend b{color:#fff}
+.sw{display:inline-block;width:14px;height:14px;border-radius:2px;margin:0 6px 0 0}
+.url{position:absolute;left:640px;bottom:40px;font:22px -apple-system,"Segoe UI",system-ui,sans-serif;color:#c9a45c;letter-spacing:.04em}
+</style></head><body><canvas id="c" width="1200" height="630"></canvas>
+<div class="txt"><div class="seal">三</div><h1>TIGA NEGARA</h1><div class="ge" id="ge"></div><div class="title" id="title"></div><div class="bar" id="bar"></div><div class="legend" id="legend"></div></div>
+<div class="url">tiganegara.aitomate.it.com</div>
+<script type="module">
+import { loadIndex, loadScenario, loadMap, decodeMap, ensurePaths } from "/js/data.js";
+import { partyColor } from "/js/logos.js";
+const id = new URLSearchParams(location.search).get("e");
+const ix = (await loadIndex()).scenarios.find((s) => s.id === id);
+const sc = await loadScenario(id), geo = decodeMap(await loadMap(sc.delim)); ensurePaths(geo);
+const n = Number(id.slice(3));
+document.getElementById("ge").textContent = n ? `PRU${n} · GE${n} · ${ix.year}` : `${ix.year}`;
+document.getElementById("title").textContent = ix.title.split("·")[1].trim();
+const won = Object.entries(ix.won).filter(([p]) => p !== "BEBAS" || true).sort((a, b) => b[1] - a[1]);
+document.getElementById("bar").innerHTML = won.map(([p, k]) => `<i style="flex:${k};background:${partyColor(p)}"></i>`).join("");
+document.getElementById("legend").innerHTML = won.slice(0, 5).map(([p, k]) => `<span style="margin-right:18px;white-space:nowrap"><i class="sw" style="background:${partyColor(p)}"></i>${p === "BEBAS" ? "Bebas" : p} <b>${k}</b></span>`).join(" ") + `<br>${ix.seats} seats · Semenanjung`;
+const c = document.getElementById("c"), x = c.getContext("2d");
+const [x0, y0, x1, y1] = geo.bounds, pad = 30, W = 600, H = 630;
+const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+x.save(); x.translate(pad + (W - 2 * pad - (x1 - x0) * k) / 2, pad + (H - 2 * pad - (y1 - y0) * k) / 2); x.scale(k, k); x.translate(-x0, -y0);
+for (const [code, s] of Object.entries(sc.seats)) {
+  const sh = geo.shapes[code]; if (!sh) continue;
+  const w = s.res.find((r) => r[4]) || s.res[0];
+  x.fillStyle = partyColor(w[1]); x.fill(sh.path);
+}
+x.lineWidth = 0.6 / k; x.strokeStyle = "rgba(10,20,30,.7)"; x.stroke(geo.innerPath);
+x.lineWidth = 1.6 / k; x.strokeStyle = "#ecd08e"; x.stroke(geo.statePath); x.stroke(geo.coastPath);
+x.restore();
+document.title = "ready";
+</script></body></html>

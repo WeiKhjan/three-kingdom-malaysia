@@ -36,9 +36,14 @@ for root, _, names in os.walk(site):
 worker = 'import { route, logMiss } from "./miss.js";\n' + "\n".join(imports) + "\nconst FILES = {\n" + "\n".join(table) + "\n};\n" + r'''
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-    if (request.method !== "GET" && request.method !== "HEAD") { logMiss(request, 405); return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } }); }
+    const asset = async (p) => (FILES[p] ? new Response(FILES[p][0], { headers: { "Content-Type": FILES[p][1] } }) : null);
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      const r = await route(request, env, asset);
+      if (r) return r;
+      logMiss(request, 405); return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+    }
     let path;
     try { path = decodeURIComponent(url.pathname); } catch { path = url.pathname; }
     // /en/ is en/index.html; /en/index.html itself redirects to /en/ so each page has one address
@@ -47,7 +52,7 @@ export default {
     let f = FILES[path];
     if (!f && FILES[path + "/index.html"]) return new Response(null, { status: 301, headers: { Location: url.pathname + "/" + url.search } });
     if (!f) {
-      const r = route(request);
+      const r = await route(request, env, asset);
       if (r) return r;
       logMiss(request, 404);
       const nf = FILES["/404.html"];

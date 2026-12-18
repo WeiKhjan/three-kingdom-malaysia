@@ -16,6 +16,7 @@ import { helpHTML, UNIT_ICON } from "./ui/help.js";
 import { Tour } from "./ui/tour.js";
 import { sound } from "./audio.js";
 import { asset } from "./assets.js";
+import { track, trackReturn } from "./track.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -284,7 +285,8 @@ function difficultyOf(g, p) {
   return score > 0.55 ? 1 : score > 0.3 ? 2 : score > 0.14 ? 3 : score > 0.05 ? 4 : 5;
 }
 async function showParties(id) {
-  app.screen = () => showParties(id);
+  if (app.screen?.id !== id) track("election_selected", { e: id });
+  app.screen = Object.assign(() => showParties(id), { id });
   $("#screen").innerHTML = `<div class="setup"><p class="muted">${T("Opening the returns…")}</p></div>`;
   const sc = await loadScenario(id), map = await loadMap(sc.delim);
   setNames(sc);
@@ -354,6 +356,7 @@ async function historicNight(g, sc) {
     gov: { lead: f.lead, partners: f.partners.slice(), seats, majority: seats * 2 > g.codes.length, hung: false }, total: g.codes.length, wave: false, tsunami };
 }
 async function startGame(id, party) {
+  track("game_start", { e: id, p: party, r: app.rules, m: app.gmode });
   const sc = await loadScenario(id), map = await loadMap(sc.delim);
   setNames(sc);
   app.game = new Game(sc, map, null, { player: party, difficulty: app.difficulty, rules: app.rules, mode: app.gmode, step: app.step, seed: (Date.now() % 2147483647) | 0 });
@@ -942,6 +945,38 @@ const withPartners = (list) => (list.length ? `<br><span class="muted">${T("with
 const govLine = (e, me) => { const lost = e.deposits?.[me] || 0; return `${(e.historic ? e.tsunami : e.changes.length >= e.total * 0.2 || (e.wave && e.changes.length >= e.total * 0.12)) ? `<b>${T("A political tsunami.")}</b> ` : ""}${e.gov.hung ? `${T("A hung Parliament: no coalition won a majority on its own, and the government was settled at Istana Negara.")} ` : ""}${lost ? `${TN(lost, "Your candidate lost the deposit in 1 seat (−{x}).", "Your candidates lost their deposits in {n} seats (−{x}).", { x: rm(R.DEPOSIT * lost) })} ` : ""}${e.gov.majority ? T("{n} of {total} seats.", { n: e.gov.seats, total: e.total }) : T("{n} of {total} seats — a minority government.", { n: e.gov.seats, total: e.total })} ${e.gov.partners.length ? T("Partners: {parties}.", { parties: e.gov.partners.map((q) => esc(pname(q))).join(", ") }) : T("It governs alone.")} ${TN(e.changes.length, "1 seat changed hands.", "{n} seats changed hands.")}`; };
 const changesHTML = (g, e, me) => (e.changes.length ? `<div class="section">${T("Seats that changed hands")}</div><div class="note">${e.changes.slice(0, 60).map((x) => `${esc(g.seat(x.c).name)} <span class="muted">(${esc(pname(x.from))} → </span><b style="color:${x.to === me ? "var(--good)" : x.from === me ? "var(--bad)" : "inherit"}">${esc(pname(x.to))}</b><span class="muted">)</span>`).join(" · ")}</div>` : "");
 const stateNote = () => T("The party leading a state government collects most of that state's revenue. Seats in Parliament do not change hands in a state election.");
+// ---- sharing a result. The link's preview is written by the server (worker/miss.js) from checked numbers and
+// the real party and election names only, so a shared link cannot be made to say anything else.
+const SHARE_NETS = [
+  ["whatsapp", "WhatsApp", (u, t) => `https://wa.me/?text=${encodeURIComponent(`${t} ${u}`)}`],
+  ["facebook", "Facebook", (u) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`],
+  ["x", "X", (u, t) => `https://x.com/intent/post?text=${encodeURIComponent(t)}&url=${encodeURIComponent(u)}`],
+  ["telegram", "Telegram", (u, t) => `https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`],
+  ["threads", "Threads", (u, t) => `https://www.threads.net/intent/post?text=${encodeURIComponent(`${t} ${u}`)}`],
+];
+function geLabel(g) {
+  const ix = app.index.scenarios.find((x) => x.id === g.s.scenario), n = Number(g.s.scenario.slice(3));
+  return n ? T("GE{n} ({year})", { n, year: ix.year }) : T("the 1955 election");
+}
+function shareLink(g, seats, gov, net) {
+  const u = new URL(`/${getLang()}/share/`, location.origin);
+  for (const [k, v] of [["e", g.s.scenario], ["p", g.s.player], ["s", seats], ["g", gov], ["utm_source", net], ["utm_medium", "social"], ["utm_campaign", "result_share"]]) u.searchParams.set(k, v);
+  return u.href;
+}
+function shareText(g, seats, gov) {
+  const v = { party: pname(g.s.player), n: seats, total: g.codes.length, election: geLabel(g) };
+  return gov ? T("I led {party} to {n} of {total} seats and formed the government in Tiga Negara, starting from {election}. Can you beat that?", v)
+    : T("I led {party} to {n} of {total} seats in Tiga Negara, starting from {election}. Can you beat that?", v);
+}
+// gov: 0 opposition, 1 in the government, 2 leading it
+function shareHTML(g, seats, gov) {
+  if (!seats) return "";
+  const text = shareText(g, seats, gov);
+  return `<div class="share-row"><span class="kicker">${T("Share your result")}</span><div class="share-btns">
+    ${typeof navigator !== "undefined" && navigator.share ? `<button class="btn small" data-act="share-native" data-s="${seats}" data-g="${gov}">${T("Share")}</button>` : ""}
+    ${SHARE_NETS.map(([id, name, make]) => `<a class="btn small" target="_blank" rel="noopener" data-act="share-click" data-net="${id}" href="${esc(make(shareLink(g, seats, gov, id), text))}">${name}</a>`).join("")}
+    <button class="btn small" data-act="share-copy" data-s="${seats}" data-g="${gov}">${T("Copy link")}</button></div></div>`;
+}
 function electionHTML(g, e) {
   const me = g.s.player;
   if (e.type === "state") {
@@ -957,6 +992,7 @@ function electionHTML(g, e) {
     <div class="stack" style="height:16px;margin-top:12px">${parties.map((p) => `<i style="width:${((e.after[p] || 0) * 100) / e.total}%;background:${partyColor(p)}" title="${esc(pname(p))} ${e.after[p] || 0}"></i>`).join("")}</div>
     <p class="note">${govLine(e, me)}</p>
     <table class="t"><tr><th>${T("Party")}</th><th class="r hide-m">${T("Before")}</th><th class="r">${T("Now")}</th><th class="r">${T("Change")}</th><th></th></tr>${parties.map((p) => { const d = (e.after[p] || 0) - (e.before[p] || 0); return `<tr class="${p === me ? "me" : ""}"><td>${ptag(p, 18)}</td><td class="r num hide-m">${e.before[p] || 0}</td><td class="r num"><b>${e.after[p] || 0}</b></td><td class="r num ${d > 0 ? "good" : d < 0 ? "bad" : "muted"}">${d > 0 ? "+" : ""}${d}</td><td>${p === e.gov.lead ? `<span class="badge">${T("leads government")}</span>` : govSet.has(p) ? `<span class="badge">${T("in government")}</span>` : ""}</td></tr>`; }).join("")}</table>
+    ${shareHTML(g, e.after[me] || 0, e.gov.lead === me ? 2 : e.gov.partners.includes(me) ? 1 : 0)}
     ${changesHTML(g, e, me)}${seatListHTML(g, e)}</div>
     <div class="modal-foot"><button class="btn gold" data-act="close">${T("Continue")}</button></div>`;
 }
@@ -1590,11 +1626,14 @@ async function endMonth() {
   if (r.nomination) queue.push({ nomination: r.nomination });
   if (g.s.won && !g.s.wonShown) {
     g.s.wonShown = true; save();
+    track("game_finish", { e: g.s.scenario, p: me, k: g.s.won.kind, t: g.s.turn, s: g.seatsOf(me).length });
     const kind = g.s.won.kind;
     queue.push(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${kind === "unify" ? T("The Peninsula is yours") : T("Seri Perdana awaits")}</h2></div></div><div class="modal-body help" style="text-align:center">
       <div style="margin:16px 0">${logo(me, 96)}</div><p style="font-size:16px">${kind === "unify" ? T("Every seat in the Peninsula flies the flag of {party}.", { party: esc(pname(me)) }) : kind === "supermajority" ? T("{party} leads the federal government with a two-thirds majority of its own.", { party: esc(pname(me)) }) : T("{party} leads the federal government. Your president is Prime Minister.", { party: esc(pname(me)) })}</p>
-      <p class="muted">${T("Victory in {y} years and {m} months. You may keep playing.", { y: Math.floor(g.s.turn / 12), m: g.s.turn % 12 })}</p></div><div class="modal-foot"><button class="btn gold" data-act="close">${T("Carry on governing")}</button></div>`);
+      <p class="muted">${T("Victory in {y} years and {m} months. You may keep playing.", { y: Math.floor(g.s.turn / 12), m: g.s.turn % 12 })}</p>
+      ${shareHTML(g, g.seatsOf(me).length, 2)}</div><div class="modal-foot"><button class="btn gold" data-act="close">${T("Carry on governing")}</button></div>`);
   }
+  if (g.s.lost && !g.s.lostTracked) { g.s.lostTracked = true; track("game_finish", { e: g.s.scenario, p: me, k: "lost", t: g.s.turn }); }
   if (g.s.lost) queue.push(`<div class="modal-head"><div><div class="kicker">${esc(dl(g))}</div><h2>${T("Wiped out")}</h2></div></div><div class="modal-body help"><p>${T("{party} no longer holds a single seat. The party fades into the footnotes of history.", { party: esc(pname(me)) })}</p></div><div class="modal-foot"><button class="btn gold" data-act="title">${T("Back to the title")}</button></div>`);
   const next = () => { const h = queue.shift(); if (!h) { refresh(); if (r.divisions) divisionToast(r.divisions); return; } if (h.fn) h.fn(next); else if (h.election) electionNight(g, h.election, next); else if (h.nomination) nominationDay(g, next); else modal(h, { wide: true, onClose: next }); };
   if (app.sel && !g.st(app.sel)) app.sel = null;
@@ -1888,6 +1927,15 @@ const acts = {
   "leave-bloc": () => { const r = app.game.leaveBloc(app.game.s.player); toast(say(r.msg), !r.ok); save(); refresh(); partyModal("overview"); },
   auto: () => { const n = app.game.autoManage(app.game.s.player); toast(n ? TN(n, "Your organising secretary carried out 1 order.", "Your organising secretary carried out {n} orders.") : T("Nothing useful left to do this month.")); save(); refresh(); },
   end: () => endMonth(),
+  "share-click": (d) => track("share_click", { net: d.net }),
+  "share-native": (d) => {
+    const g = app.game; track("share_click", { net: "native" });
+    navigator.share({ title: "Tiga Negara", text: shareText(g, Number(d.s), Number(d.g)), url: shareLink(g, Number(d.s), Number(d.g), "native") }).catch(() => {});
+  },
+  "share-copy": (d) => {
+    const g = app.game; track("share_click", { net: "copy" });
+    navigator.clipboard?.writeText(`${shareText(g, Number(d.s), Number(d.g))} ${shareLink(g, Number(d.s), Number(d.g), "copy")}`).then(() => toast(T("Link copied"))).catch(() => {});
+  },
 };
 document.addEventListener("click", (e) => {
   // until the game has loaded, the page's own small script keeps a press of Play for later
@@ -1985,6 +2033,7 @@ async function boot() {
   $("#loading")?.remove();
   showTitle();
   document.documentElement.classList.add("tn-ready");
+  trackReturn();
   // a press of Play before the game had loaded (the published pages note it) is carried out now
   const queued = window.__tnQueued; window.__tnQueued = null;
   // ?play=GE-14, from an election's page: straight to choosing a party in that election

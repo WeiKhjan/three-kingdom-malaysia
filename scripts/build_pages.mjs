@@ -48,14 +48,14 @@ function href(l, key) {
 const abs = (p) => ORIGIN + p;
 
 // ---------------------------------------------------------------- shared head and frame
-function head(l, key, { title, desc, jsonld = [], game = false }) {
+function head(l, key, { title, desc, jsonld = [], game = false, image = null }) {
   const c = C[l];
   if (title.length > 60) console.warn(`title over 60 characters (${title.length}) ${l} ${key}: ${title}`);
   if (desc.length > 155) console.warn(`description over 155 characters (${desc.length}) ${l} ${key}`);
   const alts = LANG_IDS.map((x) => `<link rel="alternate" hreflang="${C[x].htmlLang}" href="${abs(href(x, key))}">`).join("\n  ")
     + `\n  <link rel="alternate" hreflang="x-default" href="${abs(key === "home" ? "/" : href("en", key))}">`;
   const ogAlts = LANG_IDS.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${C[x].ogLocale}">`).join("\n  ");
-  const img = abs("/assets/og.jpg");
+  const img = abs(image || "/assets/og.jpg");
   return `<!doctype html>
 <html lang="${c.htmlLang}"${game ? "" : ' class="doc"'}>
 <head>
@@ -75,7 +75,7 @@ function head(l, key, { title, desc, jsonld = [], game = false }) {
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tiga Negara: a map of Peninsular Malaysia's parliament seats coloured by party, beside the game's title">
+  <meta property="og:image:alt" content="${image ? "A map of Peninsular Malaysia's parliament seats coloured by the party that won each, with the seat count" : "Tiga Negara: a map of Peninsular Malaysia's parliament seats coloured by party, beside the game's title"}">
   <meta property="og:locale" content="${c.ogLocale}">
   ${ogAlts}
   <meta name="twitter:card" content="summary_large_image">
@@ -92,6 +92,7 @@ function head(l, key, { title, desc, jsonld = [], game = false }) {
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   ${SITE.verify.google ? `<meta name="google-site-verification" content="${esc(SITE.verify.google)}">` : ""}
   ${SITE.verify.bing ? `<meta name="msvalidate.01" content="${esc(SITE.verify.bing)}">` : ""}
+  ${game && SITE.analytics ? `<meta name="tn-events" content="1">` : ""}
   <link rel="stylesheet" href="${A(game ? "css/style.css" : "css/pages.css")}">
   ${jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n  ")}
   ${SITE.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: SITE.cfBeacon })}'></script>` : ""}
@@ -119,10 +120,10 @@ function breadcrumbLD(l, trail) {
 }
 
 // a text page: header, breadcrumb, article, call to play, footer
-function docPage(l, key, { title, desc, h1, kicker = "", body, trail, jsonld = [], cta = true }) {
+function docPage(l, key, { title, desc, h1, kicker = "", body, trail, jsonld = [], cta = true, image = null }) {
   const c = C[l], u = c.ui;
   const crumbs = [[u.home, "home"], ...trail];
-  return `${head(l, key, { title, desc, jsonld: [breadcrumbLD(l, crumbs), ...jsonld] })}
+  return `${head(l, key, { title, desc, image, jsonld: [breadcrumbLD(l, crumbs), ...jsonld] })}
 <body>
 <a class="skip" href="#main">${esc(u.skip)}</a>
 <header class="site-head">
@@ -279,7 +280,7 @@ function electionPage(l, id, k) {
     <section class="play-box"><h2>${esc(E.playTitle)}</h2><p>${esc(E.playText(e))}</p><p><a class="btn gold big" href="${playHref}" rel="nofollow">${esc(c.ui.playThis)}: ${e.year}</a></p></section>
     <nav class="pager">${prev ? `<a rel="prev" href="${href(l, `election:${prev.id}`)}">← ${esc(c.ui.prev)}: ${prev.year}</a>` : "<span></span>"}${next ? `<a rel="next" href="${href(l, `election:${next.id}`)}">${esc(c.ui.next)}: ${next.year} →</a>` : ""}</nav>
     <p class="source">${esc(E.source)}</p>`;
-  return docPage(l, k, { title: meta.title, desc: meta.desc, h1: esc(E.h1(e)), kicker: E.kicker(e), body, trail: [[c.ui.nav.elections, "elections"], [E.crumb(e), k]], cta: false });
+  return docPage(l, k, { title: meta.title, desc: meta.desc, h1: esc(E.h1(e)), kicker: E.kicker(e), body, trail: [[c.ui.nav.elections, "elections"], [E.crumb(e), k]], cta: false, image: A(`assets/og/${id}.jpg`) });
 }
 
 function electionsIndex(l) {
@@ -387,6 +388,27 @@ ${LANG_IDS.map((x) => `  <xhtml:link rel="alternate" hreflang="${C[x].htmlLang}"
 </urlset>
 `;
 writeFileSync(path.join(outDir, "sitemap.xml"), sm);
+
+// share-data.json: what worker/miss.js needs to write a shared result's page (/xx/share/?e=&p=&s=&g=) from
+// checked values only: each election's seats, parties and names, and the sentences, in every language
+const share = { css: A("css/pages.css"), elections: {}, lang: {} };
+for (const l of LANG_IDS) {
+  await setLang(l, false);
+  const c = C[l];
+  share.lang[l] = {
+    led: t("I led {party} to {n} of {total} seats in Tiga Negara, starting from {election}. Can you beat that?"),
+    ledGov: t("I led {party} to {n} of {total} seats and formed the government in Tiga Negara, starting from {election}. Can you beat that?"),
+    ge: t("GE{n} ({year})"), first: t("the 1955 election"), play: c.ui.playThis, playFree: c.ui.playFree, tagline: c.ui.tagline, home: href(l, "home"),
+    desc: c.meta.home.desc, footNote: c.ui.footNote,
+  };
+  for (const s of INDEX) {
+    const sc = SC[s.id]; setNames(sc);
+    const E = (share.elections[s.id] ||= { year: s.year, n: geNum(s.id), seats: Object.keys(sc.seats).length, og: A(`assets/og/${s.id}.jpg`), page: {}, parties: {} });
+    E.page[l] = href(l, `election:${s.id}`);
+    for (const p of Object.keys(sc.parties)) if (p !== "BEBAS") (E.parties[p] ||= {})[l] = pname(p);
+  }
+}
+writeFileSync(path.join(outDir, "share-data.json"), JSON.stringify(share));
 
 await setLang("en", false);
 // llms.txt: a short, factual summary for AI assistants (https://llmstxt.org)

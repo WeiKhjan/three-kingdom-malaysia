@@ -24,7 +24,7 @@ const put = (rel, data) => { const f = path.join(dist, rel); mkdirSync(path.dirn
 const MAP = {};      // plain path (no leading slash) -> served path
 
 // 1. data, music, logos and stylesheets: hashed by their own content
-const plainAssets = [...walk("data"), ...walk("assets/music"), ...walk("assets/logos"), ...walk("css")];
+const plainAssets = [...walk("data"), ...walk("assets/music"), ...walk("assets/logos"), ...walk("assets/og"), ...walk("css")];
 for (const rel of plainAssets) {
   const buf = readFileSync(path.join(root, rel));
   const out = hashed(rel, hash(buf));
@@ -82,7 +82,7 @@ const latest = JSON.parse(readFileSync(path.join(root, "data/index.json"), "utf8
 const latestSc = JSON.parse(readFileSync(path.join(root, `data/scenarios/${latest.id}.json`), "utf8"));
 // the game itself and what its title screen needs; other elections, the other languages' text, biographies and
 // the music are stored the first time they are used
-const lazy = (p) => /^\/js\/i18n\//.test(p) || /^\/data\/(scenarios|maps)\//.test(p) || /^\/data\/(bios|careers)/.test(p) || /^\/assets\/music\//.test(p);
+const lazy = (p) => /^\/assets\/og\//.test(p) || /^\/js\/i18n\//.test(p) || /^\/data\/(scenarios|maps)\//.test(p) || /^\/data\/(bios|careers)/.test(p) || /^\/assets\/music\//.test(p);
 const precache = [
   ...Object.entries(MAP).filter(([k, v]) => !lazy(v) && !k.startsWith("assets/icons/") && k !== "css/pages.css").map(([, v]) => v),
   MAP[`data/scenarios/${latest.id}.json`], MAP[`data/maps/${latestSc.delim}.json`], MAP["assets/icons/icon-192.png"],
@@ -107,6 +107,10 @@ put("_headers", `/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/logos/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/og/*
+  Cache-Control: public, max-age=31536000, immutable
+/share-data.json
+  Cache-Control: public, max-age=3600
 /assets/icons/*
   Cache-Control: public, max-age=604800
 /assets/og.jpg

@@ -1771,4 +1771,12 @@ export default {
   "Back to the question": "கேள்விக்குத் திரும்பு",
   "Take this stand": "இந்த நிலைப்பாட்டை எடு",
   "Coalitions": "கூட்டணிகள்",
+  "GE{n} ({year})": "GE{n} ({year})",
+  "the 1955 election": "1955 தேர்தல்",
+  "I led {party} to {n} of {total} seats and formed the government in Tiga Negara, starting from {election}. Can you beat that?": "Tiga Negara-வில் {election}-இலிருந்து தொடங்கி, {party}-ஐ {total} இடங்களில் {n} இடங்களுக்கு வழிநடத்தி அரசை அமைத்தேன். உங்களால் முறியடிக்க முடியுமா?",
+  "I led {party} to {n} of {total} seats in Tiga Negara, starting from {election}. Can you beat that?": "Tiga Negara-வில் {election}-இலிருந்து தொடங்கி, {party}-ஐ {total} இடங்களில் {n} இடங்களுக்கு வழிநடத்தினேன். உங்களால் முறியடிக்க முடியுமா?",
+  "Share your result": "உங்கள் முடிவைப் பகிருங்கள்",
+  "Share": "பகிர்",
+  "Copy link": "இணைப்பை நகலெடு",
+  "Link copied": "இணைப்பு நகலெடுக்கப்பட்டது",
 };

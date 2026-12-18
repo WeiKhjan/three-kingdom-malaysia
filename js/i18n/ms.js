@@ -1700,4 +1700,12 @@ export default {
   "Back to the question": "Kembali ke soalan",
   "Take this stand": "Ambil pendirian ini",
   "Coalitions": "Gabungan",
+  "GE{n} ({year})": "PRU{n} ({year})",
+  "the 1955 election": "pilihan raya 1955",
+  "I led {party} to {n} of {total} seats and formed the government in Tiga Negara, starting from {election}. Can you beat that?": "Saya bawa {party} menang {n} daripada {total} kerusi dan membentuk kerajaan dalam Tiga Negara, bermula dari {election}. Boleh lawan?",
+  "I led {party} to {n} of {total} seats in Tiga Negara, starting from {election}. Can you beat that?": "Saya bawa {party} menang {n} daripada {total} kerusi dalam Tiga Negara, bermula dari {election}. Boleh lawan?",
+  "Share your result": "Kongsi keputusan anda",
+  "Share": "Kongsi",
+  "Copy link": "Salin pautan",
+  "Link copied": "Pautan disalin",
 };
