@@ -1,6 +1,7 @@
 // Workers Static Assets: the game's files are served from Cloudflare's asset store and edge cache without
 // running any Worker code (those requests are free and do not count as invocations). worker/miss.js runs
-// only for "/", the shared-result pages (/en/share/?...), the event address POST /e, and paths that match no file. Build dist/ first: scripts/build_site.sh, then: npx wrangler deploy
+// only for "/", the shared-result pages (/en/share/?...), the event address POST /e, and paths that match no file.
+// Build dist/ first: scripts/build_site.sh, then: npx wrangler deploy
 {
   "name": "three-kingdom-malaysia",
   "main": "worker/miss.js",
