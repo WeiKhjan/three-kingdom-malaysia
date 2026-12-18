@@ -4,7 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 rm -rf "$ROOT/dist"; mkdir -p "$ROOT/dist"
-git -C "$ROOT" archive HEAD index.html manifest.webmanifest sw.js css js data assets | tar -x -C "$ROOT/dist"
+git -C "$ROOT" archive HEAD index.html manifest.webmanifest sw.js robots.txt sitemap.xml favicon.ico css js data assets | tar -x -C "$ROOT/dist"
 python3 "$ROOT/scripts/stamp_sw.py" "$ROOT/dist"
 # The page and the service worker are always checked with the server, so a new version is found at once.
 # The rest keep 5 minutes and are then revalidated by ETag (a 304 when unchanged): their names carry no
@@ -27,6 +27,8 @@ cat > "$ROOT/dist/_headers" <<'H'
 /data/*
   Cache-Control: public, max-age=300, must-revalidate
 /assets/*
+  Cache-Control: public, max-age=86400, must-revalidate
+/favicon.ico
   Cache-Control: public, max-age=86400, must-revalidate
 H
 echo "dist/ ready"

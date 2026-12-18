@@ -7,7 +7,7 @@ set -euo pipefail
 NAME="${1:-three-kingdom-malaysia}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-git -C "$ROOT" archive HEAD index.html manifest.webmanifest sw.js css js data assets | tar -x -C "$TMP" --one-top-level=site
+git -C "$ROOT" archive HEAD index.html manifest.webmanifest sw.js robots.txt sitemap.xml favicon.ico css js data assets | tar -x -C "$TMP" --one-top-level=site
 python3 "$ROOT/scripts/stamp_sw.py" "$TMP/site"
 python3 "$ROOT/scripts/pack_worker.py" "$TMP/site" "$TMP/out"
 cd "$TMP/out"

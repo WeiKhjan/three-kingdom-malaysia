@@ -3,8 +3,8 @@ import os, json, hashlib, sys
 site, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 MIME = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8", "js": "text/javascript; charset=utf-8", "json": "application/json; charset=utf-8",
-        "webmanifest": "application/manifest+json; charset=utf-8", "svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "mp3": "audio/mpeg"}
-BINARY = {"png", "jpg", "mp3"}  # uploaded as data modules (an ArrayBuffer); everything else is a text module
+        "webmanifest": "application/manifest+json; charset=utf-8", "svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "mp3": "audio/mpeg", "txt": "text/plain; charset=utf-8", "xml": "application/xml; charset=utf-8", "ico": "image/x-icon"}
+BINARY = {"png", "jpg", "mp3", "ico"}  # uploaded as data modules (an ArrayBuffer); everything else is a text module
 files, imports, table = [], [], []
 for root, _, names in os.walk(site):
     for n in sorted(names):

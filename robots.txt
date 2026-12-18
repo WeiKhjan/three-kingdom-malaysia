@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tiganegara.aitomate.it.com/sitemap.xml
