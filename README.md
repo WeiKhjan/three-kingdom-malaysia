@@ -35,6 +35,9 @@ without running the Worker (free requests, no invocations): `scripts/build_site.
 (`wrangler.jsonc`; `worker/miss.js` runs only for `/` and for paths that match no file). Or as a single
 Worker that serves every file from its own code: `scripts/deploy_worker.sh`, which builds the same `dist/`
 (its responses are not edge-cached). Both publish to the same Worker name, so whichever ran last is live.
+Static Assets needs either the repository connected in the Cloudflare dashboard (Workers Builds: build
+command `scripts/build_site.sh`, deploy command `npx wrangler deploy`) or `npx wrangler deploy` from a
+machine logged in to Cloudflare.
 
 Requests no file answers (404 and 405) are written to Workers Logs with their path, user
 agent and referrer, so missing files and old links can be found.
