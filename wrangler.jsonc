@@ -1,7 +1,9 @@
 // Workers Static Assets: the game's files are served from Cloudflare's asset store and edge cache without
 // running any Worker code (those requests are free and do not count as invocations). worker/miss.js runs
-// only for "/" and for paths that match no file. Published by .github/workflows/deploy.yml on every push to main;
-// by hand: scripts/build_site.sh && npx wrangler deploy
+// only for "/" and for paths that match no file. Not in use: the site is published by scripts/deploy_worker.sh.
+// To switch, either connect the repository in the Cloudflare dashboard (Workers > the Worker > Settings > Builds:
+// build command scripts/build_site.sh, deploy command npx wrangler deploy; no API token needed), or by hand:
+// scripts/build_site.sh && npx wrangler deploy
 {
   "name": "three-kingdom-malaysia",
   "account_id": "b88fed326f75f549eac6e26ab324b0f1",

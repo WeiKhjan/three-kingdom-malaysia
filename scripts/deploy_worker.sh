@@ -4,13 +4,6 @@
 # The token needs "Workers Scripts: Edit". The custom domain (tiganegara.aitomate.it.com) is
 # attached once in the Cloudflare dashboard or API and stays attached across deploys.
 set -euo pipefail
-# The game is published by .github/workflows/deploy.yml (Workers Static Assets) on every push to main. This
-# script replaces that with the older Worker that serves every file from its own code: only as a fallback.
-if [ "${FORCE_OLD_DEPLOY:-}" != "1" ]; then
-  echo "Publishing is done by GitHub Actions on push to main (.github/workflows/deploy.yml)." >&2
-  echo "To publish the old way anyway (it replaces the Static Assets version): FORCE_OLD_DEPLOY=1 $0" >&2
-  exit 1
-fi
 NAME="${1:-three-kingdom-malaysia}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT

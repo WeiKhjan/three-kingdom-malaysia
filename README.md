@@ -17,14 +17,12 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-Or play it online at **https://tiganegara.aitomate.it.com**. Every push to `main` publishes it:
-`.github/workflows/deploy.yml` runs the tests, builds `dist/` (`scripts/build_site.sh`) and deploys
-with Workers Static Assets (`wrangler.jsonc`). The game's files come from Cloudflare's asset store and
-edge cache without running the Worker at all (free requests, no invocations); the Worker,
-`worker/miss.js`, runs only for `/` and for paths that match no file. The workflow needs the
-repository secret `CLOUDFLARE_API_TOKEN` (Account › Workers Scripts › Edit); it can also be run by hand
-from the Actions tab. `scripts/deploy_worker.sh`, the older Worker that serves every file from its own
-code, is kept only as a fallback and asks for `FORCE_OLD_DEPLOY=1`.
+Or play it online at **https://tiganegara.aitomate.it.com**. It is published as a single
+Cloudflare Worker by `scripts/deploy_worker.sh`, which serves every file from the Worker's own code.
+`wrangler.jsonc` and `scripts/build_site.sh` are ready for Workers Static Assets instead, where the
+game's files come from Cloudflare's asset store and edge cache without running the Worker (free
+requests, no invocations); switching needs either the repository connected in the Cloudflare
+dashboard (Workers Builds) or `npx wrangler deploy` from a machine logged in to Cloudflare.
 
 Requests the Worker cannot serve (404 and 405) are written to Workers Logs with their path, user
 agent and referrer, so missing files and old links can be found.
@@ -195,8 +193,9 @@ The first visit stores the whole game in the browser (a service worker, `sw.js`,
 so afterwards it opens and plays without internet: every election, every language, and saves on
 the device. It can be installed to a phone's home screen (`manifest.webmanifest`). Publishing a
 new version changes the stored copy as a whole; players see "A new version of the game is ready"
-with a Reload button. The new copy checks each file with the server first (`cache: "no-cache"`), so
-only the files that changed are downloaded again; the rest come back as 304s. `scripts/stamp_sw.py` writes the version and file list into `sw.js` when
+with a Reload button. `sw.js` carries the SHA-1 of every file, so a new version copies the files that
+did not change from the stored one and downloads only the rest: an update that changes one file is one
+request, not 61. On a first visit it reuses the files the page has just loaded. `scripts/stamp_sw.py` writes the version and file list into `sw.js` when
 `scripts/deploy_worker.sh` or `scripts/build_site.sh` publishes; the unstamped file in the repository caches nothing, so local
 development always loads fresh files. `?sw=0` stops the page from registering it.
 
