@@ -9,7 +9,7 @@ export default {
 
   // ---- search results and link previews (titles at most 60 characters, descriptions at most 155)
   meta: {
-    home: { title: "Tiga Negara – Malaysia Election Strategy Game (GE1–GE15)", desc: "Free browser strategy game on Peninsular Malaysia's real parliament seats. Pick any election from 1955 to GE15, lead a real party and form the government." },
+    home: { title: "Tiga Negara – Malaysia Election Strategy Game (1955–GE15)", desc: "Free browser strategy game on Peninsular Malaysia's real parliament seats. Pick any election from 1955 to GE15, lead a real party and form the government." },
     howto: { title: "How to Play Tiga Negara – Malaysia Election Game Guide", desc: "Rules of Tiga Negara: seats, jentera, turun padang, campaigns, coalitions and elections. Learn how to win the Dewan Rakyat in this Malaysian strategy game." },
     elections: { title: "Malaysian General Elections 1955–2022: Results by Year", desc: "Every Malaysian general election from 1955 to GE15 (2022): seats won in Peninsular Malaysia by party and coalition, turnout and the government formed." },
     parties: { title: "Malaysian Political Parties and Coalitions, 1955–2022", desc: "Malaysia's parties and coalitions, from the Alliance to Pakatan Harapan and Perikatan Nasional, and the Peninsular seats each won at every election." },
