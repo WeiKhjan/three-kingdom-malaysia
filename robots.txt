@@ -1,0 +1,7 @@
+# Tiga Negara: search engines are welcome on every page.
+# When Cloudflare's managed robots.txt is switched on for this zone, Cloudflare puts its own rules (the AI
+# crawlers it asks to stay away) above these lines. Those rules are set in the Cloudflare dashboard, not here.
+User-agent: *
+Allow: /
+
+Sitemap: https://tiganegara.aitomate.it.com/sitemap.xml

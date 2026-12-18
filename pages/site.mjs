@@ -8,4 +8,5 @@ export default {
   verify: { google: "", bing: "" },   // Search Console / Bing Webmaster Tools HTML-tag codes, if not verified by DNS
   cfBeacon: "",              // Cloudflare Web Analytics site token: adds the cookieless beacon to every page
   analytics: false,          // true once page or game analytics are on: the Privacy page then says so
+  indexNowKey: "84ca0bc118345ff5cd7c26906605198b",   // public by design: served as /<key>.txt so search engines accept IndexNow pings
 };

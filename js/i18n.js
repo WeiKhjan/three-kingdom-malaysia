@@ -10,6 +10,9 @@ export const LANGS = [
   { id: "ta", label: "தமிழ்", name: "தமிழ்", tag: "ta" },
 ];
 const LANG_KEY = "tiga-negara-lang";
+// each language's dictionary is loaded only when chosen; written out in full so that the published build can
+// give each file its content-hashed name (scripts/build_site.mjs)
+const DICT = { ms: () => import("./i18n/ms.js"), zh: () => import("./i18n/zh.js"), ta: () => import("./i18n/ta.js"), en: async () => ({ default: {} }) };
 const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   ms: ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"],
@@ -43,7 +46,7 @@ export function preferredLang() {
 }
 export async function setLang(l, remember = true) {
   if (!LANGS.some((x) => x.id === l)) l = "en";
-  if (!dicts[l]) dicts[l] = (await import(`./i18n/${l}.js`)).default;
+  if (!dicts[l]) dicts[l] = (await DICT[l]()).default;
   lang = l;
   if (typeof document !== "undefined") document.documentElement.lang = LANGS.find((x) => x.id === l).tag;
   if (remember) { try { localStorage.setItem(LANG_KEY, l); } catch { /* ignore */ } }

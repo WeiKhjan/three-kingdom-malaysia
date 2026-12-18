@@ -1972,7 +1972,9 @@ async function boot() {
   if (/[?&]debug=1/.test(location.search)) { window.__app = app; window.__sound = sound; }
   sound.init(); sound.setMood("calm");
   bindSheet();
-  new MutationObserver(screenIn).observe($("#screen"), { childList: true });
+  const covered = () => { app.view.covered = !!$("#screen").firstElementChild; };
+  covered();
+  new MutationObserver(() => { screenIn(); covered(); }).observe($("#screen"), { childList: true });
   // a living backdrop for the title screen: the most recent election
   const last = app.index.scenarios[app.index.scenarios.length - 1];
   const sc = await loadScenario(last.id), map = await loadMap(sc.delim);
@@ -2015,6 +2017,7 @@ function offline() {
     reg.addEventListener("updatefound", () => watch(reg.installing));
     // look for a newer version now (browsers do not always check on load) and every hour in a long-running tab
     if (navigator.serviceWorker.controller && navigator.onLine !== false) reg.update().catch(() => {});
+    navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ keep: location.pathname })).catch(() => {});
     setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
   }).catch((e) => console.warn("offline play unavailable", e));
 }

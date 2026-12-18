@@ -228,7 +228,9 @@ export class Terrain {
   frame(now, view) {
     if (this.lost) return;
     const fresh = view.landFresh;
-    if (!fresh && !this.stale && !(view.speed > 0 && now - this.last > 33)) return;
+    // the sea moves at ~30 fps on the map, and at ~4 fps while a full screen (title, choosing an election or a
+    // party) covers it, which spares phones most of the work while the page is first read and tapped
+    if (!fresh && !this.stale && !(view.speed > 0 && now - this.last > (view.covered ? 250 : 33))) return;
     const gl = this.gl;
     if (fresh) {
       gl.bindTexture(gl.TEXTURE_2D, this.tLand);

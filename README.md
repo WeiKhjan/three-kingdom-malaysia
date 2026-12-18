@@ -17,15 +17,26 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-Or play it online at **https://tiganegara.aitomate.it.com**. It is published as a single
-Cloudflare Worker by `scripts/deploy_worker.sh`, which serves every file from the Worker's own code.
-It can instead be published with Workers Static Assets, where the game's files come from
-Cloudflare's asset store and edge cache without running the Worker at all (free requests, no
-invocations): `scripts/build_site.sh && npx wrangler deploy` (`wrangler.jsonc`; the Worker,
-`worker/miss.js`, then runs only for `/` and for paths that match no file). Both publish to the same
-Worker name, so whichever ran last is live; once on Static Assets, keep to it.
+Or play it online at **https://tiganegara.aitomate.it.com** (`/ms/`, `/en/`, `/zh/`, `/ta/`; `/` sends
+each visitor on to their language). Locally the game runs at `/` with no build; the published site is
+built by `scripts/build_site.sh`, which writes `dist/`:
 
-Requests the Worker cannot serve (404 and 405) are written to Workers Logs with their path, user
+* every script, stylesheet, data file and the music with a content hash in its name, cached for a year
+  (`_headers`); a module's hash covers what it imports, so a change renames everything that leads to it;
+* the pages, by `scripts/build_pages.mjs`: the game's page in each language with its title screen and an
+  introduction already in the HTML, and under each language how to play, the elections (one page per
+  election, built from `data/scenarios`), parties and coalitions, FAQ, about, privacy and disclaimer.
+  Their text is in `pages/<lang>.mjs`; owner, contact, verification codes and analytics in `pages/site.mjs`;
+* `sitemap.xml` (with language alternates), `robots.txt`, `llms.txt`, `favicon.ico`, the IndexNow key, a 404
+  page and `sw.js`, stamped with the files to keep for offline play.
+
+Publish it with Workers Static Assets, where files come from Cloudflare's asset store and edge cache
+without running the Worker (free requests, no invocations): `scripts/build_site.sh && npx wrangler deploy`
+(`wrangler.jsonc`; `worker/miss.js` runs only for `/` and for paths that match no file). Or as a single
+Worker that serves every file from its own code: `scripts/deploy_worker.sh`, which builds the same `dist/`
+(its responses are not edge-cached). Both publish to the same Worker name, so whichever ran last is live.
+
+Requests no file answers (404 and 405) are written to Workers Logs with their path, user
 agent and referrer, so missing files and old links can be found.
 
 1. **Choose an election.** All sixteen general elections are available, PRU 1955 to PRU15 (2022).
@@ -190,14 +201,16 @@ off, or set music and effects to Soft or Full.
 
 ### Offline play
 
-The first visit stores the whole game in the browser (a service worker, `sw.js`, about 7 MB),
-so afterwards it opens and plays without internet: every election, every language, and saves on
-the device. It can be installed to a phone's home screen (`manifest.webmanifest`). Publishing a
-new version changes the stored copy as a whole; players see "A new version of the game is ready"
-with a Reload button. The new copy checks each file with the server first (`cache: "no-cache"`), so
-only the files that changed are downloaded again; the rest come back as 304s. `scripts/stamp_sw.py` writes the version and file list into `sw.js` when
-`scripts/deploy_worker.sh` or `scripts/build_site.sh` publishes; the unstamped file in the repository caches nothing, so local
-development always loads fresh files. `?sw=0` stops the page from registering it.
+The first visit stores the game itself in the browser (a service worker, `sw.js`): its scripts, styles,
+the list of elections and the latest election, about 1 MB. Every other election, language, biography
+and the music is stored the first time it is used, so the game then opens and plays without internet
+for everything already opened, with saves on the device. It can be installed to a phone's home screen
+(`manifest.webmanifest`). Because file names carry a content hash, a new version downloads only the
+files that changed and copies the rest from the old copy; players see "A new version of the game is
+ready" with a Reload button. Pages come from the network first (at most 4 seconds), with the stored
+copy as the fallback. `scripts/build_site.mjs` stamps the version and file lists into `sw.js`; the
+unstamped file in the repository caches nothing, so local development always loads fresh files. `?sw=0`
+stops the page from registering it.
 
 ### Languages
 
