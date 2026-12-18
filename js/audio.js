@@ -9,6 +9,7 @@
 //   sound.play("click")       a sound effect, see FX below
 //   sound.setTheme("DAP")     a party's own recorded theme replaces the generated music in every mood
 //                             (months, campaign, fights, election night); null for none
+import { asset } from "./assets.js";
 const KEY = "tiga-negara-sound";
 const LEVELS = { music: [0, 0.35, 0.7], sfx: [0, 0.45, 0.9] };
 const SL = (k) => 2 ** (k / 5); // five equal steps to the octave, near enough to Javanese and Malay slendro
@@ -89,7 +90,7 @@ class Sound {
     if (kind === "sfx" && i) this.play("note");
   }
   setMood(m) { this.base = m; }
-  setTheme(p) { this.theme = THEMES[p] || null; }
+  setTheme(p) { this.theme = THEMES[p] ? asset(THEMES[p]) : null; }
   hold(m) { this.held.push(m); }
   release() { this.held.pop(); }
 

@@ -1,9 +1,10 @@
 // Loading of scenario and map files, and TopoJSON decoding into drawable seat shapes.
+import { asset } from "./assets.js";
 
 const cache = new Map();
 export async function loadJSON(path) {
   if (!cache.has(path)) {
-    cache.set(path, fetch(path).then((r) => { if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`); return r.json(); }));
+    cache.set(path, fetch(asset(path)).then((r) => { if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`); return r.json(); }));
   }
   return cache.get(path);
 }

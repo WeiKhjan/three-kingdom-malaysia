@@ -11,10 +11,11 @@ import { partyColor, partyInk, partyLogoSVG } from "./logos.js";
 import { EVENT, TERRAIN_NAME, BOND_NAME, bondsOf } from "./game/history.js";
 import { REL } from "./game/relations.js";
 import { ISSUE, SILENT, SILENT_WHY } from "./game/issues.js";
-import { LANGS, getLang, setLang, preferredLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
+import { LANGS, getLang, setLang, preferredLang, pathLang, setNames, t as T, tn as TN, tk, say, pname, pfull, blocName, stateName, unitName, devName, dateLabel, manifestoName } from "./i18n.js";
 import { helpHTML, UNIT_ICON } from "./ui/help.js";
 import { Tour } from "./ui/tour.js";
 import { sound } from "./audio.js";
+import { asset } from "./assets.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -47,7 +48,7 @@ const scPM = (s, pm) => tk(`${s.id}.pm`, pm);
 const edate = (g, e) => (e.t != null ? dl(g, e.t) : e.date);
 const langSeg = () => `<div class="seg lang-seg">${LANGS.map((l) => `<button data-act="lang" data-l="${l.id}" aria-pressed="${getLang() === l.id}" title="${esc(l.name)}">${esc(l.label)}</button>`).join("")}</div>`;
 function logo(code, size = 20) {
-  if (logoFiles.has(code)) return `<span class="logo"><img src="assets/logos/${esc(code)}.svg" width="${size}" height="${size}" alt=""></span>`;
+  if (logoFiles.has(code)) return `<span class="logo"><img src="${esc(asset(`assets/logos/${code}.svg`))}" width="${size}" height="${size}" alt=""></span>`;
   return `<span class="logo" title="${esc(pname(code))}">${partyLogoSVG(code, size)}</span>`;
 }
 const ptag = (p, size = 18) => `<span class="party-tag">${logo(p, size)}${esc(pname(p))}</span>`;
@@ -216,11 +217,29 @@ function bindMap(g) {
 
 // ------------------------------------------------------------------ title and setup screens
 function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } }
+// A published page (/en/, /ms/, /zh/, /ta/) arrives with its title screen and the text below it already in the
+// HTML, written by scripts/build_pages.mjs, so it reads without JavaScript and search engines see it. The game
+// keeps that page as it is and only adds what depends on this browser (the Continue button, sound, full screen).
+const LANDING = (() => { const el = document.querySelector("#screen [data-landing]"); return el ? { html: $("#screen").innerHTML, lang: el.dataset.landing } : null; })();
+function titleExtras() {
+  const box = $("#screen [data-title-actions]");
+  if (!box) return;
+  box.querySelectorAll("[data-extra]").forEach((b) => b.remove());
+  const add = (html) => box.insertAdjacentHTML("beforeend", html.replace(/^<(\w+)/, "<$1 data-extra"));
+  if (hasSave()) box.querySelector('[data-act="new"]').insertAdjacentHTML("afterend", `<button class="btn" data-extra data-act="continue">${T("Continue")}</button>`);
+  add(sndBtn());
+  if (fs.can) add(`<button class="btn" data-act="fullscreen" aria-pressed="${fs.on}" title="${fs.on ? T("Exit full screen (F)") : T("Full screen (F)")}">${fsLabel()}</button>`);
+}
 function showTitle() {
   sound.setMood("calm"); sound.setTheme(null);
   if (tour.active) tour.end(false);
   app.pendingTour = false;
   app.game = null; document.body.classList.remove("opening"); hud(false); app.screen = showTitle;
+  if (LANDING && LANDING.lang === getLang()) {
+    if (!$("#screen [data-landing]")) $("#screen").innerHTML = LANDING.html;
+    titleExtras();
+    return;
+  }
   $("#screen").innerHTML = `<div class="title-wrap"><div class="title-card">
     <div class="title-seal">三</div>
     <div class="kicker">${T("Semenanjung Malaysia · 1955 – 2022")}</div>
@@ -1764,6 +1783,8 @@ const acts = {
       ${fsRow()}</div>
     <div class="modal-foot"><button class="btn" data-act="help">${T("How to play")}</button>${app.game ? `<button class="btn" data-act="tour">${T("Guided tour")}</button>` : ""}<button class="btn danger" data-act="title">${T("Quit to title")}</button><button class="btn gold" data-act="close">${T("Resume")}</button></div>`),
   lang: async (d) => {
+    // on the title screen a language is its own page; in a game it changes in place and the game goes on
+    if (!app.game && pathLang() && !modal.open) { location.href = `/${d.l}/${location.search}`; return; }
     await setLang(d.l); applyStatic();
     if (app.game) { refresh(); if (modal.open) acts.menu(); } else if (app.screen) app.screen();
   },
@@ -1933,11 +1954,12 @@ function applyStatic() {
   const set = (sel, text) => { const el = $(sel); if (el) el.setAttribute("aria-label", text); };
   set("#map", T("Map of the parliamentary seats of Peninsular Malaysia"));
   set("#seat-panel", T("Seat details")); set("#news", T("News")); set("#lens-dock", T("Map lenses"));
-  document.title = T("Tiga Negara: Semenanjung — a Three Kingdoms strategy game on Malaysia's parliament seats");
+  // a published page has its own title, written for search results in its language
+  if (!LANDING) document.title = T("Tiga Negara: Semenanjung — a Three Kingdoms strategy game on Malaysia's parliament seats");
 }
 async function boot() {
   await setLang(preferredLang(), false); applyStatic();
-  $("#loading").textContent = T("Surveying the constituencies…");
+  if ($("#loading")) $("#loading").textContent = T("Surveying the constituencies…");
   try { ({ avatarSVG } = await import("./avatar.js")); } catch (e) { console.warn("avatar module unavailable, using initials", e); }
   try { logoFiles = new Set((await loadJSON("assets/logos/manifest.json")).files || []); } catch { /* no overrides */ }
   app.index = await loadIndex();
@@ -1959,8 +1981,12 @@ async function boot() {
   const g = new Game(sc, map, null, { player: Object.keys(sc.parties)[0] });
   app.preview = { id: last.id, g };
   app.geo = decodeMap(map); app.view.setGeo(app.geo); bindMap(g);
-  $("#loading").remove();
+  $("#loading")?.remove();
   showTitle();
+  document.documentElement.classList.add("tn-ready");
+  // a press of Play before the game had loaded (the published pages note it) is carried out now
+  const queued = window.__tnQueued; window.__tnQueued = null;
+  if (queued && acts[queued]) acts[queued]({});
 }
 // offline play: sw.js keeps the whole game in the browser; a new version waits until the player reloads
 function offline() {
@@ -1982,7 +2008,7 @@ function offline() {
   };
   // an update may already be downloading, or waiting, by the time registration resolves
   const watch = (w) => { if (!w) return; if (w.state === "installed") installed(w); else w.addEventListener("statechange", () => { if (w.state === "installed") installed(w); }); };
-  navigator.serviceWorker.register("sw.js").then((reg) => {
+  navigator.serviceWorker.register("/sw.js", { scope: "/" }).then((reg) => {
     if (reg.waiting) watch(reg.waiting); else watch(reg.installing);
     reg.addEventListener("updatefound", () => watch(reg.installing));
     // look for a newer version now (browsers do not always check on load) and every hour in a long-running tab
@@ -1990,4 +2016,8 @@ function offline() {
     setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
   }).catch((e) => console.warn("offline play unavailable", e));
 }
-boot().then(offline).catch((e) => { console.error(e); $("#loading").textContent = T("Could not start: {error}", { error: e.message }); });
+boot().then(offline).catch((e) => {
+  console.error(e);
+  const el = $("#loading") || $("#screen [data-boot-status]");
+  if (el) { el.hidden = false; el.textContent = T("Could not start: {error}", { error: e.message }); }
+});

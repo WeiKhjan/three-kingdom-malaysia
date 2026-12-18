@@ -20,8 +20,15 @@ let lang = "en";
 let names = { parties: {}, coalitions: {} };      // party and coalition names of the scenario being played
 
 export const getLang = () => lang;
+// the language a page's address names: /ms/, /en/, /zh/, /ta/ and the pages under them
+export function pathLang() {
+  if (typeof location === "undefined") return null;
+  const m = /^\/(ms|en|zh|ta)(\/|$)/.exec(location.pathname);
+  return m ? m[1] : null;
+}
 export function preferredLang() {
   const ok = (l) => LANGS.some((x) => x.id === l);
+  if (pathLang()) return pathLang();
   try {
     const q = new URLSearchParams(location.search).get("lang");
     if (ok(q)) return q;
@@ -40,6 +47,13 @@ export async function setLang(l, remember = true) {
   lang = l;
   if (typeof document !== "undefined") document.documentElement.lang = LANGS.find((x) => x.id === l).tag;
   if (remember) { try { localStorage.setItem(LANG_KEY, l); } catch { /* ignore */ } }
+  if (typeof document !== "undefined") {
+    // the server sends a visit to "/" on to this language (worker/miss.js reads the cookie)
+    try { document.cookie = `tn_lang=${l}; path=/; max-age=31536000; samesite=lax`; } catch { /* ignore */ }
+    // a language changed in the middle of a game keeps the game: the address follows without reloading
+    const cur = pathLang();
+    if (cur && cur !== l) history.replaceState(history.state, "", location.pathname.replace(/^\/(ms|en|zh|ta)/, `/${l}`) + location.search + location.hash);
+  }
 }
 export function setNames(sc) { names = { parties: sc?.parties || {}, coalitions: sc?.coalitions || {} }; }
 
