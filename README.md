@@ -17,13 +17,14 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-Or play it online at **https://tiganegara.aitomate.it.com**. It is published as a single
-Cloudflare Worker by `scripts/deploy_worker.sh`, which serves every file from the Worker's own code.
-It can instead be published with Workers Static Assets, where the game's files come from
-Cloudflare's asset store and edge cache without running the Worker at all (free requests, no
-invocations): `scripts/build_site.sh && npx wrangler deploy` (`wrangler.jsonc`; the Worker,
-`worker/miss.js`, then runs only for `/` and for paths that match no file). Both publish to the same
-Worker name, so whichever ran last is live; once on Static Assets, keep to it.
+Or play it online at **https://tiganegara.aitomate.it.com**. Every push to `main` publishes it:
+`.github/workflows/deploy.yml` runs the tests, builds `dist/` (`scripts/build_site.sh`) and deploys
+with Workers Static Assets (`wrangler.jsonc`). The game's files come from Cloudflare's asset store and
+edge cache without running the Worker at all (free requests, no invocations); the Worker,
+`worker/miss.js`, runs only for `/` and for paths that match no file. The workflow needs the
+repository secret `CLOUDFLARE_API_TOKEN` (Account › Workers Scripts › Edit); it can also be run by hand
+from the Actions tab. `scripts/deploy_worker.sh`, the older Worker that serves every file from its own
+code, is kept only as a fallback and asks for `FORCE_OLD_DEPLOY=1`.
 
 Requests the Worker cannot serve (404 and 405) are written to Workers Logs with their path, user
 agent and referrer, so missing files and old links can be found.

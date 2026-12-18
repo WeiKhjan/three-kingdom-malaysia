@@ -1,0 +1,50 @@
+# Publishes the game on every push to main (and on demand from the Actions tab) with Workers Static Assets:
+# the game's files are served from Cloudflare's asset store and edge cache without running the Worker.
+# Needs one repository secret, CLOUDFLARE_API_TOKEN: an API token with Account > Workers Scripts > Edit
+# for this account. Without it the job runs the tests and stops before deploying.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# one deploy at a time, in push order; a newer push waits rather than cancelling one half-way
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Tests
+        run: |
+          node scripts/check_i18n.mjs
+          node tests/campaign.mjs
+          node tests/history.mjs
+          node tests/pace.mjs
+          node tests/sim.mjs
+
+      - name: Build dist/
+        run: scripts/build_site.sh
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::The CLOUDFLARE_API_TOKEN secret is not set, so nothing was deployed."
+            exit 0
+          fi
+          npx --yes wrangler@4.176.0 deploy

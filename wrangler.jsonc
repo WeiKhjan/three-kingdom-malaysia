@@ -1,8 +1,14 @@
 // Workers Static Assets: the game's files are served from Cloudflare's asset store and edge cache without
 // running any Worker code (those requests are free and do not count as invocations). worker/miss.js runs
-// only for "/" and for paths that match no file. Build dist/ first: scripts/build_site.sh, then: npx wrangler deploy
+// only for "/" and for paths that match no file. Published by .github/workflows/deploy.yml on every push to main;
+// by hand: scripts/build_site.sh && npx wrangler deploy
 {
   "name": "three-kingdom-malaysia",
+  "account_id": "b88fed326f75f549eac6e26ab324b0f1",
+  // tiganegara.aitomate.it.com stays attached as it is (wrangler changes only the routes listed here, and none
+  // are); no workers.dev address and no preview URLs, as now
+  "workers_dev": false,
+  "preview_urls": false,
   "main": "worker/miss.js",
   "compatibility_date": "2026-12-01",
   "assets": {
