@@ -1,5 +1,5 @@
 // Anonymous game events: game_start, election_selected, game_finish, share_click, return_day2. Sent only when the
-// published page says analytics are on (<meta name="tn-events">, set by pages/site.mjs, whose Privacy page then
+// published page says analytics are on (<meta name="tn-events">, set when pages/site.mjs has events: true, whose Privacy page then
 // says so), to the site's own /e address (worker/miss.js). No cookie, no identifier, no name: the event, a few
 // fields of the game (election, party, seats), and the page's language.
 const ON = typeof document !== "undefined" && document.querySelector('meta[name="tn-events"]')?.content === "1";

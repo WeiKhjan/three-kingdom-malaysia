@@ -152,7 +152,8 @@ export default {
       ["What stays on your device", "Your saved game, your language, sound and graphics settings, and which help tips you have seen are kept in your browser's local storage. A small cookie (tn_lang) remembers your language so that the site's front page opens in it. For offline play the browser also keeps a copy of the game's files. Clearing your browser's site data removes all of it, including your saved game."],
       ["What the server records", "The site runs on Cloudflare. Like any web server it handles your IP address to deliver the pages, and Cloudflare may keep security logs. When a page that does not exist is requested, the server writes a short note (the address asked for, the browser type, the referring page and the country) so that broken links can be fixed."],
     ],
-    analytics: "To see which parts of the site are used, we count visits with Cloudflare Web Analytics, which does not use cookies or track you across sites, and anonymous game events (for example that a game started or an election was chosen) with no name, address or identifier attached.",
+    webAnalytics: "To see which pages are used, visits are counted with Cloudflare Web Analytics, which does not use cookies or track you across sites.",
+    events: "The game also counts anonymous events (for example that a game started or an election was chosen), with no name, address or identifier attached.",
     contact: "Questions about privacy can be sent to the contact given on the About page.",
   },
 

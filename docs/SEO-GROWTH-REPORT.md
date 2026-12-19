@@ -232,11 +232,12 @@ than dynamic images and cannot be used to put arbitrary text in a picture.
    deploy. Submit `https://…/sitemap.xml`. Use URL Inspection on `/en/`, `/ms/` and one election page.
 2. **Bing Webmaster Tools**: import from Search Console, or put the code in `verify.bing`. Submit the
    sitemap. After each deploy, run `node scripts/indexnow.mjs` (Bing, Yandex, Seznam, Naver).
-3. **Cloudflare Web Analytics**: free and cookieless. Either enable it for the hostname in the dashboard
-   (automatic injection works only on proxied HTML), or put the site token in `pages/site.mjs` →
-   `cfBeacon` and set `analytics: true` (the Privacy page then says so).
+3. **Cloudflare Web Analytics** (free, cookieless) is **already on** for this host. Cloudflare adds its
+   beacon to every page by itself, so `pages/site.mjs` has `webAnalytics: true` and the Privacy page says
+   so. Read it in the dashboard under Analytics & Logs → Web Analytics. If you turn it off there, set
+   `webAnalytics: false`.
 4. **Game events**: `game_start`, `election_selected`, `game_finish`, `share_click` and `return_day2`
-   are built and **off by default**. `analytics: true` turns them on, and they go to `POST /e`
+   are built and **off by default**. `events: true` in `pages/site.mjs` turns them on, and they go to `POST /e`
    with no cookie and no identifier. To keep them, uncomment the Analytics Engine binding in
    `wrangler.jsonc` and query them with SQL in the dashboard. Without the binding they go to Workers
    Logs.
@@ -304,7 +305,7 @@ that is done.)
 ## 11. Your next three actions
 
 1. **Fill in `pages/site.mjs`** (owner name, a public contact address, `verify.google` and
-   `verify.bing` codes; `cfBeacon` and `analytics: true` if you want measurement). Decide the
+   `verify.bing` codes; `events: true` if you want game events). Decide the
    domain question (§7) **before** step 2.
 2. **Deploy with Workers Static Assets**: connect the repository in Workers → Settings → Builds
    (build `scripts/build_site.sh`, deploy `npx wrangler deploy`), or run them by hand. Then submit the

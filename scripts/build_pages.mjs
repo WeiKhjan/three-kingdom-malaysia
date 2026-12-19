@@ -92,7 +92,7 @@ function head(l, key, { title, desc, jsonld = [], game = false, image = null }) 
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   ${SITE.verify.google ? `<meta name="google-site-verification" content="${esc(SITE.verify.google)}">` : ""}
   ${SITE.verify.bing ? `<meta name="msvalidate.01" content="${esc(SITE.verify.bing)}">` : ""}
-  ${game && SITE.analytics ? `<meta name="tn-events" content="1">` : ""}
+  ${game && SITE.events ? `<meta name="tn-events" content="1">` : ""}
   <link rel="stylesheet" href="${A(game ? "css/style.css" : "css/pages.css")}">
   ${jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n  ")}
   ${SITE.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: SITE.cfBeacon })}'></script>` : ""}
@@ -346,7 +346,7 @@ function aboutPage(l) {
 
 function privacyPage(l) {
   const c = C[l], P = c.privacy;
-  const body = `${P.body.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join("")}${SITE.analytics ? `<p>${esc(P.analytics)}</p>` : ""}<p>${esc(P.contact)}</p>`;
+  const body = `${P.body.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join("")}${SITE.webAnalytics ? `<p>${esc(P.webAnalytics)}</p>` : ""}${SITE.events ? `<p>${esc(P.events)}</p>` : ""}<p>${esc(P.contact)}</p>`;
   return docPage(l, "privacy", { title: c.meta.privacy.title, desc: c.meta.privacy.desc, h1: esc(P.h1), body, trail: [[c.ui.nav.privacy, "privacy"]], cta: false });
 }
 

@@ -147,7 +147,8 @@ export default {
       ["Apa yang kekal dalam peranti anda", "Simpanan permainan, tetapan bahasa, bunyi dan grafik, serta tip bantuan yang telah anda lihat disimpan dalam storan tempatan pelayar anda. Satu kuki kecil (tn_lang) mengingati bahasa anda supaya halaman utama laman dibuka dalam bahasa itu. Untuk bermain tanpa internet, pelayar juga menyimpan salinan fail permainan. Mengosongkan data laman dalam pelayar akan memadamkan kesemuanya, termasuk simpanan permainan anda."],
       ["Apa yang direkodkan pelayan", "Laman ini berjalan di Cloudflare. Seperti mana-mana pelayan web, ia mengendalikan alamat IP anda untuk menghantar halaman, dan Cloudflare mungkin menyimpan log keselamatan. Apabila halaman yang tidak wujud diminta, pelayan mencatat nota ringkas (alamat yang diminta, jenis pelayar, halaman perujuk dan negara) supaya pautan rosak dapat dibaiki."],
     ],
-    analytics: "Untuk melihat bahagian laman yang digunakan, kami mengira lawatan dengan Cloudflare Web Analytics, yang tidak menggunakan kuki atau menjejak anda merentas laman, dan peristiwa permainan tanpa nama (contohnya permainan dimulakan atau pilihan raya dipilih) tanpa nama, alamat atau pengenal.",
+    webAnalytics: "Untuk melihat halaman yang digunakan, lawatan dikira dengan Cloudflare Web Analytics, yang tidak menggunakan kuki atau menjejak anda merentas laman.",
+    events: "Permainan ini juga mengira peristiwa permainan tanpa nama (contohnya permainan dimulakan atau pilihan raya dipilih), tanpa sebarang nama, alamat atau pengenal.",
     contact: "Soalan tentang privasi boleh dihantar kepada hubungan di halaman Tentang.",
   },
 

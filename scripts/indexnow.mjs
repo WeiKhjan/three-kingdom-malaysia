@@ -3,7 +3,7 @@
 //   node scripts/indexnow.mjs /en/ /ms/    only these paths
 // The key file (<key>.txt at the site root) is written by scripts/build_site.mjs from pages/site.mjs.
 // Google does not use IndexNow: submit the sitemap in Search Console instead.
-import { SITE } from "../pages/site.mjs";
+import SITE from "../pages/site.mjs";
 
 const origin = SITE.origin.replace(/\/$/, ""), key = SITE.indexNowKey;
 let urls = process.argv.slice(2).map((p) => origin + p);

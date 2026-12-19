@@ -21,7 +21,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
-  // Anonymous game events (js/track.js, on when pages/site.mjs has analytics: true) go to Workers Analytics
+  // Anonymous game events (js/track.js, on when pages/site.mjs has events: true) go to Workers Analytics
   // Engine with this binding; without it they are written to Workers Logs.
   // "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "tiga_negara_events" }],
   "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false } }
