@@ -1,8 +1,10 @@
 # Tiga Negara: search, speed and sharing report
 
-Branch `claude/peaceful-bardeen-3dmpbk`, 18 December 2026. **Nothing has been deployed.** The live
-site still runs the `main` branch. Every measurement marked "after" comes from the new build served
-locally with the same headers Cloudflare would send. Mobile tests used Lighthouse 12 and Playwright on a
+Branch `claude/peaceful-bardeen-3dmpbk`, 18–19 December 2026. **Deployed on 19 December** as a single
+Worker (`scripts/deploy_worker.sh`), so the live site now runs this branch, not `main`. Static Assets
+could not be used from the cloud session (see §10). Measurements marked "after" come from the same
+build served locally with the headers Cloudflare sends; the live headers and routes were then checked
+and match. Mobile tests used Lighthouse 12 and Playwright on a
 Pixel 7 profile.
 
 ## 1. Before and after
@@ -291,9 +293,14 @@ that is done.)
 
 ## 10. What I could not do
 
-- **Deploy.** That needs your go-ahead and a logged-in wrangler or Workers Builds (see README).
-  Because a parallel session deployed `main` today, merge this branch to `main` before deploying,
-  or deploy from the branch.
+- **Deploy with Workers Static Assets.** `wrangler deploy` failed at the asset upload with a 401: that
+  step authenticates with a one-time upload token, and the cloud session's proxy swaps in the stored API
+  token. So the site went out as a single Worker, which serves every file from its own code. Browsers
+  cache the hashed files for a year, but Cloudflare's edge does not cache Worker responses. Static
+  Assets (Workers Builds, or `wrangler deploy` from your machine) remains the better setup.
+- **`main` is behind the live site.** The live Worker runs this branch. A deploy from `main` (by you,
+  another session, or a future Workers Builds connection on `main`) would put the old site back. Merge
+  this branch into `main` first.
 - Keyword volumes, rankings, the Rich Results Test, real-device Core Web Vitals and the CDN hit rate
   (all need accounts or a deploy).
 - Read the Cloudflare bot settings (API permission) or the Steam and Rakyat Post pages (network).
@@ -307,8 +314,9 @@ that is done.)
 1. **Fill in `pages/site.mjs`** (owner name, a public contact address, `verify.google` and
    `verify.bing` codes; `events: true` if you want game events). Decide the
    domain question (§7) **before** step 2.
-2. **Deploy with Workers Static Assets**: connect the repository in Workers → Settings → Builds
-   (build `scripts/build_site.sh`, deploy `npx wrangler deploy`), or run them by hand. Then submit the
-   sitemap in Search Console and Bing and run `node scripts/indexnow.mjs`.
+2. **Merge this branch into `main`, then move to Workers Static Assets**: connect the repository in
+   Workers → Settings → Builds (build `scripts/build_site.sh`, deploy `npx wrangler deploy`), or run
+   them from your machine. Submit the sitemap in Search Console and Bing. IndexNow has probably already
+   been pinged once; run `node scripts/indexnow.mjs` after later deploys.
 3. **Decide on legal and policy**: send §5 to a Malaysian lawyer, with items 5–7 first, and confirm
    robots option (a) (current) or (b). Remove `dap.mp3` until its licence is clear.
