@@ -298,9 +298,7 @@ that is done.)
   token. So the site went out as a single Worker, which serves every file from its own code. Browsers
   cache the hashed files for a year, but Cloudflare's edge does not cache Worker responses. Static
   Assets (Workers Builds, or `wrangler deploy` from your machine) remains the better setup.
-- **`main` is behind the live site.** The live Worker runs this branch. A deploy from `main` (by you,
-  another session, or a future Workers Builds connection on `main`) would put the old site back. Merge
-  this branch into `main` first.
+- **`main`** was fast-forwarded to this branch on 19 December, so it now matches the live site.
 - Keyword volumes, rankings, the Rich Results Test, real-device Core Web Vitals and the CDN hit rate
   (all need accounts or a deploy).
 - Read the Cloudflare bot settings (API permission) or the Steam and Rakyat Post pages (network).
@@ -314,7 +312,7 @@ that is done.)
 1. **Fill in `pages/site.mjs`** (owner name, a public contact address, `verify.google` and
    `verify.bing` codes; `events: true` if you want game events). Decide the
    domain question (§7) **before** step 2.
-2. **Merge this branch into `main`, then move to Workers Static Assets**: connect the repository in
+2. **Move to Workers Static Assets** (`main` already holds this work): connect the repository in
    Workers → Settings → Builds (build `scripts/build_site.sh`, deploy `npx wrangler deploy`), or run
    them from your machine. Submit the sitemap in Search Console and Bing. IndexNow has probably already
    been pinged once; run `node scripts/indexnow.mjs` after later deploys.
