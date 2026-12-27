@@ -17,6 +17,7 @@ import { Tour } from "./ui/tour.js";
 import { sound } from "./audio.js";
 import { asset } from "./assets.js";
 import { track, trackReturn } from "./track.js";
+import { countPlayers } from "./players.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2034,6 +2035,7 @@ async function boot() {
   showTitle();
   document.documentElement.classList.add("tn-ready");
   trackReturn();
+  countPlayers(() => !!app.game);
   // a press of Play before the game had loaded (the published pages note it) is carried out now
   const queued = window.__tnQueued; window.__tnQueued = null;
   // ?play=GE-14, from an election's page: straight to choosing a party in that election
